@@ -15,7 +15,7 @@ shots = [
   {"id": "s02_i2v", "prompt": "soldiers open the door slowly", "first_frame": "inputs/nagi_first.png", "width": 96, "height": 128, "frames": 9, "steps": 2, "seed": 2},
   {"id": "s01_t2v", "prompt": "a hooded woman runs across a rooftop", "width": 128, "height": 96, "frames": 5, "steps": 2, "seed": 1},
 ]
-print("validate dup ->", dc.validate_shots(shots, "wan22_5b", proj))
+print("validate repeat ok ->", dc.validate_shots(shots, "wan22_5b", proj))
 print("validate bad ->", dc.validate_shots([{"id":"x y","prompt":"","frames":6,"first_frame":"nope.png","width":100,"height":96}], "wan22_5b", proj))
 res = dc.render_all(eng, shots, proj, takes)
 res += dc.render_all(eng, shots[:1], proj, takes)  # same id again -> new take, never overwrite

@@ -186,14 +186,11 @@ def write_mp4(frames, path, fps):
 
 
 def validate_shots(shots, engine, project_dir):
-    seen, problems = set(), []
+    problems = []  # a repeated id is fine: each entry becomes its own take
     for i, shot in enumerate(shots):
         sid = shot.get("id", "")
         if not SHOT_ID.fullmatch(sid):
             problems.append(f"#{i}: id '{sid}' must be letters/digits/_-. (max 64)")
-        if sid in seen:
-            problems.append(f"#{i}: duplicate id '{sid}'")
-        seen.add(sid)
         if not shot.get("prompt", "").strip():
             problems.append(f"{sid}: prompt is empty")
         if shot.get("preset", "draft") not in ENGINES[engine]["presets"]:
