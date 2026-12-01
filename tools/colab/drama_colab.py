@@ -107,20 +107,12 @@ class Engine:
             self.i2v = WanImageToVideoPipeline(tokenizer=c["tokenizer"], text_encoder=c["text_encoder"],
                                                vae=c["vae"], scheduler=c["scheduler"],
                                                transformer=c["transformer"], expand_timesteps=True)
-        if vae_tiling:
+        # diffusers 0.35.2 tiling is broken for the Wan 2.2 VAE (patch_size=2): tiled_encode skips
+        # patchify (I2V crash, 12 vs 3 channels) and tiled_decode skips first_chunk/unpatchify
+        # ("size of tensor a (2) must match b (4)", seen on a real Colab L4 run 2026-12-01).
+        # Its untiled decode already runs frame by frame, so tile only the Wan 2.1 VAE.
+        if vae_tiling and not vae.config.patch_size:
             vae.enable_tiling()
-            # diffusers 0.35.2: tiled_encode skips the Wan 2.2 VAE patchify step and crashes on
-            # the first-frame encode (12 vs 3 channels). Tile only the decode; encode one frame whole.
-            if vae.config.patch_size:
-                original_encode = vae.encode
-
-                def encode_untiled(*args, **kwargs):
-                    vae.use_tiling = False
-                    try:
-                        return original_encode(*args, **kwargs)
-                    finally:
-                        vae.use_tiling = True
-                vae.encode = encode_untiled
         for pipe in filter(None, (self.t2v, self.i2v)):
             pipe.set_progress_bar_config(disable=True)
         self.active = None
@@ -210,6 +202,59 @@ def validate_shots(shots, engine, project_dir):
     return problems
 
 
+def decode_latents(pipe, latents):
+    """Denormalize and decode like WanPipeline does; on GPU OOM retry in bf16, then on CPU."""
+    import torch
+    vae = pipe.vae
+    attempts = [("as_loaded_fp32", None), ("bf16", torch.bfloat16), ("cpu_fp32", "cpu")]
+    last = None
+    for label, how in attempts:
+        try:
+            if how == "cpu":
+                if hasattr(pipe, "remove_all_hooks"):
+                    pipe.remove_all_hooks()
+                vae.to("cpu", dtype=torch.float32)
+            elif how is not None:
+                vae.to(dtype=how)
+            dtype = next(vae.parameters()).dtype
+            device = "cpu" if how == "cpu" else latents.device
+            z = latents.to(device=device, dtype=dtype)
+            mean = torch.tensor(vae.config.latents_mean).view(1, vae.config.z_dim, 1, 1, 1).to(device, dtype)
+            inv_std = 1.0 / torch.tensor(vae.config.latents_std).view(1, vae.config.z_dim, 1, 1, 1).to(device, dtype)
+            z = z / inv_std + mean
+            with torch.inference_mode():
+                video = vae.decode(z, return_dict=False)[0]
+            frames = pipe.video_processor.postprocess_video(video.float(), output_type="pil")[0]
+            if how is not None:
+                vae.to(dtype=torch.float32)
+            return frames, label
+        except torch.cuda.OutOfMemoryError as exc:
+            last = exc
+            torch.cuda.empty_cache()
+    raise last
+
+
+def decode_saved(take_dir, engine, want_i2v=False):
+    """Re-decode a take's latents.pt (e.g. after a decode failure) into output.mp4 in the same take."""
+    import torch
+    take = Path(take_dir)
+    rec = json.loads((take / "generation.json").read_text(encoding="utf-8"))
+    pipe = engine.pipe(want_i2v)
+    latents = torch.load(take / "latents.pt")
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    frames, how = decode_latents(pipe, latents.to(device))
+    video = take / "output.mp4"
+    if video.exists():
+        raise FileExistsError(f"{video} already exists")
+    write_mp4(frames, take / "output.part.mp4", rec["fps"])
+    (take / "output.part.mp4").replace(video)
+    rec.update(status="done", decode=how, file="output.mp4", bytes=video.stat().st_size,
+               sha256=sha256_file(video), redecoded_at=now_jst())
+    rec.pop("error", None); rec.pop("traceback", None)
+    (take / "generation.json").write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
+    return video
+
+
 def render_shot(engine, shot, project_dir, takes_root):
     torch = engine.torch
     spec = engine.spec
@@ -236,7 +281,7 @@ def render_shot(engine, shot, project_dir, takes_root):
         kwargs = dict(prompt=record["prompt"], negative_prompt=record["negative_prompt"], width=width,
                       height=height, num_frames=frames_n, num_inference_steps=steps,
                       guidance_scale=record["guidance_scale"],
-                      generator=torch.Generator(device="cpu").manual_seed(seed), output_type="pil")
+                      generator=torch.Generator(device="cpu").manual_seed(seed))
         if shot.get("first_frame"):
             src = Path(project_dir) / shot["first_frame"]
             image = fit_image(src, width, height)
@@ -245,9 +290,15 @@ def render_shot(engine, shot, project_dir, takes_root):
             record["first_frame_sha256"] = sha256_file(src)
             kwargs["image"] = image
         pipe = engine.pipe(bool(shot.get("first_frame")))
+        kwargs["output_type"] = "latent"
         with torch.inference_mode():
-            frames = pipe(**kwargs).frames[0]
+            latents = pipe(**kwargs).frames
         record["inference_seconds"] = round(time.monotonic() - t0, 1)
+        # Keep the expensive denoised latents so a decode failure never costs a re-render.
+        torch.save(latents.detach().to("cpu"), take / "latents.pt")
+        t1 = time.monotonic()
+        frames, record["decode"] = decode_latents(pipe, latents)
+        record["decode_seconds"] = round(time.monotonic() - t1, 1)
         if len(frames) != frames_n:
             raise RuntimeError(f"expected {frames_n} frames, got {len(frames)}")
         part = take / "output.part.mp4"

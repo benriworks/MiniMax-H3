@@ -9,7 +9,7 @@ Image.new("RGB", (300, 500), (200, 80, 40)).save(proj/"inputs"/"nagi_first.png")
 takes = proj/"takes"
 # wan22 (T2V + I2V on shared components), offload off on CPU
 eng = dc.Engine("wan22_5b", tiny/"wan22-ti2v-5b", tiny/"wan22-ti2v-5b", offload=False, vae_tiling=True)
-eng.t2v.vae.enable_tiling(tile_sample_min_height=64, tile_sample_min_width=64, tile_sample_stride_height=48, tile_sample_stride_width=48)
+assert not eng.t2v.vae.use_tiling, "2.2 VAE must not tile"
 shots = [
   {"id": "s01_t2v", "prompt": "a hooded woman runs across a rooftop", "width": 128, "height": 96, "frames": 5, "steps": 2, "seed": 1},
   {"id": "s02_i2v", "prompt": "soldiers open the door slowly", "first_frame": "inputs/nagi_first.png", "width": 96, "height": 128, "frames": 9, "steps": 2, "seed": 2},
