@@ -26,3 +26,14 @@ flowchart TD
 ```
 
 [設計本文](ARCHITECTURE.md) ／ [実行手順](REPRODUCTION_JA.md)
+
+```mermaid
+flowchart LR
+  A[公式図と撮影記録] --> B[Studio CLI の記事用書き出し]
+  B --> C[HTMLとMDX草稿]
+  D[共通の6秒動画とSVG] --> C
+  C --> E[オフライン確認用ページ]
+  F[完成したMP4と投稿セット] --> E
+  E --> G[ZIPのCRC検査とファイル照合]
+  G --> H[軽量な検証台帳]
+```

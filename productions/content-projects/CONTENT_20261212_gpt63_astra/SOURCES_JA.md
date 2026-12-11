@@ -15,3 +15,16 @@
 - [持続モード](https://developers.openai.com/api/docs/guides/persistent-reasoning)。CodexとResponses API。APIはベータ。数学の数字は発表本文の比較で、難しい研究問題における推論強度maxの67.3%と持続モードで1問あたり最大24時間の78.5%。差は11.2ポイント。開発業務への効果は未測定。
 - [モデル仕様・料金](https://developers.openai.com/api/docs/models/gpt-6.3-astra)。標準テキスト100万トークンの単価と入力272,000超の条件。キャッシュ書き込みと読み取りを区別。0.12ドルは通常の入出力のみ。
 - [VOICEVOX Nemo](https://voicevox.hiroshiba.jp/nemo/) の女声1・男声2。動画末尾と投稿文に「VOICEVOX Nemo」を記載。既存作の人物領域に当該回の声を新規合成。BGMはリポジトリの楽曲生成処理。Content ID登録なし。
+
+## 記事の図版候補
+
+[記事草稿](article-draft-v01.md) ／ [素材と媒体の照合表](media-manifest.json)。配置とデータは納品版 article/asset-manifest.json に集約。図の文章や数値は草稿の該当段落にも記載。
+
+| ファイル | 内容・用途 | 出自・確認 |
+|---|---|---|
+| app-rally-view.webp | サーブ側の映像と二つの推定図を同時に示す。1600×598、62,382 bytes | 上記の発表ページのデモ部分。公表済み資料から必要範囲を引用し、出典を画像の直下に記載。個人の操作画面を含まない。掲載の最終判断は保留 |
+| rally.svg | 最初の打球から次の打球まで。1200×630 | 上記3マーカーから比率を計算した自作図。数値を表でも提示 |
+| chime.svg | 2秒で50％、4秒で100％。1200×630 | 自作教材に基づく時間軸の図。UIの実写としては使用しない |
+| check-the-chime.mp4 | 6秒の練習問題。1920×1080、144フレーム | 画面、風景画、録音の代わりに使う音をすべて作成。実在のアカウントや機密情報を含まない |
+
+記事の想定先は benriworks/blog。対象側のAGENTS.md、docs/visual-identity.md、frontmatterのスキーマ、ai-developmentの実在を確認。ブログの公開用表紙・バナーと本番の動画リンクは別途選定。実アプリの画面は未取得。MDXはdraftの候補として同梱した。

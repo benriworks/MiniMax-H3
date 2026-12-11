@@ -62,6 +62,7 @@ def run():
         record(p) for p in sorted(D.iterdir()) if p.suffix in {".cpp", ".py", ".txt"}
     ]
     data["article"] = [record(p) for p in sorted((O / "article/v01").rglob("*")) if p.is_file()]
+    data["bundles"] = [record(p) for p in sorted((O / "delivery").glob("*.zip"))]
     save(D / "media-manifest.json", data)
 
 

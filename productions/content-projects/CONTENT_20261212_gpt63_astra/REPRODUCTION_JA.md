@@ -32,3 +32,20 @@ python3 kit.py
 voice.py は実行時にサーバーの版を照合する。音声がすべて保存済みならこの行を省略できる。発話部分は共通BGMの explanation_v1 を使用し、短い合間をまとめて音量の上下を抑える。打球と課題の試聴区間はBGMを外す。verify.py は最終AACから音の最初の閾値通過を測定し、予定との差5ミリ秒以内をこの素材の検査条件とする。波形の小さな別素材への一律適用はしない。qa/decoded-* から各区間を確認する。
 
 企画の作成は register.py で別途行う。既存台帳では重複実行しない。採用の記録は当該企画の返答にだけ適用し、画像、作品、投稿の承認を自動適用しない。
+
+## 記事とレビューの組み立て
+
+追加依存は Python の Markdown 3.11.4。公式図は、個人情報を含まないこと、ラリーの再構成を説明するのに必要な範囲、タイトルとURLを確認した引用候補。_private/demo-shot.png の左上 (62,326) から2340×876を使う。ローカルの `blog_usage_review` はこの確認を記録し、ユーザー承認は false、公開状態は pending のまま。公開前に掲載条件を再確認する。
+
+```bash
+ffmpeg -v error -i "$O/_private/demo-shot.png" -vf 'crop=2340:876:62:326,scale=1600:-2' -quality 82 "$O/refs/app-rally-view.webp"
+python3 handoff.py
+python3 article.py
+python3 delivery.py
+python3 manifest.py
+(cd "$O/delivery/v01" && sha256sum -c SHA256SUMS.txt)
+```
+
+handoff.py は当該企画の採用記録がある共通CLI上でのみ使う。過去に作成した受け渡し版がある場合は、保存済みの blog-handoff/v01/assets/app-rally-view.webp と asset-manifest.json を照合してこの行を省略できる。登録前の撮影・企画・根拠は register.py、実際の採用範囲は再開記録を参照。Studio の絵コンテは縦5群・横12群。音声付きの区間数や編集点とは単位が違う。代表静止画は非公開設定で登録した。ZIPの作成は新規出力のみ。ファイル時刻が異なるとZIP自体のハッシュは変わるため、内容の検査には個別のSHA-256を使う。
+
+最終確認では配布フォルダーだけをループバックで一時的に配信し、Chromiumの幅390pxと1280pxで index.html と article/index.html を開いた。ローカルリンクの存在、画面幅、図の読込、動画3本の再生開始を確認。実機での再生、聴感、ブログ本体でのビルドと投稿は含まない。
