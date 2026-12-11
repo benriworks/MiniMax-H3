@@ -1,0 +1,384 @@
+{
+  "project": "CONTENT_20261212_gpt63_astra",
+  "version": "v01",
+  "date_jst": "2026-12-12",
+  "base_commit": "a511022",
+  "python": "3.12.14",
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1",
+  "media_root": "outputs/content-projects/CONTENT_20261212_gpt63_astra",
+  "inputs": [
+    {
+      "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/_private/chatgpt62-chat-full-v01.mp4",
+      "bytes": 26077031,
+      "sha256": "b82bfcf3659775004d62058e4e8326b2c857aeb1e45fdfba30397647274fff01"
+    },
+    {
+      "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/_private/title.png",
+      "bytes": 3320963,
+      "sha256": "d545013ff3ce996cc23d4f157020849c02a84c463c99149710646fdf4b053866"
+    },
+    {
+      "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/_private/demo-shot.png",
+      "bytes": 1503509,
+      "sha256": "ccb0cceb0b1ce0f9e900b96e42af2b8da3e761a2603dfe6e415b7bcd94348df2"
+    },
+    {
+      "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/_private/markers.json",
+      "bytes": 5493,
+      "sha256": "2aad5a049fad67d2899bac5254bcba6db69ea6155e523013ca85236880fde96c"
+    },
+    {
+      "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/_private/persist.png",
+      "bytes": 106010,
+      "sha256": "bee10b7fc2da6d1550a80f3e044aa67e597ffb495be0fada660eed7852ddcd68"
+    },
+    {
+      "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/_private/score.png",
+      "bytes": 140375,
+      "sha256": "34e45de8612253a6fab6954be0917ca91c012fae12617c4330541cd4b02023f7"
+    },
+    {
+      "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/_private/notice.png",
+      "bytes": 93839,
+      "sha256": "ce84af116170be8309d74621af58ac2a698e027f5c331bdc834c699f4a5a924f"
+    },
+    {
+      "path": "studio/public/template-assets/NotoSansJP-Variable.ttf",
+      "bytes": 9589900,
+      "sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f"
+    },
+    {
+      "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/refs/InterTight.ttf",
+      "bytes": 581588,
+      "sha256": "b81b73dcb64df3c230cabade7df6c5773bf863233f24c9ee51087519f1f88b6f"
+    }
+  ],
+  "videos": {
+    "short": {
+      "checks": {
+        "filename": "gpt63-astra-short-v01.mp4",
+        "sha256": "be21e3eee7142c825d4c95dbaebe95249aca93a30120e43a62ac8efcf868e1e8",
+        "bytes": 18664209,
+        "decoded_frames": 1156,
+        "seconds": 48.166666666666664,
+        "video": "H.264 1080x1920 yuv420p 24 fps",
+        "audio": "AAC 48 kHz stereo",
+        "lufs_i": -16.03,
+        "dbtp": -2.02,
+        "dialogue_captions": 14,
+        "all_text_rects": 79,
+        "sound_expected_detected_seconds": [
+          [
+            "serve",
+            17.50667,
+            17.50671
+          ],
+          [
+            "bounce",
+            18.18667,
+            18.18675
+          ],
+          [
+            "return",
+            18.90667,
+            18.90671
+          ]
+        ],
+        "decode_errors": 0,
+        "review_samples": 16
+      },
+      "files": [
+        {
+          "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/release/v01/short/timeline.json",
+          "bytes": 4575,
+          "sha256": "fa86506fe7f780f2b294f9f152c54f42aed53aee68508671688c22e17584d750"
+        },
+        {
+          "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/release/v01/short/audio.json",
+          "bytes": 1079,
+          "sha256": "4ad8c0b10b63d8f85c48ca66426409b4bb2e01f8dbca0a6420505ef227e99c5a"
+        },
+        {
+          "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/release/v01/short/captions.srt",
+          "bytes": 1200,
+          "sha256": "548b564c125bb524b2b9610bd338de8819a58e6d9443ab881a13108468fd56cb"
+        },
+        {
+          "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/youtube/v01/short-cover.jpg",
+          "bytes": 553209,
+          "sha256": "9874a3ef31e4bc43fb5f00917eeeeb2e65cf7679b06a1f736547b464aebdb83c"
+        },
+        {
+          "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/youtube/v01/short-description.txt",
+          "bytes": 605,
+          "sha256": "a6884a8501f81fa0962da8a11656566b47c781809a175ade95b7c971058b4e4b"
+        },
+        {
+          "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/youtube/v01/short-title.txt",
+          "bytes": 81,
+          "sha256": "9e936b56d9ed867f975417080e92815c6b42b567f58cbebdd06beba02b7e9fa7"
+        }
+      ]
+    }
+  },
+  "voice": {
+    "above-8870383156": [
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/above-8870383156.wav",
+        "bytes": 132652,
+        "sha256": "cd392973f848bfa2833c911300f256866c030886d58b4a7ac343cfc758a3fd69"
+      },
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/above-8870383156.json",
+        "bytes": 5512,
+        "sha256": "1daf545ca98960c4838feaf08bf86092919b075963e3a347e0cdd491861cdadc"
+      }
+    ],
+    "ask-9640f1e8d9": [
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/ask-9640f1e8d9.wav",
+        "bytes": 135212,
+        "sha256": "9eed93d3208e6ced508e0fd742a5d65e31745f69951da12867744ca318512eab"
+      },
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/ask-9640f1e8d9.json",
+        "bytes": 5114,
+        "sha256": "f5962e3d661886680677dcb0b2cf2e95af5c263c4001ab14bbdb227b5bcd74f0"
+      }
+    ],
+    "ask2-b6305a8d16": [
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/ask2-b6305a8d16.wav",
+        "bytes": 149036,
+        "sha256": "181a601c8823e728ce1d4c891534c85e4b81ef259c95fdeb941ad26f21adb807"
+      },
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/ask2-b6305a8d16.json",
+        "bytes": 6109,
+        "sha256": "789e18e7ceed61efcb5782e23f49047e818ee497f42ff315ad0581b956b175a2"
+      }
+    ],
+    "beats-0f83054e24": [
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/beats-0f83054e24.wav",
+        "bytes": 101932,
+        "sha256": "ed3cd10e3cde4e964f3996cdf083b919e312021fc21be56f24000e53dad15451"
+      },
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/beats-0f83054e24.json",
+        "bytes": 3167,
+        "sha256": "51fb73ee75d07646d4d3896067b26f2334d069afedc8cf25ec3a956b1de9e7a2"
+      }
+    ],
+    "diff-c58cd15a3d": [
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/diff-c58cd15a3d.wav",
+        "bytes": 120364,
+        "sha256": "54576c65daa9f3a22d1061477fbc4497fb16dbe2269b531ae25538af7f749f96"
+      },
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/diff-c58cd15a3d.json",
+        "bytes": 4814,
+        "sha256": "cc7c96e091012c16573c6dcc9be4701d82298f96dc4d2451a5714ca9c3c5bef8"
+      }
+    ],
+    "diff2-52dbb26ea3": [
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/diff2-52dbb26ea3.wav",
+        "bytes": 119852,
+        "sha256": "8d896efdef89a27bafcf80e834c929c16cfc2c41e37e32ae62c3821ad4d969b8"
+      },
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/diff2-52dbb26ea3.json",
+        "bytes": 4739,
+        "sha256": "003e2b9ed00142be38fff888668b181d45cd45cafaec21d2c1b63b80f1d0d957"
+      }
+    ],
+    "front-a2c74f0d84": [
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/front-a2c74f0d84.wav",
+        "bytes": 191532,
+        "sha256": "3d1e69e31bc3bcd4fd909e32409bbfab896d750413e1bed0f1f465ea78cc7d4b"
+      },
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/front-a2c74f0d84.json",
+        "bytes": 7719,
+        "sha256": "b4e3f6f1c73b44f34e2ef60252b9385c2316f26927201f1babcc6ee8d3f00c63"
+      }
+    ],
+    "guy-729daffc08": [
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/guy-729daffc08.wav",
+        "bytes": 123948,
+        "sha256": "838abc9e5a79ae6f1b6517c8411a2a45b3c0341fdc2ab82d704c0e2716f8d224"
+      },
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/guy-729daffc08.json",
+        "bytes": 4637,
+        "sha256": "db46fd3f003c42336eab9141c24ce7e06a88af00c746b8da108dbc1bba3f8699"
+      }
+    ],
+    "mark-46ae59337e": [
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/mark-46ae59337e.wav",
+        "bytes": 145452,
+        "sha256": "7c7a364acf05a5056965b838d1a8718f449f72a1d78ffb7af64de463458eb468"
+      },
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/mark-46ae59337e.json",
+        "bytes": 5287,
+        "sha256": "deca3ca285f35fb7e690a2aa49abf7901a91c950a2b00b129cc45a303e9024e3"
+      }
+    ],
+    "pair-32fd77907b": [
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/pair-32fd77907b.wav",
+        "bytes": 65580,
+        "sha256": "2d1bc591c174e992bb4e01b92d6917fb7bd08d92ceaa8b98f71e831d16496901"
+      },
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/pair-32fd77907b.json",
+        "bytes": 2432,
+        "sha256": "c2d7492a0316b334719da0963e608c70c4faf02a19f8ded11890041e360cb66a"
+      }
+    ],
+    "serve-a3165591a9": [
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/serve-a3165591a9.wav",
+        "bytes": 189996,
+        "sha256": "85e1f7274705ba3d6710bca0b57c732edab4e5a3030124cec854333c24f74e5f"
+      },
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/serve-a3165591a9.json",
+        "bytes": 7407,
+        "sha256": "e85237ba258796121d8436ec960822d36f707e34b0226b383be3af25e0aed613"
+      }
+    ],
+    "source-032bb9b8c9": [
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/source-032bb9b8c9.wav",
+        "bytes": 121900,
+        "sha256": "58c6a887995fa3a642b6dc7a5c3377fc22b5ad79f248a494f8eaf6f74a01acbb"
+      },
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/source-032bb9b8c9.json",
+        "bytes": 5472,
+        "sha256": "3e00fb1c13be76eb1e8158f4f127cc3f5bef85003374eb2f3ef0965c1799ca01"
+      }
+    ],
+    "stail-af85f81a54": [
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/stail-af85f81a54.wav",
+        "bytes": 118828,
+        "sha256": "29d45265a29bf6a5534a14496c247bda63d93d7b56f5891f2b5601601f38757e"
+      },
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/stail-af85f81a54.json",
+        "bytes": 4879,
+        "sha256": "50e79b00da48f9e106306e8631aceb422fbc4604b360275e38341bd4ecc8cd24"
+      }
+    ],
+    "tilt-7dd3aefbc3": [
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/tilt-7dd3aefbc3.wav",
+        "bytes": 79916,
+        "sha256": "ba3358157f8637abe8144433bc020fbc0f76fc8e9daea1b5bbadfb79d9e4b389"
+      },
+      {
+        "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/voice/tilt-7dd3aefbc3.json",
+        "bytes": 3400,
+        "sha256": "5021cbbfb76099b3d8db20ca67dc1fac3995f49aca8da93eb1df7506e9ce3733"
+      }
+    ]
+  },
+  "published": false,
+  "human_listening": false,
+  "exercise": {
+    "path": "outputs/content-projects/CONTENT_20261212_gpt63_astra/release/v01/check-the-chime.mp4",
+    "bytes": 231319,
+    "sha256": "2e8b688bb47d08cff0d62b754ca8a014f16c3d46d949edef2c173441ef84a71e"
+  },
+  "source_files": [
+    {
+      "path": "productions/content-projects/CONTENT_20261212_gpt63_astra/audio_mix.py",
+      "bytes": 9074,
+      "sha256": "251e5db91c7c7e4525033df558cfa2cdb4361ea1439dda847500d868beec6e67"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261212_gpt63_astra/cast.py",
+      "bytes": 1765,
+      "sha256": "824d002c2db4d694c54b8e83708c16bc1119d7898f932163b89c869343144bb5"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261212_gpt63_astra/design.py",
+      "bytes": 8540,
+      "sha256": "e816f4e2ae71a8041ecd67874249fb596bb45f7f053440f5f9d098c3e9e0b3a6"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261212_gpt63_astra/dialogue.txt",
+      "bytes": 10613,
+      "sha256": "e75f5119d5952bf54265304ef6d557ca7e60cf3892e17c3a5932431c3d4ddc83"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261212_gpt63_astra/example.py",
+      "bytes": 2078,
+      "sha256": "c1d3db9e690e691666fc459afae5bc3cc2dda4b6883699b5468a1fd6e4154383"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261212_gpt63_astra/felt.cpp",
+      "bytes": 1624,
+      "sha256": "2d80f9470fbf3f3552e3012397e50a09bb3635b10308b33a5af17bac3f09dc73"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261212_gpt63_astra/kit.py",
+      "bytes": 5041,
+      "sha256": "212362f0519a812310f63909956b35408a8eb48674732951b17e74af057728bc"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261212_gpt63_astra/manifest.py",
+      "bytes": 2314,
+      "sha256": "7c2aad7ccdd5ef18e1bba3b60b6d49f7ae1a20cb7a5c739cf09a905bb436a65f"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261212_gpt63_astra/movie.py",
+      "bytes": 3394,
+      "sha256": "cdbfdf21dfb2541e0f563749f1f0df0d840c1212b712076d440dc9a999b082d1"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261212_gpt63_astra/quotes.py",
+      "bytes": 2540,
+      "sha256": "ab252f37ce80f3bc1fb00f1b782170fd8a8727b6cb79a4a51fdd59ff0b55e9a3"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261212_gpt63_astra/register.py",
+      "bytes": 5537,
+      "sha256": "a90549eae751d9972bc077daf334321c9616bf2fbf5afae4cc5541730c340163"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261212_gpt63_astra/scenes.py",
+      "bytes": 30676,
+      "sha256": "19ae46a87f8a34d2094297e6a293461f5c449caabe0ebfb4b8e876f91a471851"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261212_gpt63_astra/tennis.py",
+      "bytes": 5343,
+      "sha256": "c30e8e3c3888b7c08aa9849b50deb066a229e40ea21895badf3ebff3d85e54f5"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261212_gpt63_astra/title_capture.py",
+      "bytes": 901,
+      "sha256": "7fa1643970a26554366212e23be3b785b054dd6646502cc6fa886595047dcf3b"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261212_gpt63_astra/verify.py",
+      "bytes": 4859,
+      "sha256": "55221db2cbc6c1c9a8f0cdefed80d1b3f6ccbe9fa8db375c961df57f0967e8c8"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261212_gpt63_astra/voice.py",
+      "bytes": 2613,
+      "sha256": "81a24ba4db9298da3c45b90668f85f4d101a9f89162097b86af1063f769d2a17"
+    }
+  ],
+  "article": []
+}

@@ -1039,3 +1039,7 @@ v02の `tools/studio/closing_visuals.py` は、顔と字幕を保護するCPUの
 `productions/content-projects/CONTENT_20261101_tibo_28day_full/` はショートv07を保持したまま、9章36セリフの横長詳細編を制作する。新規Gemini Aoede/CharonのPCM実尺、既存の人物動画・音量駆動の口パク、公式抜粋、CPU上の図解とモーション、明るいループと3種SEを統合する。完了した連続区間をセリフ単位で先に描画し、hashとコード同一性を照合して全編へ連結する。字幕句内の時刻は文字数による推定で、単語単位の整列を保証しない。
 
 追加H3カット3条件の失敗・圧迫停止は記録を残して不採用とし、確認済み人物素材とCPU描画で進める。実機の設定撮影、Day27本人投稿、Day28未発表を区別し、個人の残量や保有数は公開用から除く。記事の1920px図と短い引用も同じ制作から派生する。これは共通API・Studio UIの新機能や、自動投稿の実装ではない。独立した設計と図は案件内の `ARCHITECTURE.md` / `ARCHITECTURE_DIAGRAM.md`。
+
+## 2026-12-12 GPT-6.3 Astra 解説
+
+[案件設計](productions/content-projects/CONTENT_20261212_gpt63_astra/ARCHITECTURE.md)。共通字幕・音楽・企画CLIを利用し、24 fpsの区間表から2種類の構図・字幕と検査点を決定する。専用の描画と音の同期は案件内に置く。媒体はGit管理外。

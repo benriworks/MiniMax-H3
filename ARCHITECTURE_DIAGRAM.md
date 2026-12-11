@@ -2096,3 +2096,17 @@ flowchart LR
 ```
 
 独立した設計・Mermaid図は`productions/content-projects/CONTENT_20261104_anthropic_departures/`。技術確認済み候補の保存まで実施し、人の最終試聴・完成品採用・公開は未実施。
+
+## 2026-12-12 GPT-6.3 Astra 解説
+
+```mermaid
+flowchart LR
+  AstraSources[公開資料と自作例] --> AstraCues[時刻と台本]
+  AstraCues --> AstraMix[音と字幕]
+  AstraCues --> AstraLayout[縦と横の画面]
+  AstraMix --> AstraFiles[レビュー媒体]
+  AstraLayout --> AstraFiles
+  AstraFiles --> AstraCheck[音の時刻と実フレームの検査]
+```
+
+[独立した処理図](productions/content-projects/CONTENT_20261212_gpt63_astra/ARCHITECTURE_DIAGRAM.md)
