@@ -1,0 +1,157 @@
+[
+  {
+    "id": "remi",
+    "url": "https://blog.remirepo.net/post/2026/12/17/PHP-version-8.2.37-8.3.38-8.4.29-8.5.14-8.6.1",
+    "checked": "2026-12-18T05:27:24.711230+09:00",
+    "title": "🛡️ PHP version 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 - Remi's RPM repository - Blog",
+    "chrome": "158.0.8127.108",
+    "pixels": [
+      3000,
+      1920
+    ],
+    "original": {
+      "path": "captures/remi.png",
+      "bytes": 552098,
+      "sha256": "84a9b9a2c093ee63c63488b5fd3cde827d649114d6ed30ef8010eb6aa97fcd53"
+    },
+    "rect": [
+      34,
+      346,
+      1010,
+      413
+    ],
+    "quote": {
+      "path": "captures/quotes/remi.png",
+      "bytes": 12500,
+      "sha256": "267c1829055219eb798c73517a8e0081467d0ffba5c352636082989eb7c38581"
+    },
+    "size": [
+      976,
+      67
+    ]
+  },
+  {
+    "id": "release",
+    "url": "https://www.php.net/archive/2026.php#2026-12-17-1",
+    "checked": "2026-12-18T05:17:48.475868+09:00",
+    "title": "PHP: News Archive - 2026",
+    "chrome": "158.0.8127.108",
+    "pixels": [
+      3000,
+      1920
+    ],
+    "original": {
+      "path": "captures/release.png",
+      "bytes": 401901,
+      "sha256": "f850347d644db506f4f6405eeb76ec60f86986748f2d0619c502662af07d11a2"
+    },
+    "rect": [
+      95,
+      532,
+      2172,
+      628
+    ],
+    "quote": {
+      "path": "captures/quotes/release.png",
+      "bytes": 25981,
+      "sha256": "224f64c6d63393e1585d0539055ecdf7af85252eaacbec7ac76b2c68bc23e6fe"
+    },
+    "size": [
+      2077,
+      96
+    ]
+  },
+  {
+    "id": "apache",
+    "url": "https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q",
+    "checked": "2026-12-18T05:17:50.341905+09:00",
+    "title": "PHP Apache module use-after-free during internal redirects · Advisory · php/php-src · GitHub",
+    "chrome": "158.0.8127.108",
+    "pixels": [
+      3000,
+      1920
+    ],
+    "original": {
+      "path": "captures/apache.png",
+      "bytes": 349176,
+      "sha256": "013e5e3d593ba3303129dfc2031b2446018181675fd75f0d3e603c70b7bb275e"
+    },
+    "rect": [
+      275,
+      480,
+      2010,
+      562
+    ],
+    "quote": {
+      "path": "captures/quotes/apache.png",
+      "bytes": 20489,
+      "sha256": "869f20bf813d7e4662878f62401bd2617cf41cf6a0b0d0293d9b9e1bcd33e348"
+    },
+    "size": [
+      1735,
+      82
+    ]
+  },
+  {
+    "id": "backport",
+    "url": "https://access.redhat.com/security/updates/backporting",
+    "checked": "2026-12-18T05:17:52.002368+09:00",
+    "title": "Security Backporting Practice | Red Hat Customer Portal",
+    "chrome": "158.0.8127.108",
+    "pixels": [
+      3000,
+      1920
+    ],
+    "original": {
+      "path": "captures/backport.png",
+      "bytes": 443197,
+      "sha256": "9167c219f7d1246118f8382d9eda38db7b3e3307a621917c5bd2a6a81072038d"
+    },
+    "rect": [
+      343,
+      389,
+      1045,
+      483
+    ],
+    "quote": {
+      "path": "captures/quotes/backport.png",
+      "bytes": 10287,
+      "sha256": "ae1d84ed9af39abc91756d9c9baefb2f7fd24e3def8d5890f6a769706f2ee8d2"
+    },
+    "size": [
+      702,
+      94
+    ]
+  },
+  {
+    "id": "manual",
+    "url": "https://www.php.net/manual/ja/function.php-sapi-name.php",
+    "checked": "2026-12-18T05:17:53.235702+09:00",
+    "title": "PHP: php_sapi_name - Manual",
+    "chrome": "158.0.8127.108",
+    "pixels": [
+      3000,
+      1920
+    ],
+    "original": {
+      "path": "captures/manual.png",
+      "bytes": 442632,
+      "sha256": "868d3b1d71b7339632833b2a2b3b3d306d7dd0f5311911887705bdacbb715404"
+    },
+    "rect": [
+      95,
+      1637,
+      2172,
+      1790
+    ],
+    "quote": {
+      "path": "captures/quotes/manual.png",
+      "bytes": 32905,
+      "sha256": "c6b7a2d74b636ee9d6613c646d843c792af5fd1f90f78a8f2ab5fa4b8c6c574b"
+    },
+    "size": [
+      2077,
+      153
+    ]
+  }
+]

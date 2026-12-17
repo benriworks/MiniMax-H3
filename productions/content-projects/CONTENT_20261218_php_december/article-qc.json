@@ -1,0 +1,181 @@
+{
+  "files": 12,
+  "archive": {
+    "path": "php-december-article-v01.zip",
+    "bytes": 561682,
+    "sha256": "8d783122328cadbb89aa7422a3f90e2d3d44053a7e6f27a1235e9bbb2f090138"
+  },
+  "viewports": {
+    "390": {
+      "width": 390,
+      "assets": [
+        [
+          2077,
+          354,
+          25
+        ],
+        [
+          1804,
+          354,
+          42
+        ],
+        [
+          1804,
+          354,
+          39
+        ],
+        [
+          976,
+          354,
+          31
+        ]
+      ],
+      "rows": 6
+    },
+    "1440": {
+      "width": 1440,
+      "assets": [
+        [
+          2077,
+          773,
+          25
+        ],
+        [
+          1804,
+          773,
+          42
+        ],
+        [
+          1804,
+          773,
+          39
+        ],
+        [
+          976,
+          773,
+          31
+        ]
+      ],
+      "rows": 6
+    }
+  },
+  "assets": [
+    {
+      "id": "release",
+      "path": "assets/release.png",
+      "bytes": 25981,
+      "sha256": "224f64c6d63393e1585d0539055ecdf7af85252eaacbec7ac76b2c68bc23e6fe",
+      "size": [
+        2077,
+        96
+      ],
+      "origin": {
+        "kind": "official_capture",
+        "url": "https://www.php.net/archive/2026.php#2026-12-17-1",
+        "checked": "2026-12-18T05:17:48.475868+09:00",
+        "rect": [
+          95,
+          532,
+          2172,
+          628
+        ]
+      },
+      "channels": {
+        "video": "review-v02",
+        "blog": "draft-v01"
+      },
+      "userApproved": false
+    },
+    {
+      "id": "paths",
+      "path": "assets/paths.png",
+      "bytes": 147228,
+      "sha256": "27ca00b9514ef7db0ad5389f15318d63100be2280b2aaaf25718ac4e206d6d11",
+      "size": [
+        1804,
+        689
+      ],
+      "origin": {
+        "kind": "video_diagram",
+        "source": {
+          "path": "v02/php-december-v02.mp4",
+          "bytes": 36377635,
+          "sha256": "8bba5c434bc4d37c9fadab7706025fab994120f9851e36eda9102782ced81ee9"
+        },
+        "seconds": [
+          48
+        ],
+        "crop": [
+          58,
+          147,
+          1862,
+          836
+        ]
+      },
+      "channels": {
+        "video": "review-v02",
+        "blog": "draft-v01"
+      },
+      "userApproved": false
+    },
+    {
+      "id": "order",
+      "path": "assets/order.png",
+      "bytes": 370010,
+      "sha256": "6556dd2abc8d6e724d37bd6c0306132e7642c541ddfd24c39a113f0ac7ac9ab1",
+      "size": [
+        1804,
+        1392
+      ],
+      "origin": {
+        "kind": "video_diagram",
+        "source": {
+          "path": "v02/php-december-v02.mp4",
+          "bytes": 36377635,
+          "sha256": "8bba5c434bc4d37c9fadab7706025fab994120f9851e36eda9102782ced81ee9"
+        },
+        "seconds": [
+          67,
+          81
+        ],
+        "crop": [
+          58,
+          147,
+          1862,
+          836
+        ]
+      },
+      "channels": {
+        "video": "review-v02",
+        "blog": "draft-v01"
+      },
+      "userApproved": false
+    },
+    {
+      "id": "remi",
+      "path": "assets/remi.png",
+      "bytes": 12500,
+      "sha256": "267c1829055219eb798c73517a8e0081467d0ffba5c352636082989eb7c38581",
+      "size": [
+        976,
+        67
+      ],
+      "origin": {
+        "kind": "official_capture",
+        "url": "https://blog.remirepo.net/post/2026/12/17/PHP-version-8.2.37-8.3.38-8.4.29-8.5.14-8.6.1",
+        "checked": "2026-12-18T05:27:24.711230+09:00",
+        "rect": [
+          34,
+          346,
+          1010,
+          413
+        ]
+      },
+      "channels": {
+        "video": "review-v02",
+        "blog": "draft-v01"
+      },
+      "userApproved": false
+    }
+  ]
+}

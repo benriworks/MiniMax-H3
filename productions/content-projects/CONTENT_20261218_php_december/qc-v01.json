@@ -1,0 +1,190 @@
+{
+  "edition": "v01",
+  "video": {
+    "path": "v01/php-december-v01.mp4",
+    "bytes": 37602254,
+    "sha256": "a36da9a23e9c24f57e22b1c6e18b8b63f542e9feb9deb910aa554832d987289b"
+  },
+  "captions": {
+    "path": "v01/php-december-v01.srt",
+    "bytes": 4715,
+    "sha256": "e0bf13fa8d730a683a7b9dbb3409b33139241f6c0ba0532a687afcebfa909713"
+  },
+  "timeline": {
+    "path": "v01/timeline.json",
+    "bytes": 24464,
+    "sha256": "f02f567b3d347de5f4fc668e45b100117090a61f8db9d58dcb8135bf0fe4b0d5"
+  },
+  "duration": 164.41667,
+  "frames": 3946,
+  "pixels": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "audio": {
+    "format": "AAC stereo 48000",
+    "audio_seconds": 164.416,
+    "integrated_lufs": -15.04,
+    "dbtp": -1.78
+  },
+  "angle": "H.264 High, yuv420p, BT.709",
+  "caption_pages": 44,
+  "subtitle_and_cut_samples": 88,
+  "decoded_full": true,
+  "max_480x270_mean_abs_rgb_error": 2.056,
+  "timings": "source PCM + editorial holds",
+  "min_caption_seconds": 1.17,
+  "takes": [
+    {
+      "path": "voice/opening/voice.wav",
+      "bytes": 271290,
+      "sha256": "89e493ca699a012c648792366a05953cb5815fb98072b38c758cbaba70afb552"
+    },
+    {
+      "path": "voice/reply/voice.wav",
+      "bytes": 319290,
+      "sha256": "8c4ed6e4daf225cfcd16f5524a49c6429268b8e8a71070d824d39118437c0d6f"
+    },
+    {
+      "path": "voice/number/voice.wav",
+      "bytes": 359610,
+      "sha256": "80aaf86d3f1d8723805b8c5a4506bcd1f9d89b9c12bd3de84f785f2e51f0099b"
+    },
+    {
+      "path": "voice/count/voice.wav",
+      "bytes": 355770,
+      "sha256": "1cc0c638a61091c4271a2722035bab1b2978cef512145dd4934539a415411c0e"
+    },
+    {
+      "path": "voice/apache/voice.wav",
+      "bytes": 181050,
+      "sha256": "3c21c63c9bc75b4283e2893759e0bbf1dfe4b69dcf901d2104d09dcd96fd5d72"
+    },
+    {
+      "path": "voice/paths/voice.wav",
+      "bytes": 396090,
+      "sha256": "4abe4df6f3e78bf470268ac290bdc15023af084f652ff24dd795c7099159dbdc"
+    },
+    {
+      "path": "voice/two/voice.wav",
+      "bytes": 315450,
+      "sha256": "0d343dad26f80c64468dc5e5ecfb92503ea9a31fdef99d1d19b2ba70f8dfb27f"
+    },
+    {
+      "path": "voice/flow/voice.wav",
+      "bytes": 340410,
+      "sha256": "121ef064c80510a6e572d405b7ea741a8b39868023f960864fc56f5590936733"
+    },
+    {
+      "path": "voice/memory/voice.wav",
+      "bytes": 246330,
+      "sha256": "730c756d02bf4a43062ef23b6b294986873ce0265e50702271f23d0f65d2920f"
+    },
+    {
+      "path": "voice/impact/voice.wav",
+      "bytes": 351930,
+      "sha256": "89fe3ecb6838b1aa625f3dc10f52875c19b1ea3d3b939c69cc28ab5cbeb92fd8"
+    },
+    {
+      "path": "voice/fixed/voice.wav",
+      "bytes": 219450,
+      "sha256": "335a07ee1b75af5f8ecca66715b7e7cedb68926523dee5f2b7f4eeebd1b3f20f"
+    },
+    {
+      "path": "voice/fpm/voice.wav",
+      "bytes": 263610,
+      "sha256": "e12ebb6549b3e9b4becd657d320c4a534f5a95e00bbc236ffd621b416f8d68c6"
+    },
+    {
+      "path": "voice/disk/voice.wav",
+      "bytes": 398010,
+      "sha256": "39690edc9874e01bf78a5180977efe056b6a9eed86954614acfe1995eb425c6f"
+    },
+    {
+      "path": "voice/full/voice.wav",
+      "bytes": 292410,
+      "sha256": "8a0b9cc5bba51f46c64d38c91943d894f3782d783a6af5c0b759f0da2235706e"
+    },
+    {
+      "path": "voice/jit/voice.wav",
+      "bytes": 469050,
+      "sha256": "d7253519bee82ffec47e242d6abda012481d85832702ee87396b3ff0c8578af2"
+    },
+    {
+      "path": "voice/charset/voice.wav",
+      "bytes": 398010,
+      "sha256": "ae0e818748082bf83d6b60fa5cbc769614c1c6a15175752b4661850a5b845059"
+    },
+    {
+      "path": "voice/where/voice.wav",
+      "bytes": 188730,
+      "sha256": "d8497d666e4120284519e74dfe6f87feaf707753eae2f9d7f1e6a697b970f722"
+    },
+    {
+      "path": "voice/sapi/voice.wav",
+      "bytes": 411450,
+      "sha256": "0242df3694925c0f861d1fed9e1ec490618d3895c7ab51c2f4c069bdce7f18bf"
+    },
+    {
+      "path": "voice/table/voice.wav",
+      "bytes": 371130,
+      "sha256": "db42eb96c1b73d7dec3ca9d727cc622537f8cdb27c865e9fbd2c26d634816164"
+    },
+    {
+      "path": "voice/backport/voice.wav",
+      "bytes": 461370,
+      "sha256": "c47e3774e1e4e4f44b40a70c94f4b81ae38f66924513cc5481883549979ed02f"
+    },
+    {
+      "path": "voice/ask/voice.wav",
+      "bytes": 405690,
+      "sha256": "30eb4d0f7e447a01a2abac73ddc1c409422be3ee7e293dff3b7c8b4ff059a8ea"
+    },
+    {
+      "path": "voice/end/voice.wav",
+      "bytes": 376890,
+      "sha256": "9a65e9ca96ef489da4f5010a5e70c64221b335236dcdca77eb4a9c44177e481b"
+    }
+  ],
+  "counts_by_chapter": [
+    4,
+    3,
+    4,
+    3,
+    2,
+    4,
+    2
+  ],
+  "font": {
+    "path": "studio/public/template-assets/NotoSansJP-Variable.ttf",
+    "bytes": 9589900,
+    "sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f"
+  },
+  "music": {
+    "track": "ハッピータイム",
+    "credit": "甘茶の音楽工房",
+    "sha256": "04875cc4d522511497b72c25aad0f535dbd6716dbfade7b7dec1846db4ec5d94",
+    "source_lufs": -15.26,
+    "input_gain_db": -10.74,
+    "clip_end_seconds": 99.2,
+    "crossfade_seconds": 1.6,
+    "repeat_count": 1,
+    "gain_profile": "explanation_v1",
+    "speech_blocks_joined_under_seconds": 2.0,
+    "peak_before_mix_normalization": 0.7409260272979736
+  },
+  "userApproved": false,
+  "published": false,
+  "human_listen": "pending",
+  "python": "3.12.2",
+  "ffmpeg": "ffmpeg version 8.1.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "versions": {
+    "Pillow": "12.3.0",
+    "numpy": "1.26.4",
+    "budoux": "0.10.2",
+    "playwright": "1.58.0",
+    "markdown-it-py": "4.0.0"
+  },
+  "cv2": "4.11.0"
+}

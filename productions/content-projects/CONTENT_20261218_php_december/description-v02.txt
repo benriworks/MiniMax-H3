@@ -1,0 +1,62 @@
+11月にPHPを更新したサイトでも、12月17日分の修正は反映されていますか？
+
+PHP 8.4系なら、11月の公式版は8.4.28、12月の修正版は8.4.29。同じApacheでも、PHPを組み込む場合とPHP-FPMに渡す場合では、影響する問題が変わります。エラーページを表示する場面を例に、何が起こるのか、どこを確認するのかを図で追います。
+
+■ チャプター
+00:00 11月に更新済みでも確認する理由
+00:29 15件のうちCriticalは5件。Apacheでの違い
+00:57 エラーページの例で見る修正前と修正後
+01:22 PHP-FPMで一時ファイルが残る問題
+01:43 JITと文字コードに関わる3件
+02:06 稼働中のPHPと配布元を確認
+02:38 レンタルサーバーに聞く一言
+
+■ 2026年12月17日公開のPHP公式修正版
+8.2.37 ／ 8.3.38 ／ 8.4.29 ／ 8.5.14 ／ 8.6.1
+
+変更履歴から重複を除いたCVEは15件で、うち5件は開発元の評価でCriticalです。動画では主な条件を取り上げています。OSのパッケージを利用している場合は、配布元の告知と照合してください。PHP 8.2の開発元によるセキュリティサポートは2026年12月31日に終了予定です。
+
+■ サーバー会社への問い合わせ例
+このサイトで動いているPHPのバージョンと実行方式を教えてください。12月17日公表分のうち、該当する修正は反映済みでしょうか。適用日、未適用の場合は予定日とこちらで必要な作業をお知らせください。
+
+■ 出典・参考資料（2026年12月18日確認）
+PHP 12月17日付セキュリティリリース
+https://www.php.net/archive/2026.php#2026-12-17-1
+
+PHP 8 ChangeLog
+https://www.php.net/ChangeLog-8.php
+
+PHP Apacheモジュールと内部リダイレクト
+https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q
+
+PHP Apacheモジュールでの取り込み中断
+https://github.com/php/php-src/security/advisories/GHSA-q3c8-9r63-7m6r
+
+異常終了後の一時ファイル
+https://github.com/php/php-src/security/advisories/GHSA-626f-5vcj-8h2p
+
+OPcacheのJIT
+https://github.com/php/php-src/security/advisories/GHSA-72xx-jh52-448m
+
+mysqlndの文字コード
+https://github.com/php/php-src/security/advisories/GHSA-2pc2-jj6q-5rph
+
+シェルのエスケープ
+https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp
+
+PHPマニュアル 実行方式
+https://www.php.net/manual/ja/function.php-sapi-name.php
+
+Red Hatのバックポート方針
+https://access.redhat.com/security/updates/backporting
+
+Remiの12月17日付RPM配布案内
+https://blog.remirepo.net/post/2026/12/17/PHP-version-8.2.37-8.3.38-8.4.29-8.5.14-8.6.1
+
+PHP サポート期間
+https://www.php.net/supported-versions.php
+
+音楽　甘茶の音楽工房「ハッピータイム」
+https://amachamusic.chagasi.com/music_happytime.html
+
+#PHP #脆弱性 #Apache #PHPFPM #セキュリティ

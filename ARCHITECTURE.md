@@ -1039,3 +1039,7 @@ v02の `tools/studio/closing_visuals.py` は、顔と字幕を保護するCPUの
 `productions/content-projects/CONTENT_20261101_tibo_28day_full/` はショートv07を保持したまま、9章36セリフの横長詳細編を制作する。新規Gemini Aoede/CharonのPCM実尺、既存の人物動画・音量駆動の口パク、公式抜粋、CPU上の図解とモーション、明るいループと3種SEを統合する。完了した連続区間をセリフ単位で先に描画し、hashとコード同一性を照合して全編へ連結する。字幕句内の時刻は文字数による推定で、単語単位の整列を保証しない。
 
 追加H3カット3条件の失敗・圧迫停止は記録を残して不採用とし、確認済み人物素材とCPU描画で進める。実機の設定撮影、Day27本人投稿、Day28未発表を区別し、個人の残量や保有数は公開用から除く。記事の1920px図と短い引用も同じ制作から派生する。これは共通API・Studio UIの新機能や、自動投稿の実装ではない。独立した設計と図は案件内の `ARCHITECTURE.md` / `ARCHITECTURE_DIAGRAM.md`。
+
+## PHP 12月更新の解説制作（2026-12-18）
+
+[案件の設計](productions/content-projects/CONTENT_20261218_php_december/ARCHITECTURE.md)では5系列の変更履歴と個別告知、出典画像、冬服の人物素材、台詞別の音声を入力にする。共通字幕処理と発話時の音楽減音を利用し、版別の構成で本編・字幕・投稿素材・記事の図を作る。書き出し後の画と音の検査、既存原音を使った台本再計算と納品物の照合を分けた。共通CLIには企画案と依頼原文を保存する。採用判断と公開処理は含まない。[再現手順](productions/content-projects/CONTENT_20261218_php_december/REPRODUCTION_JA.md)。

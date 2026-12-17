@@ -2096,3 +2096,21 @@ flowchart LR
 ```
 
 独立した設計・Mermaid図は`productions/content-projects/CONTENT_20261104_anthropic_departures/`。技術確認済み候補の保存まで実施し、人の最終試聴・完成品採用・公開は未実施。
+
+## PHP 12月更新の解説（2026-12-18）
+
+```mermaid
+flowchart LR
+    PhpSources[5系列の変更履歴と個別告知] --> PhpPlan[章順と字幕]
+    PhpSpeech[台詞別PCM] --> PhpPlan
+    PhpPlan --> PhpCut[版別MP4]
+    PhpMedia[引用・人物・BGM] --> PhpCut
+    PhpCut --> PhpCheck[全編検査と試聴]
+    PhpCheck -->|構成・音声を改訂| PhpPlan
+    PhpCheck --> PhpKit[v03本編と投稿素材]
+    PhpCut -->|v02の図| PhpArticle[記事と引用]
+    PhpArticle --> PhpBundle[台本と成果物の照合]
+    PhpKit --> PhpBundle
+```
+
+[案件のMermaid図](productions/content-projects/CONTENT_20261218_php_december/ARCHITECTURE_DIAGRAM.md)・[編集レビュー](productions/content-projects/CONTENT_20261218_php_december/EDITING_REVIEW_JA.md)。

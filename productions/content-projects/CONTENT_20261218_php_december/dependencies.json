@@ -1,0 +1,202 @@
+{
+  "changelog": {
+    "id": "changes",
+    "url": "https://www.php.net/ChangeLog-8.php",
+    "checked": "2026-12-18T05:18:02.042631+09:00",
+    "title": "PHP: PHP 8 ChangeLog",
+    "chrome": "158.0.8127.108",
+    "pixels": [
+      3000,
+      1920
+    ],
+    "original": {
+      "path": "captures/changes.png",
+      "bytes": 494563,
+      "sha256": "26b113216c7fdfb37e19c104ced54d3e528204462922e4a98645b8c1b1154246"
+    }
+  },
+  "common": [
+    {
+      "path": "tools/studio/editorial_captions.py",
+      "bytes": 4328,
+      "sha256": "98c252099c2fbe456104616c8293f68a9dd72f03e80bb2d686bafb64ad1f48b3"
+    },
+    {
+      "path": "tools/studio/music_mix.py",
+      "bytes": 3125,
+      "sha256": "5ff6e119173402dffe441baa4d54df5677e9f3023d54135fccc6b3e9976a94b8"
+    },
+    {
+      "path": "tools/studio/longform_audio.py",
+      "bytes": 8888,
+      "sha256": "26fb145f1d9829a39305c8147f430bc8c6fbee603b3e0f384eda8dd3c60840db"
+    },
+    {
+      "path": "tools/studio/dialogue_narration.py",
+      "bytes": 6496,
+      "sha256": "34f7e9e0c3002479bf27349498a551db18a8e8ef7979f2cd2cc6bbe82880c140"
+    },
+    {
+      "path": "productions/SHORT_20261021_dots_cloud_benefits/gemini_voice_trial.py",
+      "bytes": 10632,
+      "sha256": "4665d0c9cdfcf75532bcb4adeceaef9060bdf508001917b44725d354bad27bec"
+    }
+  ],
+  "takes": [
+    {
+      "path": "voice/opening/voice.wav",
+      "bytes": 271290,
+      "sha256": "89e493ca699a012c648792366a05953cb5815fb98072b38c758cbaba70afb552"
+    },
+    {
+      "path": "voice/reply/voice.wav",
+      "bytes": 319290,
+      "sha256": "8c4ed6e4daf225cfcd16f5524a49c6429268b8e8a71070d824d39118437c0d6f"
+    },
+    {
+      "path": "voice/number/voice.wav",
+      "bytes": 359610,
+      "sha256": "80aaf86d3f1d8723805b8c5a4506bcd1f9d89b9c12bd3de84f785f2e51f0099b"
+    },
+    {
+      "path": "voice/count/voice.wav",
+      "bytes": 355770,
+      "sha256": "1cc0c638a61091c4271a2722035bab1b2978cef512145dd4934539a415411c0e"
+    },
+    {
+      "path": "voice/apache/voice.wav",
+      "bytes": 181050,
+      "sha256": "3c21c63c9bc75b4283e2893759e0bbf1dfe4b69dcf901d2104d09dcd96fd5d72"
+    },
+    {
+      "path": "voice/paths/voice.wav",
+      "bytes": 396090,
+      "sha256": "4abe4df6f3e78bf470268ac290bdc15023af084f652ff24dd795c7099159dbdc"
+    },
+    {
+      "path": "voice/two/voice.wav",
+      "bytes": 315450,
+      "sha256": "0d343dad26f80c64468dc5e5ecfb92503ea9a31fdef99d1d19b2ba70f8dfb27f"
+    },
+    {
+      "path": "voice/flow/voice.wav",
+      "bytes": 340410,
+      "sha256": "121ef064c80510a6e572d405b7ea741a8b39868023f960864fc56f5590936733"
+    },
+    {
+      "path": "voice/memory/voice.wav",
+      "bytes": 246330,
+      "sha256": "730c756d02bf4a43062ef23b6b294986873ce0265e50702271f23d0f65d2920f"
+    },
+    {
+      "path": "voice/impact/voice.wav",
+      "bytes": 351930,
+      "sha256": "89fe3ecb6838b1aa625f3dc10f52875c19b1ea3d3b939c69cc28ab5cbeb92fd8"
+    },
+    {
+      "path": "voice/fixed/voice.wav",
+      "bytes": 219450,
+      "sha256": "335a07ee1b75af5f8ecca66715b7e7cedb68926523dee5f2b7f4eeebd1b3f20f"
+    },
+    {
+      "path": "voice/fpm/voice.wav",
+      "bytes": 263610,
+      "sha256": "e12ebb6549b3e9b4becd657d320c4a534f5a95e00bbc236ffd621b416f8d68c6"
+    },
+    {
+      "path": "voice/disk/voice.wav",
+      "bytes": 398010,
+      "sha256": "39690edc9874e01bf78a5180977efe056b6a9eed86954614acfe1995eb425c6f"
+    },
+    {
+      "path": "voice/full/voice.wav",
+      "bytes": 292410,
+      "sha256": "8a0b9cc5bba51f46c64d38c91943d894f3782d783a6af5c0b759f0da2235706e"
+    },
+    {
+      "path": "voice/jit/voice.wav",
+      "bytes": 469050,
+      "sha256": "d7253519bee82ffec47e242d6abda012481d85832702ee87396b3ff0c8578af2"
+    },
+    {
+      "path": "voice/charset/voice.wav",
+      "bytes": 398010,
+      "sha256": "ae0e818748082bf83d6b60fa5cbc769614c1c6a15175752b4661850a5b845059"
+    },
+    {
+      "path": "voice/where/voice.wav",
+      "bytes": 188730,
+      "sha256": "d8497d666e4120284519e74dfe6f87feaf707753eae2f9d7f1e6a697b970f722"
+    },
+    {
+      "path": "voice/sapi/voice.wav",
+      "bytes": 411450,
+      "sha256": "0242df3694925c0f861d1fed9e1ec490618d3895c7ab51c2f4c069bdce7f18bf"
+    },
+    {
+      "path": "voice/table/voice.wav",
+      "bytes": 371130,
+      "sha256": "db42eb96c1b73d7dec3ca9d727cc622537f8cdb27c865e9fbd2c26d634816164"
+    },
+    {
+      "path": "voice/backport/voice.wav",
+      "bytes": 461370,
+      "sha256": "c47e3774e1e4e4f44b40a70c94f4b81ae38f66924513cc5481883549979ed02f"
+    },
+    {
+      "path": "voice/ask/voice.wav",
+      "bytes": 405690,
+      "sha256": "30eb4d0f7e447a01a2abac73ddc1c409422be3ee7e293dff3b7c8b4ff059a8ea"
+    },
+    {
+      "path": "voice/end/voice.wav",
+      "bytes": 376890,
+      "sha256": "9a65e9ca96ef489da4f5010a5e70c64221b335236dcdca77eb4a9c44177e481b"
+    },
+    {
+      "path": "voice/module/voice.wav",
+      "bytes": 344250,
+      "sha256": "8cecc0daa361d16b85093deaab78e0e6c187f72e32fb5c52f16b6b8d2aa6c6ae"
+    },
+    {
+      "path": "voice/jithead/voice.wav",
+      "bytes": 309690,
+      "sha256": "a130a22d8d8c6961211b1d6cc31684757f5277a5d47bf181085abc358304e82c"
+    },
+    {
+      "path": "voice/share/voice.wav",
+      "bytes": 394170,
+      "sha256": "5939f98af88093fa93aa7efbd62ea9aa08a12cb1de5cef903a99588d5c11689c"
+    },
+    {
+      "path": "voice/encoding/voice.wav",
+      "bytes": 394170,
+      "sha256": "d7c09255e8c2d40af605899cc5f29a1c936ff95c2cedb2a856b12b6c6b469032"
+    },
+    {
+      "path": "voice/remi/voice.wav",
+      "bytes": 403770,
+      "sha256": "2b25a8c2dbf36ea71cc48c59d064f0e3ca8848ab6597e970de317f4bd57b3700"
+    },
+    {
+      "path": "voice/confirm/voice.wav",
+      "bytes": 305850,
+      "sha256": "278ebcbb330e2bd9162fc2eb0a6af32562f313fcbbaaaaf71c6d36c71d96ba81"
+    },
+    {
+      "path": "voice/charset2/voice.wav",
+      "bytes": 342330,
+      "sha256": "6e62842bf46cb49dc275f5a4b0b5df317adb0ceb2dff51359c947d1a7b5f0053"
+    },
+    {
+      "path": "voice/apache3/voice.wav",
+      "bytes": 182970,
+      "sha256": "d01d83691d2d5f804b15b7fdbac967ed5684c2053a512110b14845ff5e904f9c"
+    },
+    {
+      "path": "voice/jit3/voice.wav",
+      "bytes": 380730,
+      "sha256": "7714d06e9ef6369a7d3a725043eb6b55329adad2235a0b0b0f4140148622fd1b"
+    }
+  ]
+}

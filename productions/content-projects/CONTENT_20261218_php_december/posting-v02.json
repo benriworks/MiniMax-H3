@@ -1,0 +1,22 @@
+{
+  "title": "【PHP脆弱性】11月に更新したのに、また必要？ 12月17日の修正版とApache・PHP-FPMの確認点",
+  "assets": [
+    {
+      "path": "youtube/php-december-v02-description.txt",
+      "bytes": 3035,
+      "sha256": "951bdec566f36695f3649545eb7aa5445c4c69c8e059d56642df74be75c8414e"
+    },
+    {
+      "path": "youtube/php-december-v02-thumbnail.jpg",
+      "bytes": 427927,
+      "sha256": "a0dcee4efc03bc8fd8ea30a955db8db8b1b2badb972f26074a34f542204cabcc"
+    },
+    {
+      "path": "youtube/php-december-v02-title.txt",
+      "bytes": 118,
+      "sha256": "7eadd0dab1428ef5a63d06306d16cce02fd5b058d5e619d3acb733461d66e78c"
+    }
+  ],
+  "content_id_registration": false,
+  "published": false
+}

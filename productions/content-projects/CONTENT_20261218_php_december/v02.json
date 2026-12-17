@@ -1,0 +1,32 @@
+{
+  "chapters": [
+    [
+      "12月の修正版",
+      "opening reply number table"
+    ],
+    [
+      "重大な5件と Apache",
+      "count apache paths module"
+    ],
+    [
+      "処理が重なると？",
+      "flow memory impact fixed"
+    ],
+    [
+      "PHP-FPMにも別の影響",
+      "fpm disk full"
+    ],
+    [
+      "残る3件の条件",
+      "jithead share charset2"
+    ],
+    [
+      "配布元と稼働版",
+      "where sapi backport remi"
+    ],
+    [
+      "運営会社への確認",
+      "ask confirm"
+    ]
+  ]
+}
