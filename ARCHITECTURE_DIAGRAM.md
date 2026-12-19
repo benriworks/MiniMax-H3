@@ -2096,3 +2096,17 @@ flowchart LR
 ```
 
 独立した設計・Mermaid図は`productions/content-projects/CONTENT_20261104_anthropic_departures/`。技術確認済み候補の保存まで実施し、人の最終試聴・完成品採用・公開は未実施。
+
+## Windows版Skydiveのペイント実演（2026-12-20）
+
+[案件の処理図](productions/content-projects/CONTENT_20261219_skydive_windows/paint/ARCHITECTURE_DIAGRAM.md)
+
+```mermaid
+flowchart LR
+    Clip["95秒抜粋と映像時刻"] --> Crop["画面と入力欄を別々に抽出"]
+    Crop --> Edit["字幕・音声・等速作画を合成"]
+    Edit --> Check["初稿を試写し改訂版を照合"]
+    Crop --> Package["投稿3点・記事草稿と6画像"]
+    Check --> Preview["非公開で試写"]
+    Package --> Preview
+```

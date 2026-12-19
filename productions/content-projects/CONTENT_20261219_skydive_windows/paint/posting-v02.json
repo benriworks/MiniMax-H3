@@ -1,0 +1,235 @@
+{
+  "title": "【ChatGPT】Windows版Skydiveで描画中に「夜にして」と文字で頼んだら？｜ペイント実演",
+  "files": [
+    {
+      "path": "review/paint-v02/skydive-paint-v02.mp4",
+      "bytes": 14252919,
+      "sha256": "bd99a8ea9a6ff87037f3e7d18e97841bac09f71efc779b94b8a026ac40def62f"
+    },
+    {
+      "path": "review/paint-v02/skydive-paint-v02.srt",
+      "bytes": 2856,
+      "sha256": "a107ca9a43aadd6d028791805a6aca346e85343d2c74ef0d77f224def5f6b81f"
+    },
+    {
+      "path": "youtube/paint-v02/skydive-title-v02.txt",
+      "bytes": 113,
+      "sha256": "d44358dba05c982331738d1992c9e5f6986674c3ef3c90ddb8d5690615a2f4d1"
+    },
+    {
+      "path": "youtube/paint-v02/skydive-description-v02.txt",
+      "bytes": 1811,
+      "sha256": "7a57f2f57f4cc83a94d384ac60ec08dcc37f24658460d92010907ca814932f48"
+    },
+    {
+      "path": "youtube/paint-v02/skydive-thumbnail-v02.jpg",
+      "bytes": 241651,
+      "sha256": "637e1a463b6b412b309615176879375137063a8832ae64e1f0399734f6f406f6"
+    },
+    {
+      "path": "blog/paint-v01/skydive-article-v01.zip",
+      "bytes": 49931,
+      "sha256": "203211002b35b213f399f7698ae8bf199f31d4e89ca3a140afdab873b4dba8b6"
+    }
+  ],
+  "thumbnail_previews": [
+    {
+      "path": "_private/paint-review/post-checks/cover-320.png",
+      "bytes": 27580,
+      "sha256": "5b11a352342314aaf12a99e263142d86d074268c2380bd9d90edd49989b59a10"
+    },
+    {
+      "path": "_private/paint-review/post-checks/cover-160.png",
+      "bytes": 11744,
+      "sha256": "bdca1435c3c89ddcd14e7864d58a6196cfccd59b2bb5ecebb808a958037725ec"
+    }
+  ],
+  "credit": "日々是好日 / 甘茶の音楽工房",
+  "content_id_registration": false,
+  "article": {
+    "version": "v01",
+    "archive_crc_ok": true,
+    "previews": [
+      {
+        "width": 390,
+        "scroll": 390,
+        "images": [
+          [
+            1600,
+            354,
+            47
+          ],
+          [
+            1600,
+            354,
+            33
+          ],
+          [
+            676,
+            354,
+            39
+          ],
+          [
+            1600,
+            354,
+            35
+          ],
+          [
+            640,
+            354,
+            32
+          ],
+          [
+            640,
+            354,
+            42
+          ]
+        ],
+        "headings": 5
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "images": [
+          [
+            1600,
+            726,
+            47
+          ],
+          [
+            1600,
+            726,
+            33
+          ],
+          [
+            676,
+            676,
+            39
+          ],
+          [
+            1600,
+            726,
+            35
+          ],
+          [
+            640,
+            640,
+            32
+          ],
+          [
+            640,
+            640,
+            42
+          ]
+        ],
+        "headings": 5
+      }
+    ],
+    "assets": [
+      {
+        "path": "app-skydive-result.webp",
+        "bytes": 14050,
+        "sha256": "3110e97727bedbb5f8d1047f7af43398c0008e3bd5d364ca45b072305af921d4",
+        "alt": "ペイントに完成した夜景。緑の丘に赤い屋根の白い家が立ち、紺色の空に星が4つと白い三日月が浮かぶ",
+        "size": [
+          1600,
+          932
+        ],
+        "clip_seconds": 93,
+        "source_rectangle": [
+          722,
+          447,
+          3118,
+          1843
+        ]
+      },
+      {
+        "path": "app-skydive-day.webp",
+        "bytes": 6996,
+        "sha256": "a22448ca9d30f4f87a2703066a98e630e1c764445aec582b4ca954f6568a1013",
+        "alt": "変更直前のペイント。水色の空の下に、緑の濃さが違う2段の丘が見える",
+        "size": [
+          1600,
+          932
+        ],
+        "clip_seconds": 52,
+        "source_rectangle": [
+          722,
+          447,
+          3118,
+          1843
+        ]
+      },
+      {
+        "path": "app-skydive-change.webp",
+        "bytes": 7958,
+        "sha256": "45c9717712186a1a7cfd307eb2db066c349b33ad089367ab84d40b7be70c8ff0",
+        "alt": "Skydiveの入力欄。空と月の変更に続けて、家と丘を残すように入力したところ",
+        "size": [
+          676,
+          135
+        ],
+        "clip_seconds": 54.5,
+        "source_rectangle": [
+          1582,
+          15,
+          2258,
+          150
+        ]
+      },
+      {
+        "path": "app-skydive-night.webp",
+        "bytes": 8444,
+        "sha256": "0eb8de32f7518db91b58b0ff66e005faa572ceb338d1e66216aebba5d65ba755",
+        "alt": "変更後の同じ範囲。空だけが紺色に変わり、奥と手前の丘の形と色はそのまま",
+        "size": [
+          1600,
+          932
+        ],
+        "clip_seconds": 61,
+        "source_rectangle": [
+          722,
+          447,
+          3118,
+          1843
+        ]
+      },
+      {
+        "path": "app-skydive-circle.webp",
+        "bytes": 5786,
+        "sha256": "1eddbff332609c232eac02a87d29421cae628f8bc68a868355734ab66a84cbcf",
+        "alt": "ペイント右上の拡大。紺色の空に白い円が置かれ、選択枠が付いている",
+        "size": [
+          640,
+          480
+        ],
+        "clip_seconds": 80.6,
+        "source_rectangle": [
+          2442,
+          462,
+          3082,
+          942
+        ]
+      },
+      {
+        "path": "app-skydive-moon.webp",
+        "bytes": 5992,
+        "sha256": "7b419f4622db336d305380b57180e888bb9d5bc074d9ddfa28da4c09c2d87a0e",
+        "alt": "同じ場所を同じ大きさで拡大。白い円の上に右上へずらした紺色の円が重なり、三日月が残る",
+        "size": [
+          640,
+          480
+        ],
+        "clip_seconds": 82.3,
+        "source_rectangle": [
+          2442,
+          462,
+          3082,
+          942
+        ]
+      }
+    ]
+  },
+  "published": false,
+  "user_approved": false
+}

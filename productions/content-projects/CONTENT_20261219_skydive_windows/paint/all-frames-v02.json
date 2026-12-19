@@ -1,0 +1,20 @@
+{
+  "video": {
+    "path": "review/paint-v02/skydive-paint-v02.mp4",
+    "bytes": 14252919,
+    "sha256": "bd99a8ea9a6ff87037f3e7d18e97841bac09f71efc779b94b8a026ac40def62f"
+  },
+  "frames_compared": 3420,
+  "scaled_size": [
+    480,
+    270
+  ],
+  "subtitle_y_from": 226,
+  "metric": "Mean absolute difference per channel, 8-bit RGB",
+  "maximum_frame_average": 3.552793209876543,
+  "maximum_subtitle_region_average": 3.416019570707071,
+  "worst_frame": 1322,
+  "audio_corr_24k_mono": 0.9998572493173669,
+  "sample_difference": 128,
+  "human_reviewed": false
+}

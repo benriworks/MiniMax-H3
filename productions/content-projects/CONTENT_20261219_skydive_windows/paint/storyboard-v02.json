@@ -1,0 +1,298 @@
+{
+  "episode_id": "skywin",
+  "scenes": [
+    {
+      "scene_id": "paint-hook",
+      "purpose": "途中で夜に変えられるか",
+      "narration": "ChatGPTのWindowsアプリに来たSkydiveに、ペイントで風景画を描かせてみました。描いている途中で「夜にして」と頼んだら、どうなるでしょう。",
+      "visual": "完成画と同じ範囲の空の比較",
+      "duration_seconds": 10.48,
+      "beat": "problem",
+      "asset_ids": [
+        "paint-result",
+        "paint-day",
+        "paint-night"
+      ],
+      "claim_ids": [
+        "paint-typing",
+        "paint-sky"
+      ],
+      "source_ids": []
+    },
+    {
+      "scene_id": "paint-intro",
+      "purpose": "機能と今回の入力手段",
+      "narration": "Skydiveは、12月18日にWindows版ChatGPTアプリで使えるようになった機能です。画面全体を見ながら、マウスとキーボードを操作します。今回は声ではなく、文字で指示を送りました。",
+      "visual": "公式案内、屋根を描く実例、入力欄",
+      "duration_seconds": 14.77,
+      "beat": "evidence",
+      "asset_ids": [
+        "paint-guide",
+        "paint-initial"
+      ],
+      "claim_ids": [
+        "paint-windows",
+        "paint-typing"
+      ],
+      "source_ids": [
+        "news",
+        "setup"
+      ]
+    },
+    {
+      "scene_id": "paint-task",
+      "purpose": "最初の注文を覚えてもらう",
+      "narration": "最初の指示はこれです。青い空、緑の丘、赤い屋根の白い家、右上に黄色い太陽。図形と塗りつぶしの道具だけで描いてもらいます。",
+      "visual": "初回の入力、色別の4項目、標準の道具",
+      "duration_seconds": 10.89,
+      "beat": "try",
+      "asset_ids": [
+        "paint-initial"
+      ],
+      "claim_ids": [
+        "paint-typing"
+      ],
+      "source_ids": []
+    },
+    {
+      "scene_id": "paint-hills",
+      "purpose": "追加指示を送るタイミング",
+      "narration": "送信すると、スタートメニューからペイントを開き、空を水色で塗って、丘を2段の曲線で描いていきます。丘の色を選び直していますね。まだ家も太陽も見えません。今、予定を変えてみます。",
+      "visual": "空と2段の丘まで。4倍速、2倍速。",
+      "duration_seconds": 15.86,
+      "beat": "action",
+      "asset_ids": [
+        "paint-day"
+      ],
+      "claim_ids": [
+        "paint-sky"
+      ],
+      "source_ids": []
+    },
+    {
+      "scene_id": "paint-change",
+      "purpose": "変化までの間を見る",
+      "narration": "ここで、作業の途中に「夜の景色にして」と送りました。約5秒後、空が紺色に塗り替わりました。",
+      "visual": "入力欄、再掲、経過表示、色の変更。等速。",
+      "duration_seconds": 11.94,
+      "beat": "evidence",
+      "asset_ids": [
+        "paint-change",
+        "paint-day",
+        "paint-night"
+      ],
+      "claim_ids": [
+        "paint-sky",
+        "paint-typing"
+      ],
+      "source_ids": []
+    },
+    {
+      "scene_id": "paint-details",
+      "purpose": "残った物と新しく描いた物を見分ける",
+      "narration": "緑の丘はそのままです。ここに、白い壁ができて、赤い三角の屋根がのりました。ドアと窓がついたら、右上に注目してください。白い丸が、三日月に！　空と同じ色の丸を、少しずらして重ねているんです。頼んでいなかった星も加わりました。最初の指示から、完成までは約90秒です。",
+      "visual": "家と月を同時刻の枠内で拡大。完成まで等速。",
+      "duration_seconds": 30.56,
+      "beat": "insight",
+      "asset_ids": [
+        "paint-night",
+        "paint-circle",
+        "paint-moon",
+        "paint-result"
+      ],
+      "claim_ids": [
+        "paint-painted",
+        "paint-sky"
+      ],
+      "source_ids": []
+    },
+    {
+      "scene_id": "paint-method",
+      "purpose": "指示を言葉にする",
+      "narration": "途中で変更するときは、もう一度Skydiveの入力欄を選びます。今回は、変えたい空の色と、残したい丘を分けて伝えました。",
+      "visual": "再選択、変える部分と残す部分を指定、同位置で前後を比較",
+      "duration_seconds": 9.5,
+      "beat": "action",
+      "asset_ids": [
+        "paint-change",
+        "paint-day",
+        "paint-night"
+      ],
+      "claim_ids": [
+        "paint-how",
+        "paint-sky"
+      ],
+      "source_ids": [
+        "setup"
+      ]
+    },
+    {
+      "scene_id": "paint-privacy",
+      "purpose": "試す前に画面を整理する",
+      "narration": "Skydiveにはデスクトップ全体の映像が送られます。試す前に、通知や見せたくない資料は閉じておきましょう。",
+      "visual": "共有範囲と完成した夜景",
+      "duration_seconds": 10,
+      "beat": "action",
+      "asset_ids": [
+        "paint-guide",
+        "paint-result"
+      ],
+      "claim_ids": [
+        "paint-windows"
+      ],
+      "source_ids": [
+        "news"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "paint-section-0",
+      "title": "Windows版Skydiveでペイントの描画中に「夜にして」と頼んでみた",
+      "episode_ids": [
+        "skywin"
+      ],
+      "claim_ids": [
+        "paint-painted"
+      ],
+      "asset_ids": [
+        "paint-result"
+      ],
+      "source_ids": []
+    },
+    {
+      "section_id": "paint-section-1",
+      "title": "最初に頼んだのは昼の風景",
+      "episode_ids": [
+        "skywin"
+      ],
+      "claim_ids": [
+        "paint-windows",
+        "paint-typing"
+      ],
+      "asset_ids": [
+        "paint-day",
+        "paint-initial"
+      ],
+      "source_ids": [
+        "news"
+      ]
+    },
+    {
+      "section_id": "paint-section-2",
+      "title": "追加の指示で、変える部分と残す部分を伝える",
+      "episode_ids": [
+        "skywin"
+      ],
+      "claim_ids": [
+        "paint-typing",
+        "paint-sky"
+      ],
+      "asset_ids": [
+        "paint-change",
+        "paint-night"
+      ],
+      "source_ids": [
+        "setup"
+      ]
+    },
+    {
+      "section_id": "paint-section-3",
+      "title": "白い丸が三日月になるまで",
+      "episode_ids": [
+        "skywin"
+      ],
+      "claim_ids": [
+        "paint-painted"
+      ],
+      "asset_ids": [
+        "paint-circle",
+        "paint-moon"
+      ],
+      "source_ids": []
+    },
+    {
+      "section_id": "paint-section-4",
+      "title": "自分のPCで試す前に",
+      "episode_ids": [
+        "skywin"
+      ],
+      "claim_ids": [
+        "paint-windows",
+        "paint-how"
+      ],
+      "asset_ids": [
+        "paint-guide"
+      ],
+      "source_ids": [
+        "setup",
+        "news"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "paint-windows",
+      "text": "2026年12月18日付でWindows対応が追記された。画面全体の映像を使いマウスとキーボードを操作。",
+      "basis": "official",
+      "checked_at": "2026-12-20",
+      "source_ids": [
+        "news",
+        "setup"
+      ],
+      "asset_ids": [
+        "paint-guide"
+      ]
+    },
+    {
+      "claim_id": "paint-typing",
+      "text": "Skydiveの入力欄に初回の風景と途中の夜景への変更を文字で送信。",
+      "basis": "tested",
+      "checked_at": "2026-12-20",
+      "source_ids": [],
+      "asset_ids": [
+        "paint-initial",
+        "paint-change"
+      ],
+      "test_conditions": "Windows版のペイント1回、4Kの95秒抜粋。2回とも文字で指示。経過は抜粋の映像時刻。"
+    },
+    {
+      "claim_id": "paint-sky",
+      "text": "入力欄が空になって約5秒後、空が紺色に変化。緑の丘を維持。",
+      "basis": "tested",
+      "checked_at": "2026-12-20",
+      "source_ids": [],
+      "asset_ids": [
+        "paint-day",
+        "paint-change",
+        "paint-night"
+      ],
+      "test_conditions": "Windows版のペイント1回、4Kの95秒抜粋。2回とも文字で指示。経過は抜粋の映像時刻。"
+    },
+    {
+      "claim_id": "paint-painted",
+      "text": "白い円の右上へ紺色の円を重ねて三日月にした。最初の送信から約90秒で星と家のある夜景。",
+      "basis": "tested",
+      "checked_at": "2026-12-20",
+      "source_ids": [],
+      "asset_ids": [
+        "paint-circle",
+        "paint-moon",
+        "paint-result"
+      ],
+      "test_conditions": "Windows版のペイント1回、4Kの95秒抜粋。2回とも文字で指示。経過は抜粋の映像時刻。"
+    },
+    {
+      "claim_id": "paint-how",
+      "text": "作業中は入力欄を再選択して指示を送れる。Stopはガイド上の案内のみ。",
+      "basis": "official",
+      "checked_at": "2026-12-20",
+      "source_ids": [
+        "setup"
+      ],
+      "asset_ids": [
+        "paint-guide"
+      ]
+    }
+  ]
+}

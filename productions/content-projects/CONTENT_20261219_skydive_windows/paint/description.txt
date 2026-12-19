@@ -1,0 +1,32 @@
+青い空に緑の丘。Windows版ChatGPTのSkydiveがペイントで風景を描いている途中で、夜の景色に変えてほしいと文字で送ってみました。
+
+緑の丘を残したまま空が紺色に変わります。白い丸が三日月になるところにも注目してください。
+
+最初の依頼も途中の変更も、Skydiveの入力欄に文字で送りました。動画の音声は後から加えた解説です。タイトルの「夜にして」は要約です。
+
+追加で送った文
+「やっぱり夜の景色にしたい。空を紺色にして、太陽を白い三日月に変えて。家と丘はそのままにして。」
+
+00:00 ペイントで描いている途中に「夜にして」
+00:10 Windows版Skydiveと文字入力
+00:25 最初の依頼は青空と黄色い太陽
+00:36 図形と塗りつぶしで描く
+00:52 夜景への変更を等速で確認
+01:04 白い家と三日月の描き方
+01:27 完成までの時間と追加指示のコツ
+01:44 使う前に画面を確認
+
+準備と丘を描く場面は4倍速と2倍速です。00:52から完成までは等速で、入力文の再掲と部分拡大を加えています。追加の送信から空が変わるまで約5秒、最初の送信から完成まで約90秒というのは、今回の録画での目安です。
+
+Skydiveを試す前に、通知をオフにし、画面に出したくない資料を閉じておきましょう。
+
+参考・画面引用
+OpenAI「Meet Skydive」
+https://openai.com/index/meet-skydive/
+ChatGPT Learn「Skydive」Windows向けガイド
+https://learn.chatgpt.com/ja-JP/docs/features/skydive?skydive-platform=windows
+
+音楽　甘茶の音楽工房「日々是好日」
+https://amachamusic.chagasi.com/music_nichinichikorekoujitsu.html
+
+#ChatGPT #Skydive #Windows

@@ -1,0 +1,164 @@
+{
+  "code_base": "a511022f61ccccba08fd02d1d90e371e78041935",
+  "helpers": [
+    {
+      "path": "productions/SHORT_20261021_dots_cloud_benefits/gemini_voice_trial.py",
+      "bytes": 10632,
+      "sha256": "4665d0c9cdfcf75532bcb4adeceaef9060bdf508001917b44725d354bad27bec"
+    },
+    {
+      "path": "tools/studio/music_mix.py",
+      "bytes": 3125,
+      "sha256": "5ff6e119173402dffe441baa4d54df5677e9f3023d54135fccc6b3e9976a94b8"
+    },
+    {
+      "path": "tools/studio/editorial_captions.py",
+      "bytes": 4328,
+      "sha256": "98c252099c2fbe456104616c8293f68a9dd72f03e80bb2d686bafb64ad1f48b3"
+    },
+    {
+      "path": "tools/studio/longform_audio.py",
+      "bytes": 8888,
+      "sha256": "26fb145f1d9829a39305c8147f430bc8c6fbee603b3e0f384eda8dd3c60840db"
+    }
+  ],
+  "music": {
+    "path": "nichinichikorekoujitsu.mp3",
+    "bytes": 1302823,
+    "sha256": "c665e20b826b5a13a9ea26500cf8a68cd0dbd81b2a7126a38d1409a31c4b7abf"
+  },
+  "speech": {
+    "a_hook": {
+      "status": "technically_verified_listening_pending",
+      "model": "gemini-2.5-flash-preview-tts",
+      "reused": true,
+      "duration_seconds": 9.970958333333334,
+      "usage": {
+        "promptTokenCount": 88,
+        "candidatesTokenCount": 249,
+        "totalTokenCount": 337
+      }
+    },
+    "b_intro": {
+      "status": "technically_verified_listening_pending",
+      "model": "gemini-2.5-flash-preview-tts",
+      "reused": true,
+      "duration_seconds": 14.290958333333334,
+      "usage": {
+        "promptTokenCount": 92,
+        "candidatesTokenCount": 357,
+        "totalTokenCount": 449
+      }
+    },
+    "c_task": {
+      "status": "technically_verified_listening_pending",
+      "model": "gemini-2.5-flash-preview-tts",
+      "reused": true,
+      "duration_seconds": 10.690958333333333,
+      "usage": {
+        "promptTokenCount": 84,
+        "candidatesTokenCount": 267,
+        "totalTokenCount": 351
+      }
+    },
+    "d_run1": {
+      "status": "technically_verified_listening_pending",
+      "model": "gemini-2.5-flash-preview-tts",
+      "reused": true,
+      "duration_seconds": 7.530958333333333,
+      "usage": {
+        "promptTokenCount": 73,
+        "candidatesTokenCount": 188,
+        "totalTokenCount": 261
+      }
+    },
+    "e_change": {
+      "status": "technically_verified_listening_pending",
+      "model": "gemini-2.5-flash-preview-tts",
+      "reused": true,
+      "duration_seconds": 8.610958333333333,
+      "usage": {
+        "promptTokenCount": 74,
+        "candidatesTokenCount": 215,
+        "totalTokenCount": 289
+      }
+    },
+    "hills": {
+      "status": "technically_verified_listening_pending",
+      "model": "gemini-2.5-flash-preview-tts",
+      "reused": false,
+      "duration_seconds": 6.6509583333333335,
+      "usage": {
+        "promptTokenCount": 66,
+        "candidatesTokenCount": 166,
+        "totalTokenCount": 232
+      }
+    },
+    "house": {
+      "status": "technically_verified_listening_pending",
+      "model": "gemini-2.5-flash-preview-tts",
+      "reused": false,
+      "duration_seconds": 5.770958333333334,
+      "usage": {
+        "promptTokenCount": 66,
+        "candidatesTokenCount": 144,
+        "totalTokenCount": 210
+      }
+    },
+    "windows": {
+      "status": "technically_verified_listening_pending",
+      "model": "gemini-2.5-flash-preview-tts",
+      "reused": false,
+      "duration_seconds": 3.4909583333333334,
+      "usage": {
+        "promptTokenCount": 54,
+        "candidatesTokenCount": 87,
+        "totalTokenCount": 141
+      }
+    },
+    "moon": {
+      "status": "technically_verified_listening_pending",
+      "model": "gemini-2.5-flash-preview-tts",
+      "reused": false,
+      "duration_seconds": 6.210958333333333,
+      "usage": {
+        "promptTokenCount": 67,
+        "candidatesTokenCount": 155,
+        "totalTokenCount": 222
+      }
+    },
+    "stars": {
+      "status": "technically_verified_listening_pending",
+      "model": "gemini-2.5-flash-preview-tts",
+      "reused": false,
+      "duration_seconds": 6.210958333333333,
+      "usage": {
+        "promptTokenCount": 67,
+        "candidatesTokenCount": 155,
+        "totalTokenCount": 222
+      }
+    },
+    "method": {
+      "status": "technically_verified_listening_pending",
+      "model": "gemini-2.5-flash-preview-tts",
+      "reused": false,
+      "duration_seconds": 9.290958333333334,
+      "usage": {
+        "promptTokenCount": 79,
+        "candidatesTokenCount": 232,
+        "totalTokenCount": 311
+      }
+    },
+    "safe": {
+      "status": "technically_verified_listening_pending",
+      "model": "gemini-2.5-flash-preview-tts",
+      "reused": false,
+      "duration_seconds": 7.410958333333333,
+      "usage": {
+        "promptTokenCount": 74,
+        "candidatesTokenCount": 185,
+        "totalTokenCount": 259
+      }
+    }
+  }
+}

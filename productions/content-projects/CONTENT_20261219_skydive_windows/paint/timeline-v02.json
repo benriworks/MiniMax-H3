@@ -1,0 +1,366 @@
+{
+  "version": "v02",
+  "seconds": 114,
+  "fps": 30,
+  "frames": 3420,
+  "chapters": [
+    {
+      "turns": [
+        {
+          "id": "a_hook",
+          "start": 0.26,
+          "end": 10.230958333333334,
+          "audio": {
+            "path": "voice/v01/a_hook/Aoede/voice.wav",
+            "bytes": 478650,
+            "sha256": "5dba425eca967932969c3ea0d3502c401646c7d918b75449a940bcb41637f8fe"
+          }
+        },
+        {
+          "id": "b_intro",
+          "start": 10.55,
+          "end": 24.840958333333333,
+          "audio": {
+            "path": "voice/v01/b_intro/Aoede/voice.wav",
+            "bytes": 686010,
+            "sha256": "91f5763b14e43369e2e239b52988fe0ec9f6d4ccecceb47ba77a39a9fc7ffc16"
+          }
+        },
+        {
+          "id": "c_task",
+          "start": 25.25,
+          "end": 35.940958333333334,
+          "audio": {
+            "path": "voice/v01/c_task/Aoede/voice.wav",
+            "bytes": 513210,
+            "sha256": "eb1cd2dde56d97526f8a564651e17ccbc29884507b74deb29f3f203107458ec2"
+          }
+        },
+        {
+          "id": "d_run1",
+          "start": 36.38,
+          "end": 43.91095833333333,
+          "audio": {
+            "path": "voice/v01/d_run1/Aoede/voice.wav",
+            "bytes": 361530,
+            "sha256": "0f3ca11c2411a491962d595079e92fc38a0dc78cfbc577a4efaa7456ca656994"
+          }
+        },
+        {
+          "id": "hills",
+          "start": 44.64,
+          "end": 51.290958333333336,
+          "audio": {
+            "path": "voice/paint-v02/hills/Aoede/voice.wav",
+            "bytes": 319290,
+            "sha256": "631501d99e9cbece05397239d9724bf07f20041e14e1280ba87701cc9cbe0f0a"
+          }
+        },
+        {
+          "id": "e_change",
+          "start": 53.67,
+          "end": 62.28095833333333,
+          "audio": {
+            "path": "voice/v01/e_change/Aoede/voice.wav",
+            "bytes": 413370,
+            "sha256": "b777c05e928c916f68af279f0bcfa5c7e5dbded138e290f268eb54ae782ae3b6"
+          }
+        },
+        {
+          "id": "house",
+          "start": 64.72,
+          "end": 70.49095833333334,
+          "audio": {
+            "path": "voice/paint-v02/house/Aoede/voice.wav",
+            "bytes": 277050,
+            "sha256": "7fd4f8908809f9437925e19b1841dc093ca6045377918e0197fb2e6b6ad2af1b"
+          }
+        },
+        {
+          "id": "windows",
+          "start": 75.46,
+          "end": 78.95095833333333,
+          "audio": {
+            "path": "voice/paint-v02/windows/Aoede/voice.wav",
+            "bytes": 167610,
+            "sha256": "efb965f23de1b81c8e3c62909c49ef3346998f59e4ebc3739baedaa9da747587"
+          }
+        },
+        {
+          "id": "moon",
+          "start": 80.02,
+          "end": 86.23095833333333,
+          "audio": {
+            "path": "voice/paint-v02/moon/Aoede/voice.wav",
+            "bytes": 298170,
+            "sha256": "2bd058276d08492a45f7191a50bb1a3074b2b7f3b60e5b920adfaba3cb6702f8"
+          }
+        },
+        {
+          "id": "stars",
+          "start": 87.72,
+          "end": 93.93095833333334,
+          "audio": {
+            "path": "voice/paint-v02/stars/Aoede/voice.wav",
+            "bytes": 298170,
+            "sha256": "c085d2e2f91be46c9a4018eacee05de61d3df4b76ac7de76ae87e7e22e182c12"
+          }
+        },
+        {
+          "id": "method",
+          "start": 94.5,
+          "end": 103.79095833333334,
+          "audio": {
+            "path": "voice/paint-v02/method/Aoede/voice.wav",
+            "bytes": 446010,
+            "sha256": "79ad5adb6f5624b5ee6a9e3f6d0be9b51fb0bba4fed3f36b4548f3b15de45cbc"
+          }
+        },
+        {
+          "id": "safe",
+          "start": 104.2,
+          "end": 111.61095833333334,
+          "audio": {
+            "path": "voice/paint-v02/safe/Aoede/voice.wav",
+            "bytes": 355770,
+            "sha256": "2015ceac201eaa302714f0421f952e579777180b94ad7da458e6e2fc5637505e"
+          }
+        }
+      ]
+    }
+  ],
+  "markers": [
+    [
+      0,
+      "ペイントで描いている途中に「夜にして」"
+    ],
+    [
+      10,
+      "Windows版Skydiveと文字入力"
+    ],
+    [
+      25,
+      "最初の依頼は青空と黄色い太陽"
+    ],
+    [
+      36,
+      "図形と塗りつぶしで描く"
+    ],
+    [
+      52,
+      "夜景への変更を等速で確認"
+    ],
+    [
+      64,
+      "白い家と三日月の描き方"
+    ],
+    [
+      87,
+      "完成までの時間と追加指示のコツ"
+    ],
+    [
+      104,
+      "使う前に画面を確認"
+    ]
+  ],
+  "subs": [
+    {
+      "a": 8,
+      "b": 87,
+      "text": "ChatGPTのWindowsアプリに来た",
+      "key": "a_hook"
+    },
+    {
+      "a": 87,
+      "b": 191,
+      "text": "Skydiveに、ペイントで風景画を\n描かせてみました。",
+      "key": "a_hook"
+    },
+    {
+      "a": 191,
+      "b": 311,
+      "text": "描いている途中で「夜にして」と頼んだら、\nどうなるでしょう。",
+      "key": "a_hook"
+    },
+    {
+      "a": 316,
+      "b": 399,
+      "text": "Skydiveは、12月18日に",
+      "key": "b_intro"
+    },
+    {
+      "a": 399,
+      "b": 514,
+      "text": "Windows版ChatGPTアプリで\n使えるようになった機能です。",
+      "key": "b_intro"
+    },
+    {
+      "a": 514,
+      "b": 638,
+      "text": "画面全体を見ながら、\nマウスとキーボードを操作します。",
+      "key": "b_intro"
+    },
+    {
+      "a": 638,
+      "b": 750,
+      "text": "今回は声ではなく、文字で指示を送りました。",
+      "key": "b_intro"
+    },
+    {
+      "a": 758,
+      "b": 806,
+      "text": "最初の指示はこれです。",
+      "key": "c_task"
+    },
+    {
+      "a": 806,
+      "b": 871,
+      "text": "青い空、緑の丘、",
+      "key": "c_task"
+    },
+    {
+      "a": 871,
+      "b": 983,
+      "text": "赤い屋根の白い家、右上に黄色い太陽。",
+      "key": "c_task"
+    },
+    {
+      "a": 983,
+      "b": 1083,
+      "text": "図形と塗りつぶしの道具だけで描いてもらいます。",
+      "key": "c_task"
+    },
+    {
+      "a": 1091,
+      "b": 1191,
+      "text": "送信すると、スタートメニューから\nペイントを開き、",
+      "key": "d_run1"
+    },
+    {
+      "a": 1191,
+      "b": 1243,
+      "text": "空を水色で塗って、",
+      "key": "d_run1"
+    },
+    {
+      "a": 1243,
+      "b": 1322,
+      "text": "丘を2段の曲線で描いていきます。",
+      "key": "d_run1"
+    },
+    {
+      "a": 1339,
+      "b": 1410,
+      "text": "丘の色を選び直していますね。",
+      "key": "hills"
+    },
+    {
+      "a": 1410,
+      "b": 1480,
+      "text": "まだ家も太陽も見えません。",
+      "key": "hills"
+    },
+    {
+      "a": 1480,
+      "b": 1543,
+      "text": "今、予定を変えてみます。",
+      "key": "hills"
+    },
+    {
+      "a": 1610,
+      "b": 1679,
+      "text": "ここで、作業の途中に",
+      "key": "e_change"
+    },
+    {
+      "a": 1679,
+      "b": 1760,
+      "text": "「夜の景色にして」と送りました。",
+      "key": "e_change"
+    },
+    {
+      "a": 1760,
+      "b": 1873,
+      "text": "約5秒後、空が紺色に塗り替わりました。",
+      "key": "e_change"
+    },
+    {
+      "a": 1942,
+      "b": 1995,
+      "text": "緑の丘はそのままです。",
+      "key": "house"
+    },
+    {
+      "a": 1995,
+      "b": 2059,
+      "text": "ここに、白い壁ができて、",
+      "key": "house"
+    },
+    {
+      "a": 2059,
+      "b": 2119,
+      "text": "赤い三角の屋根がのりました。",
+      "key": "house"
+    },
+    {
+      "a": 2264,
+      "b": 2373,
+      "text": "ドアと窓がついたら、右上に注目してください。",
+      "key": "windows"
+    },
+    {
+      "a": 2401,
+      "b": 2471,
+      "text": "白い丸が、三日月に！",
+      "key": "moon"
+    },
+    {
+      "a": 2471,
+      "b": 2591,
+      "text": "空と同じ色の丸を、\n少しずらして重ねているんです。",
+      "key": "moon"
+    },
+    {
+      "a": 2632,
+      "b": 2704,
+      "text": "頼んでいなかった星も加わりました。",
+      "key": "stars"
+    },
+    {
+      "a": 2704,
+      "b": 2822,
+      "text": "最初の指示から、完成までは約90秒です。",
+      "key": "stars"
+    },
+    {
+      "a": 2835,
+      "b": 2885,
+      "text": "途中で変更するときは、",
+      "key": "method"
+    },
+    {
+      "a": 2885,
+      "b": 2975,
+      "text": "もう一度Skydiveの入力欄を選びます。",
+      "key": "method"
+    },
+    {
+      "a": 2975,
+      "b": 3118,
+      "text": "今回は、変えたい空の色と、\n残したい丘を分けて伝えました。",
+      "key": "method"
+    },
+    {
+      "a": 3126,
+      "b": 3232,
+      "text": "Skydiveにはデスクトップ全体の映像が\n送られます。",
+      "key": "safe"
+    },
+    {
+      "a": 3232,
+      "b": 3353,
+      "text": "試す前に、通知や見せたくない資料は\n閉じておきましょう。",
+      "key": "safe"
+    }
+  ]
+}

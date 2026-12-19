@@ -1,0 +1,177 @@
+{
+  "purpose": "Windows Paint, typed prompts only",
+  "source": {
+    "path": "skydive-paint-demo_4k.mp4",
+    "bytes": 6986780,
+    "sha256": "939e568ed7cb3a3d57aa075c5db38871ad9837dcdadb916d2aab4a9a0a327edf"
+  },
+  "frames": 2818,
+  "audio": false,
+  "size": [
+    3840,
+    2160
+  ],
+  "duration": 95,
+  "recorded": "2026-12-19",
+  "rectangles": {
+    "canvas": [
+      722,
+      447,
+      3118,
+      1843
+    ],
+    "request": [
+      1582,
+      15,
+      2258,
+      193
+    ],
+    "change": [
+      1582,
+      15,
+      2258,
+      150
+    ],
+    "tools": [
+      356,
+      96,
+      1642,
+      240
+    ]
+  },
+  "timebase": "30fps display by original presentation timestamp; request at 2.2 s, change at 54.5 s",
+  "focus": [
+    "8.67–17.97: inner window only",
+    "18–94.97: canvas, tool strip and prompt crops only"
+  ],
+  "frames_prepared": 1710,
+  "reference_shots": [
+    {
+      "path": "_private/paint-input-r1/stills/0810.png",
+      "bytes": 52131,
+      "sha256": "588da9f2f8bf87cabbec3c05ec0fe70d54b55fab936d97229fde01af4d5a0b52"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/0930.png",
+      "bytes": 52131,
+      "sha256": "588da9f2f8bf87cabbec3c05ec0fe70d54b55fab936d97229fde01af4d5a0b52"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/1080.png",
+      "bytes": 80236,
+      "sha256": "8a21b485dfe07c9e6820de6e80560d9da038b7fb51575c9a7d5fc3eb75252cd7"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/1380.png",
+      "bytes": 75459,
+      "sha256": "6a1b399438124fd11a003045065b38cf758b909bc459ca0adebff412e544bdeb"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/1560.png",
+      "bytes": 100063,
+      "sha256": "6ec7b04e27f8f70d1919412391140ef2bfcbc80c36ccac48ada942580d1e2876"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/1605.png",
+      "bytes": 99834,
+      "sha256": "b84343eaf18ad714c6acb6a976e6dbefca83e549cd863424cc032e45efc4a1af"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/1635.png",
+      "bytes": 99834,
+      "sha256": "b84343eaf18ad714c6acb6a976e6dbefca83e549cd863424cc032e45efc4a1af"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/1680.png",
+      "bytes": 99940,
+      "sha256": "3141be988069a6f203550a0b579ad37ac4676fbfabaa1e59310df555096a5abc"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/1812.png",
+      "bytes": 94264,
+      "sha256": "2b59b0181504aed2caf1d56720256c15349910152d11d2f59fceaa74effbedb8"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/1815.png",
+      "bytes": 101601,
+      "sha256": "e2fa1c99b760fa09893aabccf271e9d28a0c9b6690f57835aadacc2472f33e88"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/1830.png",
+      "bytes": 101308,
+      "sha256": "e76656207c2711733578d72761f37ca62e570410811a29fc1149b70a277481e7"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/1920.png",
+      "bytes": 98531,
+      "sha256": "a67da795e7ec5db2bfe971915f8546080c4532f89f8753ed281c5a9cccfe108c"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/2010.png",
+      "bytes": 109151,
+      "sha256": "799b4b77f8fcd7ddb88ff2d16f27477174449b9ed886a27ba526a3e4a9888860"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/2100.png",
+      "bytes": 123612,
+      "sha256": "3f5ae8ef23b1cc5c5f8e5e8b50c5f360f43ea0d0ff9a3aede168d7f33a9c46c1"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/2160.png",
+      "bytes": 123612,
+      "sha256": "3f5ae8ef23b1cc5c5f8e5e8b50c5f360f43ea0d0ff9a3aede168d7f33a9c46c1"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/2340.png",
+      "bytes": 114260,
+      "sha256": "8c3b64732fee9ee4e0bdf6225664f1c9635cc1120de25ff83fa9848f958f1d7e"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/2418.png",
+      "bytes": 140530,
+      "sha256": "fde616b79880368bd740ea40b9e5c9c963ff0073704097e196e86884236fafb6"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/2436.png",
+      "bytes": 138717,
+      "sha256": "19b3bc83aa9fc825fcbdedb6b6dea3a684c697bb56b12f822551241375f028f9"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/2469.png",
+      "bytes": 139186,
+      "sha256": "a1c624efe555a172793d57a1d24ea0f3b9bb367c864cb0a75b8d52e54dd98d8a"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/2550.png",
+      "bytes": 137661,
+      "sha256": "0df67c3d2454457861e776c1d63f22d5608763dbb153a6e34241efbfb92c2720"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/2640.png",
+      "bytes": 141964,
+      "sha256": "e74678911154929adeb14420d74daf25e87f3728b3838388d8728c50f20ab6f9"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/2760.png",
+      "bytes": 136871,
+      "sha256": "f89ac9ae637614cf309bdd9ce600552385ecc957d2917f98ccd22e86ecd8b65f"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/2790.png",
+      "bytes": 134534,
+      "sha256": "7a516a0ecf02037d15c256736c526261d6419ef9c1908f33485a7113e9691aa4"
+    },
+    {
+      "path": "_private/paint-input-r1/stills/2835.png",
+      "bytes": 134534,
+      "sha256": "7a516a0ecf02037d15c256736c526261d6419ef9c1908f33485a7113e9691aa4"
+    }
+  ],
+  "references": [
+    {
+      "path": "official/guide-windows.png",
+      "bytes": 262752,
+      "sha256": "6a3521ff1de8d95b3fe96627471d1c4ea90cdca5645187a389934d288c3d4653"
+    }
+  ]
+}
