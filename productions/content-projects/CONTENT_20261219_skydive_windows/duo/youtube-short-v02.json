@@ -1,0 +1,46 @@
+{
+  "kind": "short",
+  "title": "【ChatGPT】ペイントで描いてる途中に「夜にして」って頼んだら？｜Windows版Skydive #Shorts",
+  "files": [
+    {
+      "path": "review/winter-v02/short/skydive-winter-short-v02.mp4",
+      "bytes": 11009456,
+      "sha256": "a92f617a2e14170803e0ff86ff09f5b78b9092ff432423337f9614b6992448eb"
+    },
+    {
+      "path": "review/winter-v02/short/skydive-winter-short-v02.srt",
+      "bytes": 1165,
+      "sha256": "9a9506d7eda0dabdeed3235f6b840e77b4b0eb280ccf7268307ea7ceb16d1d78"
+    },
+    {
+      "path": "youtube/winter-v02/short/skydive-winter-short-v02-title.txt",
+      "bytes": 117,
+      "sha256": "f06b2d14f8370ad9ec70cdaa3608e88397174d8dc56311814b4752b5e1fbcf69"
+    },
+    {
+      "path": "youtube/winter-v02/short/skydive-winter-short-v02-description.txt",
+      "bytes": 1248,
+      "sha256": "6bbad4cb34e918a96590af4397a811275c197b13617c9df3f2a47eb7438c6fe7"
+    },
+    {
+      "path": "youtube/winter-v02/short/skydive-winter-short-v02-thumb.jpg",
+      "bytes": 370901,
+      "sha256": "57c1a6c725e26b90d147a222ddad59f1fad8ee349a6fcec95fcb70ae3574f5dd"
+    }
+  ],
+  "preview": [
+    {
+      "path": "youtube/winter-v02/short/preview-0.png",
+      "bytes": 56192,
+      "sha256": "098841c834cc6b5df66921c5e8da3c7b1cb68f15d887ab51978877ebdba1cffb"
+    },
+    {
+      "path": "youtube/winter-v02/short/preview-1.png",
+      "bytes": 20480,
+      "sha256": "7845499d531e9bc02019132a7019cb82e5d6e0e7d35fbe239422cb2d453cbdcc"
+    }
+  ],
+  "content_id_registration": false,
+  "published": false,
+  "approved": false
+}

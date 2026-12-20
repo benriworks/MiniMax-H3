@@ -1,0 +1,101 @@
+{
+  "code_base": "ea038a9db24dd775bf350c744ba785074023bc9a",
+  "python": "3.12.2",
+  "versions": {
+    "Pillow": "12.3.0",
+    "numpy": "1.26.4",
+    "budoux": "0.10.2",
+    "playwright": "1.58.0",
+    "markdown-it-py": "4.0.0"
+  },
+  "opencv": "4.11.0",
+  "ffmpeg": "ffmpeg version 8.1.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "input": {
+    "path": "skydive-paint-demo_4k.mp4",
+    "bytes": 6986780,
+    "sha256": "939e568ed7cb3a3d57aa075c5db38871ad9837dcdadb916d2aab4a9a0a327edf"
+  },
+  "shared": [
+    {
+      "path": "tools/studio/editorial_captions.py",
+      "bytes": 4328,
+      "sha256": "98c252099c2fbe456104616c8293f68a9dd72f03e80bb2d686bafb64ad1f48b3"
+    },
+    {
+      "path": "tools/studio/dialogue_avatar.py",
+      "bytes": 6274,
+      "sha256": "f6fecf5deca3c27048312fed8542501f7e0c7804412a216877e4ef900ee7e7f7"
+    },
+    {
+      "path": "tools/studio/dialogue_narration.py",
+      "bytes": 6496,
+      "sha256": "34f7e9e0c3002479bf27349498a551db18a8e8ef7979f2cd2cc6bbe82880c140"
+    },
+    {
+      "path": "tools/studio/music_mix.py",
+      "bytes": 3125,
+      "sha256": "5ff6e119173402dffe441baa4d54df5677e9f3023d54135fccc6b3e9976a94b8"
+    },
+    {
+      "path": "tools/studio/longform_audio.py",
+      "bytes": 8888,
+      "sha256": "26fb145f1d9829a39305c8147f430bc8c6fbee603b3e0f384eda8dd3c60840db"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261219_skydive_windows/paint/art.py",
+      "bytes": 19544,
+      "sha256": "4dd8a099f57a6dcc85e9b836028b54ebe2ebc36042658d41bc8ea92f38341136"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261219_skydive_windows/paint/check.py",
+      "bytes": 6162,
+      "sha256": "f1be1ea15cdd88b7c18029d1af8ac19ba987ec1e7ae8d9fff263cd41e3158340"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261219_skydive_windows/paint/edit.py",
+      "bytes": 6325,
+      "sha256": "3d3f0a81a4c5ce83581ecfa1581ca7c5162030ebb1c07bff1c04fd0ca7f65a2e"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261219_skydive_windows/paint/material.py",
+      "bytes": 4744,
+      "sha256": "16b7fa2039d3054b70f91d167074e3a421d58b50e0e8478f00cb008a25b95205"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261219_skydive_windows/paint/package_review.py",
+      "bytes": 8520,
+      "sha256": "0f700c53f0d9f8610bc1d39096fa7c35879d59e9bd6ca29fc0f90034d37347bd"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261219_skydive_windows/paint/produce.py",
+      "bytes": 2806,
+      "sha256": "08e20f12152f53ad54dc9d989b7c6f71f4a13bd95d9cd369aabd4bd6c026605a"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261219_skydive_windows/paint/sound.py",
+      "bytes": 4789,
+      "sha256": "c8748a7135d00144a1d71c570f0d0f1b552ae9c275cabd4e62338cb50c759348"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261219_skydive_windows/paint/verify_render.py",
+      "bytes": 2805,
+      "sha256": "ed59d7762f282539d6e797f9c94bd8115b516799e5c59c270ef590cc0a70ab68"
+    },
+    {
+      "path": "productions/content-projects/CONTENT_20261219_skydive_windows/paint/voice.py",
+      "bytes": 2297,
+      "sha256": "37f1d35f2497b0eab31239cba73e4a3d2cb28346ee9fdd7a86da00352cb6f930"
+    }
+  ],
+  "music": {
+    "path": "nichinichikorekoujitsu.mp3",
+    "bytes": 1302823,
+    "sha256": "c665e20b826b5a13a9ea26500cf8a68cd0dbd81b2a7126a38d1409a31c4b7abf"
+  },
+  "winter": {
+    "path": "characters.json",
+    "bytes": 1003,
+    "sha256": "5254bc5d1bfe8e45702b0c8a7f72f6e2a046b4d5702f1a44cbc487879548a558"
+  },
+  "new_api_calls": 0
+}

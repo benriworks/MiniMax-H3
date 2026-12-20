@@ -1,0 +1,450 @@
+{
+  "kind": "full",
+  "version": "v02",
+  "seconds": 102.5,
+  "frames": 3075,
+  "size": [
+    1920,
+    1080
+  ],
+  "chapters": [
+    {
+      "turns": [
+        {
+          "id": "hook",
+          "start": 0.04,
+          "end": 3.9309583333333333,
+          "speaker": "male"
+        },
+        {
+          "id": "short",
+          "start": 4.02,
+          "end": 10.04,
+          "speaker": "female"
+        },
+        {
+          "id": "generated",
+          "start": 10.18,
+          "end": 13.15,
+          "speaker": "male"
+        },
+        {
+          "id": "see",
+          "start": 13.27,
+          "end": 14.37,
+          "speaker": "female"
+        },
+        {
+          "id": "tools",
+          "start": 14.42,
+          "end": 18.220958333333332,
+          "speaker": "female"
+        },
+        {
+          "id": "app",
+          "start": 18.38,
+          "end": 21.540958333333332,
+          "speaker": "female"
+        },
+        {
+          "id": "brief",
+          "start": 21.7,
+          "end": 27.270958333333333,
+          "speaker": "female"
+        },
+        {
+          "id": "start",
+          "start": 27.49,
+          "end": 33.10095833333333,
+          "speaker": "female"
+        },
+        {
+          "id": "when",
+          "start": 33.53,
+          "end": 37.50095833333334,
+          "speaker": "male"
+        },
+        {
+          "id": "key",
+          "start": 37.81,
+          "end": 42.06,
+          "speaker": "female"
+        },
+        {
+          "id": "check",
+          "start": 42.2,
+          "end": 43.075,
+          "speaker": "female"
+        },
+        {
+          "id": "prompt",
+          "start": 43.32,
+          "end": 49.04,
+          "speaker": "female"
+        },
+        {
+          "id": "blue",
+          "start": 49.53,
+          "end": 52.4,
+          "speaker": "male"
+        },
+        {
+          "id": "five",
+          "start": 52.65,
+          "end": 54.73,
+          "speaker": "female"
+        },
+        {
+          "id": "house",
+          "start": 58.42,
+          "end": 62.06,
+          "speaker": "male"
+        },
+        {
+          "id": "look",
+          "start": 62.31,
+          "end": 67.00095833333333,
+          "speaker": "female"
+        },
+        {
+          "id": "round",
+          "start": 69.13,
+          "end": 71.27,
+          "speaker": "male"
+        },
+        {
+          "id": "trick",
+          "start": 71.42,
+          "end": 75.99095833333334,
+          "speaker": "female"
+        },
+        {
+          "id": "moon",
+          "start": 76.3,
+          "end": 79.43095833333334,
+          "speaker": "male"
+        },
+        {
+          "id": "time",
+          "start": 79.65,
+          "end": 82.66095833333334,
+          "speaker": "female"
+        },
+        {
+          "id": "recap",
+          "start": 83.05,
+          "end": 88.58095833333333,
+          "speaker": "male"
+        },
+        {
+          "id": "safe",
+          "start": 88.89,
+          "end": 96.06095833333333,
+          "speaker": "female"
+        },
+        {
+          "id": "close",
+          "start": 96.39,
+          "end": 100.24095833333334,
+          "speaker": "male"
+        }
+      ]
+    }
+  ],
+  "subs": [
+    {
+      "a": 1,
+      "b": 23,
+      "key": "hook",
+      "speaker": "male",
+      "text": "あれ？"
+    },
+    {
+      "a": 23,
+      "b": 119,
+      "key": "hook",
+      "speaker": "male",
+      "text": "昼の絵を頼んだのに、なんで三日月が出てるの？"
+    },
+    {
+      "a": 121,
+      "b": 209,
+      "key": "short",
+      "speaker": "female",
+      "text": "Windows版ChatGPTのSkydive。"
+    },
+    {
+      "a": 209,
+      "b": 302,
+      "key": "short",
+      "speaker": "female",
+      "text": "ペイントで描いてる途中に、文字で指示を変えたの。"
+    },
+    {
+      "a": 305,
+      "b": 395,
+      "key": "generated",
+      "speaker": "male",
+      "text": "それって、画像を一枚、\n生成しただけじゃないの？"
+    },
+    {
+      "a": 398,
+      "b": 432,
+      "key": "see",
+      "speaker": "female",
+      "text": "よく見て。"
+    },
+    {
+      "a": 433,
+      "b": 504,
+      "key": "tools",
+      "speaker": "female",
+      "text": "ペイントの図形と塗りつぶしを使って、"
+    },
+    {
+      "a": 504,
+      "b": 548,
+      "key": "tools",
+      "speaker": "female",
+      "text": "って文字で送ったんだ。"
+    },
+    {
+      "a": 551,
+      "b": 647,
+      "key": "app",
+      "speaker": "female",
+      "text": "画面を見ながら、\nマウスやキーボードを操作してくれるの。"
+    },
+    {
+      "a": 651,
+      "b": 708,
+      "key": "brief",
+      "speaker": "female",
+      "text": "青い空に緑の丘。"
+    },
+    {
+      "a": 708,
+      "b": 819,
+      "key": "brief",
+      "speaker": "female",
+      "text": "赤い屋根の白い家と、右上には黄色い太陽。"
+    },
+    {
+      "a": 825,
+      "b": 880,
+      "key": "start",
+      "speaker": "female",
+      "text": "ほら、ペイントが開いた。"
+    },
+    {
+      "a": 880,
+      "b": 994,
+      "key": "start",
+      "speaker": "female",
+      "text": "空を水色に塗って、\n曲線で丘を描いていくよ。"
+    },
+    {
+      "a": 1006,
+      "b": 1071,
+      "key": "when",
+      "speaker": "male",
+      "text": "まだ太陽は描いてないね。"
+    },
+    {
+      "a": 1071,
+      "b": 1126,
+      "key": "when",
+      "speaker": "male",
+      "text": "ここで、声をかけるの？"
+    },
+    {
+      "a": 1134,
+      "b": 1175,
+      "key": "key",
+      "speaker": "female",
+      "text": "文字で送るよ。"
+    },
+    {
+      "a": 1175,
+      "b": 1263,
+      "key": "key",
+      "speaker": "female",
+      "text": "作業中にもう一度、入力欄を選ぶの。"
+    },
+    {
+      "a": 1266,
+      "b": 1293,
+      "key": "check",
+      "speaker": "female",
+      "text": "ここを見て。"
+    },
+    {
+      "a": 1300,
+      "b": 1349,
+      "key": "prompt",
+      "speaker": "female",
+      "text": "空は紺色に、"
+    },
+    {
+      "a": 1349,
+      "b": 1407,
+      "key": "prompt",
+      "speaker": "female",
+      "text": "太陽は白い三日月に。"
+    },
+    {
+      "a": 1407,
+      "b": 1472,
+      "key": "prompt",
+      "speaker": "female",
+      "text": "家と丘はそのままで、って。"
+    },
+    {
+      "a": 1486,
+      "b": 1538,
+      "key": "blue",
+      "speaker": "male",
+      "text": "あっ、空だけ変わった！"
+    },
+    {
+      "a": 1538,
+      "b": 1573,
+      "key": "blue",
+      "speaker": "male",
+      "text": "丘はそのままだ！"
+    },
+    {
+      "a": 1580,
+      "b": 1643,
+      "key": "five",
+      "speaker": "female",
+      "text": "うん、送ってから約5秒。"
+    },
+    {
+      "a": 1753,
+      "b": 1794,
+      "key": "house",
+      "speaker": "male",
+      "text": "赤い屋根がついた！"
+    },
+    {
+      "a": 1794,
+      "b": 1863,
+      "key": "house",
+      "speaker": "male",
+      "text": "家は、ここから描き始めたんだね。"
+    },
+    {
+      "a": 1869,
+      "b": 1888,
+      "key": "look",
+      "speaker": "female",
+      "text": "そう。"
+    },
+    {
+      "a": 1888,
+      "b": 2011,
+      "key": "look",
+      "speaker": "female",
+      "text": "ドアと窓がついたら、\n次は右上に注目してみて。"
+    },
+    {
+      "a": 2074,
+      "b": 2094,
+      "key": "round",
+      "speaker": "male",
+      "text": "あれ？"
+    },
+    {
+      "a": 2094,
+      "b": 2139,
+      "key": "round",
+      "speaker": "male",
+      "text": "これじゃ満月だよ。"
+    },
+    {
+      "a": 2143,
+      "b": 2213,
+      "key": "trick",
+      "speaker": "female",
+      "text": "そこに、空と同じ色の丸を、"
+    },
+    {
+      "a": 2213,
+      "b": 2281,
+      "key": "trick",
+      "speaker": "female",
+      "text": "少しずらして重ねると？"
+    },
+    {
+      "a": 2289,
+      "b": 2332,
+      "key": "moon",
+      "speaker": "male",
+      "text": "あっ、三日月だ！"
+    },
+    {
+      "a": 2332,
+      "b": 2384,
+      "key": "moon",
+      "speaker": "male",
+      "text": "星まで描いてくれた。"
+    },
+    {
+      "a": 2390,
+      "b": 2481,
+      "key": "time",
+      "speaker": "female",
+      "text": "最初の指示から、\nここまでおよそ90秒。"
+    },
+    {
+      "a": 2492,
+      "b": 2521,
+      "key": "recap",
+      "speaker": "male",
+      "text": "そっか。"
+    },
+    {
+      "a": 2521,
+      "b": 2618,
+      "key": "recap",
+      "speaker": "male",
+      "text": "変えたいのは空の色で、\n残したいのは丘。"
+    },
+    {
+      "a": 2618,
+      "b": 2658,
+      "key": "recap",
+      "speaker": "male",
+      "text": "両方書いたんだね。"
+    },
+    {
+      "a": 2667,
+      "b": 2692,
+      "key": "safe",
+      "speaker": "female",
+      "text": "うん。"
+    },
+    {
+      "a": 2692,
+      "b": 2767,
+      "key": "safe",
+      "speaker": "female",
+      "text": "それと、試す前にひとつだけ。"
+    },
+    {
+      "a": 2767,
+      "b": 2883,
+      "key": "safe",
+      "speaker": "female",
+      "text": "Skydiveには、\nデスクトップ全体の映像が送られるの。"
+    },
+    {
+      "a": 2892,
+      "b": 3008,
+      "key": "close",
+      "speaker": "male",
+      "text": "じゃあ、通知を切って、\n見せたくない資料は閉じてからだね。"
+    }
+  ]
+}

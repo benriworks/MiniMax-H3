@@ -1,0 +1,83 @@
+{
+  "kind": "short",
+  "version": "v01",
+  "video": {
+    "path": "review/winter-v01/short/skydive-winter-short-v01.mp4",
+    "bytes": 9634075,
+    "sha256": "5e8e634e6a8bed0c881d5a554297e5013283d47ac7ddfa2fcb232fcbaab64246"
+  },
+  "subtitle": {
+    "path": "review/winter-v01/short/skydive-winter-short-v01.srt",
+    "bytes": 1165,
+    "sha256": "9a9506d7eda0dabdeed3235f6b840e77b4b0eb280ccf7268307ea7ceb16d1d78"
+  },
+  "timeline": {
+    "path": "review/winter-v01/short/timeline.json",
+    "bytes": 3944,
+    "sha256": "62ef8512bf5fde4911f8a445d6a7647fdabb995d28e4de5b6b727e5ab59fd878"
+  },
+  "font": {
+    "path": "studio/public/template-assets/NotoSansJP-Variable.ttf",
+    "bytes": 9589900,
+    "sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f"
+  },
+  "seconds": 36.8,
+  "audio_seconds": 36.8,
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "frames": 1104,
+  "video_codec": "H.264 BT.709 30fps",
+  "audio_codec": "AAC 48kHz stereo",
+  "lufs": -15.02,
+  "peak_dbtp": -1.93,
+  "audio_correlation": 0.9999086055537724,
+  "audio_extra_samples": 0,
+  "scene_transition_rgb": [
+    [
+      468,
+      156,
+      222,
+      232
+    ],
+    [
+      469,
+      23,
+      41,
+      81
+    ]
+  ],
+  "normal_speed_frames": [
+    298,
+    515
+  ],
+  "max_source_drift_seconds": 0.03333333333333144,
+  "decoded": true,
+  "frames_matched": 97,
+  "scale": [
+    270,
+    480
+  ],
+  "max_average_channel_error": 2.311003086419753,
+  "max_subtitle_region_error": 1.4408371913580247,
+  "turns": 10,
+  "captions": 17,
+  "text_extents": 92,
+  "music": {
+    "track": "日々是好日",
+    "credit": "甘茶の音楽工房",
+    "sha256": "c665e20b826b5a13a9ea26500cf8a68cd0dbd81b2a7126a38d1409a31c4b7abf",
+    "source_lufs": -14.66,
+    "input_gain_db": -14.34,
+    "clip_end_seconds": 80.0,
+    "crossfade_seconds": 1.6,
+    "repeat_count": 0,
+    "gain_profile": "explanation_v1",
+    "speech_blocks_joined_under_seconds": 5.1,
+    "peak_before_mix_normalization": 0.7385119199752808
+  },
+  "published": false,
+  "human_reviewed": false,
+  "user_approved": false
+}

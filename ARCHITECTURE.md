@@ -1043,3 +1043,7 @@ v02の `tools/studio/closing_visuals.py` は、顔と字幕を保護するCPUの
 ## Windows版Skydiveのペイント実演（2026-12-20）
 
 [案件固有の処理](productions/content-projects/CONTENT_20261219_skydive_windows/paint/ARCHITECTURE.md) は指定した95秒の画面抜粋を時刻で切り出し、共通の字幕整形と音楽処理を利用して横長の試写版を作る。入力欄の再掲と等速の作画を分け、再描画した全フレーム、音声、投稿素材、記事の表示幅を検査する。媒体の送信・公開は制作スクリプトの外で扱う。
+
+## Skydive 冬服のショートとフル（2026-12-20）
+
+[2本の制作手順](productions/content-projects/CONTENT_20261219_skydive_windows/duo/ARCHITECTURE.md) は従来のペイント映像と共通字幕・音声処理を再利用する。4つの冬服の動きと男女の台詞を同期し、縦横を別々に構成する。書き出し後の全フレームと音声、記事の比較表示、2本の投稿セットに検査記録を残す。

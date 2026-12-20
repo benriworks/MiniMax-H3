@@ -2110,3 +2110,18 @@ flowchart LR
     Check --> Preview["非公開で試写"]
     Package --> Preview
 ```
+
+## Skydive 冬服のショートとフル（2026-12-20）
+
+[制作経路の詳細](productions/content-projects/CONTENT_20261219_skydive_windows/duo/ARCHITECTURE_DIAGRAM.md)
+
+```mermaid
+flowchart LR
+    Duo["冬服4動作・男女の台詞"] --> Cut["ペイント実演と同期"]
+    Cut --> Short["縦の変更実演"]
+    Cut --> Full["横の道具と手順"]
+    Short --> QC["版別検査と投稿素材"]
+    Full --> QC
+    QC --> Review["非公開試写"]
+    Article["6画像を使った比較記事"] --> Review
+```

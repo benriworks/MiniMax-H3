@@ -1,0 +1,458 @@
+{
+  "wonder": {
+    "source": {
+      "path": "voice/duo-v04/wonder/voice.wav",
+      "bytes": 190650,
+      "sha256": "ea77b059aa1f1307c9492ada0ab461b4dcf5a2e2a1cc840e8662d2179c5bcd9e"
+    },
+    "speaker": "male",
+    "original_reading": "絵を描いてる途中で、昼を夜に変えられるの？　やってみようよ。",
+    "seconds": [
+      0,
+      2.81
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/wonder.wav",
+      "bytes": 134924,
+      "sha256": "7cd470b571ef58520d0ce2eb3b359c4a2879dc97cf071465faf82cb4bc178254"
+    },
+    "duration": 2.81
+  },
+  "short": {
+    "source": {
+      "path": "voice/duo-v04/short/voice.wav",
+      "bytes": 334650,
+      "sha256": "d452792f2acd7ff0d5dbc02ea30c478552d8712eacb0f199d6129bb99759ac44"
+    },
+    "speaker": "female",
+    "original_reading": "ウィンドウズ版チャットジーピーティーの、スカイダイブ。ペイントで描いてる途中に、文字で指示を変えたの。　ここを見て。",
+    "seconds": [
+      0,
+      6.02
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/short.wav",
+      "bytes": 289004,
+      "sha256": "80a2d7833466fc54f8c2af7b09677be74c8d4792c810883ed18e40aef09e70c7"
+    },
+    "duration": 6.02
+  },
+  "check": {
+    "source": {
+      "path": "voice/duo-v04/short/voice.wav",
+      "bytes": 334650,
+      "sha256": "d452792f2acd7ff0d5dbc02ea30c478552d8712eacb0f199d6129bb99759ac44"
+    },
+    "speaker": "female",
+    "original_reading": "ウィンドウズ版チャットジーピーティーの、スカイダイブ。ペイントで描いてる途中に、文字で指示を変えたの。　ここを見て。",
+    "seconds": [
+      6.095,
+      6.97
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/check.wav",
+      "bytes": 42044,
+      "sha256": "1e5122991645552ce2cd6222f2e0d41b8aea1f3ba55b6298224058f0f458fd3f"
+    },
+    "duration": 0.875
+  },
+  "hook": {
+    "source": {
+      "path": "voice/duo-v03/hook/voice.wav",
+      "bytes": 186810,
+      "sha256": "a50b634c9986d44152b477981e212a1c573ec0938b464f5759ca22ec624f4999"
+    },
+    "speaker": "male",
+    "original_reading": "あれ？昼の絵を頼んだのに、なんで三日月が出てるの？",
+    "seconds": [
+      0,
+      null
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/hook.wav",
+      "bytes": 186810,
+      "sha256": "2cd0fc0b7ab37f210d444844c5ccf19fd3d35f39b23f0c064c7a8ea815499c4b"
+    },
+    "duration": 3.8909583333333333
+  },
+  "generated": {
+    "source": {
+      "path": "voice/duo-v04/generated/voice.wav",
+      "bytes": 186810,
+      "sha256": "66f78a2240a3a1a65da999bc2744d3492fe5b9931f484efc3391d73b3bb2b9c8"
+    },
+    "speaker": "male",
+    "original_reading": "それって、画像を一枚、生成しただけじゃないの？　ちょっと見せて。",
+    "seconds": [
+      0,
+      2.97
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/generated.wav",
+      "bytes": 142604,
+      "sha256": "ac645a8af589ccd8a6bba2c63bdcc193ad446969cc32d0d6e6dfefd84195d769"
+    },
+    "duration": 2.97
+  },
+  "see": {
+    "source": {
+      "path": "voice/duo-v04/paint/voice.wav",
+      "bytes": 259770,
+      "sha256": "5eb5cc3558ac5af23b72cb33afa00609c2d05f8144a62387060bb310a071403b"
+    },
+    "speaker": "female",
+    "original_reading": "よく見て。ペイントの図形と塗りつぶしを使って、描いてるよ。　ほら、ここ。",
+    "seconds": [
+      0,
+      1.1
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/see.wav",
+      "bytes": 52844,
+      "sha256": "0ec33f5866d58f5d75a9a154b1a67bf5d38edf2196f70c628748a09aec1a04ba"
+    },
+    "duration": 1.1
+  },
+  "tools": {
+    "source": {
+      "path": "voice/duo-v03/tools/voice.wav",
+      "bytes": 221370,
+      "sha256": "1de9914b07232f14f6f374614021ab26ce195d475b8380ae004fcd07e866c4c7"
+    },
+    "speaker": "female",
+    "original_reading": "ううん。ペイントの図形と塗りつぶしを使って、って文字で送ったんだ。",
+    "seconds": [
+      0.81,
+      null
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/tools.wav",
+      "bytes": 182490,
+      "sha256": "69c9aa90c9fa5fc79c1eebc080b54d4eefe9dc50920276f5ac6da6f85760abe8"
+    },
+    "duration": 3.8009583333333334
+  },
+  "app": {
+    "source": {
+      "path": "voice/duo-v03/app/voice.wav",
+      "bytes": 319290,
+      "sha256": "b972fba683b69a1c56e86438cd06906ae36a3df8d4535949374ca3da3901b9f9"
+    },
+    "speaker": "female",
+    "original_reading": "ウィンドウズ版チャットジーピーティーのスカイダイブを使ったんだ。画面を見ながら、マウスやキーボードを操作してくれるの。",
+    "seconds": [
+      3.49,
+      null
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/app.wav",
+      "bytes": 151770,
+      "sha256": "a7d33947b86fb49934a7938458749b9718fdd885314ee2bedd27e90bb53750e5"
+    },
+    "duration": 3.1609583333333333
+  },
+  "brief": {
+    "source": {
+      "path": "voice/duo-v03/brief/voice.wav",
+      "bytes": 267450,
+      "sha256": "22bde57b6ed18b55db10e2ae4622863e21bb7c75e8078ef91b05ac2ec7264d4a"
+    },
+    "speaker": "female",
+    "original_reading": "青い空に緑の丘。赤い屋根の白い家と、右上には黄色い太陽。",
+    "seconds": [
+      0,
+      null
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/brief.wav",
+      "bytes": 267450,
+      "sha256": "1e4f70946028eecba539cd0c91dc1be58e33a583a7402318555c05805467fed1"
+    },
+    "duration": 5.5709583333333335
+  },
+  "start": {
+    "source": {
+      "path": "voice/duo-v03/start/voice.wav",
+      "bytes": 269370,
+      "sha256": "218a4f29fd9c3dcae750ccfe09c5ae077efd8db874a162495df829b520158338"
+    },
+    "speaker": "female",
+    "original_reading": "ほら、ペイントが開いた。空を水色に塗って、曲線で丘を描いていくよ。",
+    "seconds": [
+      0,
+      null
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/start.wav",
+      "bytes": 269370,
+      "sha256": "4a368d1b510ec733e826fa6b9a193c869092c0af20107c28be419cd4013e8f94"
+    },
+    "duration": 5.6109583333333335
+  },
+  "when": {
+    "source": {
+      "path": "voice/duo-v03/when/voice.wav",
+      "bytes": 190650,
+      "sha256": "43040a5d73736f367a93f699ba4254454f2ba623474870a719a3da62fb2bca12"
+    },
+    "speaker": "male",
+    "original_reading": "まだ太陽は描いてないね。ここで、声をかけるの？",
+    "seconds": [
+      0,
+      null
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/when.wav",
+      "bytes": 190650,
+      "sha256": "3d73d015e70c3dec4b882fd9ee776437a31e761b0e8ab6e52e89a0912bd61ba7"
+    },
+    "duration": 3.9709583333333334
+  },
+  "key": {
+    "source": {
+      "path": "voice/duo-v04/key/voice.wav",
+      "bytes": 248250,
+      "sha256": "85676cdbdcf3a82b11733ddf8c88b9c70e4a8fde7f7769b9b99c6bdffb9cc19d"
+    },
+    "speaker": "female",
+    "original_reading": "文字で送るよ。作業中に、もう一度、入力欄を選ぶの。　ここを見て。",
+    "seconds": [
+      0,
+      4.25
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/key.wav",
+      "bytes": 204044,
+      "sha256": "da948e38241ce8e9f09c2f8055d3c4a396289ebc67d6a1c57e1f63307acdd7aa"
+    },
+    "duration": 4.25
+  },
+  "prompt": {
+    "source": {
+      "path": "voice/duo-v03/prompt/voice.wav",
+      "bytes": 278970,
+      "sha256": "7787007625d1149acfbeaf02f88f26a132155b718bde5b60159a6fdd48716793"
+    },
+    "speaker": "female",
+    "original_reading": "空は紺色に、太陽は白い三日月に。家と丘はそのままで、って。",
+    "seconds": [
+      0,
+      5.72
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/prompt.wav",
+      "bytes": 274604,
+      "sha256": "07d462ef8f2d85ebf35d3004ed73128eb30ef1197cb6201fcba42fc3b7a186b5"
+    },
+    "duration": 5.72
+  },
+  "blue": {
+    "source": {
+      "path": "voice/duo-v04/blue/voice.wav",
+      "bytes": 202170,
+      "sha256": "85ca4a8e76b2f6f9dd38b54fd15bfab20327c48fd876403e9d76c16269109b00"
+    },
+    "speaker": "male",
+    "original_reading": "あっ、空だけ変わった！　丘はそのままだ！　すごいなあ。",
+    "seconds": [
+      0,
+      2.87
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/blue.wav",
+      "bytes": 137804,
+      "sha256": "8ff2952afb599206f3f3a1507ca98dbdf478a8714705a76e13b3271dd00bcb4e"
+    },
+    "duration": 2.87
+  },
+  "five": {
+    "source": {
+      "path": "voice/duo-v03/five/voice.wav",
+      "bytes": 182970,
+      "sha256": "0234e0d9b790c10282c70cb0325e6e7d431618915af213abe72d1fb94dbdd238"
+    },
+    "speaker": "female",
+    "original_reading": "うん、送ってから約五秒。今度は、丘の上を見て。",
+    "seconds": [
+      0,
+      2.08
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/five.wav",
+      "bytes": 99884,
+      "sha256": "b5f713c7e634b5a0b701cbf6fd9f9c01c93a16e252899512d3ac96ef0ca186a6"
+    },
+    "duration": 2.08
+  },
+  "house": {
+    "source": {
+      "path": "voice/duo-v04/house/voice.wav",
+      "bytes": 248250,
+      "sha256": "b7f87a6cb73c677b6a531f44d250706c79fe7b02d6e4b1742549aebeb8ef0fa9"
+    },
+    "speaker": "male",
+    "original_reading": "赤い屋根がついた！　家は、ここから描き始めたんだね。　次はどうなるかな。",
+    "seconds": [
+      0,
+      3.64
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/house.wav",
+      "bytes": 174764,
+      "sha256": "27a69748ce578255cc9587e2c61d6e3973e2f8997f0eba7d68c9fdfffa556d0e"
+    },
+    "duration": 3.64
+  },
+  "look": {
+    "source": {
+      "path": "voice/duo-v03/look/voice.wav",
+      "bytes": 225210,
+      "sha256": "8ed6be8fad05e441c040089f3f327e55d233f9312f4d9e1e13d752d464eab2a2"
+    },
+    "speaker": "female",
+    "original_reading": "そう。ドアと窓がついたら、次は右上に注目してみて。",
+    "seconds": [
+      0,
+      null
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/look.wav",
+      "bytes": 225210,
+      "sha256": "776aca3795799d1eac520f224451c55dde67fb4b94dc3886b658435c54099690"
+    },
+    "duration": 4.690958333333334
+  },
+  "round": {
+    "source": {
+      "path": "voice/duo-v04/round/voice.wav",
+      "bytes": 146490,
+      "sha256": "cfa49784ebb4829572f2fda839946a4b6adb347e1ac682b103142806aa10381e"
+    },
+    "speaker": "male",
+    "original_reading": "あれ？　これじゃ満月だよ。　どうするんだろう？",
+    "seconds": [
+      0,
+      2.14
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/round.wav",
+      "bytes": 102764,
+      "sha256": "012c563e6ef349ef5c4d1a2c4a26d965e657d4c891d5c918c0fd53346ad274dd"
+    },
+    "duration": 2.14
+  },
+  "trick": {
+    "source": {
+      "path": "voice/duo-v03/trick/voice.wav",
+      "bytes": 219450,
+      "sha256": "5d6f92997b80694d89c7ed91822827f3e075de78f1fc3b1bf5b3d2d8cfd3a2c1"
+    },
+    "speaker": "female",
+    "original_reading": "そこに、空と同じ色の丸を、少しずらして重ねると？",
+    "seconds": [
+      0,
+      null
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/trick.wav",
+      "bytes": 219450,
+      "sha256": "1d549f299d9d4a3e92b8850eafc327e8e3420fe65d19190c55285629e01cfba9"
+    },
+    "duration": 4.5709583333333335
+  },
+  "moon": {
+    "source": {
+      "path": "voice/duo-v03/moon/voice.wav",
+      "bytes": 150330,
+      "sha256": "59f036277139fb4c41df654d212827594ccc6832494778e55f124ecb06d8debb"
+    },
+    "speaker": "male",
+    "original_reading": "あっ、三日月だ！星まで描いてくれた。",
+    "seconds": [
+      0,
+      null
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/moon.wav",
+      "bytes": 150330,
+      "sha256": "e2f2ef5dcf81d23c12b25d5c57901bebf3da854f628bdb8616bcc80c1e38f715"
+    },
+    "duration": 3.1309583333333335
+  },
+  "time": {
+    "source": {
+      "path": "voice/duo-v03/time/voice.wav",
+      "bytes": 144570,
+      "sha256": "670c181624e99c0650b89e577da1011b31e64c82dbed705dc9cf1758be59af96"
+    },
+    "speaker": "female",
+    "original_reading": "最初の指示から、ここまでおよそ九十秒。",
+    "seconds": [
+      0,
+      null
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/time.wav",
+      "bytes": 144570,
+      "sha256": "595293f5f9c34a36dfb1f6d1f2b9b5869bca48cff098e8ea53dc0e22b195c8d8"
+    },
+    "duration": 3.0109583333333334
+  },
+  "recap": {
+    "source": {
+      "path": "voice/duo-v03/recap/voice.wav",
+      "bytes": 265530,
+      "sha256": "5f0b9ac58b21cf6329dd41e2d3d00de08b1e2ac999e2d1bc936ed372b213ccc8"
+    },
+    "speaker": "male",
+    "original_reading": "そっか。変えたいのは空の色で、残したいのは丘。両方書いたんだね。",
+    "seconds": [
+      0,
+      null
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/recap.wav",
+      "bytes": 265530,
+      "sha256": "e3f8db8760822e544938f97037f2f90cc2b3b83c02f4e0857350f0a9f26804bd"
+    },
+    "duration": 5.530958333333333
+  },
+  "safe": {
+    "source": {
+      "path": "voice/duo-v03/safe/voice.wav",
+      "bytes": 344250,
+      "sha256": "b6bb4a31c7efb8039f98a8e41adfc3583808679c3496da55f9af0e960f75dc08"
+    },
+    "speaker": "female",
+    "original_reading": "うん。それと、試す前にひとつだけ。スカイダイブには、デスクトップ全体の映像が送られるの。",
+    "seconds": [
+      0,
+      null
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/safe.wav",
+      "bytes": 344250,
+      "sha256": "0fd91dcfdd05097676c2cb1924dd5be31a5a5e1b6887cd06190544665e858ab9"
+    },
+    "duration": 7.170958333333333
+  },
+  "close": {
+    "source": {
+      "path": "voice/duo-v03/close/voice.wav",
+      "bytes": 184890,
+      "sha256": "30bf9ae74ba4e83fab81515414143af4261ef5584ffbc2ba031a7e5f3bcf9167"
+    },
+    "speaker": "male",
+    "original_reading": "じゃあ、通知を切って、見せたくない資料は閉じてからだね。",
+    "seconds": [
+      0,
+      null
+    ],
+    "trimmed": {
+      "path": "_private/winter-lines-r1/close.wav",
+      "bytes": 184890,
+      "sha256": "be925ed72502fff7e7f3fe8813ad067b079e8b440dceb0c245132c2a01f2759b"
+    },
+    "duration": 3.8509583333333333
+  }
+}

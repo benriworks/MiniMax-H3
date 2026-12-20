@@ -1,0 +1,197 @@
+{
+  "kind": "short",
+  "version": "v02",
+  "seconds": 36.8,
+  "frames": 1104,
+  "size": [
+    1080,
+    1920
+  ],
+  "chapters": [
+    {
+      "turns": [
+        {
+          "id": "wonder",
+          "start": 0.02,
+          "end": 2.83,
+          "speaker": "male"
+        },
+        {
+          "id": "short",
+          "start": 2.9,
+          "end": 8.92,
+          "speaker": "female"
+        },
+        {
+          "id": "check",
+          "start": 8.98,
+          "end": 9.855,
+          "speaker": "female"
+        },
+        {
+          "id": "prompt",
+          "start": 10,
+          "end": 15.719999999999999,
+          "speaker": "female"
+        },
+        {
+          "id": "blue",
+          "start": 15.86,
+          "end": 18.73,
+          "speaker": "male"
+        },
+        {
+          "id": "five",
+          "start": 18.96,
+          "end": 21.04,
+          "speaker": "female"
+        },
+        {
+          "id": "round",
+          "start": 21.92,
+          "end": 24.060000000000002,
+          "speaker": "male"
+        },
+        {
+          "id": "trick",
+          "start": 24.28,
+          "end": 28.850958333333335,
+          "speaker": "female"
+        },
+        {
+          "id": "moon",
+          "start": 29.07,
+          "end": 32.20095833333333,
+          "speaker": "male"
+        },
+        {
+          "id": "time",
+          "start": 32.5,
+          "end": 35.510958333333335,
+          "speaker": "female"
+        }
+      ]
+    }
+  ],
+  "subs": [
+    {
+      "a": 1,
+      "b": 86,
+      "key": "wonder",
+      "speaker": "male",
+      "text": "絵を描いてる途中で、\n昼を夜に変えられるの？"
+    },
+    {
+      "a": 87,
+      "b": 175,
+      "key": "short",
+      "speaker": "female",
+      "text": "Windows版ChatGPTの\nSkydive。"
+    },
+    {
+      "a": 175,
+      "b": 268,
+      "key": "short",
+      "speaker": "female",
+      "text": "ペイントで描いてる途中に、\n文字で指示を変えたの。"
+    },
+    {
+      "a": 269,
+      "b": 297,
+      "key": "check",
+      "speaker": "female",
+      "text": "ここを見て。"
+    },
+    {
+      "a": 300,
+      "b": 349,
+      "key": "prompt",
+      "speaker": "female",
+      "text": "空は紺色に、"
+    },
+    {
+      "a": 349,
+      "b": 407,
+      "key": "prompt",
+      "speaker": "female",
+      "text": "太陽は白い三日月に。"
+    },
+    {
+      "a": 407,
+      "b": 472,
+      "key": "prompt",
+      "speaker": "female",
+      "text": "家と丘はそのままで、って。"
+    },
+    {
+      "a": 476,
+      "b": 527,
+      "key": "blue",
+      "speaker": "male",
+      "text": "あっ、空だけ変わった！"
+    },
+    {
+      "a": 527,
+      "b": 563,
+      "key": "blue",
+      "speaker": "male",
+      "text": "丘はそのままだ！"
+    },
+    {
+      "a": 569,
+      "b": 632,
+      "key": "five",
+      "speaker": "female",
+      "text": "うん、送ってから約5秒。"
+    },
+    {
+      "a": 658,
+      "b": 677,
+      "key": "round",
+      "speaker": "male",
+      "text": "あれ？"
+    },
+    {
+      "a": 677,
+      "b": 723,
+      "key": "round",
+      "speaker": "male",
+      "text": "これじゃ満月だよ。"
+    },
+    {
+      "a": 728,
+      "b": 799,
+      "key": "trick",
+      "speaker": "female",
+      "text": "そこに、空と同じ色の丸を、"
+    },
+    {
+      "a": 799,
+      "b": 866,
+      "key": "trick",
+      "speaker": "female",
+      "text": "少しずらして重ねると？"
+    },
+    {
+      "a": 872,
+      "b": 915,
+      "key": "moon",
+      "speaker": "male",
+      "text": "あっ、三日月だ！"
+    },
+    {
+      "a": 915,
+      "b": 967,
+      "key": "moon",
+      "speaker": "male",
+      "text": "星まで描いてくれた。"
+    },
+    {
+      "a": 975,
+      "b": 1066,
+      "key": "time",
+      "speaker": "female",
+      "text": "最初の指示から、\nここまでおよそ90秒。"
+    }
+  ]
+}

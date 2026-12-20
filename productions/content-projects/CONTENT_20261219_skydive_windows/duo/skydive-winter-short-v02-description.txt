@@ -1,0 +1,19 @@
+ペイントで昼の風景を描いている途中で、夜に変えてほしいと文字で頼んでみました。緑の丘を残して空だけが変わる瞬間と、白い丸が三日月になるところに注目！
+
+Windows版ChatGPTのSkydiveを使った1回の実演です。途中の指示から空の変化までは等速。前後に早送りやスロー再生を使っています。
+
+実際に送った追加の指示
+「やっぱり夜の景色にしたい。空を紺色にして、太陽を白い三日月に変えて。家と丘はそのままにして。」
+
+最初も途中の変更も文字で入力しました。二人の会話は後から加えた解説です。空が変わるまでの約5秒と、最初の指示から完成までの約90秒は今回の録画での目安です。試す前に通知を切り、画面に見せたくない資料を閉じてください。
+
+参考
+OpenAI「Meet Skydive」
+https://openai.com/index/meet-skydive/
+ChatGPT Learn「Skydive」Windows向け
+https://learn.chatgpt.com/ja-JP/docs/features/skydive?skydive-platform=windows
+
+音楽　甘茶の音楽工房「日々是好日」
+https://amachamusic.chagasi.com/music_nichinichikorekoujitsu.html
+
+#ChatGPT #Skydive #ペイント #Shorts

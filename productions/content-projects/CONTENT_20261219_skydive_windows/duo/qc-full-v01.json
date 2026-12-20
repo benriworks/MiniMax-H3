@@ -1,0 +1,83 @@
+{
+  "kind": "full",
+  "version": "v01",
+  "video": {
+    "path": "review/winter-v01/full/skydive-winter-full-v01.mp4",
+    "bytes": 27595916,
+    "sha256": "6b4806f68a644672e71e9b9376b1607d3bb32fce5e5f56a96fb4c005f80a8a2c"
+  },
+  "subtitle": {
+    "path": "review/winter-v01/full/skydive-winter-full-v01.srt",
+    "bytes": 3083,
+    "sha256": "805fad5dba3f6128e55eee017f3d838506477c3e9bac03ab8a454dd6ab8ea54a"
+  },
+  "timeline": {
+    "path": "review/winter-v01/full/timeline.json",
+    "bytes": 9512,
+    "sha256": "cd6b9045ba8fd4c74f91c3db0288c8b9b211914904b71be0d06d7fccbc76f93b"
+  },
+  "font": {
+    "path": "studio/public/template-assets/NotoSansJP-Variable.ttf",
+    "bytes": 9589900,
+    "sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f"
+  },
+  "seconds": 102.5,
+  "audio_seconds": 102.5,
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "frames": 3075,
+  "video_codec": "H.264 BT.709 30fps",
+  "audio_codec": "AAC 48kHz stereo",
+  "lufs": -15.08,
+  "peak_dbtp": -1.87,
+  "audio_correlation": 0.9999010362820993,
+  "audio_extra_samples": 160,
+  "scene_transition_rgb": [
+    [
+      1482,
+      156,
+      222,
+      232
+    ],
+    [
+      1483,
+      23,
+      41,
+      81
+    ]
+  ],
+  "normal_speed_frames": [
+    1230,
+    2505
+  ],
+  "max_source_drift_seconds": 0.03333366666667814,
+  "decoded": true,
+  "frames_matched": 237,
+  "scale": [
+    480,
+    270
+  ],
+  "max_average_channel_error": 3.0891872427983538,
+  "max_subtitle_region_error": 3.415925925925926,
+  "turns": 23,
+  "captions": 42,
+  "text_extents": 194,
+  "music": {
+    "track": "日々是好日",
+    "credit": "甘茶の音楽工房",
+    "sha256": "c665e20b826b5a13a9ea26500cf8a68cd0dbd81b2a7126a38d1409a31c4b7abf",
+    "source_lufs": -14.66,
+    "input_gain_db": -14.34,
+    "clip_end_seconds": 80.0,
+    "crossfade_seconds": 1.6,
+    "repeat_count": 1,
+    "gain_profile": "explanation_v1",
+    "speech_blocks_joined_under_seconds": 5.1,
+    "peak_before_mix_normalization": 0.8682705163955688
+  },
+  "published": false,
+  "human_reviewed": false,
+  "user_approved": false
+}

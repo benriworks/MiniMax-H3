@@ -1,0 +1,46 @@
+{
+  "kind": "full",
+  "title": "【ChatGPT】昼の絵を頼んだのに、なぜ三日月？ Windows版Skydiveでペイントの指示を途中変更",
+  "files": [
+    {
+      "path": "review/winter-v02/full/skydive-winter-full-v02.mp4",
+      "bytes": 28350126,
+      "sha256": "e103e734d0c49af527dec99a3ac7266427740867a7682bedbe9f7a4998cfa2f9"
+    },
+    {
+      "path": "review/winter-v02/full/skydive-winter-full-v02.srt",
+      "bytes": 3083,
+      "sha256": "805fad5dba3f6128e55eee017f3d838506477c3e9bac03ab8a454dd6ab8ea54a"
+    },
+    {
+      "path": "youtube/winter-v02/full/skydive-winter-full-v02-title.txt",
+      "bytes": 119,
+      "sha256": "e0134beb0f55de3271e8748119f4ec2b6776e7901f2e633bc623634d3d4ca531"
+    },
+    {
+      "path": "youtube/winter-v02/full/skydive-winter-full-v02-description.txt",
+      "bytes": 1835,
+      "sha256": "ac2576f442a3bd16b502a8a22d5c5bac3a97de9bb956aaa6b1b2a982d5709b6b"
+    },
+    {
+      "path": "youtube/winter-v02/full/skydive-winter-full-v02-thumb.jpg",
+      "bytes": 346767,
+      "sha256": "085b15250021a8714e169a8847234698c63a99154af70a40b138cb5403241ca0"
+    }
+  ],
+  "preview": [
+    {
+      "path": "youtube/winter-v02/full/preview-0.png",
+      "bytes": 53948,
+      "sha256": "597c7f84aa6d6f2216d3ca84313529c042a7c9e32d9add79b67c8584488bc515"
+    },
+    {
+      "path": "youtube/winter-v02/full/preview-1.png",
+      "bytes": 20080,
+      "sha256": "0b0f19203de91fae76d4fe998f9abb9a8469726fbfa078d2c64f45b865cea294"
+    }
+  ],
+  "content_id_registration": false,
+  "published": false,
+  "approved": false
+}

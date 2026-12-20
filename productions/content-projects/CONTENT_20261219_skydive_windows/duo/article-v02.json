@@ -1,0 +1,179 @@
+{
+  "article": "duo-v02",
+  "published": false,
+  "approved": false,
+  "target": "benriworks/blog",
+  "scope": "Markdown, HTML proof and six reused crops. No MDX publication.",
+  "checked_on": "2026-12-20",
+  "sources": [
+    "https://openai.com/index/meet-skydive/",
+    "https://learn.chatgpt.com/ja-JP/docs/features/skydive?skydive-platform=windows"
+  ],
+  "archive": {
+    "path": "blog/duo-v02/skydive-article-v02.zip",
+    "bytes": 51179,
+    "sha256": "39acfac8d835e9b66d47e9e50478be6ef209d352067d8c9426d98feb3a0bf41b"
+  },
+  "markdown": {
+    "path": "article-v02.md",
+    "sha256": "d35cd2b17aa33a540868bdbcc21ec575aa65ff4650ca609e2966ae16bfb50ea4"
+  },
+  "assets": {
+    "source": "2026-12-19 Windows ペイント実演の95秒抜粋",
+    "images": [
+      {
+        "path": "app-skydive-result.webp",
+        "bytes": 14050,
+        "sha256": "3110e97727bedbb5f8d1047f7af43398c0008e3bd5d364ca45b072305af921d4",
+        "alt": "緑の丘に赤い屋根の白い家が立ち、紺色の空に白い三日月と4つの星が浮かぶ完成画",
+        "size": [
+          1600,
+          932
+        ],
+        "clip_seconds": 93,
+        "source_rectangle": [
+          722,
+          447,
+          3118,
+          1843
+        ],
+        "channels": {
+          "video": "shared_source",
+          "blog": "draft"
+        }
+      },
+      {
+        "path": "app-skydive-change.webp",
+        "bytes": 7958,
+        "sha256": "45c9717712186a1a7cfd307eb2db066c349b33ad089367ab84d40b7be70c8ff0",
+        "alt": "Skydiveの入力欄に、空と月の変更に続けて家と丘を残す指示を入力したところ",
+        "size": [
+          676,
+          135
+        ],
+        "clip_seconds": 54.5,
+        "source_rectangle": [
+          1582,
+          15,
+          2258,
+          150
+        ],
+        "channels": {
+          "video": "shared_source",
+          "blog": "draft"
+        }
+      },
+      {
+        "path": "app-skydive-day.webp",
+        "bytes": 6996,
+        "sha256": "a22448ca9d30f4f87a2703066a98e630e1c764445aec582b4ca954f6568a1013",
+        "alt": "録画の52秒。水色の空の下に、奥の黄緑の丘と手前の濃い緑の丘が重なっている",
+        "size": [
+          1600,
+          932
+        ],
+        "clip_seconds": 52,
+        "source_rectangle": [
+          722,
+          447,
+          3118,
+          1843
+        ],
+        "channels": {
+          "video": "shared_source",
+          "blog": "draft"
+        }
+      },
+      {
+        "path": "app-skydive-night.webp",
+        "bytes": 8444,
+        "sha256": "0eb8de32f7518db91b58b0ff66e005faa572ceb338d1e66216aebba5d65ba755",
+        "alt": "録画の61秒。空が紺色に変わっても、2本の曲線と緑の濃淡は変わらない",
+        "size": [
+          1600,
+          932
+        ],
+        "clip_seconds": 61,
+        "source_rectangle": [
+          722,
+          447,
+          3118,
+          1843
+        ],
+        "channels": {
+          "video": "shared_source",
+          "blog": "draft"
+        }
+      },
+      {
+        "path": "app-skydive-circle.webp",
+        "bytes": 5786,
+        "sha256": "1eddbff332609c232eac02a87d29421cae628f8bc68a868355734ab66a84cbcf",
+        "alt": "録画の80.6秒。ペイント右上に描かれた白い円を四角い選択枠が囲んでいる",
+        "size": [
+          640,
+          480
+        ],
+        "clip_seconds": 80.6,
+        "source_rectangle": [
+          2442,
+          462,
+          3082,
+          942
+        ],
+        "channels": {
+          "video": "shared_source",
+          "blog": "draft"
+        }
+      },
+      {
+        "path": "app-skydive-moon.webp",
+        "bytes": 5992,
+        "sha256": "7b419f4622db336d305380b57180e888bb9d5bc074d9ddfa28da4c09c2d87a0e",
+        "alt": "録画の82.3秒。紺色の円の選択枠が右上にずれ、左下に白い三日月が残っている",
+        "size": [
+          640,
+          480
+        ],
+        "clip_seconds": 82.3,
+        "source_rectangle": [
+          2442,
+          462,
+          3082,
+          942
+        ],
+        "channels": {
+          "video": "shared_source",
+          "blog": "draft"
+        }
+      }
+    ]
+  },
+  "previews": [
+    {
+      "width": 360,
+      "images": 6,
+      "switches": 4,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "images": 6,
+      "switches": 4,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "images": 6,
+      "switches": 4,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "images": 6,
+      "switches": 4,
+      "overflow": false
+    }
+  ],
+  "crc_ok": true
+}
