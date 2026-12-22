@@ -4,6 +4,15 @@
 Offline only: no API calls. Usage:
   python3 build_drama_payload.py JOB shots.json [--image NAME=path ...] > run.py
 Then on the CLI host: colab --auth=oauth2 exec -s JOB --timeout 900 -f run.py
+
+Safety (added after 2026-12-06, when a hung shot kept an L4 assigned ~21 h because the
+controlling PC session died before it could stop the runtime):
+- The payload starts a watchdog thread in the Colab kernel itself. At --max-minutes it kills the
+  render and calls google.colab.runtime.unassign(), so the GPU is released even if nobody is
+  watching. It writes /content/JOB/released_by_watchdog.json first.
+- The worker skips any shot that would start after the deadline minus a margin.
+- Each finished take is appended to takes/takes_log.jsonl right away; download each take as soon
+  as it appears there, before the watchdog can release the VM.
 Results land in /content/JOB/takes/<shot>/take_*/ and /content/JOB/done.json (verify_video.py format,
 for the first successful shot) plus /content/JOB/results.json for all shots.
 """
@@ -19,6 +28,8 @@ p.add_argument("job")
 p.add_argument("shots", type=Path)
 p.add_argument("--engine", default="wan22_5b", choices=["wan22_5b", "wan21_1_3b"])
 p.add_argument("--image", action="append", default=[], help="NAME=local/path, referenced as inputs/NAME in shots")
+p.add_argument("--max-minutes", type=int, default=45,
+               help="the VM releases its own GPU this many minutes after submission (default 45)")
 a = p.parse_args()
 if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}", a.job):
     p.error("invalid job identifier")
@@ -36,7 +47,7 @@ for s in shots:
 
 lib = (here.parent / "drama_colab.py").read_text(encoding="utf-8")
 worker = r'''
-import json, sys, threading, time, traceback
+import json, os, sys, threading, time, traceback
 from pathlib import Path
 job_dir = Path(sys.argv[1]); engine_name = sys.argv[2]
 sys.path.insert(0, str(job_dir))
@@ -60,12 +71,20 @@ engine = dc.Engine(engine_name, base, enc, offload=True, vae_tiling=True)
 timings["load"] = round(time.monotonic() - t0, 1)
 print("loaded", timings, flush=True)
 phase["name"] = "render"
-results = dc.render_all(engine, shots, job_dir, job_dir / "takes", log=lambda m: print(m, flush=True))
+deadline = float(os.environ["RENDER_DEADLINE_EPOCH"])
+results = []
+for i, shot in enumerate(shots):
+    # rough guard: never start a shot with under 12 minutes left before the watchdog
+    if time.time() > deadline - 12 * 60:
+        print(f"skip {shot['id']}: too close to the self-release deadline", flush=True)
+        results.append((job_dir, {"shot_id": shot["id"], "status": "skipped", "error": "deadline"}))
+        continue
+    results += dc.render_all(engine, [shot], job_dir, job_dir / "takes", log=lambda m: print(m, flush=True))
 out = []
 for take, rec in results:
     out.append(dict(rec, take_dir=str(take)))
 (job_dir / "results.json").write_text(json.dumps({"timings": timings, "shots": out}, ensure_ascii=False, indent=2))
-done = next((r for r in out if r["status"] == "done"), None)
+done = next((r for r in out if r.get("status") == "done"), None)
 if done:
     import shutil
     shutil.copyfile(Path(done["take_dir"]) / "output.mp4", job_dir / "output.mp4")
@@ -74,7 +93,7 @@ if done:
         "fps": done["fps"], "gpu": done["gpu"]}))
 print("finished", json.dumps([(r["shot_id"], r["status"], r.get("inference_seconds"), r.get("error")) for r in out],
       ensure_ascii=False), flush=True)
-sys.exit(0 if all(r["status"] == "done" for r in out) else 1)
+sys.exit(0 if all(r.get("status") == "done" for r in out) else 1)
 '''
 
 print("import base64, json, os, subprocess, sys, importlib.metadata as md\nfrom pathlib import Path")
@@ -82,6 +101,25 @@ print(f"job = {a.job!r}")
 print("d = Path('/content') / job")
 print("d.mkdir(exist_ok=True)")
 print("with (d / 'submitted').open('x', encoding='utf-8') as f: f.write(job)")
+print(f"MAX_SECONDS = {a.max_minutes * 60}")
+print("""import threading, time, signal
+DEADLINE = time.time() + MAX_SECONDS
+(d / 'release_deadline.json').write_text(json.dumps({'deadline_epoch': DEADLINE, 'max_seconds': MAX_SECONDS}))
+_worker = {'proc': None}
+def _self_release():
+    while time.time() < DEADLINE:
+        time.sleep(min(30, max(1, DEADLINE - time.time())))
+        if (d / 'released_by_watchdog.json').exists():
+            return
+    try:
+        (d / 'released_by_watchdog.json').write_text(json.dumps({'at_epoch': time.time()}))
+        if _worker['proc'] is not None and _worker['proc'].poll() is None:
+            os.killpg(_worker['proc'].pid, signal.SIGKILL)
+    finally:
+        from google.colab import runtime
+        runtime.unassign()
+threading.Thread(target=_self_release, daemon=True, name='self-release').start()
+print('self-release armed: GPU is given back', MAX_SECONDS // 60, 'minutes after submission', flush=True)""")
 print(f"(d / 'drama_colab.py').write_text({lib!r}, encoding='utf-8')")
 print(f"(d / 'worker.py').write_text({worker!r}, encoding='utf-8')")
 print(f"(d / 'shots.json').write_text({json.dumps(shots, ensure_ascii=False)!r}, encoding='utf-8')")
@@ -95,8 +133,9 @@ subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--disable-pip-ver
     'diffusers==0.35.2', 'transformers==4.57.6', 'accelerate>=1.2,<2', 'huggingface_hub[hf_xet]>=0.34,<1',
     'ftfy>=6.1', 'sentencepiece>=0.1.99', 'imageio-ffmpeg>=0.5'], check=True, timeout=600)
 print('phase=worker', flush=True)""")
-print(f"env = dict(os.environ, PYTHONUNBUFFERED='1', HF_HUB_DISABLE_PROGRESS_BARS='1', TOKENIZERS_PARALLELISM='false')")
-print(f"with subprocess.Popen([sys.executable, '-u', str(d / 'worker.py'), str(d), {a.engine!r}], env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as proc:")
+print(f"env = dict(os.environ, PYTHONUNBUFFERED='1', HF_HUB_DISABLE_PROGRESS_BARS='1', TOKENIZERS_PARALLELISM='false', RENDER_DEADLINE_EPOCH=str(DEADLINE))")
+print(f"with subprocess.Popen([sys.executable, '-u', str(d / 'worker.py'), str(d), {a.engine!r}], env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True) as proc:")
+print("    _worker['proc'] = proc")
 print("    for line in proc.stdout: print(line.rstrip()[-2000:], flush=True)")
 print("    code = proc.wait()")
 print("print('exit', code, flush=True)")

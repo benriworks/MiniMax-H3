@@ -203,35 +203,43 @@ def validate_shots(shots, engine, project_dir):
 
 
 def decode_latents(pipe, latents):
-    """Denormalize and decode like WanPipeline does; on GPU OOM retry in bf16, then on CPU."""
+    """Denormalize and decode like WanPipeline does, on the GPU only.
+
+    2026-12-06 Colab L4: a slow fallback let a 121-frame 704x1280 shot run ~21 h without
+    finishing. Now: fp32 on GPU, then bf16 on GPU, then fail fast. latents.pt is already
+    saved, so a failed decode can be redone later with decode_saved() on a bigger GPU.
+    """
+    import gc
     import torch
     vae = pipe.vae
-    attempts = [("as_loaded_fp32", None), ("bf16", torch.bfloat16), ("cpu_fp32", "cpu")]
+    if hasattr(pipe, "maybe_free_model_hooks"):
+        pipe.maybe_free_model_hooks()  # push the transformer/text encoder off the GPU first
+    gc.collect()
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    home = next(vae.parameters()).device
     last = None
-    for label, how in attempts:
-        try:
-            if how == "cpu":
-                if hasattr(pipe, "remove_all_hooks"):
-                    pipe.remove_all_hooks()
-                vae.to("cpu", dtype=torch.float32)
-            elif how is not None:
-                vae.to(dtype=how)
-            dtype = next(vae.parameters()).dtype
-            device = "cpu" if how == "cpu" else latents.device
-            z = latents.to(device=device, dtype=dtype)
-            mean = torch.tensor(vae.config.latents_mean).view(1, vae.config.z_dim, 1, 1, 1).to(device, dtype)
-            inv_std = 1.0 / torch.tensor(vae.config.latents_std).view(1, vae.config.z_dim, 1, 1, 1).to(device, dtype)
-            z = z / inv_std + mean
-            with torch.inference_mode():
-                video = vae.decode(z, return_dict=False)[0]
-            frames = pipe.video_processor.postprocess_video(video.float(), output_type="pil")[0]
-            if how is not None:
-                vae.to(dtype=torch.float32)
-            return frames, label
-        except torch.cuda.OutOfMemoryError as exc:
-            last = exc
+    try:
+        for label, dtype in (("fp32", torch.float32), ("bf16", torch.bfloat16)):
+            try:
+                if device == "cuda":
+                    torch.cuda.empty_cache()
+                vae.to(device=device, dtype=dtype)
+                z = latents.to(device=device, dtype=dtype)
+                mean = torch.tensor(vae.config.latents_mean).view(1, vae.config.z_dim, 1, 1, 1).to(device, dtype)
+                inv_std = 1.0 / torch.tensor(vae.config.latents_std).view(1, vae.config.z_dim, 1, 1, 1).to(device, dtype)
+                with torch.inference_mode():
+                    video = vae.decode(z / inv_std + mean, return_dict=False)[0]
+                frames = pipe.video_processor.postprocess_video(video.float(), output_type="pil")[0]
+                return frames, f"{device}_{label}"
+            except torch.cuda.OutOfMemoryError as exc:
+                last = exc
+                z = video = None
+                gc.collect()
+        raise RuntimeError("decode out of GPU memory; latents.pt kept for decode_saved()") from last
+    finally:
+        vae.to(device=home, dtype=torch.float32)
+        if device == "cuda":
             torch.cuda.empty_cache()
-    raise last
 
 
 def decode_saved(take_dir, engine, want_i2v=False):
