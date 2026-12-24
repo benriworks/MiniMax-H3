@@ -1,5 +1,18 @@
 # Architecture diagram
 
+## Codexの効果音を使った縦動画（2026-12-24）
+
+[詳しい処理図](productions/content-projects/CONTENT_20261224_codex_sound/ARCHITECTURE_DIAGRAM.md)
+
+```mermaid
+flowchart LR
+  Sound["Soundの5音"] --> Edit["案件の編集処理"]
+  Sphere["同一の3Dカットと光・泡の別カット"] --> Edit
+  Edit --> Test["MP4の音と映像の検査"]
+  Test --> Review["非公開レビュー"]
+```
+
+
 ## 30秒のオリジナルショートドラマ（2026-11-08）
 
 ```mermaid

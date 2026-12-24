@@ -1,0 +1,120 @@
+{
+  "env": {
+    "pillow": "12.3.0",
+    "numpy": "1.26.4",
+    "opencv-python": "4.11.0.86",
+    "scipy": "1.13.0",
+    "budoux": "0.10.2",
+    "python": "3.12.2",
+    "ffmpeg": "ffmpeg version 8.1.2-full_build-www.gyan.dev",
+    "moderngl": "5.13.0",
+    "glcontext": "3.3.0"
+  },
+  "assets": {
+    "outputs/content-projects/CONTENT_20261224_codex_sound/_private/glass.wav": {
+      "bytes": 768044,
+      "sha256": "b83c2e860aee7d94924977346c0b303fceb57277dfebf3eb0354b7f4f5879433"
+    },
+    "outputs/content-projects/CONTENT_20261224_codex_sound/_private/steel.wav": {
+      "bytes": 902444,
+      "sha256": "70e2716b8e7ccbd5db8d70e0efc3f0e1b262d5423f4e1caad1085397907b8de9"
+    },
+    "outputs/content-projects/CONTENT_20261224_codex_sound/_private/spin.wav": {
+      "bytes": 403244,
+      "sha256": "14a37c6ceeb255b606d20f8efe79d9041c703b0435099109e8a91371886a507e"
+    },
+    "outputs/content-projects/CONTENT_20261224_codex_sound/_private/portal.wav": {
+      "bytes": 1152044,
+      "sha256": "4c27f36af6d43df90a84fc09af7867bf7ab30da6bb4858b70ece13cdaa01f9c6"
+    },
+    "outputs/content-projects/CONTENT_20261224_codex_sound/_private/pop.wav": {
+      "bytes": 288044,
+      "sha256": "65c3f66be30927aa3d124193ec656126d3f0807e65a8d7dad67044aedd912e57"
+    },
+    "studio/public/template-assets/NotoSansJP-Variable.ttf": {
+      "bytes": 9589900,
+      "sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f"
+    },
+    "tools/studio/editorial_captions.py": {
+      "bytes": 4328,
+      "sha256": "98c252099c2fbe456104616c8293f68a9dd72f03e80bb2d686bafb64ad1f48b3",
+      "git_bytes": 4248,
+      "git_sha256": "c933ac1278ab4aaf7ea4d90521772eed3a43c958542ee8ac434a13f1ca4371be"
+    },
+    "tools/studio/explainer_canvas.py": {
+      "bytes": 2991,
+      "sha256": "2e622d6386ca15bc964a8c0859010180741df61687cd71da3bf725a9decad085",
+      "git_bytes": 2947,
+      "git_sha256": "6254ca0a6eba759cc7288ec4ba76e339e8c5881793743d4ca2b0a3f16f6797d9"
+    },
+    "productions/content-projects/CONTENT_20261224_codex_sound/check.py": {
+      "bytes": 7489,
+      "sha256": "d1714f87584467b1604ed8e3236413c7ced80493c7430c5e7803d03738fcf9e8",
+      "git_bytes": 7489,
+      "git_sha256": "d1714f87584467b1604ed8e3236413c7ced80493c7430c5e7803d03738fcf9e8"
+    },
+    "productions/content-projects/CONTENT_20261224_codex_sound/edit.py": {
+      "bytes": 15826,
+      "sha256": "8aa81e1f38cd872454e0f81b2f7ba34100d304804c0d0f6dea5367f7921553d7",
+      "git_bytes": 15826,
+      "git_sha256": "8aa81e1f38cd872454e0f81b2f7ba34100d304804c0d0f6dea5367f7921553d7"
+    },
+    "productions/content-projects/CONTENT_20261224_codex_sound/scene.py": {
+      "bytes": 8343,
+      "sha256": "be781ec523bfc59a0eb9cfbc090541957f11f69aeee02b82c4bc26eb635968f4",
+      "git_bytes": 8133,
+      "git_sha256": "1078c35db49355ffd1c4d336f7a9c32ab606361a3ced0fef677529e0bfb88336"
+    },
+    "productions/content-projects/CONTENT_20261224_codex_sound/scene.glsl": {
+      "bytes": 10492,
+      "sha256": "276204bf435061cea2c9dccb5fb5622f3fa690f7fb4ae80a4955c61d8b78483c",
+      "git_bytes": 10227,
+      "git_sha256": "4f66bc401dc9ffb212cb6ba200a68a4d4809a34a0a8182b87933b7154bab7e33"
+    },
+    "productions/content-projects/CONTENT_20261224_codex_sound/sound-prompts.json": {
+      "bytes": 2554,
+      "sha256": "6f56b3d93d0dd78c2ee07bc2e30da381ce9f912f7b5a98b6a813f38ec3212040",
+      "git_bytes": 2554,
+      "git_sha256": "6f56b3d93d0dd78c2ee07bc2e30da381ce9f912f7b5a98b6a813f38ec3212040"
+    }
+  },
+  "output": {
+    "outputs/content-projects/CONTENT_20261224_codex_sound/v02/codex-sound-v02.mp4": {
+      "bytes": 24007464,
+      "sha256": "bad22a373bd234de756be5946c17905b29c241655ebbbca636f16ad0dbbc35ef"
+    },
+    "outputs/content-projects/CONTENT_20261224_codex_sound/v02/thumbnail.jpg": {
+      "bytes": 665770,
+      "sha256": "78819aea650ba789340646ec65e31901c4436fd735448894225e6d46881eaac7"
+    },
+    "outputs/content-projects/CONTENT_20261224_codex_sound/v02/youtube-title.txt": {
+      "bytes": 103,
+      "sha256": "cc834ba5b8a43ecbdbe1ed0319c82cf2ed2d93ccb8dde2644c681990387911a5"
+    },
+    "outputs/content-projects/CONTENT_20261224_codex_sound/v02/youtube-description.txt": {
+      "bytes": 889,
+      "sha256": "7ea8f3de71089925db20c067915a0e36b74e810368f2c0150596a7bc94eca9bc"
+    },
+    "outputs/content-projects/CONTENT_20261224_codex_sound/v02/captions.ja.srt": {
+      "bytes": 1196,
+      "sha256": "f554d7377cfb3adbcb4ac51220c219774c9f95eb3376cb157711d5b55d573aaf"
+    }
+  },
+  "frames": {
+    "ab": {
+      "count": 120,
+      "bytes": 135034203,
+      "concat_sha256": "81723e7f799f002e05efb4dc301fe7d43f52385916e75c8565dc52a08d04e971"
+    },
+    "fx": {
+      "count": 180,
+      "bytes": 213614782,
+      "concat_sha256": "d17f1bc423f65e96708148dbe2193c84923ab6e090ea249e692b7b273d6c7ab8"
+    },
+    "pop": {
+      "count": 90,
+      "bytes": 95875100,
+      "concat_sha256": "4fc397b2d339e2c35bd6cf7e3f3b5c5aadf77e4a302dda544862921d903c633e"
+    }
+  }
+}

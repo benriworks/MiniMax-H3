@@ -1,0 +1,8 @@
+{
+  "version": "v02",
+  "title": "【Codex実演】同じ映像なのに、どっちが重い？ 効果音を5つ作ってみた #Shorts",
+  "description": "同じ球が、同じ速さで、同じ床に落ちます。\nAとB、どちらが重く聞こえましたか？\n\nCodexのSoundで、文章から5種類のステレオ効果音を作りました。冒頭の2回はまったく同じ3D映像です。イヤホンで、短い音と長く残る響きを聞き比べてみてください。\n\n途中で見える波形は実際に生成した音です。「1秒後に衝突」と頼んだ鋼球の音は約0.25秒で鳴り始めたので、編集で着地に合わせました。後半は上昇音を左から右へ動かし、衝撃音を重ねています。最後の一音までお聴きください。\n\n参考にしたOpenAI Developersの投稿\nhttps://x.com/OpenAIDevs/status/2135893530501685493\nOpenAI公式ヘルプ\nhttps://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex\n\n#Codex #効果音 #動画編集 #OpenAI",
+  "thumbnail": "v02/thumbnail.jpg",
+  "publication": "draft",
+  "notes": "Content ID登録なし。未投稿。BGM・ナレーションなし。"
+}

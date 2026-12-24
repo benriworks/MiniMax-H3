@@ -1,0 +1,79 @@
+[
+  [
+    "create",
+    {
+      "content_project_id": "CONTENT_20261224_codex_sound",
+      "title": "Codexで効果音を作る。球の重さを音で変える",
+      "topic": "Codexで効果音がつけられるようになったみたい。その新機能を紹介する動画を作って。\n効果音を実際に作成し、見る人が驚くようにして下さい。"
+    }
+  ],
+  [
+    "research",
+    {
+      "research_id": "sound_research_01",
+      "summary": "OpenAI Developersの告知はステレオ生成と重ね合わせの改善。Soundで5種類の効果音を生成。指定時刻と実際の発音点に差があり、接地に合わせて編集する。",
+      "checked_at": "2026-12-24",
+      "sources": [
+        {
+          "source_id": "developers",
+          "title": "OpenAI Developers",
+          "url": "https://x.com/OpenAIDevs/status/2135893530501685493",
+          "kind": "official",
+          "checked_at": "2026-12-24"
+        },
+        {
+          "source_id": "help",
+          "title": "Generating sound in ChatGPT and Codex",
+          "url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex",
+          "kind": "official",
+          "checked_at": "2026-12-24"
+        },
+        {
+          "source_id": "card",
+          "title": "Sound System Card",
+          "url": "https://deploymentsafety.openai.com/sound",
+          "kind": "official",
+          "checked_at": "2026-12-24"
+        }
+      ]
+    }
+  ],
+  [
+    "proposal",
+    {
+      "proposal_id": "sound_v01",
+      "count_reason": "聴き比べの記憶が続くうちに1本で素材の違いと重ね方まで実演する。",
+      "episodes": [
+        {
+          "episode_id": "sound_short",
+          "title": "Codexで効果音を作る。重く聞こえるのはどっち？",
+          "overview": "同じ落下映像にガラス玉と鋼球の音をつけ、生成した音の重ね方を見せる字幕中心の縦型動画。",
+          "intended_message": "Codexで効果音を文章から作り、目の前の動きに合わせて重ねられる。",
+          "duration_seconds": 45,
+          "demo_idea": "同じ球のA/B比較から、上昇音と衝撃音を別々に鳴らし、光る球のカットで重ねる。",
+          "article_role": "指示文と原音の実測、映像に音を合わせる方法を説明。"
+        }
+      ]
+    }
+  ],
+  [
+    "feedback",
+    {
+      "feedback_id": "request_note_01",
+      "kind": "comment",
+      "proposal_id": "sound_v01",
+      "text": "https://x.com/OpenAIDevs/status/2135893530501685493\n参考にしてください。",
+      "interpretation": "指定された投稿を原文で確認し、初搭載とは書かない。"
+    }
+  ],
+  [
+    "feedback",
+    {
+      "feedback_id": "request_note_02",
+      "kind": "comment",
+      "proposal_id": "sound_v01",
+      "text": "必要なら静止画や動画を生成して下さい",
+      "interpretation": "必要な3D素材を新規生成。いずれも企画提示前の依頼の補足で完成品の採用ではない。"
+    }
+  ]
+]

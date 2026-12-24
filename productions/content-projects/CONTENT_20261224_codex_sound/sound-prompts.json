@@ -1,0 +1,32 @@
+{
+  "glass": {
+    "caption": {
+      "description": "A single isolated sound effect for a close-up film shot. At 1.0s one tiny hard glass marble strikes polished stone and settles. A delicate, very bright glassy 'tink', a short high crystalline decay with a couple of vanishingly faint little ticks immediately behind it. It sounds exceptionally small, light and fragile, recorded very close in a quiet, dry room. A clean silent lead-in and a clean tail. Only this one event. No music, no voices."
+    },
+    "seconds": 4
+  },
+  "steel": {
+    "caption": {
+      "description": "One gigantic multi-ton solid steel sphere slams onto the steel deck of an empty shipyard exactly at 1.0s. Clean quiet lead-in. A hard, sharp metallic attack layered with a huge low body punch, then a gritty shudder of heavy steel plates and loose bolts rattling, long airy cavernous stereo reverberation dying away by the end. Hyperreal, weighty cinematic sound effect with strong audible low mids even on phone speakers. Single impact, no bounce, no score, no voice."
+    },
+    "seconds": 4.7
+  },
+  "portal": {
+    "caption": {
+      "description": "One continuous cinematic sci-fi portal sound effect in vivid stereo. Right from the start a small electric plasma vortex spins up, accelerating upward in pitch, sweeping left to right with crackling arcs and rushing air. At 2 seconds it snaps open in one dramatic massive concussive energy burst, a bright whip crack and a full-bodied thunderclap together. Then an expanding shower of tiny sizzling sparks and glasslike fragments scatters across the stereo field, with a spacious airy vacuum tail fading completely away by the end. Extremely detailed, crisp, immersive film sound design. No music or melody, no speech."
+    },
+    "seconds": 6
+  },
+  "spin": {
+    "caption": {
+      "description": "Stereo science fiction power-up sound effect. A fast turbine-like electric vortex whooshes up from a tiny hiss to a searing focused energy whirr, accelerating and climbing steeply for the entire two seconds. Dramatic wide stereo sweep moving across from far left to far right. Rising tension, hard cutoff at maximum energy. No impact, no music, no talking."
+    },
+    "seconds": 2.1
+  },
+  "pop": {
+    "caption": {
+      "description": "A single comically tiny wet bubble popping, a quick round hollow 'plop!' with a delicate wet flick on top. Close microphone, crisp and satisfying, dry studio sound effect surrounded by complete silence. One pop only. No room sound, music or speech."
+    },
+    "seconds": 1.5
+  }
+}

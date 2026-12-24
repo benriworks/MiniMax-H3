@@ -1,5 +1,10 @@
 # Architecture
 
+## Codexの効果音を使った縦動画（2026-12-24）
+
+[案件別の構成と再現手順](productions/content-projects/CONTENT_20261224_codex_sound/ARCHITECTURE.md)。Soundから保存した5音とローカルで描いた球の3D映像を案件内の編集処理で合成する。共通の字幕検査と企画CLIを利用し、Studio本体やAPIの機能は変更していない。
+
+
 ## 30秒のオリジナルショートドラマ（2026-11-08）
 
 [案件](productions/content-projects/CONTENT_20261108_short_drama/RESUME_AND_KNOWHOW_JA.md)の `generate_h3_shot.py` は承認した画像とカット別プロンプトを既存 `H3Client` へ渡す。送信前の状態、受付ID、使用量、原本hashを保存し、受付IDが得られた場合は同じタスクを照会できる。`render_short_drama.py` は保存済みの映像、画像、Geminiの二言から7カットを720フレームに構成する。表示字幕は文節組版を使い、声、ピアノ、環境音は分離してから共通BGM設定で混合する。生成と再編集の境界、映像・音声の検査、レビュー用Drive、記事フレームの出所を案件の再現手順と台帳で追えるようにした。
