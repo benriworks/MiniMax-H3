@@ -1,0 +1,418 @@
+[
+  {
+    "key": "abyss",
+    "place": 0,
+    "mark": 2.0,
+    "peak": -14,
+    "speed": 83,
+    "pans": [
+      0,
+      0
+    ],
+    "reverse": false,
+    "trim_start_samples": 115663,
+    "out_start": 0,
+    "out_end": 1075200,
+    "fade": 0.7
+  },
+  {
+    "key": "accelerate",
+    "place": 1.1,
+    "mark": 0.2,
+    "peak": -13,
+    "speed": 141,
+    "pans": [
+      -0.86,
+      0.33
+    ],
+    "reverse": true,
+    "trim_start_samples": 161667,
+    "out_start": 0,
+    "out_end": 57120,
+    "fade": 0.085
+  },
+  {
+    "key": "facet",
+    "place": 1.1,
+    "mark": 0.125,
+    "peak": -7,
+    "speed": 100,
+    "pans": [
+      -0.3,
+      0.5
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 46800,
+    "out_end": 315600,
+    "fade": 0.12
+  },
+  {
+    "key": "dust",
+    "place": 4.2,
+    "mark": 1.85,
+    "peak": -12,
+    "speed": 134,
+    "pans": [
+      -0.79,
+      0.95
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 135331,
+    "out_end": 368167,
+    "fade": 0.12
+  },
+  {
+    "key": "accelerate",
+    "place": 4.2,
+    "mark": 0.21,
+    "peak": -12,
+    "speed": 78,
+    "pans": [
+      -0.55,
+      0.88
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 188677,
+    "out_end": 588677,
+    "fade": 0.12
+  },
+  {
+    "key": "facet",
+    "place": 4.2,
+    "mark": 0.125,
+    "peak": -10,
+    "speed": 71,
+    "pans": [
+      0.55,
+      -0.5
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 193149,
+    "out_end": 571741,
+    "fade": 0.12
+  },
+  {
+    "key": "gate",
+    "place": 6.5,
+    "mark": 0.22,
+    "peak": -8.9,
+    "speed": 81,
+    "pans": [
+      0,
+      0
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 298963,
+    "out_end": 494519,
+    "fade": 0.12
+  },
+  {
+    "key": "vacuum",
+    "place": 9.0,
+    "mark": 2.9,
+    "peak": -6.4,
+    "speed": 80,
+    "pans": [
+      0.44,
+      -0.18
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 258000,
+    "out_end": 486000,
+    "fade": 0.12
+  },
+  {
+    "key": "accelerate",
+    "place": 9.0,
+    "mark": 0.13,
+    "peak": -5,
+    "speed": 82,
+    "pans": [
+      0.4,
+      -0.61
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 424390,
+    "out_end": 804878,
+    "fade": 0.12
+  },
+  {
+    "key": "accelerate",
+    "place": 11,
+    "mark": 0.13,
+    "peak": -9.4,
+    "speed": 148,
+    "pans": [
+      -0.83,
+      0.83
+    ],
+    "reverse": true,
+    "trim_start_samples": 0,
+    "out_start": 321406,
+    "out_end": 532217,
+    "fade": 0.12
+  },
+  {
+    "key": "gate",
+    "place": 11,
+    "mark": 0.28,
+    "peak": -5.0,
+    "speed": 117,
+    "pans": [
+      0.2241,
+      -0.23240000000000002
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 516513,
+    "out_end": 651898,
+    "fade": 0.12
+  },
+  {
+    "key": "dust",
+    "place": 11,
+    "mark": 1.45,
+    "peak": -15,
+    "speed": 190,
+    "pans": [
+      -0.83,
+      0.83
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 491368,
+    "out_end": 655579,
+    "fade": 0.12
+  },
+  {
+    "key": "accelerate",
+    "place": 14,
+    "mark": 0.13,
+    "peak": -9.4,
+    "speed": 130,
+    "pans": [
+      0.85,
+      -0.85
+    ],
+    "reverse": true,
+    "trim_start_samples": 0,
+    "out_start": 436801,
+    "out_end": 676801,
+    "fade": 0.12
+  },
+  {
+    "key": "gate",
+    "place": 14,
+    "mark": 0.28,
+    "peak": -4.55,
+    "speed": 97,
+    "pans": [
+      -0.2295,
+      0.23800000000000002
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 658144,
+    "out_end": 821443,
+    "fade": 0.12
+  },
+  {
+    "key": "dust",
+    "place": 14,
+    "mark": 1.45,
+    "peak": -15,
+    "speed": 181,
+    "pans": [
+      0.85,
+      -0.85
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 633547,
+    "out_end": 805923,
+    "fade": 0.12
+  },
+  {
+    "key": "accelerate",
+    "place": 16,
+    "mark": 0.13,
+    "peak": -9.4,
+    "speed": 112,
+    "pans": [
+      -0.33,
+      0.33
+    ],
+    "reverse": true,
+    "trim_start_samples": 0,
+    "out_start": 495000,
+    "out_end": 773572,
+    "fade": 0.12
+  },
+  {
+    "key": "gate",
+    "place": 16,
+    "mark": 0.28,
+    "peak": -4.1,
+    "speed": 79,
+    "pans": [
+      0.08910000000000001,
+      -0.09240000000000001
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 750987,
+    "out_end": 951494,
+    "fade": 0.12
+  },
+  {
+    "key": "dust",
+    "place": 16,
+    "mark": 1.45,
+    "peak": -15,
+    "speed": 172,
+    "pans": [
+      -0.33,
+      0.33
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 727535,
+    "out_end": 908931,
+    "fade": 0.12
+  },
+  {
+    "key": "accelerate",
+    "place": 17.85,
+    "mark": 0.12,
+    "peak": -8.5,
+    "speed": 73,
+    "pans": [
+      0.75,
+      -0.6
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 848910,
+    "out_end": 1073280,
+    "fade": 0.68
+  },
+  {
+    "key": "facet",
+    "place": 18.12,
+    "mark": 0.125,
+    "peak": -10,
+    "speed": 62,
+    "pans": [
+      0.6,
+      -0.65
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 860083,
+    "out_end": 1073760,
+    "fade": 0.12
+  },
+  {
+    "key": "dust",
+    "place": 20.48,
+    "mark": 1.85,
+    "peak": -11,
+    "speed": 102,
+    "pans": [
+      -0.82,
+      0.76
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 895981,
+    "out_end": 1074240,
+    "fade": 0.12
+  },
+  {
+    "key": "vacuum",
+    "place": 22.395,
+    "mark": 2.9,
+    "peak": -5.8,
+    "speed": 82,
+    "pans": [
+      0,
+      0
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 905204,
+    "out_end": 1075200,
+    "fade": 0.029
+  },
+  {
+    "key": "impact",
+    "place": 23.0,
+    "mark": 0.249,
+    "peak": -2.85,
+    "speed": 100,
+    "pans": [
+      0,
+      0
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 1092048,
+    "out_end": 1437648,
+    "fade": 0.85
+  },
+  {
+    "key": "gate",
+    "place": 23,
+    "mark": 0.28,
+    "peak": -10.5,
+    "speed": 72,
+    "pans": [
+      0,
+      0
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 1085333,
+    "out_end": 1305333,
+    "fade": 0.12
+  },
+  {
+    "key": "dust",
+    "place": 24.8,
+    "mark": 1.74,
+    "peak": -13.2,
+    "speed": 76,
+    "pans": [
+      0.54,
+      -0.52
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 1080505,
+    "out_end": 1440000,
+    "fade": 1.1
+  },
+  {
+    "key": "facet",
+    "place": 25.12,
+    "mark": 0.125,
+    "peak": -13.0,
+    "speed": 91,
+    "pans": [
+      -0.11,
+      0.22
+    ],
+    "reverse": false,
+    "trim_start_samples": 0,
+    "out_start": 1199167,
+    "out_end": 1440000,
+    "fade": 0.83
+  }
+]

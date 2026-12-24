@@ -1,0 +1,52 @@
+[
+  [
+    "create",
+    {
+      "content_project_id": "CONTENT_20261224_prism_theater",
+      "title": "光と音の劇場ティザー",
+      "topic": "了解。同じ要領で、IMAXシアターで流れるIMAXそのものを宣伝するティザー動画を真似したものを作れないかな？"
+    }
+  ],
+  [
+    "research",
+    {
+      "research_id": "prism_sources",
+      "checked_at": "2026-12-24",
+      "summary": "IMAX公式の上映前短編の紹介とCountdownのメタデータを照合。鑑賞前の期待を高める役割を参照。新規3D、独自の画の展開、Soundで新規生成したステレオ音を使う。",
+      "sources": [
+        {
+          "source_id": "countdown",
+          "title": "IMAX® Countdown: Sonic Anthem",
+          "url": "https://www.youtube.com/watch?v=rQOA-24VWvI",
+          "kind": "official",
+          "checked_at": "2026-12-24"
+        },
+        {
+          "source_id": "worlds",
+          "title": "Behind the Scenes of Infinite Worlds",
+          "url": "https://www.imax.com/news/behind-the-scenes-of-infinite-worlds",
+          "kind": "official",
+          "checked_at": "2026-12-24"
+        }
+      ]
+    }
+  ],
+  [
+    "proposal",
+    {
+      "proposal_id": "prism_v01",
+      "count_reason": "本編前に見せる短い一本で光と音を収束させ、最後に劇場名を印象づける。",
+      "episodes": [
+        {
+          "episode_id": "prism",
+          "title": "PRISM　光の向こうへ",
+          "overview": "横型4K。プリズムを抜け、三つのゲートを越えた先で光がタイトルになる。",
+          "intended_message": "スクリーンの奥まで運ばれる高揚感を届ける。",
+          "duration_seconds": 30,
+          "demo_idea": "新しい3Dの飛行とステレオの移動、急な静寂とタイトルの出現を組み合わせる。",
+          "article_role": "映像のスケールと音のピークの合わせ方を制作記録として残す。"
+        }
+      ]
+    }
+  ]
+]

@@ -1,5 +1,10 @@
 # Architecture
 
+## 上映前を想定した非公式ティザー（2026-12-24）
+
+[制作処理と入力条件](productions/content-projects/CONTENT_20261224_prism_theater/ARCHITECTURE.md)。3場面のGPU描画、保存済み効果音のタイミング調整、4K合成、出力の検査を独立させた。共通アプリと既存動画への変更はない。
+
+
 ## Codexの効果音を使った縦動画（2026-12-24）
 
 [案件別の構成と再現手順](productions/content-projects/CONTENT_20261224_codex_sound/ARCHITECTURE.md)。Soundから保存した5音とローカルで描いた球の3D映像を案件内の編集処理で合成する。共通の字幕検査と企画CLIを利用し、Studio本体やAPIの機能は変更していない。

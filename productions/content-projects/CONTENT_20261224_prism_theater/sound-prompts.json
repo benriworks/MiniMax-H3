@@ -1,0 +1,44 @@
+{
+  "abyss": {
+    "seconds": 21,
+    "caption": {
+      "description": "A huge subterranean cinema chamber, extremely spacious immersive stereo sound effect. A very low rumbling air pressure with a subtle warm electrical current inside steel walls, joined by distant rolling thunder and subdued gritty industrial resonances, a continuous textured wall of air moving slowly all around the listener. Low and hushed at first, gradually swelling in density, becoming enormous toward the end without a single abrupt bang. Tactile low midrange detail. No music, no melody, no voices."
+    }
+  },
+  "facet": {
+    "seconds": 5.6,
+    "caption": {
+      "description": "A laser makes contact with a suspended diamond in a cavern. An isolated sharply defined crystalline ping with an almost tactile micro-click at the attack, splitting into lots of tiny electric glass sparks which gently streak across a very wide stereo image, very long delicate shimmering icy reverb tail fading away. One clear event near the beginning. Sound design, no melodies, no speech or music."
+    }
+  },
+  "accelerate": {
+    "seconds": 6.5,
+    "caption": {
+      "description": "Intense cinematic science fiction acceleration effect, rushing from extreme distance to suddenly all around the viewer in stereo. A gigantic electromagnetic turbine spins up rapidly, gritty coils whining, fast air displacement spreading wider and wider and growing in pitch and pressure with a brief supersonic roaring fly-through at the apex then a soft trailing turbulent wake. Detailed, visceral, no music or speech."
+    }
+  },
+  "gate": {
+    "seconds": 3.3,
+    "caption": {
+      "description": "One isolated ultra-fast heavyweight metallic blade passes within inches of the listener in an enormous cavern. A swift whizz of air rising to a hard, physical, deep hydraulic impact with a sharp metal lock click on top, then bass reverberation fading quickly. One very distinct event, huge deep punch, stereo cinema sound effect. No music, no speech."
+    }
+  },
+  "vacuum": {
+    "seconds": 3.8,
+    "caption": {
+      "description": "A spectacular reverse suction effect as a massive glowing energy field collapses to a single point. Wind, crackling electricity and thousands of tiny fragments drawn inward in accelerating spiral, growing very loud with a rising glassy shriek, then instantly cut off to silence. Single building crescendo, no final impact. No melody, music, or voice."
+    }
+  },
+  "impact": {
+    "seconds": 7.2,
+    "caption": {
+      "description": "A single truly colossal cinematic impact as an immense forged metal monolith locks into position, the sound fills a vast space. Very clear sharp transient early in the clip, visceral deep thump with a rich dense ripping low-mid roar spreading out in many directions. A prolonged smooth rolling thunder sub-bass tail with a startling sense of space and distance, glowing resonant air and tiny debris settling. Clear detailed stereo film sound, no clipping. One event only. No music, no voice."
+    }
+  },
+  "dust": {
+    "seconds": 6.5,
+    "caption": {
+      "description": "A fine shower of microscopic bright ice crystals scattering in slow motion through black space, high frequency tiny pinpricks of glass and a soft cool breath of air, vivid and incredibly detailed stereo. Moving from left across to right and dissipating. Sparse luxurious sound effect for a title reveal. No melody, no notes, no speech or music."
+    }
+  }
+}

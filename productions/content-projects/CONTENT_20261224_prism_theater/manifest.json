@@ -1,0 +1,174 @@
+{
+  "environment": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.0",
+    "opencv-python": "4.11.0.86",
+    "Pillow": "12.3.0",
+    "budoux": "0.10.2",
+    "python": "3.12.2",
+    "moderngl": "5.13.0",
+    "glcontext": "3.3.0"
+  },
+  "inputs": {
+    "outputs/content-projects/CONTENT_20261224_prism_theater/_private/abyss.wav": {
+      "bytes": 4032044,
+      "sha256": "4ba6145ca391345ccd28287ddc904408ac4f83892fe4e4498570cd6e2e2045a9"
+    },
+    "outputs/content-projects/CONTENT_20261224_prism_theater/_private/facet.wav": {
+      "bytes": 1075244,
+      "sha256": "3ac411c677bb7de326e909da6cbe0c77956712be98f17ac6caa7235d7e750bbc"
+    },
+    "outputs/content-projects/CONTENT_20261224_prism_theater/_private/accelerate.wav": {
+      "bytes": 1248044,
+      "sha256": "58bc6e3f667e1729aaf0a7f6c1d3e137c1213470887407ff2da23755d37c8e4f"
+    },
+    "outputs/content-projects/CONTENT_20261224_prism_theater/_private/gate.wav": {
+      "bytes": 633644,
+      "sha256": "e542599cbd5869f3433940825562385937b1b2c05e8c332cf8e8062e681760b2"
+    },
+    "outputs/content-projects/CONTENT_20261224_prism_theater/_private/vacuum.wav": {
+      "bytes": 729644,
+      "sha256": "a21205fac49ad9b8bff76bad2c25ec58f88bd3305a008132a4c1968965895315"
+    },
+    "outputs/content-projects/CONTENT_20261224_prism_theater/_private/impact.wav": {
+      "bytes": 1382444,
+      "sha256": "89d63a35e0d41aba9acd0490aad1b8bc8db83d9186c2675d3aa92b27393d3e47"
+    },
+    "outputs/content-projects/CONTENT_20261224_prism_theater/_private/dust.wav": {
+      "bytes": 1248044,
+      "sha256": "1b9565a097ff97b7c59a21f8934692bd103168a33a670f7eaff97f333a8227d9"
+    },
+    "studio/public/template-assets/NotoSansJP-Variable.ttf": {
+      "bytes": 9589900,
+      "sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f"
+    },
+    "tools/studio/editorial_captions.py": {
+      "bytes": 4328,
+      "sha256": "98c252099c2fbe456104616c8293f68a9dd72f03e80bb2d686bafb64ad1f48b3",
+      "lf_sha256": "c933ac1278ab4aaf7ea4d90521772eed3a43c958542ee8ac434a13f1ca4371be"
+    },
+    "productions/content-projects/CONTENT_20261224_prism_theater/sound-prompts.json": {
+      "bytes": 3460,
+      "sha256": "76f74a4801631b7055a3a0734bba1f255048481889db834a6d399ff04321d3cb",
+      "lf_sha256": "76f74a4801631b7055a3a0734bba1f255048481889db834a6d399ff04321d3cb"
+    },
+    "productions/content-projects/CONTENT_20261224_prism_theater/aperture.py": {
+      "bytes": 4296,
+      "sha256": "230625a2530504601fb7749cfa48674e3ac9bfa32a1e3bbe243f15f38ffa9b51",
+      "lf_sha256": "3007636825f6264758bffcf8c4529a927db2808d2a482989d1c4e69a03f3c5a7"
+    },
+    "productions/content-projects/CONTENT_20261224_prism_theater/assemble.py": {
+      "bytes": 5231,
+      "sha256": "0ee329880696703f4793ca59ad0adaf43d05ca504387b0e14f5a147c4dc8fd39",
+      "lf_sha256": "0ee329880696703f4793ca59ad0adaf43d05ca504387b0e14f5a147c4dc8fd39"
+    },
+    "productions/content-projects/CONTENT_20261224_prism_theater/cosmos.py": {
+      "bytes": 5340,
+      "sha256": "33d48f48dc926594e887c70d3c11d3374f09f991140094f6328e6381a8b58250",
+      "lf_sha256": "33d48f48dc926594e887c70d3c11d3374f09f991140094f6328e6381a8b58250"
+    },
+    "productions/content-projects/CONTENT_20261224_prism_theater/kit.py": {
+      "bytes": 1807,
+      "sha256": "b0615fbe34f58e279e96df23847e6e1880eed61544b9409c355ba33b36382885",
+      "lf_sha256": "b0615fbe34f58e279e96df23847e6e1880eed61544b9409c355ba33b36382885"
+    },
+    "productions/content-projects/CONTENT_20261224_prism_theater/mix.py": {
+      "bytes": 4687,
+      "sha256": "43cd1b07c6fb84c6aa0c4c388f892cbd00c1cdebc893baf2ef18da36dfa5ec5c",
+      "lf_sha256": "43cd1b07c6fb84c6aa0c4c388f892cbd00c1cdebc893baf2ef18da36dfa5ec5c"
+    },
+    "productions/content-projects/CONTENT_20261224_prism_theater/mobile.py": {
+      "bytes": 1833,
+      "sha256": "3868e30f25e42606ee105d63c2d7cabd1125763ff9229f913bbb073a2128bb19",
+      "lf_sha256": "3868e30f25e42606ee105d63c2d7cabd1125763ff9229f913bbb073a2128bb19"
+    },
+    "productions/content-projects/CONTENT_20261224_prism_theater/vault.py": {
+      "bytes": 5954,
+      "sha256": "1062570bbf5098e0c0c78e80c4790cf049cbf046776cdf942a1a90b48c9e6385",
+      "lf_sha256": "1062570bbf5098e0c0c78e80c4790cf049cbf046776cdf942a1a90b48c9e6385"
+    },
+    "productions/content-projects/CONTENT_20261224_prism_theater/verify.py": {
+      "bytes": 4267,
+      "sha256": "e551119cb2b7ae32ccd0d0a9df62a8b46ae4a6edb0cb2c6deb40a85a12216130",
+      "lf_sha256": "e551119cb2b7ae32ccd0d0a9df62a8b46ae4a6edb0cb2c6deb40a85a12216130"
+    },
+    "productions/content-projects/CONTENT_20261224_prism_theater/aperture.glsl": {
+      "bytes": 11059,
+      "sha256": "9e9cc554b28a5ec12087cb98056fe9a32b3dbe87764a1b9c1c88c56434688531",
+      "lf_sha256": "3dbdab8face64389d14daa075ba77d39360dd6c0da9b136f5d5c4d89409d29a4"
+    },
+    "productions/content-projects/CONTENT_20261224_prism_theater/resolve.glsl": {
+      "bytes": 4857,
+      "sha256": "ef386ff76c7e9882710db3b54452a36d7cf0b616319adc7e8b23aefde9dddd22",
+      "lf_sha256": "ef386ff76c7e9882710db3b54452a36d7cf0b616319adc7e8b23aefde9dddd22"
+    },
+    "productions/content-projects/CONTENT_20261224_prism_theater/stars.glsl": {
+      "bytes": 2209,
+      "sha256": "fed62485dbc45e7dd5efc743104a7e743736bc1e57ab4027a44eb69049bd5b11",
+      "lf_sha256": "fed62485dbc45e7dd5efc743104a7e743736bc1e57ab4027a44eb69049bd5b11"
+    },
+    "productions/content-projects/CONTENT_20261224_prism_theater/vault.glsl": {
+      "bytes": 7007,
+      "sha256": "a8557aec964e3b05e7bd20a285fb950b00ea601fd62deb0c73e0d2b17fdcaa5f",
+      "lf_sha256": "a8557aec964e3b05e7bd20a285fb950b00ea601fd62deb0c73e0d2b17fdcaa5f"
+    },
+    "productions/content-projects/CONTENT_20261224_prism_theater/share.py": {
+      "bytes": 1241,
+      "sha256": "3de5c1bbf73f72c4995801c907be38256b1ce9aff9718f6cb38df3f3d6df3719",
+      "lf_sha256": "3de5c1bbf73f72c4995801c907be38256b1ce9aff9718f6cb38df3f3d6df3719"
+    }
+  },
+  "outputs": {
+    "outputs/content-projects/CONTENT_20261224_prism_theater/v02/prism-theater-v02.mp4": {
+      "bytes": 268370041,
+      "sha256": "10065887ac486ddcd9e3afc9f1855c01745d60417770b635097c9e48b9a9be2b"
+    },
+    "outputs/content-projects/CONTENT_20261224_prism_theater/v02/prism-theater-v02-mobile.mp4": {
+      "bytes": 43879738,
+      "sha256": "7f46f8ae277e889a7b7fb62b5a6c1bee2fe8703ba5d9a9781f09337cb83573ce"
+    },
+    "outputs/content-projects/CONTENT_20261224_prism_theater/v02/youtube-description.txt": {
+      "bytes": 917,
+      "sha256": "27f7df8da82488f9ef5e5bd89aa9bfb30f34cac8177385ff165c45f6cbebf4b4"
+    },
+    "outputs/content-projects/CONTENT_20261224_prism_theater/v02/youtube-title.txt": {
+      "bytes": 117,
+      "sha256": "44e1f91077600b47185a17c1ec9229845280634099ca4cdb9a765cae9779e37a"
+    },
+    "outputs/content-projects/CONTENT_20261224_prism_theater/v02/thumbnail.jpg": {
+      "bytes": 558865,
+      "sha256": "4fa9e6063dc088b498eb7192a264b5e2f8dbe429a001eb99400f4ec86fe1904f"
+    },
+    "outputs/content-projects/CONTENT_20261224_prism_theater/prism-article.zip": {
+      "bytes": 1857390,
+      "sha256": "cae4f48ed21bb95efe299546ab25337cbf5e6d866a9a1f6b992e5f21079a547d"
+    },
+    "outputs/content-projects/CONTENT_20261224_prism_theater/v02/prism-theater-v02-4k.mp4": {
+      "bytes": 89027484,
+      "sha256": "1f7633d0a68d68d1938af83a4f2b9e7eec25e6b483a3afe5c9f4305a618c35a0"
+    }
+  },
+  "system_font": {
+    "Bahnschrift": {
+      "bytes": 361564,
+      "sha256": "eaad201da94cb323401fdb8cc760650803ddf8fd704cb9fa56317e6c69bc6fd6"
+    }
+  },
+  "stage": {
+    "aperture": {
+      "concat_sha256": "7bc29b2b2e472a6601c89d31d940509badd797a5fd15a52bf190f5a90e02c7ce",
+      "frames": 270,
+      "bytes": 620935817
+    },
+    "vault": {
+      "concat_sha256": "9e5a664b194d17c5abc93cfedf62090c7a6c0e7b9349021b3b1d73c272483d94",
+      "frames": 300,
+      "bytes": 826336104
+    },
+    "cosmos": {
+      "concat_sha256": "6c6aa5418506641a41a103b4e5c8a429007690eec236f25285ad67df2d67ef93",
+      "frames": 330,
+      "bytes": 409168644
+    }
+  }
+}

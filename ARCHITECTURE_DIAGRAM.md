@@ -1,5 +1,18 @@
 # Architecture diagram
 
+## 上映前を想定した非公式ティザー（2026-12-24）
+
+[案件の処理図](productions/content-projects/CONTENT_20261224_prism_theater/ARCHITECTURE_DIAGRAM.md)
+
+```mermaid
+flowchart LR
+  A["光学ガラス・飛行・銀河"] --> V["横型4Kでの合成"]
+  B["Soundで作った7音"] --> M["打点の調整と左右の移動"]
+  M --> V
+  V --> R["実フレームとAACの検査"]
+```
+
+
 ## Codexの効果音を使った縦動画（2026-12-24）
 
 [詳しい処理図](productions/content-projects/CONTENT_20261224_codex_sound/ARCHITECTURE_DIAGRAM.md)
