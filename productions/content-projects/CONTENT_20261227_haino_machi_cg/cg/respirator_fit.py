@@ -68,6 +68,8 @@ def fit(a):
             bs=next(p for p in d.node_tree.nodes if p.type=='BSDF_PRINCIPLED')
             socket(bs,'Emission Color',color('54859b'));socket(bs,'Emission Strength',.244*a.gain)
             socket(bs,'Specular IOR Level',.22)
+        from seal import seal
+        seal(a,m)
     # The rigid mask is held by the elastic, with sub-millimetre flex.
     duration=np.arange(a.N)
     fitted=[]

@@ -3,6 +3,9 @@ from cvplayer import *
 
 def fit_lids(a,v):
     a.shut=[]
+    if a.n==29:
+        from amber import aperture
+        aperture(a,v)
     for eye,(up,down) in enumerate(EYES):
         u=np.array(up[1:-1])
         d=np.array(down[1:-1])
@@ -77,7 +80,7 @@ def brow_action(a):
             radius*=.098+.902*cyc(abs(u-.364),.033,.087)
         if a.n==22:radius*=.872
         if a.n==35:radius*=.767
-        if a.n==29:radius*=.437
+        if a.n==29:radius*=.359
         direct=unitv(np.cross((end-begin),np.asarray([sg*.34,-1.,.33])))[:,:,None,:]
         batch(a,'Supercilium • '+name,hair,direct,radius,colors,rng)
         # A real lash begins within the tarsal rim and curls away from the eye.
@@ -98,8 +101,14 @@ def brow_action(a):
         if a.n==29:
             # The upper lashes cast an uneven fine shadow over the surface
             # and partly occlude the strong white of the lower hemisphere.
-            brush[:,:,:,2]-=stroke*.665
-            radius*=1.096
+            sweep=cyc(a.age,48,82)[:,None,None]
+            bunch=.31+.69*np.maximum(0.,np.cos(position*49.+.731*j))[:,None]
+            reach=.41+.42*bunch+.251*np.sin(position*173.11)[:,None]
+            brush[:,:,:,2]-=stroke*(.699+.776*sweep*reach)
+            brush[:,:,:,1]-=stroke*(.367+.176*sweep)
+            brush[:,:,:,0]-=sg*stroke*(.157+.239*sweep)*np.sin(position*19)[:,None]
+            radius*=.729+.728*bunch[:,0]
+            direction=unitv(np.cross(np.gradient(brush,axis=2),np.array([sg*.177,-.81,.514])))
             lower=curve(a.eyes[j][1],173)[:,np.int32(position*172)]
             small=lower[:,:,None,:]+np.stack([sg*grow[:,None]*stroke*.671,-depth[:,None]*stroke*.631,
                   -stroke*(.587-.151*ramp)],2)

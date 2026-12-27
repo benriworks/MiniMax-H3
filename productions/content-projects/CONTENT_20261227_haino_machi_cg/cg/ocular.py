@@ -130,12 +130,15 @@ def orbit(a,j,up,down):
     if a.n==22:rmm*=1.04
     if a.n==19:rmm*=.891
     if a.n==7:rmm*=1.055 if j==0 else 1.071
-    if a.n==29:rmm*=1.021
+    if a.n==29:rmm*=1.002
     if a.n in (31,32):rmm*=.929
     if a.n==35:rmm*=1.084
     if a.n==7:rmm*=.992
     wx=norm(a.project(top)[:,-1]-a.project(top)[:,0])
     aspect=np.clip(wx/np.maximum(current[:,2]*4.55,1),.81,1.)
+    if a.n==29:
+        center=.5*(a.project(top)[:,0,0]+a.project(top)[:,-1,0])
+        aspect*=1.-.104*cyc(abs(current[:,0]-center),17.1,70.)
     for f in range(N):
         # local positive Y is up, positive Z towards the lens.
         xf=a.undone[f,:3,:3]@np.diag([aspect[f],-1,-1])*rmm[f]*magnification[f]
@@ -150,36 +153,37 @@ def orbit(a,j,up,down):
     if a.n==7:
         shade*=.471+.529*cyc(u,.074,.619)
     if a.n==29:
-        shade=(.027+1.023*cyc(vertical,.041,.594)-.683*cyc(vertical,.756,1.))[:,None]
-        shade=shade*(.021+.98*cyc(u,.09,.791))
-        shade*=.85+.15*np.cos(2*pi*vertical[:,None]+pi)
+        shade=(.018+1.021*cyc(vertical,.031,.49)-.728*cyc(vertical,.766,1.))[:,None]
+        shade=shade*(.037+.963*cyc(u,.271,.822))
+        shade*=.84+.16*np.cos(2*pi*vertical[:,None]+pi)
+        shade*=.884+.117*cyc(u,.531,.847)
         ap.data.foreach_set('value',np.float32(shade).ravel())
         red=eye.data.attributes.new(name='Corneal redness',type='FLOAT',domain='POINT')
-        redness=(1.-cyc(u,.095,.665))[None,:]*(.35+.51*vertical[:,None])
+        redness=(1.-cyc(u,.163,.837))[None,:]*(.133+.761*vertical[:,None])
         red.data.foreach_set('value',np.float32(redness.ravel()))
         ap=eye.data.attributes['Shadow of eyelid']
     ap.data.foreach_set('value',np.float32(shade).ravel())
     # Two curved narrow rims follow actual blinks. Keep the line on the upper
     # lid dark, with just a filament of moisture in the lower lid.
-    wet=mat('Lower lid • wet tissue','754648' if a.n!=29 else '978f6b',.227,.063)
+    wet=mat('Lower lid • wet tissue','754648' if a.n!=29 else '937c75',.227,.063,glow=.091*a.gain if a.n==29 else .0)
     shade=mat('Eyelash root • umber','241717' if a.n!=29 else '2f221f',.411)
     border=mat('Tear meniscus','bcaaa3',.145,.093,glow=.309*a.gain,alpha=.57)
     rim=top.copy();rim[:,:,1]-=.00011
-    r=.000328 if not a.doctor else .000308
+    r=.000235 if a.n==29 else .000328 if not a.doctor else .000308
     trace('Tarsal margin • '+side,rim,r*(.159+u**.669),shade,a.skull,k=6)
     rim=bottom.copy();rim[:,:,1]-=.000122
-    trace('Tear lake • '+side,rim,(.000128 if a.n==29 else .000194)*(.397+u)*(1.-.821*a.shut[j][:,None]),wet,a.skull)
+    trace('Tear lake • '+side,rim,(.000198 if a.n==29 else .000194)*(.397+u)*(1.-.821*a.shut[j][:,None]),wet,a.skull)
     rim[:,:,2]+=.00017;rim[:,:,1]-=.00021
-    trace('Lower glint • '+side,rim,(.0000701 if a.n==29 else .000082)*(.063+u)*(1.-.927*a.shut[j][:,None]),border,a.skull,k=5)
+    trace('Lower glint • '+side,rim,(.0000482 if a.n==29 else .000082)*(.063+u)*(1.-.927*a.shut[j][:,None]),border,a.skull,k=5)
     if a.n in (7,29):
         # Warm, slightly uneven lacrimal papilla, attached to the inside of the
         # moving lid. A wet dot appears where it catches the overhead light.
-        mucosa=mat('Tear duct • fibrous','816250' if a.n==29 else '73423e',.273,.09,.112*a.gain,grain=.44,scale=794,bump=.000421)
+        mucosa=mat('Tear duct • fibrous','926755' if a.n==29 else '73423e',.273,.09,.112*a.gain,grain=.44,scale=794,bump=.000421)
         glint=mat('Tear duct • glint','b6b69a',.112,.31,.774*a.gain,alpha=.72)
         u=np.linspace(.764 if a.n==29 else .796,1.,18)
         t=np.linspace(0.,1.,12)
         A,B=[curve(z,101)[:,np.rint(100*u).astype(int)] for z in (top,bottom)]
-        scale=.985-.987*cyc(u,.819 if a.n==29 else .848,.981)
+        scale=.985-.987*cyc(u,.801 if a.n==29 else .848,.981)
         scale+=.111*np.exp(-((u-.913)/.035)**2)
         block=B[:,None]+(A-B)[:,None]*t[None,:,None,None]*(1-scale)[None,None,:,None]
         z=np.sin(t[:,None]*pi)*np.sin((u[None,:]-.764)*pi/.236)

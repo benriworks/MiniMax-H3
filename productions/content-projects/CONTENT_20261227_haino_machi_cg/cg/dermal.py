@@ -122,7 +122,7 @@ def portrait(a,g,idx,refine):
         # Keep the rubber edge out of the pigment on the cheek.
         fade*=1.-.933*cyc(np.abs(x),.066,.079)*cyc(z,.058,.024)
     if n==29:
-        fade=.998*cyc(z,-.006,.009)
+        fade=.998*cyc(z,-.018,.003)
     if n==28:
         fade*=.991-.954*cyc(z,.005,.027)*(1.-cyc(z,.066,.083))
         fade=np.maximum(fade,.88*cyc(z,.068,.082)*cyc(z,.104,.092)*cyc(-y,.032,.073)*cyc(abs(x),.054,.027))
@@ -135,6 +135,7 @@ def portrait(a,g,idx,refine):
     blend=newnode(t,'ShaderNodeMixRGB',(-763,481))
     t.links.new(mask.outputs['Fac'],blend.inputs[0])
     blend.inputs[1].default_value=color('503c32' if a.doctor else '493731' if n in (7,9,35) else '37343a' if n==22 else '483a3f' if n==18 else '7e5e55')
+    if n==29:blend.inputs[1].default_value=color('484339')
     if n in (24,25,26):
         blend.inputs[1].default_value=color({24:'695453',25:'574849',26:'685344'}[n])
     if n==35:
