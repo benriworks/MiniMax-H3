@@ -34,6 +34,11 @@ def neck(a):
     if a.n==22:w+=.00762*cyc(t,.341,.676)
     if a.n==7:w-=.00296
     depth=.0498+.0207*low
+    if a.n==35:
+        w+=.01917*cyc(t,.657,.173)
+        depth+=.01994*cyc(t,.691,.17)
+        X+=.0106*cyc(t,.642,.187)
+        Y-=.0184*cyc(t,.63,.18)
     tendon=np.abs(s)-(.244+.598*cyc(t,.109,.83))
     d=.00618*np.exp(-(tendon/.16)**2)*cyc(g,.084,.618)*np.sin(t*pi)
     ridge=(.0061*np.exp(-((t-.57)/.128)**2)-.0022*np.exp(-((t-.343)/.079)**2))*np.exp(-(s/.284)**2)
@@ -41,6 +46,13 @@ def neck(a):
     bulge=d+ridge+fold
     x=X+(w+bulge)*s
     y=Y-(depth+bulge)*g+.00612*cyc(t,.63,.866)
+    if a.n==35:
+        # Under the bound collar the skin tapers into the shirt. Lift the
+        # forward neckline only until the junction clears the front yoke.
+        groove=cyc(Z,.509,.458)
+        x=X+(x-X)*(1.-.294*groove)
+        y=Y+(y-Y)*(1.-.345*groove)+.02771*groove
+        y=np.maximum(y,-.119+.0474*groove)
     z=Z-.0072*g*np.sin(t*pi)-.0122*np.cos(2*tau)*cyc(t,.312,.0)
     v=np.stack([x,y,z],axis=3)
     skin=mat('Throat • skin','957565' if a.n not in (22,35) else '998576' if a.n==22 else '886a58',.643,grain=.218,scale=239,bump=.000181)
@@ -64,13 +76,13 @@ def neck(a):
         for f in range(1,a.N+1):
             lamp.data.energy=.272*(1-ease(f,97,107))+.008;key(lamp.data,f,'energy')
 def pinna(a):
-    if a.n not in (7,22,35,26,25,32,31,4,13,9,24,19,30,34):return
+    if a.n not in (7,22,35,26,25,32,31,4,13,9,24,19,30,34,28,33):return
     for child in a.skull.children:
         if child.name.startswith(('Ear ridge','Ear • ','Behind the tragus','Concha','Helix','Antihelix','Pinna','Auricle')):
             hide(child)
     # Sculpt both conchae as a continuous polar surface with a rolled helix.
     # Distance from the acoustic meatus measures the relief of the antihelix.
-    epidermis=mat('Pinna • skin','885649' if not a.doctor else '945f48',.618,grain=.283,scale=441,bump=.000172)
+    epidermis=mat('Pinna • skin','885649' if not a.doctor else '726149' if a.n==28 else '6f604d' if a.n==30 else '58634d',.618,grain=.283,scale=441,bump=.000172)
     nt=epidermis.node_tree;bs=next(h for h in nt.nodes if h.type=='BSDF_PRINCIPLED')
     old=bs.inputs['Base Color'].links[0].from_socket
     vtx=newnode(nt,'ShaderNodeAttribute',(-623,781));vtx.attribute_name='Concha falloff'
@@ -99,7 +111,7 @@ def pinna(a):
                 depth=6.1+4.82*arch+2.53*helix+4.31*tragus-3.26*concha+2.48*return_arm-2.59*notch+1.73*lobe
                 depth-=ease(r,.918,1.)*7.41
                 depth+=4.962*p+1.163*q
-                x=(.067 if not a.doctor else .0715)+depth*.001
+                x=(.067 if not a.doctor else .0653)+depth*.001
                 if a.n==35:x-=.00146
                 if a.n==22:
                     x-=.00326+.00357*ease(-q,.38,.936)
