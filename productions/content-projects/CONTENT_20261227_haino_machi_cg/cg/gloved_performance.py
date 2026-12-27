@@ -71,7 +71,7 @@ def rested(a,v,T,right):
 def make(a):
     root=a.head.parent.parent
     seed=DATA/f'cloth_{a.n:02d}_{a.input}.npz'
-    d=np.load(seed)
+    d=dict(np.load(seed))
     assert d['sha']==a.data['sha']
     latex=bpy.data.materials['Protective latex']
     for j,sgn in enumerate((-1,1)):
@@ -79,6 +79,9 @@ def make(a):
         wrist=next(o for o in root.children if o.name.startswith(side+' • wrist'))
         for o in wrist.children_recursive:
             if o.type in ('MESH','CURVE'):hide(o)
+        if a.n==27:
+            from rim_contact import rubber
+            rubber(d,j)
         v,fs,mid,tags=sculpt(a.n,sgn,d['bones'][:,j],True)
         # Taut knuckles, padded fingertips, softer transitions around the nail.
         for k in range(5):
@@ -122,8 +125,11 @@ def make(a):
                 zone=np.exp(-((np.arange(len(ids))-center)/6.93)**2)
                 v[:,ids,0]+=direction*(.000291+.00121*inner)*zone[None,:,None]*cyc(a.age,29.,51.)[:,None,None]
             v=desk(a,v,wrist_frames,tags)
+        if a.n==27:
+            from rim_contact import vessel
+            v=vessel(a,j,v,wrist_frames,tags)
         if a.n in (33,34):v=rested(a,v,wrist_frames,j==0)
-        g=surface('Hand • black latex '+side,v,fs,latex,wrist,level=2 if a.n==30 else 1,step=1 if a.n==30 else 6)
+        g=surface('Hand • black latex '+side,v,fs,latex,wrist,level=2 if a.n==30 else 1,step=1 if a.n in (27,30) else 6)
         region=g.data.attributes.new(name='Anatomical region',type='FLOAT',domain='POINT')
         region.data.foreach_set('value',np.float32(tags))
         attr=g.data.attributes.new(name='Zone',type='INT',domain='FACE')

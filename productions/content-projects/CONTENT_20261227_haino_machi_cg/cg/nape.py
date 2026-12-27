@@ -75,7 +75,7 @@ def settle(a):
         else:
             rad+=.009*cyc(t,.416,.75)
         if lift:
-            rad+=.029*tip*cyc(abs(theta),2.472,.321)
+            rad+=.0038*tip*cyc(abs(theta),2.472,.321)
         zf=zbase-.008*cyc(t,.432,.81)*(1.-forward)
         zf=zf+.068*cyc(t,.47,1.)*forward+cyc(np.abs(theta),1.82,2.58)*cyc(t,.317,.863)*.092
         zf=zf+longevity*cyc(t,.119,.89)+.00321*np.sin(3.*pi*t+theta*5.2)*mid
@@ -90,9 +90,16 @@ def settle(a):
         if lift:
             wind=cyc(t,.324,1.)
             back=cyc(abs(theta),2.61,.811)
-            y+=wind*(.097+.026*np.sin(9.33*theta))*back
-            z+=wind*(.061+.019*np.cos(theta*5.26))*back
-            x+=.0061*np.sin(6.*theta+wind)*wind
+            rise=cyc(t,.297,1.)**1.83
+            y+=wind*(.017+.017*np.sin(9.33*theta))*back
+            z+=rise*(.059+.029*np.cos(theta*5.26)+g(.0143))*back
+            x+=.0136*np.sin(6.*theta+wind)*wind
+            z+=.0081*cyc(t,.537,.167)+.005*cyc(t,.023,.101)*cyc(t,.391,.23)
+            extra=(.0043+g(.00357))*cyc(t,.0,.144)*cyc(t,.699,.45)
+            x+=extra*np.sin(angle)
+            y+=extra*np.cos(angle)
+            y+=.015*rise*np.sin(theta*6.57+.209)*back
+            z+=.022*rise*np.sin(theta*10.807+1.696)*back
         if n==5:
             y-=.018*cyc(t,.49,.99)*cyc(abs(theta),1.41,.381)
             z+=.0137*cyc(t,.47,.931)
@@ -134,10 +141,14 @@ def settle(a):
             amp=(.008 if short else .0176 if lift else .0097)*np.power(t,2.7)
             phase=theta+np.sin(theta*4.52+k*.87)*1.715+offset+g(.37)+k*1.931
             flight=amp[:,:,:,None]*np.stack((.61*np.sin(phase),.73*np.cos(phase),.42*np.sin(phase*1.43)),3)
+            if lift:
+                flight[:,:,:,1]+=(-.017 if k==0 else .011)*rise*back
+                flight[:,:,:,2]+=(.044 if k==0 else .023)*rise*back
             key0.data.foreach_set('co',np.asarray(v+flight.reshape(len(Co),t.size,1,3),dtype='f').ravel())
             key0.slider_min=-1.
             for f in a.age:
                 p=.676*sin(f*(.387 if short else .224 if lift else .162)+k*1.649)+.279*sin(f*.443+k*3.142)
+                if lift and k==0:p=.43*p+.536*np.sin(.111*f-1.747)
                 if n==5:p=.51*p+.36*exp(-((f-85.)/6.63)**2)
                 key0.value=p
                 key(key0,int(f),'value')

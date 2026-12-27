@@ -24,7 +24,8 @@ def check(n,tag,step=1):
     path=BUILD/tag/f'{n:02d}.blend'
     bpy.ops.wm.open_mainfile(filepath=str(path),load_ui=False,use_scripts=False)
     s=bpy.context.scene;d=bpy.context.evaluated_depsgraph_get()
-    objects=[s.objects[('Hand • ' if n==22 else 'Glove and fingertip • ')+c] for c in 'RL']
+    prefix='Hand • black latex ' if n==27 else 'Hand • ' if n==22 else 'Glove and fingertip • '
+    objects=[s.objects[prefix+c] for c in 'RL']
     phone=next((o for o in s.objects if o.name.startswith('Phone |')),None)
     contacts=[];overlaps=[];counts=collections.Counter()
     for frame in range(1,s.frame_end+1,step):

@@ -167,7 +167,7 @@ def overarm(a,body,material=None):
         o=mesh(('Fleece • folds ' if material else 'White sleeve • elbow gathers ')+str(s),vertices,walls(len(points),len(Q),True),outer,body.parent,smooth=True)
         if material:
             stitch=bpy.data.materials.get('Raised seam • hem') or material
-            if a.n in (5,36):
+            if a.n in (5,10,12,36):
                 stitch=mat('Soft face stitching','393c43',.831,grain=.518,scale=477,bump=.000341)
             if a.n in (8,9,13):
                 stitch=mat('Pigment • woven thread','353a3e' if a.n==13 else '343941',.812,grain=.714,scale=681,bump=.000318)
@@ -181,7 +181,7 @@ def overarm(a,body,material=None):
                 if a.n in (8,9,13):
                     if abs(h-.449)<.00251 or abs(h-.465)<.00138:p0.material_index=1
                     if i in (12,36):p0.material_index=1
-                elif a.n in (5,23,24,25,26,36):
+                elif a.n in (5,10,12,23,24,25,26,36):
                     if .081+.021*sin(phi[0,i]+1.47)<h<.0847+.021*sin(phi[0,i]+1.47):
                         p0.material_index=1
                     if abs(h-.447)<.00283 or abs(h-.463)<.00132:p0.material_index=1
