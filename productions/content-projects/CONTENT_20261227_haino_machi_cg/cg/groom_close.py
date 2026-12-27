@@ -1,0 +1,124 @@
+"""Groom the short cut against the measured hairline. Tapered hair ribbons
+emerge from an ellipsoid. Only the free length moves with each tuft's inertia.
+"""
+from cvplayer import *
+
+def flight(a):
+    path=DATA/f'hair_{a.n:02d}.npz'
+    if not path.is_file():return
+    d=np.load(path);theta=d['rad'];cut=d['cut'];motion=d['motion']
+    central=np.abs(theta)<.686
+    # Keep the brow visible where the darkness of the scar was mistaken for hair.
+    cut=np.maximum(np.interp(abs(theta),[0,.56,.774,.922],[.077,.074,.068,.058]),cut)
+    if a.n==22:
+        cut=np.maximum(cut,.0813-.016*cyc(abs(theta),.62,.94))
+    if a.n==35:cut+=.00265*cyc(abs(theta),.741,.06)
+    for obj in a.skull.children_recursive:
+        if obj.name.startswith('Fine temples'):hide(obj)
+        if not obj.name.startswith(('Layered taper','Wind strands')):continue
+        fine=obj.name.startswith('Wind')
+        n=len(obj.data.vertices)
+        v=np.empty(n*3,np.float32)
+        obj.data.vertices.foreach_get('co',v)
+        v=v.reshape(-1,14,2,3)
+        tip=v[:,-1].mean(1)
+        angle=np.arctan2(tip[:,0]/.09,(.005-tip[:,1])/.114)
+        z=tip[:,2]+(.11 if fine else 0.)
+        influence=cyc(abs(angle),1.122,.721)
+        ztarget=np.interp(angle,theta,cut)+(.0087 if fine else .0143)
+        v[:,:,:,2]+=(np.maximum(0.,ztarget-z)*influence)[:,None,None]*np.linspace(0,1,14)[None,:,None]**3
+        p=v.mean(axis=2,keepdims=True)
+        scale=(.781 if fine else .713) if a.n==22 else (.922 if fine else .872)
+        v=p+(v-p)*scale
+        obj.data.vertices.foreach_set('co',np.float32(v.ravel()))
+        obj.data.update()
+    cap=next(o for o in a.skull.children_recursive if o.name.startswith('Groom foundation'))
+    cap.scale=(.989,.977,.988)
+    cap.location.z+=.00238
+    for m in bpy.data.materials:
+        if not m.name.startswith('Groom '):continue
+        bs=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
+        for k,val in [('Roughness',.432 if a.n in (22,7) else .391),('Specular IOR Level',.167),
+                       ('Sheen Weight',.012),('Metallic',.019),('Anisotropic IOR Level',.376)]:
+            socket(bs,k,val)
+    rng=np.random.default_rng(61221)
+    dark=['07080b','080e12','0d1116','111720','1c222a','232c35','202630']
+    palette=[mat('Keratin • '+c,c,.416-.013*i,.046,grain=.113,scale=1283,luster=.012) for i,c in enumerate(dark)]
+    for i,m in enumerate(palette):
+        bs=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
+        socket(bs,'Anisotropic IOR Level',.67)
+        socket(bs,'Specular IOR Level',.197+.021*i)
+    # Find local minima of the measured height before seeding smaller groups
+    # within each lock. Sparse tips make a broken, not a hard geometric edge.
+    locks=np.linspace(-.952,.952,42)
+    root=empty('Fitted hairline',parent=a.skull)
+    root['cut in mm']=np.round(cut*1000,3).tolist()
+    root['profile source']=sha(path)
+    for idx,base in enumerate(locks):
+        k=np.argmin(abs(theta-base))
+        i0=max(k-2,0);i1=min(k+3,len(theta))
+        hi=i0+np.argmin(cut[i0:i1])
+        angle=.56*base+.44*theta[hi]+rng.normal(0,.01)
+        lower=cut[hi]-.00271-.00261*sin(7*base+.3)-.0049*cos(27*base+.71)
+        if a.n in (22,35):lower-=.00171*cyc(abs(base),.951,.66)
+        if a.n==7:lower-=.00283*cyc(abs(base),.913,.51)
+        volume=rng.uniform(.00146,.00661)
+        cnt=128 if a.n in (7,22,35,29) else 67
+        count=21
+        t=np.linspace(0.,1.,count)[None,:]
+        def roll(sh=1.):return rng.normal(0,sh,(cnt,1))
+        fly=rng.random((cnt,1))<.106
+        width=rng.uniform(.000052,.000169,(cnt,1))*(np.where(fly,.668,1.))
+        width[:5]*=1.53
+        if a.n==22:width*=.781
+        end=lower+roll(.00317)+rng.uniform(.0,.0073,(cnt,1))-np.where(fly,rng.random((cnt,1))*.00687,0.)
+        end=np.clip(end,.056,.111)
+        h0=.0412
+        beta=np.arccos(np.clip((end-h0)/.1215,-1.,1.))
+        bend=.035*sin(6*base)+.071*cos(14*base-.911)
+        u=angle+.048*cos(17.7*angle+.66)+roll(.0155)+fly*roll(.0269)
+        if a.n==22:
+            u+=.026*np.sin(30*base-1.27)+.056*sin(19*base-.82)
+            end+=.00111+.00318*cos(13*base+1.73)
+        if a.n==7:
+            u+=.035*cos(27.3*angle+1.853)
+            end+=.00215+.00181*sin(23*base)
+        beta=np.arccos(np.clip((end-h0)/.1215,-1.,1.))
+        start=.811*angle+roll(.097)+.136*cos(3*angle-1.846)
+        h=.032+roll(.026)
+        phase=rng.random((cnt,1))*pi2
+        # The direction first sweeps over the scalp, then falls under gravity.
+        az=start+(u-start)*(1.-(1.-t)**1.6)+bend*np.sin(pi*t)+.016*np.sin(2*pi*t+phase)+(.014+fly*.053)*np.sin(6.*t+phase)*t
+        travel=t**.921
+        ang=beta*(.106+.894*travel)
+        delta=roll(.00166)
+        r=volume+delta+.0091*np.sin(pi*travel)+.0021*np.sin(pi*t*2.39+phase)
+        r+=.00273*travel
+        r+=np.where(fly,.0041*(1-np.cos(4.31*t)),0)
+        cr=np.sin(ang)
+        s=np.sin(az);c=np.cos(az)
+        x=(.0928+r)*cr*s-.007*(1.-travel)**2
+        y=.004-(.1142+r)*cr*c+.013*(1.-travel)**2
+        z=h0+(.1215+r)*np.cos(ang)+.0037*np.sin(6.3*t+phase)*travel
+        y+=.0139*cyc(np.abs(s),.476,.976)*travel
+        z+=.00141*np.sin(7.61*t+phase)*(.6+t)
+        if a.n==35:y-=.00341*t**2
+        p=np.stack([x,y,z],2)
+        origin=V((.041*sin(angle),-.051*cos(angle),.134))
+        offset=np.stack([c,s*.967,.132*np.sin(7.*travel+phase)],2)
+        r=width*(.013+.989*np.maximum(0.,1.-travel**2.22)**.931)*(.513+.488*cyc(t,0,.451))
+        off=r[:,:,None]*offset
+        v=np.stack([p-off,p+off],2).reshape(-1,3)-np.array(origin)
+        vs=np.arange(v.shape[0]).reshape(cnt,count,2)
+        fs=np.stack([vs[:,:-1,0],vs[:,:-1,1],vs[:,1:,1],vs[:,1:,0]],2).reshape(-1,4)
+        shade=rng.choice(np.arange(7),cnt,p=[.15,.24,.201,.21,.103,.066,.03])
+        obj=mesh(f'Fringe • {idx+1:02d}',v,fs,palette,root,loc=origin,mid=np.repeat(shade,count-1),smooth=True)
+        if idx%3:obj.visible_shadow=False
+        rate=1.113+rng.random()*1.716
+        for f in Set.frames(3):
+            t0=timeat(f)
+            pulse=.217 if a.n==22 else .517 if a.n==35 else 1.
+            drift=np.clip(motion[f-1,k],-.003,.003)
+            put(obj,f,rot=(pulse*1.437*sin(rate*t0+idx)-288*drift,
+                 pulse*(1.17*sin(4.163*t0-base*2)+.691*sin(rate*t0+.811*idx)),pulse*.671*sin(4.6*t0+idx)))
+    print('MEASURED FRINGE',len(locks)*cnt,'strands',len(locks),'locks',flush=True)

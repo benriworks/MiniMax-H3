@@ -1,0 +1,119 @@
+"""Cervical surface and external ears. Coordinates local to the articulated rig."""
+from cvplayer import *
+
+def neck(a):
+    old=next((x for x in a.head.parent.children if x.name.startswith('Neck')),None)
+    if not old or a.n not in (7,22,35,4,9,13):return
+    # A shaped surface links the shoulder insert to the centre below the skull.
+    # The sternomastoids shift under the skin when she turns into profile.
+    parent=a.head.parent
+    head=a.head
+    pose=np.zeros((a.N,4,4))
+    for i in range(a.N):
+        a.s.frame_set(i+1)
+        pose[i]=np.asarray(head.matrix_basis)@a.data['trans'][i]
+    a.s.frame_set(1)
+    z0=np.median(pose[:,2,3])
+    r=64;count=31
+    t=np.linspace(0,1,count)[None,:,None]
+    phase=np.arange(r)[None,None,:]*2*pi/r
+    z=.441+(.623-.441)*t
+    top=pose[:,:3,3][:,None,None,:].copy()
+    forward=pose[:,:3,1]
+    twist=np.arctan2(-forward[:,0],forward[:,1])
+    tau=phase+twist[:,None,None]*(cyc(t,.172,.959)-.488)
+    g=np.cos(tau);s=np.sin(tau)
+    collar=-.032 if a.n==22 else -.025 if a.n==35 else -.019
+    centre=cyc(t,.115,.979)
+    X=(top[:,:,:,0]-.002)*centre
+    Y=collar*(1-centre)+(top[:,:,:,1]+.009)*centre
+    Z=.418+(top[:,:,:,2]+.018-.418)*t
+    # Separate tissue profile between the throat and the back of the neck.
+    low=cyc(t,.617,.047)
+    w=.0453+.0261*low+.006*cyc(t,.75,1.)
+    if a.n==22:w+=.00762*cyc(t,.341,.676)
+    if a.n==7:w-=.00296
+    depth=.0498+.0207*low
+    tendon=np.abs(s)-(.244+.598*cyc(t,.109,.83))
+    d=.00618*np.exp(-(tendon/.16)**2)*cyc(g,.084,.618)*np.sin(t*pi)
+    ridge=(.0061*np.exp(-((t-.57)/.128)**2)-.0022*np.exp(-((t-.343)/.079)**2))*np.exp(-(s/.284)**2)
+    fold=.00078*np.cos(49*t+3.971*s)*np.sin(pi*t)*np.maximum(0.,g)
+    bulge=d+ridge+fold
+    x=X+(w+bulge)*s
+    y=Y-(depth+bulge)*g+.00612*cyc(t,.63,.866)
+    z=Z-.0072*g*np.sin(t*pi)-.0122*np.cos(2*tau)*cyc(t,.312,.0)
+    v=np.stack([x,y,z],axis=3)
+    skin=mat('Throat • skin','957565' if a.n not in (22,35) else '998576' if a.n==22 else '886a58',.643,grain=.218,scale=239,bump=.000181)
+    t1=skin.node_tree;bs=next(h for h in t1.nodes if h.type=='BSDF_PRINCIPLED')
+    socket(bs,'Specular IOR Level',.172)
+    oldrgb=bs.inputs['Base Color'].links[0].from_socket
+    attr=newnode(t1,'ShaderNodeAttribute',(-771,689));attr.attribute_name='Blood supply'
+    mx=newnode(t1,'ShaderNodeMixRGB',(-392,620));mx.blend_type='MULTIPLY'
+    mx.inputs[0].default_value=1.
+    t1.links.new(oldrgb,mx.inputs[1]);t1.links.new(attr.outputs['Fac'],mx.inputs[2])
+    t1.links.new(mx.outputs[0],bs.inputs['Base Color'])
+    o=surface('Mastoid and throat',v,grid(r,count,True),skin,parent,level=1,step=2)
+    value=o.data.attributes.new(name='Blood supply',type='FLOAT',domain='POINT')
+    factors=(.917-.638*cyc(t,.432,.782)+.088*np.cos(5*phase)+.091*cyc(t,.23,.1))*(1.+.081*np.sin(t*37+phase))
+    value.data.foreach_set('value',np.float32(factors.ravel()))
+    hide(old)
+    # A phone should brighten the forward slope of the neck, dropping out as it lowers.
+    if a.n==22:
+        lamp=area('Phone • indirect spill',(0,-.261,.402),(0,-.043,.524),'bcd7ff',.148,.139,parent=parent)
+        lamp.visible_glossy=False
+        for f in range(1,a.N+1):
+            lamp.data.energy=.272*(1-ease(f,97,107))+.008;key(lamp.data,f,'energy')
+def pinna(a):
+    if a.n not in (7,22,35,26,25,32,31,4,13,9,24,19,30,34):return
+    for child in a.skull.children:
+        if child.name.startswith(('Ear ridge','Ear • ','Behind the tragus','Concha','Helix','Antihelix','Pinna','Auricle')):
+            hide(child)
+    # Sculpt both conchae as a continuous polar surface with a rolled helix.
+    # Distance from the acoustic meatus measures the relief of the antihelix.
+    epidermis=mat('Pinna • skin','885649' if not a.doctor else '945f48',.618,grain=.283,scale=441,bump=.000172)
+    nt=epidermis.node_tree;bs=next(h for h in nt.nodes if h.type=='BSDF_PRINCIPLED')
+    old=bs.inputs['Base Color'].links[0].from_socket
+    vtx=newnode(nt,'ShaderNodeAttribute',(-623,781));vtx.attribute_name='Concha falloff'
+    g=newnode(nt,'ShaderNodeMixRGB',(-217,658));g.blend_type='MULTIPLY'
+    g.inputs[0].default_value=1.
+    nt.links.new(old,g.inputs[1]);nt.links.new(vtx.outputs['Fac'],g.inputs[2]);nt.links.new(g.outputs[0],bs.inputs['Base Color'])
+    socket(bs,'Specular IOR Level',.149)
+    for side in [-1,1]:
+        u=68;steps=31
+        pts=[];shadow=[]
+        for radius in np.linspace(.001,1.,steps):
+            for angle in angles(u):
+                p=sin(angle)*radius
+                q=cos(angle)*radius
+                # q points up, p goes to the back, all radii in millimetres.
+                y=17.8*p*(.901+.139*q)+5.*q+.826*sin(angle*3.)*radius
+                z=30.55*q+2.16*p*radius+.46*cos(angle*6)*radius**3
+                r=radius
+                arch=exp(-((r-.875)/.133)**2)
+                helix=exp(-((r-.577)/.12)**2)
+                concha=exp(-((p+.141)/.369)**2-((q+.111)/.362)**2)
+                tragus=exp(-((p+.518)/.156)**2-((q+.21)/.198)**2)
+                return_arm=exp(-((q-.231-.516*p)/.095)**2-((p-.115)/.361)**2)
+                notch=exp(-((p+.139)/.213)**2-((q+.458)/.101)**2)
+                lobe=exp(-((q+.761)/.294)**2)
+                depth=6.1+4.82*arch+2.53*helix+4.31*tragus-3.26*concha+2.48*return_arm-2.59*notch+1.73*lobe
+                depth-=ease(r,.918,1.)*7.41
+                depth+=4.962*p+1.163*q
+                x=(.067 if not a.doctor else .0715)+depth*.001
+                if a.n==35:x-=.00146
+                if a.n==22:
+                    x-=.00326+.00357*ease(-q,.38,.936)
+                    z+=3.11*((1.-q)*.5)**2
+                    y+=2.64
+                pts.append((x*side,y*.001-.0032,z*.001+.0195))
+                shadow.append((.571 if a.n==22 else .887)*(.573+.263*arch+.14*helix-.428*concha+.078*lobe+.082*return_arm-.16*notch))
+        for t in range(1,4):
+            for x,y,z in pts[(steps-1)*u:steps*u]:
+                pts.append((x-side*.00211*t,(y+.0032)*(1.-.329*t)-.0032,(z-.0195)*(1.-.329*t)+.0195))
+                shadow.append(.351)
+        fs=grid(u,steps+3,True)
+        if side<0:fs=[face[::-1] for face in fs]
+        obj=mesh('Pinna • modelled '+('R' if side<0 else 'L'),pts,fs,epidermis,a.skull,smooth=True)
+        k=obj.data.attributes.new(name='Concha falloff',type='FLOAT',domain='POINT')
+        k.data.foreach_set('value',np.float32(shadow))
+        subdiv(obj,1)
