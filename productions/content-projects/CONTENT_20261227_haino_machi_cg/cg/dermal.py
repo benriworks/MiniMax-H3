@@ -61,11 +61,20 @@ def portrait(a,g,idx,refine):
     fade=(.085+.915*cyc(-y,.008,.044))*(1.-.617*cyc(z,.071,.105))
     fade[EDGE]=.267 if a.n in (22,35) else .165
     if a.masked:fade*=cyc(z+.739*abs(x),.034,.048)
+    if n==16:
+        # The raised sleeve and fingers hide the lower face in the measured
+        # frame. Use the base skin underneath this occlusion.
+        fade*=cyc(z,.004,.036)
     if n==35:fade*=1.-cyc(.044-.762*abs(x)-z,-.001,.008)
     if n==22:fade*=.988-.225*cyc(-z,.039,.067)
     if n==35:
         fade=np.where((x<-.021)&(y<-.044)&(z<.064)&(z>-.009),np.maximum(fade,.954),fade)
         fade*=cyc(z-.694*(-x-.043),-.004,.011)
+    if n in (31,32):
+        high=cyc(z,.006,.027)*cyc(z,.08,.062)*cyc(-y,.012,.036)
+        fade=np.maximum(fade,.952*high)
+        # Keep the rubber edge out of the pigment on the cheek.
+        fade*=1.-.933*cyc(np.abs(x),.066,.079)*cyc(z,.058,.024)
     if n==29:
         fade=.998*cyc(z,-.006,.009)
     if n==28:
@@ -92,7 +101,7 @@ def portrait(a,g,idx,refine):
         h=arithmetic(t,'ADD',z,.632,-961,-261);h.node.use_clamp=True
         shade=mixrgb(t,freckles,h,.871,-733,-115,'MULTIPLY')
         t.links.new(shade,blend.inputs[1])
-    if n in (7,35,22,29) or a.doctor:
+    if n in (7,35,22,29,31,32) or a.doctor:
         from ocular import arithmetic,mixrgb
         # An unbroken shader from forehead to roots. The first hidden ring
         # continues the boundary UV to prevent pinched texture seams.

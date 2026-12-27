@@ -27,7 +27,7 @@ def crew_neck(a,body):
     h={28:.517,30:.493,33:.483,34:.452}[a.n]
     top={28:.561,30:.541,33:.534,34:.51}[a.n]
     back=top-.0091
-    edge={28:-.112,30:-.119,33:-.124,34:-.123}[a.n]
+    edge={28:-.112,30:-.119,33:-.141,34:-.143}[a.n]
     # A shallow circular opening with continuous front, back and underside.
     # Alternating raised ribs widen into the jumper over the sternum.
     profile=[(-.059,.089,.141),(-.042,.089,.142),(-.038,.089,.142),(-.035,.088,.141),
@@ -40,8 +40,10 @@ def crew_neck(a,body):
             x=sin(q);c=cos(q);front=max(.0,c)
             r=.00145*sin(112*q-.647*i*.188)+.00034*sin(11*q+1.)
             ripple=.00154*cos(7*q+.11*i)+.00136*cos(13*q-.382*i)
-            y=-.033-(ry-.033+(-edge-.118)+r+ripple)*c
+            radius=ry-.033+(-edge-.118)*(front**1.13 if a.n in (33,34) else 1.)
+            y=-.033-(radius+r+ripple)*c
             ht=top-(top-h)*front**1.63-(top-back)*max(0.,-c)**2
+            if a.n in (33,34):y+=.037*cyc(z,-.017,-.059)*front**1.31
             v.append((x*(rx+r+ripple),y,z+ht+.0023*sin(3.02*q+.238)+.000831*sin(11*q)))
             if i:tags.append(int((i in (2,10,11)) or (.377<cos(112.*q-1.) and i<12)))
     o=mesh('Wool • fitted rib opening',v,grid(size,len(profile),True),[wool,stitches],body,smooth=True,mid=tags)
@@ -63,9 +65,9 @@ def tailor(a,body):
         t=cyc(z,.263,.51)
         side=cyc(np.abs(x),.047,.163)
         if name.startswith(('Stockinette','Wool front')):
-            zmax=z0-.018
+            zmax=z0-(.0285 if draped else .018)
             z[:]=np.minimum(z,zmax+.932*np.minimum(.051,np.abs(x))**1.25+.0007*np.cos(100.*x))
-            y[:]-=.015*cyc(z,z0-.113,z0-.028)
+            y[:]-=(.001 if draped else .015)*cyc(z,z0-.113,z0-.028)
         elif name=='Tunic':
             z+=lift*t
             y+=.026*cyc(z,.409,.481)*cyc(-y,.042,.104)*cyc(np.abs(x),.104,.031)
@@ -127,6 +129,8 @@ def tailor(a,body):
     for i,clr,r in [(0,m,.00217),(2,wool,.00063)]:
         line('Stitch • back collar',lines[i],r,clr,body,bz=False)
     if draped:
+        from restcoat import refit
+        refit(a,body)
         panel=a.s.objects.get('Switchboard')
         if panel:
             panel.location.y+=.148

@@ -1,7 +1,7 @@
 """Soft knit fabric with fine pilling and continuous folded sweatshirt openings."""
 from cvplayer import *
 def jersey(a):
-    c={7:'30384a',22:'50535b',35:'39454a'}[a.n]
+    c={4:'292f3b',7:'30384a',9:'303844',13:'444a58',16:'33383d',22:'50535b',25:'333944',26:'363f49',31:'3b4653',32:'414952',35:'39454a'}.get(a.n,'333c49')
     m=mat('Indigo • woven jersey',c,.832,0,.015*a.gain,grain=.579,scale=769,bump=.000432,luster=.029)
     t=m.node_tree;bs=next(q for q in t.nodes if q.type=='BSDF_PRINCIPLED')
     socket(bs,'Specular IOR Level',.108)
@@ -31,8 +31,8 @@ def neck_opening(a,body,d,mats):
     for obj in body.children:
         if not obj.hide_render and obj.name in ('Cowl','Collar seam') and obj.type!='EMPTY':hide(obj)
     # The measured front V shifts laterally in the perspective close-up.
-    target=np.load(DATA/f'wardrobe_{n:02d}.npz')['measured']
     if n==35:
+        target=np.load(DATA/f'wardrobe_{n:02d}.npz')['measured']
         from bespoke import screen
         anchor=np.array([-.009,-.109,.508])
         center=transform(d['body'],np.broadcast_to(anchor,(a.N,1,3)))[:,0]
@@ -87,6 +87,11 @@ def neck_opening(a,body,d,mats):
         z+=.00324*np.sin(9*theta+6.106*v)
         z-=.0215*np.maximum(v-.424,.0)*f
         y-=.00357*f*np.sin(v*6.89)
+    if n in (31,32):
+        x+=.019*near**3
+        y-=.015*near**1.84+.017*np.sin(theta)*near
+        z-=.029*near**1.851
+        z+=.015*ux**2*(1.-v)
     p=np.stack((x,y,z),2)
     warped=np.repeat(p[None],a.N,0)
     warped[:,:,:,0]+=shift[:,None,None,0]*near**2
@@ -181,20 +186,22 @@ def lower_legs(a,root):
                (.114,.042,.045),(.118,.042,.046),(.12,.037,.038),(.123,.052,.056),(.126,.053,.055),
                (.133,.052,.053),(.145,.054,.053),(.151,.051,.054),(.157,.045,.049),(.163,.051,.054),
                (.172,.052,.056),(.18,.05,.054),(.19,.043,.047)]
+        if a.n in (31,32,33):shape=[]
         def purl(i,t,p):
             low=1-ease(i,8,11)
             r=1.+.026*cos(6*t+1.8*sin(3.*t+.19*i))+.011*sin(13*t+.36*i)
             r+=.031*low*sin(47*t)+.054*(1.-low)*sin(3*t+.68*i)
             return V((p.x*r,p.y*r-.01291-.00647*ease(i,8,19),p.z+.0028*sin(3*t+side)+.00386*cos(4*t+.424*i)))
-        o=lathe('Fluted ankle • inset hem',shape,cuffs,foot,rot=(-7,0,0),n=144,soft=1,fn=purl,caps=False)
-        o.data.materials.append(denim)
-        for p in o.data.polygons:
-            if p.index>=11*144:p.material_index=1
-        for i,r in [(2,.00072),(4,.00047),(9,.00052)]:
-            z,w,b=shape[i]
-            pts=[purl(i,t,V(((w+.00053)*cos(t),(b+.00053)*sin(t),z))) for t in angles(144)]
-            hem=line('Cuff • topstitch',pts,r,seam,foot,loop=True,bz=False)
-            hem.rotation_euler=deg((-7,0,0))
+        if shape:
+            o=lathe('Fluted ankle • inset hem',shape,cuffs,foot,rot=(-7,0,0),n=144,soft=1,fn=purl,caps=False)
+            o.data.materials.append(denim)
+            for p in o.data.polygons:
+                if p.index>=11*144:p.material_index=1
+            for i,r in [(2,.00072),(4,.00047),(9,.00052)]:
+                z,w,b=shape[i]
+                pts=[purl(i,t,V(((w+.00053)*cos(t),(b+.00053)*sin(t),z))) for t in angles(144)]
+                hem=line('Cuff • topstitch',pts,r,seam,foot,loop=True,bz=False)
+                hem.rotation_euler=deg((-7,0,0))
         # Panels hug the last. Imperfect rows of ventilation eyelets catch the rim.
         rows=[]
         for z,y,w in [(-.037,-.186,.026),(-.03,-.185,.036),(-.021,-.177,.04),(-.013,-.167,.041),(-.007,-.155,.044),(-.002,-.148,.043),(.0001,-.142,.039)]:

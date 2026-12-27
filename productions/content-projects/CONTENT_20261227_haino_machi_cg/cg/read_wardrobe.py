@@ -15,15 +15,16 @@ def controls(w):
             chain.append(ob);par=ob
         chains.append(chain)
     return chains
-def measure(n,tag):
+def measure(n,tag,role=None):
     p=BUILD/tag/f'{n:02d}.blend'
-    path=CACHE/'cast'/f'cloth_{n:02d}_{tag}.npz'
+    ending='_'+role if role else ''
+    path=CACHE/'cast'/f'cloth_{n:02d}_{tag}{ending}.npz'
     if path.exists():
         assert np.load(path)['sha']==sha(p)
         return
     bpy.ops.wm.open_mainfile(filepath=str(p),load_ui=False,use_scripts=False)
     s=bpy.context.scene;cam=s.camera
-    head=s.objects['Expression | '+person(n)].parent
+    head=s.objects['Expression | '+(role or person(n))].parent
     body=head.parent
     root=body.parent
     phone=next((o for o in s.objects if o.name.startswith('Phone |')),None)
@@ -46,5 +47,4 @@ def measure(n,tag):
     np.savez_compressed(path,**mats,hands=wr,bones=data,film=film,camera=basis,sha=sha(p))
 if __name__=='__main__':
     for arg in sys.argv[sys.argv.index('--')+1:]:
-        n,tag=arg.split(':')[:2]
-        measure(int(n),tag)
+        n,tag,*role=arg.split(':');measure(int(n),tag,*role)

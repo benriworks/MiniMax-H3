@@ -15,6 +15,7 @@ def flight(a):
     if a.n==35:cut+=.00265*cyc(abs(theta),.741,.06)
     for obj in a.skull.children_recursive:
         if obj.name.startswith('Fine temples'):hide(obj)
+        if a.n in (31,32) and obj.name.startswith(('Hair • lifted','Flagged lock')):hide(obj)
         if not obj.name.startswith(('Layered taper','Wind strands')):continue
         fine=obj.name.startswith('Wind')
         n=len(obj.data.vertices)
@@ -63,7 +64,7 @@ def flight(a):
         if a.n in (22,35):lower-=.00171*cyc(abs(base),.951,.66)
         if a.n==7:lower-=.00283*cyc(abs(base),.913,.51)
         volume=rng.uniform(.00146,.00661)
-        cnt=128 if a.n in (7,22,35,29) else 67
+        cnt=128 if a.n in (7,22,35,29) else 111 if a.n in (31,32) else 67
         count=21
         t=np.linspace(0.,1.,count)[None,:]
         def roll(sh=1.):return rng.normal(0,sh,(cnt,1))
@@ -71,6 +72,7 @@ def flight(a):
         width=rng.uniform(.000052,.000169,(cnt,1))*(np.where(fly,.668,1.))
         width[:5]*=1.53
         if a.n==22:width*=.781
+        if a.n in (31,32):width*=1.366
         end=lower+roll(.00317)+rng.uniform(.0,.0073,(cnt,1))-np.where(fly,rng.random((cnt,1))*.00687,0.)
         end=np.clip(end,.056,.111)
         h0=.0412
@@ -103,6 +105,11 @@ def flight(a):
         y+=.0139*cyc(np.abs(s),.476,.976)*travel
         z+=.00141*np.sin(7.61*t+phase)*(.6+t)
         if a.n==35:y-=.00341*t**2
+        if a.n in (31,32):
+            z-=(.0069+.0029*cos(27*base))*t**3
+            z+=.0031*np.sin(4.*t+phase)*np.sin(t*pi)
+            y-=.0074*t**1.6
+            x+=.00371*np.sin(5*t+phase)*t
         p=np.stack([x,y,z],2)
         origin=V((.041*sin(angle),-.051*cos(angle),.134))
         offset=np.stack([c,s*.967,.132*np.sin(7.*travel+phase)],2)

@@ -122,6 +122,7 @@ def orbit(a,j,up,down):
     if a.n==22:rmm*=1.04
     if a.n==7:rmm*=1.055 if j==0 else 1.071
     if a.n==29:rmm*=1.021
+    if a.n in (31,32):rmm*=.929
     if a.n==35:rmm*=1.084
     if a.n==7:rmm*=1.023
     wx=norm(a.project(top)[:,-1]-a.project(top)[:,0])

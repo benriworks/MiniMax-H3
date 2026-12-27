@@ -4,9 +4,9 @@ from cvplayer import *
 def cubic(a,b,c,d,t):
     return b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)))
 
-def overarm(a,body):
+def overarm(a,body,material=None):
     rig=next(r for r in body.parent.children if r.type=='ARMATURE')
-    outer=bpy.data.materials['Stained lab coat']
+    outer=material or bpy.data.materials['Stained lab coat']
     if a.n==28:
         a.s.objects['Rubber gauntlet.001'].scale.z*=.789
     for ob in list(body.parent.children):
@@ -17,15 +17,15 @@ def overarm(a,body):
         s=-1 if ob.vertex_groups[0].name.endswith('.R') else 1
         # Fit a smooth pattern through sleeve control sections, then corrugate
         # the white cotton near the contracted side and the rim of the glove.
-        ns=24
+        ns=24 if len(ob.data.vertices)==720 else 48
         data=np.array([v.co[:] for v in ob.data.vertices]).reshape(-1,ns,3)
-        assert len(data)==30
+        assert len(data) in (30,87,88),(len(data),ns,ob.name)
         zbar=data[:,:,2].mean(1)
-        Q=np.arange(48)*.5
+        Q=np.arange(48)*(ns/48.)
         j=np.int32(Q)
         loops=cubic(*[data[:,(j+k)%ns] for k in (-1,0,1,2)],(Q-j)[None,:,None])
         fine=np.interp(np.linspace(-.055,.538,184),zbar,np.arange(len(data)))
-        fine=np.unique(np.r_[np.arange(0.,30.),fine])
+        fine=np.unique(np.r_[np.arange(0.,len(data)),fine])
         i=np.minimum(len(data)-2,np.int32(fine))
         points=cubic(*[loops[np.clip(i+k,0,len(data)-1)] for k in (-1,0,1,2)],(fine-i)[:,None,None])
         A=Q[None,:]*pi2/ns
@@ -33,6 +33,7 @@ def overarm(a,body):
         phi=A*s
         stretch=cyc(Z,.024,.133)*cyc(Z,.398,.321)
         scale=.0112 if a.n==28 else .0095 if a.n in (33,34) else .00678
+        if ns==48:scale*=.672
         rate=29.6+4.83*np.sin(phi*2.)*.337
         T=Z+.0088*np.sin(2*phi+.188)+.00623*np.sin(phi*3.0-24.6*Z)+.0033*np.sin(phi+Z*77.)
         crease=pi2*rate*T+.71*np.sin(3*phi-11.*Z)+.637*s
@@ -43,6 +44,7 @@ def overarm(a,body):
         # A pair of raised seams at the underarm edge. Keep the seam attached
         # to the cloth in the fully posed mesh.
         ripple+=.00156*np.cos(A)**358*cyc(Z,-.028,.031)*cyc(Z,.399,.34)
+        if ns==48:ripple*=.738
         points[:,:,0]+=ripple*np.cos(A)
         points[:,:,1]+=ripple*np.sin(A)
         points[:,:,2]+=.00212*stretch*np.cos(crease+1.536)*gathered
@@ -52,10 +54,44 @@ def overarm(a,body):
         if a.n==28 and s<0:taper=1.-.349*cyc(Z,.382,.458)
         elif a.n!=28:taper*=1.-.091*cyc(Z,.244,.301)
         elif s>0:taper*=1.-.381*cyc(Z,.253,.307)
+        if material:
+            # Cotton fleece bunches against her elbow and the cuff, leaving
+            # the hand and exposed fingertips free. Keep the silvery edge.
+            tight=cyc(Z,.424,.471)
+            taper=.906+.012*cyc(Z,.11,.391)-.101*tight
+            # Fine folds cross the upper arm. Broad compression folds take up
+            # the extra cloth on each side of the flexed elbow.
+            R0=np.hypot(points[:,:,0],points[:,:,1])
+            mean=np.mean(R0,axis=1,keepdims=True)
+            shape=np.clip(R0-mean,-.018,.018)
+            pull=.00485*np.sin(148.*T+.18*s)*np.exp(-((Z-.413)/.052)**2)
+            pull+=.00279*np.sin(131.*T+1.8*s)*np.exp(-((Z-.218)/.041)**2)
+            pull-=.0047*np.exp(-((Z-.080-.014*np.sin(2*phi))/.006)**2)
+            pull+=.00137*np.sin(11*phi+.4*np.cos(104.*T)+T*33.)
+            width=mean+shape*.339+pull+.00153*np.cos(A+.473)**98
+            width+=.00363*cyc(Z,.405,.449)*cyc(Z,.478,.453)
+            width=np.maximum(width,.001)
+            x=points[:,:,0]/np.maximum(.001,R0)
+            y=points[:,:,1]/np.maximum(.001,R0)
+            points[:,:,0]=x*width
+            points[:,:,1]=y*width
+            # Sink the covered end of the sleeve into the shoulder.
+            taper*=.704+.296*cyc(Z,-.041,.054)
         points[:,:,:2]*=taper[:,:,None]
         hide(ob)
         vertices=points.reshape(-1,3)
-        o=mesh('White sleeve • elbow gathers '+str(s),vertices,walls(len(points),len(Q),True),outer,body.parent,smooth=True)
+        o=mesh(('Fleece • folds ' if material else 'White sleeve • elbow gathers ')+str(s),vertices,walls(len(points),len(Q),True),outer,body.parent,smooth=True)
+        if material:
+            stitch=bpy.data.materials.get('Raised seam • hem')
+            band=mat('Dark fleece • cuff','252e35',.887,grain=.691,scale=516,bump=.00084,luster=.091)
+            o.data.materials.append(stitch);o.data.materials.append(band)
+            for p0 in o.data.polygons:
+                j=p0.index//len(Q);i=p0.index%len(Q)
+                if j>=len(points):continue
+                h=Z[j,i]
+                if .451<h:p0.material_index=2
+                if i in (20,44) or abs(h-.452)<.00251 or abs(h-.081-.014*sin(2*phi[0,i]))<.00254:
+                    p0.material_index=1
         groups=[o.vertex_groups.new(name=v.name) for v in ob.vertex_groups]
         for j,pt in enumerate(vertices):
             w=ease(pt[2],.211,.359)

@@ -104,6 +104,7 @@ def sternum(a,body,amount):
     relief=np.sin(pi*t)**1.26*(sinew+bump+wrinkle)
     base=np.stack([X+(width+relief)*sn,Y-(depth+relief)*cs,Z+.00171*np.sin(7*phase)*np.sin(t*pi)],axis=-1)
     pigment='6d5744' if a.n==30 else '745f42' if a.n==28 else '625844'
+    if a.n in (33,34):pigment='655e4d'
     sk=mat('Age • neck',pigment,.686,.0,.114*a.gain,grain=.196,scale=218,bump=.000622)
     socket(next(x for x in sk.node_tree.nodes if x.type=='BSDF_PRINCIPLED'),'Specular IOR Level',.172)
     t0=sk.node_tree
@@ -113,6 +114,15 @@ def sternum(a,body,amount):
     combine=newnode(t0,'ShaderNodeMixRGB',(-181,662));combine.blend_type='MULTIPLY'
     combine.inputs[0].default_value=1.
     t0.links.new(src,combine.inputs[1]);t0.links.new(arg.outputs['Fac'],combine.inputs[2])
+    if a.n in (33,34):
+        tex=newnode(t0,'ShaderNodeTexCoord',(-1187,1193))
+        note=newnode(t0,'ShaderNodeTexNoise',(-958,1263));socket(note,'Scale',119.1)
+        socket(note,'Roughness',.581);socket(note,'Detail',4.7)
+        t0.links.new(tex.outputs['Object'],note.inputs['Vector'])
+        mul=newnode(t0,'ShaderNodeMixRGB',(-409,1062));mul.blend_type='MULTIPLY'
+        mul.inputs[0].default_value=.708
+        t0.links.new(src,mul.inputs[1]);t0.links.new(note.outputs[0],mul.inputs[2])
+        t0.links.new(mul.outputs[0],combine.inputs[1])
     t0.links.new(combine.outputs[0],bs.inputs['Base Color'])
     t0.links.new(combine.outputs[0],bs.inputs['Emission Color'])
     neck=surface('Neck • sternomastoid',base,grid(115,47,True),sk,body,level=1,step=3)
@@ -183,3 +193,6 @@ def outfit(a):
     overarm(a,body)
     sternum(a,body,amount)
     specs(a)
+    if a.n in (33,34):
+        from restcoat import cuffs
+        cuffs(a,body)

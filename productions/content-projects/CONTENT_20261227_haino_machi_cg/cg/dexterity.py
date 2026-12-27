@@ -218,6 +218,12 @@ def sculpt(n,side,bones,with_glove):
             s0=(.912*inside)[None,None,:,None]
             for _ in range(8):
                 v[:,sel[1:-1]]+=s0*((v[:,sel[2:]]+v[:,sel[:-2]])*.5-v[:,sel[1:-1]])
+    if n in (31,32,33,8,5) and side<0:
+        # The fleshy root of the thumb flattens against the closed palm.
+        # Keep the nail and the thumb tip fixed and roll the web around it.
+        sel=thumb_idx[2:15]
+        for _ in range(11):
+            v[:,sel[1:-1]]+=.871*((v[:,sel[2:]]+v[:,sel[:-2]])*.5-v[:,sel[1:-1]])
     # Validate all mesh edges including both palm/thenar webs.
     count={}
     for face0 in faces:
@@ -280,7 +286,13 @@ def tailor(a,d):
             if obj.name.startswith(('Wrist closure','Velcro strip','Stud','Glove • elastic','Glove • hem')):continue
             hide(obj)
         fingers=d['bones'][:,j]
-        v,fs,mid,tags=sculpt(a.n,s,fingers,a.n!=22)
+        v,fs,mid,tags=sculpt(a.n,s,fingers,a.n not in (13,16,19,22,24))
+        if a.n==16:
+            from escape_coat import breath
+            v=breath(a,d,j,v,tags)
+        if a.n in (31,32,33):
+            from kneecap import finger_contact
+            v=finger_contact(a,d,j,v,tags)
         if 'device' in d:
             space=np.linalg.inv(d['device'])@d['now'][:,j]
             v,dev=offset_surface(v,space,a.n,tags)

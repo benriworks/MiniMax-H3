@@ -9,7 +9,7 @@ import bpy,numpy as np
 
 def measure(n,edition):
     p=BUILD/edition/f'{n:02d}.blend'
-    out=CACHE/'cast'/f'skeleton_{n:02d}_{edition}.npz'
+    out=CACHE/'cast'/f'joints_{n:02d}_{edition}.npz'
     if out.exists():
         assert np.load(out)['uid']==sha(p)
         return
@@ -29,12 +29,16 @@ def measure(n,edition):
         for j,k in enumerate((1,362,386,263,133,159,33,454,234,291,61)):
             pts[j]=face.matrix_world@face.data.vertices[k].co
         for i,c in enumerate('LR'):
-            for j,part,k in [(11,'Upper arm','head'),(13,'Forearm','head'),(15,'Forearm','tail'),
-                             (23,'Thigh','head'),(25,'Shin','head'),(27,'Shin','tail')]:
+            for j,part,k in [(11,'Upper arm','head'),(13,'Upper arm','tail'),
+                             (23,'Thigh','head'),(25,'Thigh','tail')]:
                 bone=rig.pose.bones[part+'.'+c]
                 pts[j+i]=rig.matrix_world@getattr(bone,k)
             wrist=next(o for o in r.children if o.name.startswith(c+' • wrist'))
             foot=next(o for o in r.children if o.name.startswith(c+' • instep'))
+            # Forearm and shin use the proximal rest origin. The wrist and
+            # foot anchors give their exact endpoints in the posed rig.
+            pts[15+i]=wrist.matrix_world.translation
+            pts[27+i]=foot.matrix_world.translation
             for j,part in [(17,'Little'),(19,'Index'),(21,'Thumb')]:
                 ob=next(o for o in wrist.children_recursive if o.name.startswith(part+' • 3'))
                 pts[j+i]=ob.matrix_world@V((0,-.014,0))

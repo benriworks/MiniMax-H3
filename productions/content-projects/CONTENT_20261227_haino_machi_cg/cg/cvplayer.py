@@ -78,6 +78,8 @@ class Character:
         self.person=person(shot)
         if source is None and shot==28:source=DATA/'wrap_28_r69i.npz'
         if source is None and shot in (33,34):source=DATA/f'wrap_{shot:02d}_r70c.npz'
+        if source is None and shot in (31,32):source=DATA/f'wrap_{shot:02d}_focus3.npz'
+        if source is None and shot in (16,11,18):source=DATA/f'wrap_{shot:02d}_safe.npz'
         self.actor=source if source else DATA/f'wrap_{shot:02d}.npz'
         with np.load(self.actor,allow_pickle=False) as z:self.data={k:z[k] for k in z.files}
         d=self.data
@@ -126,6 +128,15 @@ class Character:
         view=np.concatenate([(xy-self.c[:,None,:])*z[:,:,None]/self.lens[:,None,None],z[:,:,None]],axis=2)
         return transform(self.undone,view)
     def rebind(self):
+        if self.data.get('fit_camera',False):
+            lens=self.s.camera.data
+            assert lens.sensor_fit=='VERTICAL'
+            for f,((cx,cy),fl) in enumerate(zip(self.c,self.lens),1):
+                lens.shift_x=(540.-float(cx))/1920.
+                lens.shift_y=(float(cy)-960.)/1920.
+                lens.lens=float(fl)*lens.sensor_height/1920.
+                key(lens,f,'lens','shift_x','shift_y')
+            self.s.frame_set(1)
         # The old performance is kept on a hidden mesh for editing/reference.
         # Hair anchors, ears and worn apparatus inherit the refined skull motion.
         frame=self.head;items=list(frame.children)
@@ -174,6 +185,12 @@ class Character:
                 elif self.n in (30,33,34):
                     from gloved_performance import make
                     make(self)
+            if self.n in (31,32):
+                from kneecap import damp
+                damp(self)
+            if self.n in (16,):
+                from escape_coat import folds
+                folds(self)
             if self.n in (7,22,35):
                 from bespoke import fit_costume
                 fit_costume(self)
