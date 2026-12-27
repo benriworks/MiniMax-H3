@@ -12,7 +12,8 @@ def mouth(a):
     offset=norm(a.proj[:,2,:3])
     material=[]
     for i,c in enumerate(['67534f','564144','3c2b28','332527']):
-        if a.doctor:c=['b29e75','ac946c','8e7151','7e684b'][i]
+        if a.doctor:
+            c=(['a49671','a39063','79684d','715d48'] if a.n==28 else ['8e8476','827868','70625a','594b46'] if a.n==30 else ['626653','524e47','3c3c31','33342b'])[i]
         elif a.n==22:c=['696775','605960','4d474f','3f2d3a'][i]
         shader=mat('Enamel • '+str(i),c,.417,.047,glow=a.gain*(.352 if a.n==22 else .63))
         socket(next(g for g in shader.node_tree.nodes if g.type=='BSDF_PRINCIPLED'),'Specular IOR Level',.119)
@@ -20,7 +21,7 @@ def mouth(a):
     black=mat('Occluded mouth','1a1014',.738)
     full=[];faces=[];mid=[]
     boundaries=[.09,.16,.243,.349,.497,.65,.757,.848,.91]
-    upper=.762 if a.n==22 else .529 if a.n==7 else .774 if a.doctor else .63
+    upper=.762 if a.n==22 else .529 if a.n==7 else .601 if a.n==28 else .493 if a.n==30 else .382 if a.doctor else .63
     for idx,(left,right) in enumerate(zip(boundaries,boundaries[1:])):
         g=3-idx if idx<4 else idx-4
         trim=(right-left)*.033
@@ -61,6 +62,17 @@ def mouth(a):
     v=teeth.data.attributes.new(name='Bite shadow',type='FLOAT',domain='POINT')
     cover=np.outer([.07,.23,.539,.973,1.12,.87,.58],[.451,.739,.946,1.018,.991,.947,.863,.765,.351])
     v.data.foreach_set('value',np.float32(np.tile(cover.ravel(),len(full))))
+    for shader in material:
+        if a.doctor:
+            v=a.silver['enamel'][:,2]
+            kern=np.exp(-.5*(np.subtract.outer(a.age,a.age)/1.094)**2)
+            light=(kern/kern.sum(1,keepdims=True))@v
+            val=teeth.data.materials[material.index(shader)]
+            shade=next(g for g in val.node_tree.nodes if g.type=='BSDF_PRINCIPLED')
+            energy=shade.inputs['Emission Strength']
+            for f in a.age:
+                energy.default_value=a.gain*(.027+min(.676,float(light[f-1]/201.)**1.88))
+                key(energy,int(f),'default_value')
     mouthshade=up[:,None]*(1.-np.linspace(0,1,5)[None,:,None,None])+dn[:,None]*np.linspace(0,1,5)[None,:,None,None]
     mouthshade[:,:,:,2]+=.0034*offset[:,None,None]
     surface('Oral cavity',transform(a.undone,mouthshade.reshape(a.N,-1,3)),grid(101,5),black,a.skull)

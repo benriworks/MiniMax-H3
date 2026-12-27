@@ -192,9 +192,12 @@ def sculpt(n,info,src,uv,depth):
     print('ALIGN',n,used.sum(),'initial',np.percentile(a,[50,95]).round(2),'new',np.percentile(b,[50,95]).round(2),'p95 motion/mm',np.round(np.percentile(norm(field)*1000,95),2),'angle',np.round(np.percentile(abs(np.degrees(A[:,:3])),95,axis=0),1),flush=True)
     return dict(uv=uv,xyz=new,trans=h,view=H,film=T,old=raw,oldproj=back,newproj=corrected,lens=lens,center=c,
              valid=used,knots=crop,conf=conf,iris=src['iris'],base=p['basis'],tag=p['code'],sha=p['uid'],opencvd=cv.__version__)
-def main(n):
+def main(n,tag=None):
     src=np.load(OUT/f'lucas_{n:02d}.npz')
-    data=sculpt(n,frames(n),src,src['uv'],src['depth'])
-    np.savez_compressed(OUT/f'wrap_{n:02d}.npz',**data)
+    data=sculpt(n,frames(n,tag),src,src['uv'],src['depth'])
+    variant=('_'+tag) if tag else ''
+    np.savez_compressed(OUT/f'wrap_{n:02d}{variant}.npz',**data)
 if __name__=='__main__':
-    for n in map(int,sys.argv[1:]):main(n)
+    for spec in sys.argv[1:]:
+        shot,_,edition=spec.partition(':')
+        main(int(shot),edition or None)

@@ -76,6 +76,8 @@ class Character:
     def __init__(self,shot,tag=None,source=None):
         self.n=shot
         self.person=person(shot)
+        if source is None and shot==28:source=DATA/'wrap_28_r69i.npz'
+        if source is None and shot in (33,34):source=DATA/f'wrap_{shot:02d}_r70c.npz'
         self.actor=source if source else DATA/f'wrap_{shot:02d}.npz'
         with np.load(self.actor,allow_pickle=False) as z:self.data={k:z[k] for k in z.files}
         d=self.data
@@ -111,6 +113,9 @@ class Character:
         self.expos=float(s.view_settings.exposure)
         self.masked=shot in MASKED
         self.doctor=self.person=='doctor'
+        if self.doctor:
+            readings=DATA/f'chemist_{shot:02d}.npz'
+            with np.load(readings) as f:self.silver={k:f[k] for k in f.files}
         assert self.N==len(self.xyz)
     def camera(self,p):
         return transform(self.proj,p)
@@ -160,6 +165,18 @@ class Character:
             pinna(self)
             neck(self)
             droplets(self)
+            if self.doctor:
+                from chemist import outfit
+                outfit(self)
+                if self.n==28:
+                    from doctorhands import glove
+                    glove(self)
+                elif self.n in (30,33,34):
+                    from gloved_performance import make
+                    make(self)
+            if self.n in (7,22,35):
+                from bespoke import fit_costume
+                fit_costume(self)
             self.s.frame_set(1)
     def write(self,tag,spp):
         s=self.s

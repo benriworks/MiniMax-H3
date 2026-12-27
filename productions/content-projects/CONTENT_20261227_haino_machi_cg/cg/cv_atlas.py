@@ -3,18 +3,19 @@ Only the face rectangle of the selected stills is made available to the material
 """
 from reconstruction import *
 import subprocess, hashlib
-def plates(n):
+def plates(n,forehead=False):
     track=np.load(OUT/f'wrap_{n:02d}.npz')
     uv=track['uv']
     actual=np.flatnonzero(track['valid'])
     assert len(actual)
-    root=ACTOR/'pigment'/f'{n:02d}'
+    root=ACTOR/('forehead' if forehead else 'pigment')/f'{n:02d}'
     root.mkdir(parents=True,exist_ok=True)
     sources=[]
     for frame in SKIN[n]:
         f=int(actual[np.argmin(abs(actual-(frame-1)))])
         a=uv[f,:468]
         x0,y0=np.maximum(0,np.int32(a.min(0)-14)//2*2)
+        if forehead:y0=max(0,y0-148)
         x1,y1=np.minimum((1080,1920),np.int32(a.max(0)+15)//2*2)
         x,y,w,h=map(int,(x0,y0,x1-x0,y1-y0))
         assert w>8 and h>8,(n,f,w,h)
@@ -32,4 +33,6 @@ def plates(n):
     else:jput(record,sources)
     print(n,'swatches',len(sources),'bytes',sum(s['bytes'] for s in sources),flush=True)
 if __name__=='__main__':
-    for n in map(int,sys.argv[1:]):plates(n)
+    for spec in sys.argv[1:]:
+        n,_,label=spec.partition(':')
+        plates(int(n),label=='forehead')

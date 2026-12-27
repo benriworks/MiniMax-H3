@@ -4,7 +4,7 @@ from cvplayer import *
 def portrait(a,g,idx,refine):
     # The texture complement is a handful of still swatches, not a movie stream.
     n=a.n
-    swatches=jget(ACTOR/'pigment'/f'{n:02d}'/'selected.json')
+    swatches=jget(ACTOR/('forehead' if n==28 else 'pigment')/f'{n:02d}'/'selected.json')
     old=g.materials[0]
     m=mat('Dermis • '+a.person,'a87b6d',.528)
     g.materials[0]=m
@@ -22,6 +22,12 @@ def portrait(a,g,idx,refine):
         image=ACTOR/sw['path']
         assert sha(image)==sw['sha256']
         co=a.uv[f-1,:468].copy()
+        if n==28:
+            # The tracker sees some of the reflection in the visor as a brow.
+            # Resample the exposed forehead at the projected mesh coordinates.
+            fg=cyc(a.base[:468,2],.034,.079)
+            measured=a.data['newproj'][f-1,:468]-np.array([0.,17.8])
+            co+=(measured-co)*fg[:,None]
         q=refine(co)
         uv[:len(q)]=(q-[sw['x'],sw['y']])/[sw['width'],sw['height']]
         uv[len(q):]=uv[a.aux]
@@ -62,7 +68,9 @@ def portrait(a,g,idx,refine):
         fade*=cyc(z-.694*(-x-.043),-.004,.011)
     if n==29:
         fade=.998*cyc(z,-.006,.009)
-    if n==28:fade*=.991-.848*cyc(z,.005,.027)*(1.-cyc(z,.062,.085))
+    if n==28:
+        fade*=.991-.954*cyc(z,.005,.027)*(1.-cyc(z,.066,.083))
+        fade=np.maximum(fade,.88*cyc(z,.068,.082)*cyc(z,.104,.092)*cyc(-y,.032,.073)*cyc(abs(x),.054,.027))
     weight=g.attributes.new(name='Captured pigment',type='FLOAT',domain='POINT')
     v=np.zeros(len(g.vertices),dtype=np.float32)
     v[:idx]=refine(fade)
@@ -84,7 +92,7 @@ def portrait(a,g,idx,refine):
         h=arithmetic(t,'ADD',z,.632,-961,-261);h.node.use_clamp=True
         shade=mixrgb(t,freckles,h,.871,-733,-115,'MULTIPLY')
         t.links.new(shade,blend.inputs[1])
-    if n in (7,35,22,29):
+    if n in (7,35,22,29) or a.doctor:
         from ocular import arithmetic,mixrgb
         # An unbroken shader from forehead to roots. The first hidden ring
         # continues the boundary UV to prevent pinched texture seams.
@@ -93,13 +101,13 @@ def portrait(a,g,idx,refine):
         t.links.new(co0.outputs['Object'],split.inputs[0])
         hz=arithmetic(t,'SUBTRACT',split.outputs[2],.0938,-1804,-1104)
         shade=arithmetic(t,'MULTIPLY',hz,46.38,-1592,-1156);shade.node.use_clamp=True
-        base=blend.inputs[1].links[0].from_socket if blend.inputs[1].links else color('493731' if n in (7,35) else '37343a' if n==22 else '7e5e55')
+        base=blend.inputs[1].links[0].from_socket if blend.inputs[1].links else color(('473a26' if n==28 else '675244' if n==30 else '485246') if a.doctor else '493731' if n in (7,35) else '37343a' if n==22 else '7e5e55')
         dark=mixrgb(t,base,color('110f14'),shade,-997,-473)
         t.links.new(dark,blend.inputs[1])
     t.links.new(front,blend.inputs[2])
     grade=newnode(t,'ShaderNodeHueSaturation',(-554,448))
-    socket(grade,'Saturation',.839 if n==22 else .881 if n in (7,35) else .931)
-    socket(grade,'Value',1.098 if n==22 else 1.117 if n==7 else 1.069)
+    socket(grade,'Saturation',.839 if n==22 else .881 if n in (7,35) else .79 if n==28 else .911 if a.doctor else .931)
+    socket(grade,'Value',1.098 if n==22 else 1.117 if n==7 else .91 if n==28 else 1.008 if a.doctor else 1.069)
     t.links.new(blend.outputs[0],grade.inputs['Color'])
     corrected=newnode(t,'ShaderNodeGamma',(-352,400))
     corrected.inputs[1].default_value=.986 if n in (7,22,35,29) else .969
@@ -111,7 +119,7 @@ def portrait(a,g,idx,refine):
     t.links.new(rgb,diffuse.inputs[1])
     t.links.new(diffuse.outputs[0],bs.inputs['Base Color'])
     t.links.new(rgb,bs.inputs['Emission Color'])
-    socket(bs,'Emission Strength',a.gain*(.621 if n in (7,35,29) else .672))
+    socket(bs,'Emission Strength',a.gain*(.621 if n in (7,35,29) else .732 if a.doctor and n!=28 else .672))
     socket(bs,'Specular IOR Level',.099 if not a.doctor else .103)
     socket(bs,'Roughness',.524 if n in (7,35,29) else .573)
     # Corneum: shallow pores and pigmentation relief. Bump scale is physical.
@@ -237,6 +245,9 @@ def facial_shell(a):
     orbit=mat('Lid • warm edge','492021',.533)
     o=surface('Performance • skin',t,fs,[m.materials[0],m.materials[1],inside,orbit],a.skull,mid=mid,level=2 if a.n in (7,29,35,28) else 1)
     a.skin=o
+    if a.doctor:
+        for poly in o.data.polygons[852*4:852*4+72*7+1]:
+            poly.material_index=0
     if a.n in (7,35,22,29):
         for poly in o.data.polygons[852*4:852*4+72*5]:
             if np.mean(t[0,list(poly.vertices),2])>.079 or (a.n==35 and poly.index<852*4+72*2):poly.material_index=0
