@@ -156,9 +156,26 @@ def orbit(a,j,up,down):
     r=.000328 if not a.doctor else .000308
     trace('Tarsal margin • '+side,rim,r*(.159+u**.669),shade,a.skull,k=6)
     rim=bottom.copy();rim[:,:,1]-=.000122
-    trace('Tear lake • '+side,rim,.000194*(.397+u)*(1.-.821*a.shut[j][:,None]),wet,a.skull)
+    trace('Tear lake • '+side,rim,(.000128 if a.n==29 else .000194)*(.397+u)*(1.-.821*a.shut[j][:,None]),wet,a.skull)
     rim[:,:,2]+=.00017;rim[:,:,1]-=.00021
-    trace('Lower glint • '+side,rim,(.000122 if a.n==29 else .000082)*(.063+u)*(1.-.927*a.shut[j][:,None]),border,a.skull,k=5)
+    trace('Lower glint • '+side,rim,(.0000701 if a.n==29 else .000082)*(.063+u)*(1.-.927*a.shut[j][:,None]),border,a.skull,k=5)
+    if a.n==29:
+        # Warm, slightly uneven lacrimal papilla, attached to the inside of the
+        # moving lid. A wet dot appears where it catches the overhead light.
+        mucosa=mat('Tear duct • fibrous','816250',.273,.09,.121*a.gain,grain=.44,scale=794,bump=.000421)
+        glint=mat('Tear duct • glint','b6b69a',.112,.31,.774*a.gain,alpha=.72)
+        u=np.linspace(.764,1.,18)
+        t=np.linspace(0.,1.,12)
+        A,B=[curve(z,101)[:,np.rint(100*u).astype(int)] for z in (top,bottom)]
+        scale=.985-.987*cyc(u,.819,.981)
+        scale+=.111*np.exp(-((u-.913)/.035)**2)
+        block=B[:,None]+(A-B)[:,None]*t[None,:,None,None]*(1-scale)[None,None,:,None]
+        z=np.sin(t[:,None]*pi)*np.sin((u[None,:]-.764)*pi/.236)
+        block[:,:,:,1]-=.000409+.00139*z
+        duct=surface('Medial canthus',block,grid(len(u),len(t)),mucosa,a.skull,level=1)
+        rim=block[:,8,6:14].copy()
+        rim[:,:,1]-=.000192;rim[:,:,2]+=.000131
+        trace('Tear duct • point glint',rim,.000082*np.sin(np.linspace(0.,pi,8)),glint,a.skull)
     return top,bottom,opening
 def eyes(a):
     a.eyes=[]

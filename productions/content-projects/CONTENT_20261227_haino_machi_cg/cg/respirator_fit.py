@@ -57,6 +57,14 @@ def fit(a):
     rz=np.clip(d0[:,1]*gain,(-.004 if a.n==35 else -.005),.0178 if a.n==35 else .0073)
     rx=np.clip(d0[:,0]*.41,-.0057,.0057)
     if a.n==35:rz+=.00159
+    if a.n==29:
+        rz+=.00129*cyc(a.age,67,109)+.000279
+        # Rough silicone scatters reflected light from the console.
+        d=bpy.data.materials.get('Moulded silicone')
+        if d:
+            bs=next(p for p in d.node_tree.nodes if p.type=='BSDF_PRINCIPLED')
+            socket(bs,'Emission Color',color('54859b'));socket(bs,'Emission Strength',.244*a.gain)
+            socket(bs,'Specular IOR Level',.22)
     # The rigid mask is held by the elastic, with sub-millimetre flex.
     duration=np.arange(a.N)
     fitted=[]

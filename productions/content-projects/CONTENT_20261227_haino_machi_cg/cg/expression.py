@@ -77,7 +77,7 @@ def brow_action(a):
             radius*=.098+.902*cyc(abs(u-.364),.033,.087)
         if a.n==22:radius*=.872
         if a.n==35:radius*=.767
-        if a.n==29:radius*=.546
+        if a.n==29:radius*=.437
         direct=unitv(np.cross((end-begin),np.asarray([sg*.34,-1.,.33])))[:,:,None,:]
         batch(a,'Supercilium • '+name,hair,direct,radius,colors,rng)
         # A real lash begins within the tarsal rim and curls away from the eye.
@@ -99,11 +99,11 @@ def brow_action(a):
             # The upper lashes cast an uneven fine shadow over the surface
             # and partly occlude the strong white of the lower hemisphere.
             brush[:,:,:,2]-=stroke*.665
-            radius*=1.214
+            radius*=1.096
             lower=curve(a.eyes[j][1],173)[:,np.int32(position*172)]
             small=lower[:,:,None,:]+np.stack([sg*grow[:,None]*stroke*.671,-depth[:,None]*stroke*.631,
                   -stroke*(.587-.151*ramp)],2)
             small[:,:,:,2]-=.00059
             tangent=unitv(np.cross(np.gradient(small,axis=2),np.array([sg*.32,-.75,.232])))
-            batch(a,'Tear rim lashes • '+name,small,tangent,radius*.637,dark,rng)
+            batch(a,'Tear rim lashes • '+name,small,tangent,radius*.437,dark,rng)
         batch(a,'Eyelashes • '+name,brush,direction,radius,dark,rng)
