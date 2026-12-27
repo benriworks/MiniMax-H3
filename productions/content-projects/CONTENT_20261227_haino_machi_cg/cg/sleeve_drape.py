@@ -87,6 +87,23 @@ def overarm(a,body,material=None):
             points[:,:,1]=y*width
             # Sink the covered end of the sleeve into the shoulder.
             taper*=.704+.296*cyc(Z,-.041,.054)
+            if a.n in (2,3):
+                # The last 10 cm of material turns back under the tuck at
+                # the rib. Use the same pattern in both subjective shots.
+                pleat=Z+.0086*np.sin(2.*phi+.981)+.00622*np.cos(3.*phi-19.7*Z)
+                drape=.00274*np.cos(94.*pleat+1.29*np.sin(phi*3.+13.*Z))
+                drape-=.00351*np.exp(-np.square((pleat-.421)/.0103))
+                drape+=.00286*np.exp(-np.square((pleat-.439)/.0119))
+                drape+=.00177*np.cos(3*phi-36*Z)+.000831*np.cos(9*phi+44.*Z)
+                drape-=.00381*np.exp(-np.square((Z-.444-.003*sin(1.7))/.0051))
+                drape+=.0007*np.cos(phi-.497)**225
+                flat=np.interp(Z,[.18,.274,.316,.341,.379,.393,.408,.421,.436,.443,.451,.467,.477,.482,.488,.496,.515,.529,.541],
+                    [.055,.050,.047,.043,.042,.043,.044,.043,.042,.041,.043,.042,.041,.039,.034,.029,.027,.026,.024])
+                w0=flat+drape*cyc(Z,.488,.453)
+                weight=cyc(Z,.189,.327)
+                base=np.hypot(points[:,:,0],points[:,:,1])
+                taper+=weight*(w0/np.maximum(.003,base)-taper)
+                points[:,:,2]+=.0051*np.cos(2.*phi+.828)*cyc(Z,.201,.39)*cyc(Z,.497,.427)
             if a.n==4:
                 taper*=1.111+.083*cyc(Z,.318,.463)+.093*cyc(Z,.151,.0)
                 points[:,:,2]-=.0089*cyc(Z,.371,.52)
@@ -101,7 +118,10 @@ def overarm(a,body,material=None):
                 kink=Z+.021*np.cos(2.*phi-.373)+.008*np.sin(3.*phi-.94*Z)
                 folds+=.055*np.cos(107.*kink+phi)*cyc(Z,.176,.285)
                 taper*=1.+.647*folds*band
-                points[:,:,2]+=.009*cyc(Z,.071,-.036)
+                points[:,:,2]+=.0041*cyc(Z,.109,-.027)
+                # Fill the sleeve head under the drop seam and keep its arc
+                # continuous into the fleece yoke.
+                taper*=1.+.101*cyc(Z,.121,.041)+.048*np.exp(-((Z-.143)/.069)**2)
             if a.n==24:
                 taper*=1.086+.125*cyc(Z,.166,.0)+.027*cyc(Z,.395,.503)
                 points[:,:,2]+=.0123*cyc(Z,.121,-.016)
@@ -130,7 +150,7 @@ def overarm(a,body,material=None):
                 j=p0.index//len(Q);i=p0.index%len(Q)
                 if j>=len(points):continue
                 h=Z[j,i]
-                if .451<h:p0.material_index=2
+                if (.486 if a.n in (2,3) else .451)<h:p0.material_index=2
                 if a.n in (8,9,13):
                     if abs(h-.449)<.00251 or abs(h-.465)<.00138:p0.material_index=1
                     if i in (12,36):p0.material_index=1

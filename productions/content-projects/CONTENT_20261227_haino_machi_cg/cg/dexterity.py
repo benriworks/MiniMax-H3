@@ -176,7 +176,7 @@ def sculpt(n,side,bones,with_glove):
                 pts=o[:,None]+x[None,:,None]*width[:,None]+z[None,:,None]*zaxis[:,None]
                 if thumb and k==0 and number==0:
                     region=np.stack([positions[idx] for idx in last])
-                    test=pts[0]
+                    test=pts[-1] if n==2 else pts[0]
                     costs=[norm(region[np.roll(np.arange(12),-h)]-test).sum() for h in range(12)]
                     shift=int(np.argmin(costs))
                     last=last[shift:]+last[:shift]
@@ -218,7 +218,7 @@ def sculpt(n,side,bones,with_glove):
             s0=(.912*inside)[None,None,:,None]
             for _ in range(8):
                 v[:,sel[1:-1]]+=s0*((v[:,sel[2:]]+v[:,sel[:-2]])*.5-v[:,sel[1:-1]])
-    if n==4 or (n in (31,32,33,8,5) and side<0) or (n==26 and side>0):
+    if n in (2,3,4) or (n in (31,32,33,8,5) and side<0) or (n==26 and side>0):
         # The fleshy root of the thumb flattens against the closed palm.
         # Keep the nail and the thumb tip fixed and roll the web around it.
         sel=thumb_idx[2:15]
@@ -236,7 +236,7 @@ def sculpt(n,side,bones,with_glove):
 
 def materials(a):
     n=a.n
-    dermis=mat('Temperature • fingertips','b49e91' if n==22 else 'c79985' if n==19 else '776865' if n==18 else 'a78e7b',.529,.012,
+    dermis=mat('Temperature • fingertips','ce998b' if n in (2,3) else 'b49e91' if n==22 else 'c79985' if n==19 else '776865' if n==18 else 'a78e7b',.529,.012,
             (.093 if n==22 else .034)*a.gain,grain=.197,scale=521,bump=.000191)
     t=dermis.node_tree;bs=next(p for p in t.nodes if p.type=='BSDF_PRINCIPLED')
     socket(bs,'Specular IOR Level',.249)
@@ -270,9 +270,16 @@ def materials(a):
     t.links.new(shade.outputs[0],bs.inputs['Base Color']);t.links.new(shade.outputs[0],bs.inputs['Emission Color'])
     cloth=mat('Palm • cotton twill','0d1015',.687,.039,.022,grain=.877,scale=1007,bump=.00068,luster=.025)
     seam=mat('Edge • jersey','182025',.761,.032,grain=.671,scale=983,bump=.000409,luster=.029)
-    nails=mat('Nail • pearl','bca69c' if n==22 else 'ac9386',.367,.039,glow=.065*a.gain,grain=.134,scale=611,bump=.000046)
+    nails=mat('Nail • pearl','dbaca2' if n in (2,3) else 'bca69c' if n==22 else 'ac9386',.367,.039,glow=.065*a.gain,grain=.134,scale=611,bump=.000046)
     edge=mat('Edge of the nail','c7b4a9',.373,grain=.218,scale=333,bump=.000136)
     mark=mat('Joint creases','a18a7f' if n==22 else '8a7465',.739,grain=.277,scale=461,bump=.000141)
+    if n in (2,3):
+        for fabric in (cloth,seam):
+            nt=fabric.node_tree
+            coat=next(node for node in nt.nodes if node.type=='BSDF_PRINCIPLED')
+            socket(coat,'Specular IOR Level',.157)
+            socket(coat,'Roughness',.873)
+            socket(coat,'Sheen Weight',.0183)
     return [dermis,cloth,seam,nails,edge,mark]
 
 def tailor(a,d):
@@ -304,6 +311,9 @@ def tailor(a,d):
                     B=fingers[:,digit,part,:3,:3]
                     B[:]=B@np.asarray(rot)
         v,fs,mid,tags=sculpt(a.n,s,fingers,a.n not in (13,16,18,19,22,23,24))
+        if a.n in (2,3):
+            assert np.array_equal(tags,d['label'+side])
+            v=d['v'+side]
         if a.n==25:
             # Push the compliant finger pads just clear of the cylindrical
             # steel bar. Then deproject the correction into the wrist space.
@@ -344,6 +354,7 @@ def tailor(a,d):
             sooty+=.128*cyc(-y,72.,81.)
         sooty+=.056*(1.+np.cos((x+y)*.783)*np.cos(.521*z))
         if a.n==19:sooty*=.007
+        if a.n in (2,3):sooty*=.294
         attr.data.foreach_set('value',np.float32(np.clip(sooty,0.,.79)))
         if a.n in (7,35):
             for h in (-1.,1.):

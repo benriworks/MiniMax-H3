@@ -24,9 +24,13 @@ def measure(n,tag,role=None):
         return
     bpy.ops.wm.open_mainfile(filepath=str(p),load_ui=False,use_scripts=False)
     s=bpy.context.scene;cam=s.camera
-    head=s.objects['Expression | '+(role or person(n))].parent
-    body=head.parent
-    root=body.parent
+    if n in (2,3):
+        # The first-person rig holds only wrists, lower limbs and shoes.
+        root=body=head=s.objects['POV rig']
+    else:
+        head=s.objects['Expression | '+(role or person(n))].parent
+        body=head.parent
+        root=body.parent
     phone=next((o for o in s.objects if o.name.startswith('Phone |')),None)
     wrists=[next(o for o in root.children if o.name.startswith(c+' • wrist')) for c in 'RL']
     digits=[controls(w) for w in wrists]

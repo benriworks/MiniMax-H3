@@ -16,7 +16,7 @@ def marl(a):
     q=blend(t,p,s,.347,(-1511,1177),'MULTIPLY')
     colour='292f31' if a.n==25 else '282a2c' if a.n==26 else '383c40'
     base=blend(t,q,colour,.528 if night else .449,(-1171,1177))
-    if a.n in (4,9,13,23,24,26):
+    if a.n in (2,3,4,9,13,23,24,26):
         # The small loops of cotton catch the blue skylight between the folds.
         h=variation(t,tex,508.,3.71,.627,(-1864,584),.416)
         g=ramp(t,h,[(.305,'24282b'),(.467,'363f44'),(.57,'4b565e'),(.786,'868b8c')],(-1575,556))
