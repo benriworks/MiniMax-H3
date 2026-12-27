@@ -16,12 +16,15 @@ def marl(a):
     q=blend(t,p,s,.347,(-1511,1177),'MULTIPLY')
     colour='292f31' if a.n==25 else '282a2c' if a.n==26 else '383c40'
     base=blend(t,q,colour,.528 if night else .449,(-1171,1177))
-    if a.n in (2,3,4,9,13,23,24,26):
+    if a.n in (2,3,4,5,9,10,12,13,23,24,26,36):
         # The small loops of cotton catch the blue skylight between the folds.
         h=variation(t,tex,508.,3.71,.627,(-1864,584),.416)
         g=ramp(t,h,[(.305,'24282b'),(.467,'363f44'),(.57,'4b565e'),(.786,'868b8c')],(-1575,556))
         base=blend(t,base,g,.314 if a.n==26 else .429,(-941,773))
         socket(bs,'Sheen Weight',.069)
+    if a.n in (5,36):
+        base=blend(t,base,'403842' if a.n==5 else '3b393b',.394,(-711,1360))
+        socket(bs,'Sheen Weight',.117 if a.n==36 else .076)
     if a.n in (4,9,13):
         base=blend(t,base,'4d5057' if a.n==13 else '434954',.231,(-623,1088))
     t.links.new(base,bs.inputs['Base Color'])
@@ -134,6 +137,33 @@ def cloth(a,body,color):
         z+=.0348*cyc(z,.054,-.049)
         z+=.0095*cyc(z,.249,.018)*cyc(s,.213,-.736)
         zmin=.013
+    if a.n in (5,36):
+        # These two backs need large, quiet planes and a roll at the hem.
+        # Remove most of the transverse banding in the old sweatshirt.
+        shoulder=cyc(z,.267,.457)
+        mask=cyc(z,-.036,.049)*cyc(z,.469,.384)
+        s0=cyc(s,-.063,.71)
+        backpanel=cyc(s,-.513,.12)*mask
+        line1=np.clip(np.abs(np.abs(c)-(.603+.17*z+.045*np.sin(17*z+2*a0))),.0,.746)
+        side=cyc(abs(c),.417,.931)
+        flap=np.exp(-np.square((z-.063+.018*np.sin(4*a0-1.22))/.024))
+        tau=z+.021*np.cos(4.*a0+5.*z)+.012*np.sin(3.*a0+12.8*z)
+        d*=.24
+        w0=.143+.021*cyc(z,.172,.385)+.019*cyc(z,.224,.019)
+        w0+=.00551*flap
+        p0=.102+.012*cyc(z,.251,.414)+.027*cyc(z,.165,.036)
+        x+=(w0*c-x)*.838*mask
+        y+=((p0*s+.0004)-y)*.841*backpanel
+        # Broad raglan seam and its compression folds.
+        d+=.0093*backpanel*(.51+side)*np.sin(11.*a0+.88*np.sin(11.*z)+.93*z)
+        d-=.0129*backpanel*cyc(z,.048,.109)*np.exp(-np.square(line1/.071))
+        d+=.0054*np.sin(74*tau+1.177)*mask*cyc(z,.211,.036)
+        d+=.0021*np.cos(112*tau+1.956*a0)*abs(c)**2*mask
+        d+=.00983*flap
+        x*=1.-.026*shoulder
+        z-=.024*cyc(z,.166,-.059)
+        z+=.00471*np.cos(4*a0+.371)*cyc(z,.161,.057)
+        zmin=-.0184
     # Narrow waistband and a soft, overhanging fold just above it.
     d+=.00087*np.sin(71*a0+2.0*z)*(1.-close)
     p[:,:,0]=x+c*d
@@ -267,6 +297,19 @@ def pulled_back(a,body,color):
         Z-=.00681+.01063*wrap
     elif a.n==26:
         Z-=.0195+.0133*wrap;Y*=.969
+    if a.n in (5,36):
+        # Turn the top seam down and ease out the point between the shoulders.
+        taper=cyc(u,.114,.289)*cyc(abs(theta),1.76,.331)
+        X*=1.071 if a.n==36 else .972
+        Y*=.897
+        Y+=.00224*np.sin(theta*5.81+u*18.)+.0117*taper
+        Z-=.0158+.059*cyc(u,.391,.782)*cyc(abs(theta),1.53,.23)
+        Z+=.0122*cyc(u,.418,.184)*cyc(abs(theta),1.731,.911)
+        if a.n==5:
+            Z-=.0173*cyc(abs(theta),1.56,.219)
+            Z-=.013*wrap
+        else:
+            Z+=.0081*np.cos(3.2*theta-2.44)*np.sin(u*pi)
     # Turn the front ends under the rolled neck.
     m=cyc(abs(theta),1.45,1.986)
     X*=1.-.298*m

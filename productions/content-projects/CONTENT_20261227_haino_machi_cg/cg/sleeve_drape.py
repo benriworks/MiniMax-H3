@@ -70,7 +70,7 @@ def overarm(a,body,material=None):
             pull+=.00137*np.sin(11*phi+.4*np.cos(104.*T)+T*33.)
             width=mean+shape*.339+pull+.00153*np.cos(A+.473)**98
             width+=.00363*cyc(Z,.405,.449)*cyc(Z,.478,.453)
-            if a.n==23:
+            if a.n in (5,10,12,23,36):
                 # Incline the shoulder seam. Subdue the old horizontal rolls.
                 along=np.interp(fine,np.arange(len(zbar)),np.array([np.hypot(v[:,0],v[:,1]).mean() for v in data]))
                 for _ in range(6):
@@ -104,6 +104,31 @@ def overarm(a,body,material=None):
                 base=np.hypot(points[:,:,0],points[:,:,1])
                 taper+=weight*(w0/np.maximum(.003,base)-taper)
                 points[:,:,2]+=.0051*np.cos(2.*phi+.828)*cyc(Z,.201,.39)*cyc(Z,.497,.427)
+            if a.n in (5,36):
+                # The forearm is backlit on the way out. Build a single
+                # pinched wrist and keep the loose hanging cloth above it.
+                Z0=Z+.0043*np.sin(2.*phi+1.25)+.00211*np.sin(5.*phi+1.74)
+                r0=np.interp(Z0,[-.067,-.046,-.022,.003,.047,.111,.161,.205,.233,.263,.293,.338,.379,.399,.419,.43,.445,.451,.454,.463,.487,.512,.526,.532,.538],
+                    [.009,.039,.056,.063,.069,.067,.063,.059,.058,.055,.054,.052,.052,.049,.045,.044,.042,.038,.034,.032,.031,.029,.028,.028,.024])
+                rip=.00207*np.cos(7.*phi+3.25*np.sin(6.28*Z0)+11.*Z0)
+                rip+=.00339*np.sin(129*Z0+3*phi+.855*np.sin(41*Z0))*cyc(Z0,.172,.251)
+                rip+=.0029*np.cos(62.4*Z0+2.941*phi)*cyc(Z0,.142,.237)
+                rip-=.0041*np.exp(-np.square((Z0-.393+.017*np.cos(2.2*phi))/.012))
+                rip+=.0045*np.exp(-np.square((Z0-.431+.007*np.sin(3.2*phi))/.0107))
+                rip+=.00219*np.exp(-np.square((Z0-.076+.017*np.cos(phi))/.0064))
+                rr=r0+rip*cyc(Z0,-.029,.071)*cyc(Z0,.488,.44)
+                rr+=.00041*np.sin(32*phi)*cyc(Z0,.431,.47)
+                rr*=.933+.086*cyc(Z,.317,.41) if a.n==36 else 1.032-.019*cyc(Z,.312,.467)
+                if a.n==36:
+                    rr+=.0055*np.exp(-np.square((Z0-.459)/.0081))
+                    rr+=.0032*cyc(Z0,.442,.49)
+                    rr+=.0028*cyc(Z0,.088,.18)*cyc(Z0,.29,.252)
+                    rr-=.00252*np.sin(129*Z0+3*phi+.855*np.sin(41*Z0))*cyc(Z0,.172,.251)*cyc(Z0,.498,.454)
+                base=np.hypot(points[:,:,0],points[:,:,1])
+                taper=rr/np.maximum(base,.001)
+                if a.n==5:
+                    taper*=.924+.068*cyc(Z,-.059,.128)
+                points[:,:,2]+=.0041*cyc(Z,.373,.483)*np.sin(2.71*phi+1.6)
             if a.n==4:
                 taper*=1.111+.083*cyc(Z,.318,.463)+.093*cyc(Z,.151,.0)
                 points[:,:,2]-=.0089*cyc(Z,.371,.52)
@@ -142,6 +167,8 @@ def overarm(a,body,material=None):
         o=mesh(('Fleece • folds ' if material else 'White sleeve • elbow gathers ')+str(s),vertices,walls(len(points),len(Q),True),outer,body.parent,smooth=True)
         if material:
             stitch=bpy.data.materials.get('Raised seam • hem') or material
+            if a.n in (5,36):
+                stitch=mat('Soft face stitching','393c43',.831,grain=.518,scale=477,bump=.000341)
             if a.n in (8,9,13):
                 stitch=mat('Pigment • woven thread','353a3e' if a.n==13 else '343941',.812,grain=.714,scale=681,bump=.000318)
             band=mat('Dark fleece • cuff','252e35',.887,grain=.691,scale=516,bump=.00084,luster=.091)
@@ -154,7 +181,7 @@ def overarm(a,body,material=None):
                 if a.n in (8,9,13):
                     if abs(h-.449)<.00251 or abs(h-.465)<.00138:p0.material_index=1
                     if i in (12,36):p0.material_index=1
-                elif a.n in (23,24,25,26):
+                elif a.n in (5,23,24,25,26,36):
                     if .081+.021*sin(phi[0,i]+1.47)<h<.0847+.021*sin(phi[0,i]+1.47):
                         p0.material_index=1
                     if abs(h-.447)<.00283 or abs(h-.463)<.00132:p0.material_index=1
