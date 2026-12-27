@@ -8,7 +8,7 @@ from config import *
 import openvdb as vdb
 import numpy as np
 
-def directional(rho,h):
+def directional(rho,h,extinction=126.):
     """Integrate optical depth towards an elevated side key and a broad skylight.
     The fields are recomputed from the instantaneous density after each step."""
     fog=rho*.956
@@ -22,7 +22,7 @@ def directional(rho,h):
         # Slanted transport with a small angular radius for soft self-shadowing.
         a[1:,:-1]=.6*s[1:,1:]+.4*s[:-1,1:]
         b[1:,1:]=.63*(b[1:,1:]+val[1:,1:])+.37*(b[:-1,:-1]+val[:-1,:-1])
-    np.multiply(shadow,-126.*h,out=shadow)
+    np.multiply(shadow,-extinction*h,out=shadow)
     np.exp(shadow,out=shadow)
     shadow[rho<.002]=0
     return shadow
@@ -37,7 +37,10 @@ def simulate(tag,h,steps,seed,threads,revision):
     native.start_flow.restype=I
     native.advance_flow.argtypes=[I,ct.c_void_p];native.advance_flow.restype=None
     native.stop_flow.restype=None
-    dims=tuple(int(8*np.ceil(d/(h*8))) for d in (.537,.976,.296))
+    extent,origin,extinction={3:((12.2,8.96,6.82),[-12.,23.5,.029],.842),
+        4:((6.8,4.6,11.6),[-3.4,-2.3,-.035],1.397)}.get(revision,((.537,.976,.296),[-.19,.095,.006],126.))
+    if revision>2 and h>.14:raise ValueError('grid too coarse for inlet')
+    dims=tuple(int(8*np.ceil(d/(h*8))) for d in extent)
     start=int(seed*steps)
     print('FLOW',dims,h,steps,seed,threads,flush=True)
     x,y,z=dims
@@ -62,7 +65,7 @@ def simulate(tag,h,steps,seed,threads,revision):
         key=vdb.FloatGrid()
         key.name='skylight';key.gridClass=vdb.GridClass.FOG_VOLUME
         key.saveFloatAsHalf=True;key.transform=g.transform
-        key.copyFromArray(directional(rho,h).transpose(2,1,0).copy(),tolerance=.001)
+        key.copyFromArray(directional(rho,h,extinction).transpose(2,1,0).copy(),tolerance=.001)
         vdb.write(str(p),[g,key])
         z95=float(idx[np.searchsorted(np.cumsum(rho.sum(axis=(1,2))),.95*rho.sum())])
         stats.append(dict(frame=f,active=g.activeVoxelCount(),volume_litres=round(float(rho.sum())*h**3*1000,4),
@@ -70,13 +73,13 @@ def simulate(tag,h,steps,seed,threads,revision):
         if f==1 or f%5==0:print('STORE',f,'s',round(time.monotonic()-t0,2),'L',stats[-1]['volume_litres'],'95%',stats[-1]['z95_mm'],'mm',p.stat().st_size,flush=True)
     native.stop_flow()
     desc=dict(revision=tag,model=revision,cpp=sha(SRC/'vortex.cpp'),solver=sha(dll),h=h,substeps=steps,preroll=seed,
-        dims=dims,origin=[-.19,.095,.006],files=stats,elapsed=time.monotonic()-t0)
+        dims=dims,origin=origin,extinction=extinction,files=stats,elapsed=time.monotonic()-t0)
     jput(dst/'flow.json',desc)
     print('DONE',dst,sum(r['bytes'] for r in stats),flush=True)
 if __name__=='__main__':
     a=argparse.ArgumentParser()
     a.add_argument('tag');a.add_argument('h',type=float)
     a.add_argument('steps',type=int);a.add_argument('--preroll',type=int,default=29);a.add_argument('--threads',type=int,default=6)
-    a.add_argument('--model',type=int,default=1,choices=(1,2))
+    a.add_argument('--model',type=int,default=1,choices=(1,2,3,4))
     z=a.parse_args(sys.argv[sys.argv.index('--')+1:])
     simulate(z.tag,z.h,z.steps,z.preroll,z.threads,z.model)

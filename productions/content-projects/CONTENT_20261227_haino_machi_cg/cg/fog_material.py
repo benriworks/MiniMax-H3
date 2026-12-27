@@ -23,12 +23,27 @@ def advection(tag,origin,thickness=83,light=.756,place=None,shape=(1,1,1),spin=0
     t.links.new(vol.outputs[0],output.inputs['Volume'])
     data=newnode(t,'ShaderNodeVolumeInfo',(-879,617))
     rho=data.outputs['Density']
-    mix=mathop(t,'POWER',rho,2.39 if tag=='sm04' else 1.103,(-577,437))
+    mix=mathop(t,'POWER',rho,2.39 if tag=='sm04' else 1.765 if info['model']==3 else 1.103,(-577,437))
+    if info['model']==3:
+        tc=newnode(t,'ShaderNodeTexCoord',(-1284,-201))
+        q=tc.outputs['Object']
+        axis=newnode(t,'ShaderNodeVectorMath',(-1049,-286));axis.operation='ADD'
+        t.links.new(q,axis.inputs[0]);u=axis.inputs[1]
+        u.default_value=(0,0,0);u.keyframe_insert('default_value',frame=1)
+        u.default_value=(-2.151,-.623,.283);u.keyframe_insert('default_value',frame=120)
+        rough=variation(t,axis.outputs[0],1.763,4.1,.673,(-804,-322),.282)
+        breakup=ramp(t,rough,[(.27,(.02,)*3),(.421,(.132,)*3),(.584,(1.146,)*3),(.652,(1.584,)*3)],(-519,-377))
+        mix=mathop(t,'MULTIPLY',mix,breakup,(-331,479))
     density=mathop(t,'MULTIPLY',mix,thickness,(-171,493))
     t.links.new(density,vol.inputs['Density'])
     lightfield=newnode(t,'ShaderNodeAttribute',(-807,37));lightfield.attribute_name='skylight'
     illum=lightfield.outputs['Fac']
-    col=ramp(t,illum,[(0,'454c1e'),(.087,'696f32'),(.271,'a5b057'),(.611,'d8dc89'),(.879,'fff6b5'),(1.,'fffed6')],(351,153))
+    grades=[(0,'454c1e'),(.087,'696f32'),(.271,'a5b057'),(.611,'d8dc89'),(.879,'fff6b5'),(1.,'fffed6')]
+    if info['model']==3:
+        grades=[(0,'484d39'),(.217,'686c4b'),(.57,'99a173'),(.791,'c6ce94'),(.917,'dee6af'),(1,'f5ffda')]
+    if info['model']==4:
+        grades=[(0,'8b9232'),(.173,'a3ac43'),(.424,'b4c142'),(.69,'c4ce5a'),(.892,'d0d771'),(1,'d5df86')]
+    col=ramp(t,illum,grades,(351,153))
     t.links.new(col,vol.inputs['Emission Color'])
     t.links.new(mathop(t,'MULTIPLY',density,light,(725,109)),vol.inputs['Emission Strength'])
     m.cycles.volume_sampling='DISTANCE'

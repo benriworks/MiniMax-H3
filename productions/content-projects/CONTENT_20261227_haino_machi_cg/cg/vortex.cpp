@@ -93,8 +93,64 @@ struct Domain {
             }
         }
     }
+    int outdoor=0;
+    void outdoor_inlet(){
+        // Stage fog. A rising column blown off a flue, or opposing currents in an alley.
+        const float t=time;
+        if(outdoor==4){
+            const float plume=3.143f+.593f*std::sin(t*4.373f)+.39f*std::cos(t*10.491f);
+            float ex=.081f*std::cos(t*8.12f),ey=.061f*std::sin(t*7.74f);
+            #pragma omp parallel for schedule(static)
+            for(int k=1;k<int(.193f/h)+1;k++){
+                for(int y=int((2.3f-.47f)/h);y<int((2.3f+.47f)/h);y++){
+                    for(int x=int((3.4f-.47f)/h);x<int((3.4f+.47f)/h);x++){
+                        float u=(x*h-3.4f-ex*k*h*3.f)/.216f,v=(y*h-2.3f-ey*k*h*3.f)/.216f;
+                        float z=h*k;
+                        float omega=std::sin(7.f*u-6.8f*t)*std::cos(5.4f*v-13.1f*t)+.39f*std::cos(26.f*z+21.f*t);
+                        float w=(1.f-S((u*u+v*v-.65f)/.55f))*(1-S((z-.082f)/.113f));
+                        if(w<=0)continue;
+                        int i=x+y*X+k*U;
+                        a[i]=mix(a[i],{(ex+.321f*omega-.44f*v)*scale,(ey-.313f*omega+.524f*u)*scale,
+                                plume*(1+.172f*omega)*scale,.912f+.078f*omega},w);
+                    }
+                }
+            }
+        }else{
+            for(int side=0;side<=1;side++){
+                const float cy=side==0?1.923f+.34f*std::cos(t*1.57f):6.12f+.267f*std::sin(t*1.81f);
+                const float cz=side==0?3.441f+.38f*std::sin(t*2.13f):1.58f+.437f*std::cos(t*1.87f+.33f);
+                float speed=(side==0?2.81f:2.11f)*(.949f+.228f*std::sin(3.398f*t+side*3.184f)+.17f*std::cos(7.33f*t-4*side));
+                int count=int(.91f/h);
+                #pragma omp parallel for schedule(static)
+                for(int k=1;k<Z-1;k++){
+                    float v=(k*h-cz)/(side==0?.847f:.714f);
+                    if(std::abs(v)>1.56f)continue;
+                    for(int y=1;y<Y-1;y++){
+                        float u=(y*h-cy)/(side==0?1.14f:.94f);
+                        if(std::abs(u)>1.52f)continue;
+                        for(int j=1;j<count;j++){
+                            int i=(side==0?j:X-1-j)+X*y+k*U;
+                            float d=j*h;
+                            float spin=std::cos(5.63f*u+4.856f*t)*std::sin(4.622f*v-8.197f*t+.643f*side);
+                            float grain=std::sin(11.12f*d+8.83f*v-8.903f*t)*std::cos(9.122f*u+7.702f*t);
+                            float w=(1-S((u*u+v*v+.39f*spin+.193f*grain-.54f)/.891f))*(1-S((d-.54f)/.366f));
+                            if(w<=0)continue;
+                            float surge=speed*(1+.305f*spin+.157f*grain);
+                            float rho=.668f+.19f*spin+.14f*grain+.083f*std::cos(5.31f*t+u*3.105f+v);
+                            Cell inlet=side==0?
+                                Cell{surge*scale,(.661f+.242f*grain-.522f*v-.23f*spin)*scale,
+                                     (-.516f+.496f*u+.447f*spin+.238f*grain)*scale,rho}:
+                                Cell{-surge*scale,(-.432f+.491f*v+.331f*grain)*scale,
+                                     (.357f-.498f*u+.368f*grain-.417f*spin)*scale,rho*.842f};
+                            a[i]=mix(a[i],inlet,w);
+                        }
+                    }
+                }
+            }
+        }
+    }
     void step(){
-        supply();
+        if(outdoor)outdoor_inlet();else supply();
         const float t=time;
         const float wind=(-.015f-.062f*std::exp(-sq((t-1.812f)/.725f))+.051f*S((t-3.01f)/1.27f))*scale;
         const float down=h*scale*scale;
@@ -117,7 +173,7 @@ struct Domain {
                 float z=k*h;
                 float gx=S((z-.021f)/.094f);
                 float fall=1.f-S((z-.018f)/.079f);
-                float cap=1.f-S((z-.172f)/.119f);
+                float cap=outdoor?1.f-S((k-.873f*Z)/(.126f*Z)):1.f-S((z-.172f)/.119f);
                 for(int y=1;y<Y-1;y++){
                     float oscillation=std::sin(4.22f*t+y*h*25.22f+z*10.25f);
                     float gust=wind*(1.15f-.26f*oscillation);
@@ -130,11 +186,28 @@ struct Domain {
                         float rho=v.d;
                         if (rho<0 || rho>1.12f || rho>1.9f*b[i].d+.01f)rho=b[i].d;
                         float wall=sat(.529f*std::min(std::min(x-1,X-2-x),std::min(y-1,Y-2-y)));
+                        if(outdoor){
+                            const bool stack=outdoor==4;
+                            // Entrain ambient air; relaxation provides a broad vertical
+                            // shear while the pressure solve redirects the inlets.
+                            float relax=(stack?.592f:.654f)*dt;
+                            float mixair=stack?S((z-.242f)/2.58f):S((y*h-3.51f)/1.92f);
+                            float decay=stack?.201f+.16f*mixair:.222f+.065f*gx;
+                            v.d=rho*(1.f-decay*dt)*cap*wall;
+                            float ux=stack?(.221f+.678f*mixair+.379f*oscillation):1.52f-2.753f*mixair+.366f*oscillation;
+                            float uy=stack?.214f*oscillation:.23f-.513f*mixair+.3f*oscillation;
+                            v.x+=relax*(ux*scale-v.x);
+                            v.y+=relax*(uy*scale-v.y);
+                            v.z=v.z*(1-relax)+down*(stack?((2.715f-.473f*mixair)*v.d+.425f):
+                                                           (.078f+.177f*oscillation+.392f*mixair-.126f*z));
+                            v.z*=cap;
+                        }else{
                         v.d=rho*(1.f-(.593f+.511f*gx)*dt)*cap*wall;
                         v.x=v.x*damp+(1-damp)*gust*(.378f+1.19f*gx);
                         v.y=v.y*damp+(1-damp)*drift;
                         v.z=v.z*(1-1.27f*dt)+down*((.087f*fall-.295f*gx)*v.d-.0031f*gx);
                         v.z*=cap;
+                        }
                         c[i]=v;
                     }
                 }
@@ -151,7 +224,7 @@ struct Domain {
             for(int k=1;k<Z-1;k++)for(int y=1;y<Y-1;y++)for(int x=1;x<X-1;x++){
                 int i=x+X*y+U*k;
                 Cell g={b[i+1].d-b[i-1].d,b[i+X].d-b[i-X].d,b[i+U].d-b[i-U].d,0};
-                float omega=(stage_two?.238f:.146f)/(length(g)+.000071f);
+                float omega=(outdoor?.201f:(stage_two?.238f:.146f))/(length(g)+.000071f);
                 Cell v=c[i]+cross(g,b[i])*omega;
                 float speed=length(v);
                 if(speed>2.85f){
@@ -196,7 +269,7 @@ Domain* d=nullptr;
 extern "C" __declspec(dllexport) int start_flow(int x,int y,int z,float h,int substeps,float start,int threads,int revision){
     if(x<32 || y<32 || z<16 || x>600 || y>1000 || z>500 || (long long)x*y*z>40000000 || h<=0 || substeps<1)return 0;
     omp_set_num_threads(std::max(1,std::min(threads,12)));
-    d=new Domain(x,y,z,h,1.f/(24*substeps),start);d->stage_two=(revision==2);return d->N;
+    d=new Domain(x,y,z,h,1.f/(24*substeps),start);d->stage_two=(revision==2);d->outdoor=revision>=3?revision:0;return d->N;
 }
 extern "C" __declspec(dllexport) void advance_flow(int steps,float* out){
     for(int s=0;s<steps;s++)d->step();
