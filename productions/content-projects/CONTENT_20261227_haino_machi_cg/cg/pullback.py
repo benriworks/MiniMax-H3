@@ -82,7 +82,7 @@ def remove_hood(a):
     cloth,rib,seam,lining=color
     for ob in list(body.children):
         if ob.name.startswith(('Pocket facing','Hand pocket • bound edge','Top stitch','Armhole seam')):hide(ob)
-        if ob.name.startswith('Knit waist'):ob.data.materials[0]=rib
+        if ob.name.startswith('Knit waist'):hide(ob)
     chest=sew(a,body,color)
     pocket_front(body,chest,cloth,rib)
     knit_hood(a,d,cloth,rib,seam)

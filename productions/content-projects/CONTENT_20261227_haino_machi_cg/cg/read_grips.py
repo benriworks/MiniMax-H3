@@ -14,6 +14,8 @@ def pose4(bones):
         t=clock[j]
         gate=ease(t,42,51)*(1.-ease(t,82,104))
         take=ease(t,51,63)*(1-ease(t,75,88))
+        cradle=ease(t,37.,44.)*(1.-ease(t,47.,51.))
+        gate=max(gate,cradle)
         release=ease(t,73,85)*(1-ease(t,87,108))
         for i in range(5):
             values=(
@@ -28,7 +30,8 @@ def pose4(bones):
                     yz=[(-17-11*take,16.-7.*take),(-11.,-12.-8*take),(0.,-12.-3*take)][k]
                 else:
                     yz=(0.,(1.-i)*(4.6-1.7*take)) if k==0 else (.0,.0)
-                target=Euler(deg((d-5.*release,*yz))).to_quaternion()
+                curl=(31.,41.,28.)[k] if i<4 else (7.,6.,12.)[k]
+                target=Euler(deg((d-5.*release+cradle*curl,*yz))).to_quaternion()
                 chain[i,k,:3,:3]=np.array(rot.slerp(target,gate).to_matrix())
     return fresh
 

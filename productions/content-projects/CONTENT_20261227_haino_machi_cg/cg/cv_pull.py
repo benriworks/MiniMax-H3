@@ -209,6 +209,9 @@ def solve():
     wrist=lerp(wrist,targets,amount[:,None])
     wrist=lerp(wrist,gaussian_filter1d(wrist,1.,axis=0),smooth(frames0,37,44)[:,None])
     for k in range(N):rot[k]=slerp(rot[k],q[k],amount[k])
+    early=rot.copy()
+    for k in range(38,50):
+        rot[k]=slerp(rot[k],early[k+2],.656*smooth(k,38.,44.)*smooth(k,49.,45.))
     rot=smoothrot(rot,.974)
     Rl=np.linalg.inv(root)
     corrections=np.zeros_like(wrist)

@@ -303,7 +303,7 @@ def tailor(a,d):
                     rot=Euler((np.radians(value),.0,.0)).to_matrix()
                     B=fingers[:,digit,part,:3,:3]
                     B[:]=B@np.asarray(rot)
-        v,fs,mid,tags=sculpt(a.n,s,fingers,a.n not in (13,16,18,19,22,24))
+        v,fs,mid,tags=sculpt(a.n,s,fingers,a.n not in (13,16,18,19,22,23,24))
         if a.n==25:
             # Push the compliant finger pads just clear of the cylindrical
             # steel bar. Then deproject the correction into the wrist space.

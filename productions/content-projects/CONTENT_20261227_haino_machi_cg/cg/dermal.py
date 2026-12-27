@@ -4,7 +4,8 @@ from cvplayer import *
 def portrait(a,g,idx,refine):
     # The texture complement is a handful of still swatches, not a movie stream.
     n=a.n
-    swatches=jget(ACTOR/('forehead' if n==28 else 'pigment')/f'{n:02d}'/'selected.json')
+    turn=n in (9,13)
+    swatches=jget(ACTOR/('turn' if turn else 'forehead' if n==28 else 'pigment')/f'{n:02d}'/'selected.json')
     old=g.materials[0]
     m=mat('Dermis • '+a.person,'a87b6d',.528)
     g.materials[0]=m
@@ -17,6 +18,7 @@ def portrait(a,g,idx,refine):
     verts=np.empty(len(g.loops),np.int32)
     g.loops.foreach_get('vertex_index',verts)
     uv=np.zeros((len(g.vertices),2),np.float32)
+    channels=[]
     for i,sw in enumerate(swatches):
         f=sw['frame']
         image=ACTOR/sw['path']
@@ -39,7 +41,36 @@ def portrait(a,g,idx,refine):
         plate.image=bpy.data.images.load(str(image),check_existing=True)
         plate.interpolation='Linear';plate.extension='EXTEND'
         t.links.new(tx.outputs[0],plate.inputs[0])
-        pigment=plate.outputs['Color']
+        channels.append(plate.outputs['Color'])
+    for i,sw in enumerate(swatches):
+        f=sw['frame']
+        pigment=channels[i]
+        if turn:
+            # In profile a large triangle at the far temple can project onto
+            # the condenser or behind the nose. Fill from the frontal colour
+            # plate using a continuous, vertex-based visibility weight.
+            fallback=1 if n==9 else 0
+            if i!=fallback:
+                x,y,z=a.base[:468].T
+                M=a.proj[f-1,:3,:3]
+                direction=-unitv(a.proj[f-1,:3,3]@M)
+                normal=unitv(np.stack([x/.064,-np.maximum(.04,cyc(-y,.0,.079)),(z-.033)/.093],axis=1))
+                incidence=normal@direction
+                gate=cyc(incidence,.148,.511)
+                # Blend to the frontal capture on the occluded side of the
+                # nose before the silhouette moves across the far cheek.
+                if abs(direction[0])>.391:
+                    gate*=cyc(x*np.sign(direction[0]),-.039,-.008)
+                if n==13 and f in (42,60,75):
+                    gate*=cyc(x*np.sign(direction[0]),-.012,.009)
+                factor=g.attributes.new(name=f'Source visibility {f:03}',type='FLOAT',domain='POINT')
+                face=np.zeros(len(g.vertices),dtype='f')
+                face[:idx]=refine(gate);face[idx:]=face[a.aux]
+                factor.data.foreach_set('value',face)
+                group=newnode(t,'ShaderNodeAttribute',(-1713,868-344*i));group.attribute_name=factor.name
+                mixer=newnode(t,'ShaderNodeMixRGB',(-1339,659-327*i))
+                t.links.new(group.outputs['Fac'],mixer.inputs[0]);t.links.new(channels[fallback],mixer.inputs[1])
+                t.links.new(pigment,mixer.inputs[2]);pigment=mixer.outputs[0]
         if front is not None:
             w=newnode(t,'ShaderNodeMixRGB',(-1573+216*i,879-205*i))
             t.links.new(front,w.inputs[1]);t.links.new(pigment,w.inputs[2])
@@ -50,6 +81,8 @@ def portrait(a,g,idx,refine):
                 t0,t1=[(36,69),(77,87),(99,110)][i-1]
             if n==7:t0,t1=[(13,52),(78,112)][i-1]
             if n==29:t0,t1=46,97
+            if n==9:t0,t1=[(10,16),(18,30),(54,67),(91,97),(106,114)][i-1]
+            if n==13:t0,t1=[(27,44),(45,58),(67,78),(78,95)][i-1]
             if n==35:t0,t1=[(24,64),(84,119)][i-1]
             for frame in range(1,a.N+1):
                 w.inputs[0].default_value=ease(frame,t0,t1)
@@ -71,6 +104,9 @@ def portrait(a,g,idx,refine):
         fade=np.maximum(fade,.981*cyc(x,-.014,.003)*cyc(-y,.009,.049)*cyc(z,.105,.071)*cyc(z,-.064,-.044))
         if n==25:fade*=cyc(z+.479*abs(x),.026,.045)
         fade[EDGE]*=.389
+    if n in (8,13):
+        fade*=1.-.21*cyc(z,.058,.086)
+        fade*=1.-.24*cyc(abs(x),.033,.071)
     if n==16:
         # The raised sleeve and fingers hide the lower face in the measured
         # frame. Use the base skin underneath this occlusion.
@@ -113,16 +149,16 @@ def portrait(a,g,idx,refine):
         h=arithmetic(t,'ADD',z,.632,-961,-261);h.node.use_clamp=True
         shade=mixrgb(t,freckles,h,.871,-733,-115,'MULTIPLY')
         t.links.new(shade,blend.inputs[1])
-    if n in (7,35,22,29,31,32,18,19) or a.doctor:
+    if n in (7,8,9,13,35,22,29,31,32,18,19) or a.doctor:
         from ocular import arithmetic,mixrgb
         # An unbroken shader from forehead to roots. The first hidden ring
         # continues the boundary UV to prevent pinched texture seams.
         co0=newnode(t,'ShaderNodeTexCoord',(-2166,-1122))
         split=newnode(t,'ShaderNodeSeparateXYZ',(-1983,-1124))
         t.links.new(co0.outputs['Object'],split.inputs[0])
-        hz=arithmetic(t,'SUBTRACT',split.outputs[2],.1138 if n==18 else .0938,-1804,-1104)
+        hz=arithmetic(t,'SUBTRACT',split.outputs[2],.1138 if n==18 else .077 if n in (8,13) else .0938,-1804,-1104)
         shade=arithmetic(t,'MULTIPLY',hz,46.38,-1592,-1156);shade.node.use_clamp=True
-        base=blend.inputs[1].links[0].from_socket if blend.inputs[1].links else color(('473a26' if n==28 else '675244' if n==30 else '485246') if a.doctor else '493731' if n in (7,35) else '37343a' if n==22 else '483a3f' if n==18 else '7e5e55')
+        base=blend.inputs[1].links[0].from_socket if blend.inputs[1].links else color(('473a26' if n==28 else '675244' if n==30 else '485246') if a.doctor else '493731' if n in (7,9,35) else '37343a' if n==22 else '483a3f' if n==18 else '7e5e55')
         dark=mixrgb(t,base,color('110f14'),shade,-997,-473)
         t.links.new(dark,blend.inputs[1])
     if 181<=n<=184:blend.inputs[1].default_value=color('1a1b26')
@@ -153,10 +189,14 @@ def portrait(a,g,idx,refine):
     t.links.new(rgb,diffuse.inputs[1])
     t.links.new(diffuse.outputs[0],bs.inputs['Base Color'])
     t.links.new(rgb,bs.inputs['Emission Color'])
-    socket(bs,'Emission Strength',a.gain*(.621 if n in (7,35,29) else .732 if a.doctor and n!=28 else .672))
+    socket(bs,'Emission Strength',a.gain*(.572 if n==9 else .621 if n in (7,35,29) else .732 if a.doctor and n!=28 else .672))
     if n in (24,25):
         socket(bs,'Emission Strength',.541*a.gain)
         diffuse.inputs[2].default_value=(.397,.379,.397,1.)
+    if n==13:
+        socket(bs,'Emission Strength',.549*a.gain)
+        socket(grade,'Value',.944)
+        diffuse.inputs[2].default_value=(.513,.493,.484,1)
     if n==19:
         socket(bs,'Emission Strength',.477*a.gain)
         diffuse.inputs[2].default_value=(.478,.458,.417,1.)

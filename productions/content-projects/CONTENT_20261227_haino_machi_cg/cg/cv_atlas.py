@@ -3,15 +3,16 @@ Only the face rectangle of the selected stills is made available to the material
 """
 from reconstruction import *
 import subprocess, hashlib
-def plates(n,forehead=False):
+def plates(n,forehead=False,turn=False):
     track=np.load(OUT/f'wrap_{n:02d}.npz')
     uv=track['uv']
     actual=np.flatnonzero(track['valid'])
     assert len(actual)
-    root=ACTOR/('forehead' if forehead else 'pigment')/f'{n:02d}'
+    root=ACTOR/('turn' if turn else 'forehead' if forehead else 'pigment')/f'{n:02d}'
     root.mkdir(parents=True,exist_ok=True)
     sources=[]
-    for frame in SKIN[n]:
+    bank={9:[6,15,47,64,101,119],13:[21,42,60,75,111]} if turn else SKIN
+    for frame in bank[n]:
         f=int(actual[np.argmin(abs(actual-(frame-1)))])
         a=uv[f,:468]
         x0,y0=np.maximum(0,np.int32(a.min(0)-14)//2*2)
@@ -35,4 +36,4 @@ def plates(n,forehead=False):
 if __name__=='__main__':
     for spec in sys.argv[1:]:
         n,_,label=spec.partition(':')
-        plates(int(n),label=='forehead')
+        plates(int(n),label=='forehead',label=='turn')

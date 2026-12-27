@@ -70,6 +70,16 @@ def overarm(a,body,material=None):
             pull+=.00137*np.sin(11*phi+.4*np.cos(104.*T)+T*33.)
             width=mean+shape*.339+pull+.00153*np.cos(A+.473)**98
             width+=.00363*cyc(Z,.405,.449)*cyc(Z,.478,.453)
+            if a.n==23:
+                # Incline the shoulder seam. Subdue the old horizontal rolls.
+                along=np.interp(fine,np.arange(len(zbar)),np.array([np.hypot(v[:,0],v[:,1]).mean() for v in data]))
+                for _ in range(6):
+                    along[1:-1]=.25*along[:-2]+.5*along[1:-1]+.25*along[2:]
+                drape=along[:,None]+.236*shape+.00211*np.sin(8.*phi-2.*T)
+                dip=Z-.082-.023*np.sin(phi+1.47)
+                drape-=.0032*np.exp(-(dip/.004)**2)
+                mix=.873*cyc(Z,-.056,.029)*cyc(Z,.271,.158)
+                width+=mix*(drape-width)
             width=np.maximum(width,.001)
             x=points[:,:,0]/np.maximum(.001,R0)
             y=points[:,:,1]/np.maximum(.001,R0)
@@ -80,6 +90,18 @@ def overarm(a,body,material=None):
             if a.n==4:
                 taper*=1.111+.083*cyc(Z,.318,.463)+.093*cyc(Z,.151,.0)
                 points[:,:,2]-=.0089*cyc(Z,.371,.52)
+            if a.n in (8,9,11,13):
+                taper*=1.077+.052*cyc(Z,.194,.0)+.034*cyc(Z,.34,.421)
+                if a.n==13:taper*=1.064
+            if a.n==23:
+                taper*=1.167+.182*cyc(Z,.207,.024)+.032*cyc(Z,.297,.433)
+                # Tension in the shoulder fans out towards the underarm.
+                band=np.exp(-np.square((Z-.203)/.169))
+                folds=.039*np.sin(7*phi+6.44*Z)+.036*np.cos(10*phi+-12.*Z+.617*np.sin(18.*Z))
+                kink=Z+.021*np.cos(2.*phi-.373)+.008*np.sin(3.*phi-.94*Z)
+                folds+=.055*np.cos(107.*kink+phi)*cyc(Z,.176,.285)
+                taper*=1.+.647*folds*band
+                points[:,:,2]+=.009*cyc(Z,.071,-.036)
             if a.n==24:
                 taper*=1.086+.125*cyc(Z,.166,.0)+.027*cyc(Z,.395,.503)
                 points[:,:,2]+=.0123*cyc(Z,.121,-.016)
@@ -100,6 +122,8 @@ def overarm(a,body,material=None):
         o=mesh(('Fleece • folds ' if material else 'White sleeve • elbow gathers ')+str(s),vertices,walls(len(points),len(Q),True),outer,body.parent,smooth=True)
         if material:
             stitch=bpy.data.materials.get('Raised seam • hem') or material
+            if a.n in (8,9,13):
+                stitch=mat('Pigment • woven thread','353a3e' if a.n==13 else '343941',.812,grain=.714,scale=681,bump=.000318)
             band=mat('Dark fleece • cuff','252e35',.887,grain=.691,scale=516,bump=.00084,luster=.091)
             o.data.materials.append(stitch);o.data.materials.append(band)
             for p0 in o.data.polygons:
@@ -107,7 +131,10 @@ def overarm(a,body,material=None):
                 if j>=len(points):continue
                 h=Z[j,i]
                 if .451<h:p0.material_index=2
-                if a.n in (24,25,26):
+                if a.n in (8,9,13):
+                    if abs(h-.449)<.00251 or abs(h-.465)<.00138:p0.material_index=1
+                    if i in (12,36):p0.material_index=1
+                elif a.n in (23,24,25,26):
                     if .081+.021*sin(phi[0,i]+1.47)<h<.0847+.021*sin(phi[0,i]+1.47):
                         p0.material_index=1
                     if abs(h-.447)<.00283 or abs(h-.463)<.00132:p0.material_index=1

@@ -69,6 +69,30 @@ def neck_opening(a,body,d,mats):
     z-=.0312*ux**2*v**1.611
     z-=.00666*np.sin(11*theta+8.613*v)*ux**2
     x+=np.clip(.00811*ux*np.sin(7*v+7*theta),-.007,.007)*v
+    if n in (8,13):
+        # A flat facing that turns inside out as it approaches the nape.
+        if n==8:lift=d['rise']
+        d=near**1.36
+        x*=.884+.141*d
+        z+=.0167*ux**2-.0025*uy
+        z-=.007*d+.033*near**6+.019*near*cyc(v,.732,.132)
+        z+=.026*cyc(v,.071,.831)*d
+        z+=.017*near*np.sin(theta*2.0)*np.sin(v*3.14)
+        y-=.019*d
+        y+=.0188*d*cyc(v,.91,.301)
+        y-=.00721*d*np.cos(15.*v+3.*theta)
+        if n==8:
+            x*=1.033;z+=.024;y-=.044*d
+        else:
+            z+=.00698;z-=.0141*cyc(-ux,.741,.991)
+            # Thin topstitch and triangular opening under the chin.
+            t=cyc(near,.12,.973)
+            z+=.0113*t*cyc(v,.562,.081)
+            z-=.0117*t*cyc(v,.453,.916)
+            y+=.0132*t
+            y+=.619*t*(y.mean(0,keepdims=True)-y)
+            x*=1.-.043*cyc(-ux,.5,.935)
+        x+=.00431*np.sin(7.*theta+v*3.04)*ux**2
     if n==4:
         y-=.0074*near**2
         z+=.00471*near**2+.021*ux**2+.01*uy**2
@@ -100,6 +124,8 @@ def neck_opening(a,body,d,mats):
         z+=.015*ux**2*(1.-v)
     p=np.stack((x,y,z),2)
     warped=np.repeat(p[None],a.N,0)
+    if n==8:
+        warped[:,:,:,2]+=lift[:,None,None]*.814
     warped[:,:,:,0]+=shift[:,None,None,0]*near**2
     warped[:,:,:,2]+=shift[:,None,None,1]*near**2
     lining=mat('Interior of the hood','1a1e26',.859,.0,grain=.32,scale=875,bump=.000341)

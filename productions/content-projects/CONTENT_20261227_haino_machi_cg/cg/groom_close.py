@@ -33,9 +33,11 @@ def flight(a):
         v=p+(v-p)*scale
         obj.data.vertices.foreach_set('co',np.float32(v.ravel()))
         obj.data.update()
-    cap=next(o for o in a.skull.children_recursive if o.name.startswith('Groom foundation'))
-    cap.scale=(.989,.977,.988)
-    cap.location.z+=.00238
+    cap=next((o for o in a.skull.children_recursive if o.name.startswith('Groom foundation')),None)
+    if cap:
+        cap.scale=(.989,.977,.988)
+        cap.location.z+=.00238
+    elif a.n!=8:raise KeyError('Groom foundation missing')
     for m in bpy.data.materials:
         if not m.name.startswith('Groom '):continue
         bs=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
@@ -63,8 +65,10 @@ def flight(a):
         lower=cut[hi]-.00271-.00261*sin(7*base+.3)-.0049*cos(27*base+.71)
         if a.n in (22,35):lower-=.00171*cyc(abs(base),.951,.66)
         if a.n==7:lower-=.00283*cyc(abs(base),.913,.51)
+        if a.n==13:lower-=.00691*cyc(abs(base),.856,.321)
         volume=rng.uniform(.00146,.00661)
         cnt=128 if a.n in (7,22,35,29) else 111 if a.n in (31,32) else 67
+        if a.n==13:cnt=124
         count=21
         t=np.linspace(0.,1.,count)[None,:]
         def roll(sh=1.):return rng.normal(0,sh,(cnt,1))
@@ -72,6 +76,7 @@ def flight(a):
         width=rng.uniform(.000052,.000169,(cnt,1))*(np.where(fly,.668,1.))
         width[:5]*=1.53
         if a.n==22:width*=.781
+        if a.n==13:width*=1.296
         if a.n in (31,32):width*=1.366
         end=lower+roll(.00317)+rng.uniform(.0,.0073,(cnt,1))-np.where(fly,rng.random((cnt,1))*.00687,0.)
         end=np.clip(end,.056,.111)

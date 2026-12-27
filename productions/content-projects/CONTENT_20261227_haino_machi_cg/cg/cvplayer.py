@@ -205,6 +205,9 @@ class Character:
             if self.n==4:
                 from pullback import remove_hood
                 remove_hood(self)
+            if self.n in (8,9,11,13):
+                from road import dress
+                dress(self)
             if self.n in (16,):
                 from escape_coat import folds
                 folds(self)
