@@ -21,6 +21,9 @@ def shades(t,u,li,x,y):
         step.color=color(h)
     wire(t,u,g.inputs[0]);return g.outputs[0]
 def limbus(a,target,side):
+    if 181<=a.n<=184:
+        from fogbound import pale_orbit
+        return pale_orbit(a,target,side)
     if a.n==29:
         from amber import coral
         return coral(a,target,side)
@@ -40,9 +43,11 @@ def limbus(a,target,side):
     if a.n in (7,35):
         wh='929eab' if a.n==7 else '928080'
     if a.n==29:wh='dcf393'
+    if a.n==19:wh='c4b6af'
+    if a.n==18:wh='51484a'
     iris=shades(t,col,[(.018,'010203'),(.247,'040509'),(.292,'080509'),(.374,'291d17' if a.doctor else '100a0c'),
        (.452,'0d080b'),(.496,'080911'),(.523,'0b0c12'),(.544,'343334'),(.587,'8e9084' if a.n==29 else '483b3e'),
-       (.661,wh),(.927,'aba389' if a.n==29 else '77727b' if a.n==7 else '574449' if a.n!=22 else '52556a')],-1225,356)
+       (.661,wh),(.927,'aba389' if a.n==29 else '77727b' if a.n==7 else '574449' if a.n not in (18,22) else '373136' if a.n==18 else '52556a')],-1225,356)
     # A reflected soft box occupies only the upper portion of the corneal cap.
     node=newnode(t,'ShaderNodeSeparateXYZ',(-1769,-177));t.links.new(xy.outputs[0],node.inputs[0])
     def spot(cx,cy,dx,dy,x,y,loss=.0):
@@ -65,6 +70,9 @@ def limbus(a,target,side):
     if a.n==22:
         flash=spot(.338,-.077,.066,.177,-1554,-945)
         back=spot(-.407,-.102,.07,.142,-1553,-1378)
+    elif a.n==19:
+        flash=spot(-.344,.298,.168,.155,-1554,-945)
+        back=spot(.393,.207,.183,.084,-1553,-1378)
     elif a.n==7:
         flash=spot(.391,.371,.397,.081,-1554,-945)
         back=spot(.576,.463,.087,.128,-1553,-1378)
@@ -74,12 +82,12 @@ def limbus(a,target,side):
     else:
         flash=spot(-.368,.328,.125,.103,-1554,-945)
         back=spot(.362,.194,.064,.076,-1553,-1378)
-    highlight='bad2e4' if a.n!=29 else 'd5e68d'
+    highlight='635861' if a.n==18 else 'bad2e4' if a.n!=29 else 'd5e68d'
     u=mixrgb(t,u,tint(highlight,1.473),flash,-146,654,'ADD')
     u=mixrgb(t,u,tint(highlight,1.112),back,89,511,'ADD')
     dark=mixrgb(t,u,(.331,.392,.41,1),1.,258,348,'MULTIPLY')
     t.links.new(dark,bs.inputs['Base Color']);t.links.new(u,bs.inputs['Emission Color'])
-    socket(bs,'Emission Strength',a.gain*(.589 if a.n!=29 else .742))
+    socket(bs,'Emission Strength',a.gain*(.231 if a.n==18 else .589 if a.n!=29 else .742))
     socket(bs,'Specular IOR Level',.045);socket(bs,'Roughness',.235)
     socket(bs,'Coat Weight',.041)
     socket(bs,'Coat Roughness',.141)
@@ -120,6 +128,7 @@ def orbit(a,j,up,down):
     rmm=current[:,2]*z.mean(1)/a.lens/magnification
     rmm=np.clip(rmm,.00485,.00762)
     if a.n==22:rmm*=1.04
+    if a.n==19:rmm*=.891
     if a.n==7:rmm*=1.055 if j==0 else 1.071
     if a.n==29:rmm*=1.021
     if a.n in (31,32):rmm*=.929

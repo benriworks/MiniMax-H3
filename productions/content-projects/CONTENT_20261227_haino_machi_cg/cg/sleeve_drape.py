@@ -77,12 +77,29 @@ def overarm(a,body,material=None):
             points[:,:,1]=y*width
             # Sink the covered end of the sleeve into the shoulder.
             taper*=.704+.296*cyc(Z,-.041,.054)
+            if a.n==4:
+                taper*=1.111+.083*cyc(Z,.318,.463)+.093*cyc(Z,.151,.0)
+                points[:,:,2]-=.0089*cyc(Z,.371,.52)
+            if a.n==24:
+                taper*=1.086+.125*cyc(Z,.166,.0)+.027*cyc(Z,.395,.503)
+                points[:,:,2]+=.0123*cyc(Z,.121,-.016)
+                points[:,:,2]-=.0259*cyc(Z,.406,.591)
+                points[:,:,:2]*=(1.+.048*np.cos(153.*T+.81)*cyc(Z,.356,.436)*cyc(Z,.509,.477))[:,:,None]
+            if a.n==25:
+                taper*=1.041+.031*cyc(Z,.18,.019)
+            if a.n==26:
+                taper*=1.081+.167*cyc(Z,.183,.0)+.018*cyc(Z,.365,.459)
+                points[:,:,2]+=.009*cyc(Z,.077,-.021)
+                points[:,:,:2]*=(1.+.064*np.cos(186.*T)*cyc(Z,.136,.267)*cyc(Z,.459,.41))[:,:,None]
+            if a.n==18:
+                taper*=1.061+.107*cyc(Z,.122,.0)+.064*cyc(Z,.402,.501)
+                points[:,:,0]*=1.+.056*np.cos(A)**4*cyc(Z,.612,.255)
         points[:,:,:2]*=taper[:,:,None]
         hide(ob)
         vertices=points.reshape(-1,3)
         o=mesh(('Fleece • folds ' if material else 'White sleeve • elbow gathers ')+str(s),vertices,walls(len(points),len(Q),True),outer,body.parent,smooth=True)
         if material:
-            stitch=bpy.data.materials.get('Raised seam • hem')
+            stitch=bpy.data.materials.get('Raised seam • hem') or material
             band=mat('Dark fleece • cuff','252e35',.887,grain=.691,scale=516,bump=.00084,luster=.091)
             o.data.materials.append(stitch);o.data.materials.append(band)
             for p0 in o.data.polygons:
@@ -90,7 +107,11 @@ def overarm(a,body,material=None):
                 if j>=len(points):continue
                 h=Z[j,i]
                 if .451<h:p0.material_index=2
-                if i in (20,44) or abs(h-.452)<.00251 or abs(h-.081-.014*sin(2*phi[0,i]))<.00254:
+                if a.n in (24,25,26):
+                    if .081+.021*sin(phi[0,i]+1.47)<h<.0847+.021*sin(phi[0,i]+1.47):
+                        p0.material_index=1
+                    if abs(h-.447)<.00283 or abs(h-.463)<.00132:p0.material_index=1
+                elif i in (20,44) or abs(h-.452)<.00251 or abs(h-.081-.014*sin(2*phi[0,i]))<.00254:
                     p0.material_index=1
         groups=[o.vertex_groups.new(name=v.name) for v in ob.vertex_groups]
         for j,pt in enumerate(vertices):

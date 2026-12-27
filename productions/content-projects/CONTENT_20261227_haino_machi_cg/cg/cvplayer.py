@@ -76,6 +76,8 @@ class Character:
     def __init__(self,shot,tag=None,source=None):
         self.n=shot
         self.person=person(shot)
+        if source is None and shot==9:source=DATA/'wrap_09_refit.npz'
+        if source is None and shot==24:source=DATA/'wrap_24_back.npz'
         if source is None and shot==28:source=DATA/'wrap_28_r69i.npz'
         if source is None and shot in (33,34):source=DATA/f'wrap_{shot:02d}_r70c.npz'
         if source is None and shot in (31,32):source=DATA/f'wrap_{shot:02d}_focus3.npz'
@@ -167,7 +169,10 @@ class Character:
             if self.masked:
                 from respirator_fit import fit
                 fit(self)
-            if self.person=='nagi':
+            if self.n in (24,25):
+                from silhouette import pixie
+                pixie(self)
+            elif self.person=='nagi':
                 from groom_close import flight
                 flight(self)
             if not self.masked:mouth(self)
@@ -188,6 +193,18 @@ class Character:
             if self.n in (31,32):
                 from kneecap import damp
                 damp(self)
+            if self.n in (24,25,26):
+                from windcoat import jacket
+                jacket(self)
+            if self.n==18:
+                from sprint import race
+                race(self)
+            if self.n==19:
+                from broadcast import dress
+                dress(self)
+            if self.n==4:
+                from pullback import remove_hood
+                remove_hood(self)
             if self.n in (16,):
                 from escape_coat import folds
                 folds(self)

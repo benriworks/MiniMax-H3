@@ -34,7 +34,9 @@ def optflow(a,b,p,q,d):
     w*=ok.ravel()
     w*=np.exp(-(norm(y-f)/(.38+.0051*d))**2)
     w*=np.exp(-(norm(z-q)/(1.1+.054*d))**2)
-    w*=np.exp(-(err.ravel()/21)**2)
+    # OpenCV leaves the error field unspecified where status is zero.
+    error=np.where(on.ravel()!=0,err.ravel(),0.)
+    w*=np.exp(-(np.clip(error,-1.e4,1.e4)/21.)**2)
     w=np.nan_to_num(w,nan=0.)
     return np.nan_to_num(z-f),w
 

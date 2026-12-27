@@ -14,6 +14,7 @@ def mouth(a):
     for i,c in enumerate(['67534f','564144','3c2b28','332527']):
         if a.doctor:
             c=(['a49671','a39063','79684d','715d48'] if a.n==28 else ['8e8476','827868','70625a','594b46'] if a.n==30 else ['626653','524e47','3c3c31','33342b'])[i]
+        elif a.n==18:c=['333034','2b2628','241c1b','201717'][i]
         elif a.n==22:c=['696775','605960','4d474f','3f2d3a'][i]
         shader=mat('Enamel • '+str(i),c,.417,.047,glow=a.gain*(.352 if a.n==22 else .63))
         socket(next(g for g in shader.node_tree.nodes if g.type=='BSDF_PRINCIPLED'),'Specular IOR Level',.119)
@@ -21,7 +22,7 @@ def mouth(a):
     black=mat('Occluded mouth','1a1014',.738)
     full=[];faces=[];mid=[]
     boundaries=[.09,.16,.243,.349,.497,.65,.757,.848,.91]
-    upper=.762 if a.n==22 else .529 if a.n==7 else .601 if a.n==28 else .493 if a.n==30 else .382 if a.doctor else .63
+    upper=.149 if a.n==18 else .762 if a.n==22 else .529 if a.n==7 else .601 if a.n==28 else .493 if a.n==30 else .382 if a.doctor else .63
     for idx,(left,right) in enumerate(zip(boundaries,boundaries[1:])):
         g=3-idx if idx<4 else idx-4
         trim=(right-left)*.033

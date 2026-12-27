@@ -117,3 +117,29 @@ def harness(mask):
                 side=pts+.871*h*offset*across+[.00078*s,0.,0.]
                 line('Edge of strap',side,.000384,piping,mask,0,bz=False)
         box('Band clasp',(.072*s,-.002,.0005),(.0044,.015,.017),metal,mask,.0017,rot=(14,0,-21*s))
+
+def crop_crown(a):
+    """Match the compressed crop above the wet hairline, keeping the eyes fixed."""
+    for o in list(a.skull.children):
+        if o.name.startswith(('Crown lock','Breeze','Flagged lock')):
+            hide(o)
+        elif o.name.startswith('Short cut • underlayer'):
+            o.scale=(.968,.928,.752)
+            o.location.z=.0124
+        elif o.name.startswith('Fitted hairline'):
+            o.scale=(1.014,.979,.787)
+            o.location.z=.0177
+        elif o.name.startswith('Swept crown • damp hairs'):
+            o.scale=(.977,.918,.758)
+            o.location.z=.0129
+        elif o.name.startswith('Locks • at the nape'):
+            o.scale=(1.062,.978,.941)
+            o.location.z+=.00321
+    for m in bpy.data.materials:
+        if m.name.startswith(('Soaked lock • ','Keratin • ','Groom ')):
+            bs=next((b for b in m.node_tree.nodes if b.type=='BSDF_PRINCIPLED'),None)
+            if not bs:continue
+            socket(bs,'Roughness',.481)
+            socket(bs,'Coat Weight',.016)
+            socket(bs,'Specular IOR Level',.128)
+            socket(bs,'Anisotropic IOR Level',.368)

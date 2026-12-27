@@ -36,6 +36,8 @@ def fit(a):
             socket(bs,'Roughness',.359)
             socket(bs,'Coat Weight',.114)
             socket(bs,'Coat Roughness',.413)
+    elif a.n==26:
+        m.scale=(.935*float(sx)/.847,1.023*float(sy),1.144*float(sz))
     elif a.n in (31,32):
         m.scale=(.923*float(sx),.973*float(sy),.947*float(sz))
     a.s.frame_set(1)
@@ -57,6 +59,7 @@ def fit(a):
     rz=np.clip(d0[:,1]*gain,(-.004 if a.n==35 else -.005),.0178 if a.n==35 else .0073)
     rx=np.clip(d0[:,0]*.41,-.0057,.0057)
     if a.n==35:rz+=.00159
+    if a.n==26:rz+=.00399
     if a.n==29:
         rz+=.00129*cyc(a.age,67,109)+.000279
         # Rough silicone scatters reflected light from the console.

@@ -1,7 +1,7 @@
 """Soft knit fabric with fine pilling and continuous folded sweatshirt openings."""
 from cvplayer import *
 def jersey(a):
-    c={4:'292f3b',7:'30384a',9:'303844',13:'444a58',16:'33383d',22:'50535b',25:'333944',26:'363f49',31:'3b4653',32:'414952',35:'39454a'}.get(a.n,'333c49')
+    c={4:'3c4350',7:'30384a',9:'303844',13:'444a58',16:'33383d',22:'50535b',25:'333944',26:'363f49',31:'3b4653',32:'414952',35:'39454a'}.get(a.n,'333c49')
     m=mat('Indigo • woven jersey',c,.832,0,.015*a.gain,grain=.579,scale=769,bump=.000432,luster=.029)
     t=m.node_tree;bs=next(q for q in t.nodes if q.type=='BSDF_PRINCIPLED')
     socket(bs,'Specular IOR Level',.108)
@@ -69,6 +69,12 @@ def neck_opening(a,body,d,mats):
     z-=.0312*ux**2*v**1.611
     z-=.00666*np.sin(11*theta+8.613*v)*ux**2
     x+=np.clip(.00811*ux*np.sin(7*v+7*theta),-.007,.007)*v
+    if n==4:
+        y-=.0074*near**2
+        z+=.00471*near**2+.021*ux**2+.01*uy**2
+        z-=.008*near**3*ux
+        z-=.0211*cyc(-ux,.381,.921)*cyc(v,.97,.521)
+        x*=.876+.124*near**2
     if n==22:
         x*=.93
         y-=.0145*near

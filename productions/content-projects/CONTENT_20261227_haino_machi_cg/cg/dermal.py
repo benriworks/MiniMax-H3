@@ -60,7 +60,17 @@ def portrait(a,g,idx,refine):
     x,y,z=a.base[:468].T
     fade=(.085+.915*cyc(-y,.008,.044))*(1.-.617*cyc(z,.071,.105))
     fade[EDGE]=.267 if a.n in (22,35) else .165
+    if n==18:
+        fade=np.maximum(fade,.765*cyc(z,.057,.088)*cyc(-y,.016,.073))
+        fade*=1.-.363*np.exp(-((abs(x)-.029)/.017)**2-((z-.038)/.012)**2)
     if a.masked:fade*=cyc(z+.739*abs(x),.034,.048)
+    if n in (24,25):
+        # The near cheek is observed at nearly 90 degrees. Projecting the
+        # same colour onto the far side would duplicate her scar.
+        fade*=cyc(x,-.021,.006)
+        fade=np.maximum(fade,.981*cyc(x,-.014,.003)*cyc(-y,.009,.049)*cyc(z,.105,.071)*cyc(z,-.064,-.044))
+        if n==25:fade*=cyc(z+.479*abs(x),.026,.045)
+        fade[EDGE]*=.389
     if n==16:
         # The raised sleeve and fingers hide the lower face in the measured
         # frame. Use the base skin underneath this occlusion.
@@ -88,7 +98,9 @@ def portrait(a,g,idx,refine):
     mask=newnode(t,'ShaderNodeAttribute',(-1297,971));mask.attribute_name=weight.name
     blend=newnode(t,'ShaderNodeMixRGB',(-763,481))
     t.links.new(mask.outputs['Fac'],blend.inputs[0])
-    blend.inputs[1].default_value=color('503c32' if a.doctor else '493731' if n in (7,9,35) else '37343a' if n==22 else '7e5e55')
+    blend.inputs[1].default_value=color('503c32' if a.doctor else '493731' if n in (7,9,35) else '37343a' if n==22 else '483a3f' if n==18 else '7e5e55')
+    if n in (24,25,26):
+        blend.inputs[1].default_value=color({24:'695453',25:'574849',26:'685344'}[n])
     if n==35:
         u=newnode(t,'ShaderNodeTexCoord',(-1674,224))
         ngr=newnode(t,'ShaderNodeTexNoise',(-1467,145));socket(ngr,'Scale',367)
@@ -101,18 +113,19 @@ def portrait(a,g,idx,refine):
         h=arithmetic(t,'ADD',z,.632,-961,-261);h.node.use_clamp=True
         shade=mixrgb(t,freckles,h,.871,-733,-115,'MULTIPLY')
         t.links.new(shade,blend.inputs[1])
-    if n in (7,35,22,29,31,32) or a.doctor:
+    if n in (7,35,22,29,31,32,18,19) or a.doctor:
         from ocular import arithmetic,mixrgb
         # An unbroken shader from forehead to roots. The first hidden ring
         # continues the boundary UV to prevent pinched texture seams.
         co0=newnode(t,'ShaderNodeTexCoord',(-2166,-1122))
         split=newnode(t,'ShaderNodeSeparateXYZ',(-1983,-1124))
         t.links.new(co0.outputs['Object'],split.inputs[0])
-        hz=arithmetic(t,'SUBTRACT',split.outputs[2],.0938,-1804,-1104)
+        hz=arithmetic(t,'SUBTRACT',split.outputs[2],.1138 if n==18 else .0938,-1804,-1104)
         shade=arithmetic(t,'MULTIPLY',hz,46.38,-1592,-1156);shade.node.use_clamp=True
-        base=blend.inputs[1].links[0].from_socket if blend.inputs[1].links else color(('473a26' if n==28 else '675244' if n==30 else '485246') if a.doctor else '493731' if n in (7,35) else '37343a' if n==22 else '7e5e55')
+        base=blend.inputs[1].links[0].from_socket if blend.inputs[1].links else color(('473a26' if n==28 else '675244' if n==30 else '485246') if a.doctor else '493731' if n in (7,35) else '37343a' if n==22 else '483a3f' if n==18 else '7e5e55')
         dark=mixrgb(t,base,color('110f14'),shade,-997,-473)
         t.links.new(dark,blend.inputs[1])
+    if 181<=n<=184:blend.inputs[1].default_value=color('1a1b26')
     t.links.new(front,blend.inputs[2])
     grade=newnode(t,'ShaderNodeHueSaturation',(-554,448))
     socket(grade,'Saturation',.839 if n==22 else .881 if n in (7,35) else .79 if n==28 else .911 if a.doctor else .931)
@@ -122,6 +135,18 @@ def portrait(a,g,idx,refine):
     corrected.inputs[1].default_value=.986 if n in (7,22,35,29) else .969
     t.links.new(grade.outputs[0],corrected.inputs[0])
     rgb=corrected.outputs[0]
+    if 181<=n<=184:
+        socket(grade,'Value',1.309);socket(grade,'Saturation',.926)
+        corrected.inputs[1].default_value=.918
+    if n==19:
+        socket(grade,'Saturation',1.042);socket(grade,'Value',.914)
+        corrected.inputs[1].default_value=1.021
+    if n==18:
+        # The man's complexion is seen against bright backlit vapour.
+        # Lift middle grey without re-exposing his white shirt or the mist.
+        socket(grade,'Value',.982)
+        socket(grade,'Saturation',.812)
+        corrected.inputs[1].default_value=.893
     diffuse=newnode(t,'ShaderNodeMixRGB',(126,357));diffuse.blend_type='MULTIPLY'
     diffuse.inputs[0].default_value=1.
     diffuse.inputs[2].default_value=(.517,.556,.578,1) if n in (22,7,29) else (.594,.604,.621,1)
@@ -129,7 +154,19 @@ def portrait(a,g,idx,refine):
     t.links.new(diffuse.outputs[0],bs.inputs['Base Color'])
     t.links.new(rgb,bs.inputs['Emission Color'])
     socket(bs,'Emission Strength',a.gain*(.621 if n in (7,35,29) else .732 if a.doctor and n!=28 else .672))
-    socket(bs,'Specular IOR Level',.099 if not a.doctor else .103)
+    if n in (24,25):
+        socket(bs,'Emission Strength',.541*a.gain)
+        diffuse.inputs[2].default_value=(.397,.379,.397,1.)
+    if n==19:
+        socket(bs,'Emission Strength',.477*a.gain)
+        diffuse.inputs[2].default_value=(.478,.458,.417,1.)
+    if n==18:
+        socket(bs,'Emission Strength',.846*a.gain)
+        diffuse.inputs[2].default_value=(.171,.171,.181,1.)
+    if 181<=n<=184:
+        socket(bs,'Emission Strength',.681*a.gain)
+        diffuse.inputs[2].default_value=(.193,.201,.221,1.)
+    socket(bs,'Specular IOR Level',.018 if n==18 or 181<=n<=184 else .099 if not a.doctor else .103)
     socket(bs,'Roughness',.524 if n in (7,35,29) else .573)
     # Corneum: shallow pores and pigmentation relief. Bump scale is physical.
     co=newnode(t,'ShaderNodeTexCoord',(-878,-801))
@@ -141,7 +178,7 @@ def portrait(a,g,idx,refine):
     t.links.new(noise.outputs[0],pores.inputs['Height'])
     bump=newnode(t,'ShaderNodeBump',(-14,-427))
     socket(bump,'Strength',.414 if not a.doctor else .587)
-    socket(bump,'Distance',.00109 if not a.doctor else .00278)
+    socket(bump,'Distance',.000581 if n==18 else .00109 if not a.doctor else .00278)
     t.links.new(pores.outputs['Normal'],bump.inputs['Normal']);t.links.new(front,bump.inputs['Height'])
     t.links.new(bump.outputs['Normal'],bs.inputs['Normal'])
     age=newnode(t,'ShaderNodeValToRGB',(-99,-125));rr=age.color_ramp
@@ -166,6 +203,11 @@ def shape_crease(a,v,base):
     d-=.000652*line(.0145,.0624,.00412,.012)
     d-=.000707*line(.03,.0361,.0142,.00261)
     d+=.000662*line(.0303,.0322,.0132,.00196)
+    if a.n==18:
+        d+=.00093*line(.029,.085,.028,.004)-.00077*line(.031,.08,.031,.0026)
+        d+=.00129*line(.023-.294*z,-.016,.0044,.022)-.00186*line(.026-.346*z,-.019,.0049,.025)
+        d+=.00114*line(.035,.026,.015,.0048)-.00211*line(.04,.019,.016,.0086)
+        d+=.00153*line(.0073,.065,.0026,.011)
     if a.n==29:
         d+=.00023*line(.013,.047,.008,.009)
     if a.doctor:
@@ -222,6 +264,16 @@ def facial_shell(a):
         crown=np.where(ref[:,:,1]<-.031,height,.0)
         head[:,:,2]+=(.0617*sin(pi*u)+.012*(1.-u)**4)*crown
         if a.doctor:head[:,:,2]-=.0128*sin(pi*u)*crown
+        if a.n==26:head[:,:,2]-=.0279*sin(pi*u)*crown
+        if a.n in (24,25,26):
+            # The chin edge on a profile should flow upwards under the
+            # mandible, with the occiput centred behind the ear canal.
+            under=cyc(ref[:,:,2],.021,-.045)*cyc(ref[:,:,1],-.005,-.046)
+            step=cyc(u,.094,.673)
+            head[:,:,2]+=.0494*under*step*cyc(u,1.,.71)
+            head[:,:,1]-=.0217*under*cyc(u,.0,.467)*cyc(u,.922,.511)
+            head[:,:,0]*=1.-.357*cyc(ref[:,:,2],.004,-.021)*cyc(u,.077,.613)
+            head[:,:,1]-=.00335*crown*cyc(u,.36,.0)
         head[:,:,1]-=.067*sin(pi*u)*(1.-u)**1.2*crown
         cur=list(range(t.shape[1],t.shape[1]+len(prev)))
         for k in range(len(prev)):
@@ -254,7 +306,7 @@ def facial_shell(a):
     orbit=mat('Lid • warm edge','492021',.533)
     o=surface('Performance • skin',t,fs,[m.materials[0],m.materials[1],inside,orbit],a.skull,mid=mid,level=2 if a.n in (7,29,35,28) else 1)
     a.skin=o
-    if a.doctor:
+    if a.doctor or a.n in (18,19,24,25,26,181,182,183,184):
         for poly in o.data.polygons[852*4:852*4+72*7+1]:
             poly.material_index=0
     if a.n in (7,35,22,29):

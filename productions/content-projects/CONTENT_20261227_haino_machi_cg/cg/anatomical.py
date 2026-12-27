@@ -3,7 +3,7 @@ from cvplayer import *
 
 def neck(a):
     old=next((x for x in a.head.parent.children if x.name.startswith('Neck')),None)
-    if not old or a.n not in (7,22,35,4,9,13):return
+    if not old or a.n not in (7,22,35,4,9,13,24,25,26):return
     # A shaped surface links the shoulder insert to the centre below the skull.
     # The sternomastoids shift under the skin when she turns into profile.
     parent=a.head.parent
@@ -33,7 +33,11 @@ def neck(a):
     w=.0453+.0261*low+.006*cyc(t,.75,1.)
     if a.n==22:w+=.00762*cyc(t,.341,.676)
     if a.n==7:w-=.00296
+    if a.n in (24,25,26):w+=.00291*cyc(t,.796,.412)
     depth=.0498+.0207*low
+    if a.n in (24,25,26):
+        depth+=.0032*cyc(t,.443,.79)
+        w+=.00119*cyc(t,.538,.713)
     if a.n==35:
         w+=.01917*cyc(t,.657,.173)
         depth+=.01994*cyc(t,.691,.17)
@@ -55,7 +59,7 @@ def neck(a):
         y=np.maximum(y,-.119+.0474*groove)
     z=Z-.0072*g*np.sin(t*pi)-.0122*np.cos(2*tau)*cyc(t,.312,.0)
     v=np.stack([x,y,z],axis=3)
-    skin=mat('Throat • skin','957565' if a.n not in (22,35) else '998576' if a.n==22 else '886a58',.643,grain=.218,scale=239,bump=.000181)
+    skin=mat('Throat • skin',('8d786b' if a.n==24 else '84695d') if a.n in (24,25,26) else '957565' if a.n not in (22,35) else '998576' if a.n==22 else '886a58',.643,grain=.218,scale=239,bump=.000181)
     t1=skin.node_tree;bs=next(h for h in t1.nodes if h.type=='BSDF_PRINCIPLED')
     socket(bs,'Specular IOR Level',.172)
     oldrgb=bs.inputs['Base Color'].links[0].from_socket
@@ -67,6 +71,10 @@ def neck(a):
     o=surface('Mastoid and throat',v,grid(r,count,True),skin,parent,level=1,step=2)
     value=o.data.attributes.new(name='Blood supply',type='FLOAT',domain='POINT')
     factors=(.917-.638*cyc(t,.432,.782)+.088*np.cos(5*phase)+.091*cyc(t,.23,.1))*(1.+.081*np.sin(t*37+phase))
+    if a.n in (24,25,26):
+        factors=.821-.268*cyc(t,.586,.845)+.044*np.cos(4*phase)+.073*cyc(t,.694,.378)
+        socket(bs,'Emission Color',color('544447' if a.n==24 else '443d3c'))
+        socket(bs,'Emission Strength',.15*a.gain)
     value.data.foreach_set('value',np.float32(factors.ravel()))
     hide(old)
     # A phone should brighten the forward slope of the neck, dropping out as it lowers.
@@ -76,7 +84,7 @@ def neck(a):
         for f in range(1,a.N+1):
             lamp.data.energy=.272*(1-ease(f,97,107))+.008;key(lamp.data,f,'energy')
 def pinna(a):
-    if a.n not in (7,22,35,26,25,32,31,4,13,9,24,19,30,34,28,33):return
+    if a.n not in (7,22,35,26,25,32,31,4,13,9,24,18,19,30,34,28,33):return
     for child in a.skull.children:
         if child.name.startswith(('Ear ridge','Ear • ','Behind the tragus','Concha','Helix','Antihelix','Pinna','Auricle')):
             hide(child)
@@ -113,6 +121,17 @@ def pinna(a):
                 depth+=4.962*p+1.163*q
                 x=(.067 if not a.doctor else .0653)+depth*.001
                 if a.n==35:x-=.00146
+                if a.n in (24,25,26):
+                    x+=.00318*ease(p,.021,.722)+.00173
+                    y-=3.51
+                    if a.n==24:
+                        x+=.0031
+                        y+=7.38
+                        z+=3.49
+                if a.n==18:
+                    x+=.00291+.00469*(p+.4)
+                    y-=4.139
+                    z-=2.67
                 if a.n==22:
                     x-=.00326+.00357*ease(-q,.38,.936)
                     z+=3.11*((1.-q)*.5)**2

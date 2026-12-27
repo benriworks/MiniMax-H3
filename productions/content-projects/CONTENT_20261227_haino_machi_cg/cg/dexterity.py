@@ -218,7 +218,7 @@ def sculpt(n,side,bones,with_glove):
             s0=(.912*inside)[None,None,:,None]
             for _ in range(8):
                 v[:,sel[1:-1]]+=s0*((v[:,sel[2:]]+v[:,sel[:-2]])*.5-v[:,sel[1:-1]])
-    if n in (31,32,33,8,5) and side<0:
+    if n==4 or (n in (31,32,33,8,5) and side<0) or (n==26 and side>0):
         # The fleshy root of the thumb flattens against the closed palm.
         # Keep the nail and the thumb tip fixed and roll the web around it.
         sel=thumb_idx[2:15]
@@ -236,7 +236,7 @@ def sculpt(n,side,bones,with_glove):
 
 def materials(a):
     n=a.n
-    dermis=mat('Temperature • fingertips','b49e91' if n==22 else 'a78e7b',.529,.012,
+    dermis=mat('Temperature • fingertips','b49e91' if n==22 else 'c79985' if n==19 else '776865' if n==18 else 'a78e7b',.529,.012,
             (.093 if n==22 else .034)*a.gain,grain=.197,scale=521,bump=.000191)
     t=dermis.node_tree;bs=next(p for p in t.nodes if p.type=='BSDF_PRINCIPLED')
     socket(bs,'Specular IOR Level',.249)
@@ -278,6 +278,7 @@ def materials(a):
 def tailor(a,d):
     root=a.head.parent.parent
     mats=materials(a)
+    assert d['bones'].shape==(a.N,2,5,3,4,4)
     for j,s in enumerate((-1,1)):
         side='RL'[j]
         wrist=next(q for q in root.children if q.name.startswith(side+' • wrist'))
@@ -286,7 +287,35 @@ def tailor(a,d):
             if obj.name.startswith(('Wrist closure','Velcro strip','Stud','Glove • elastic','Glove • hem')):continue
             hide(obj)
         fingers=d['bones'][:,j]
-        v,fs,mid,tags=sculpt(a.n,s,fingers,a.n not in (13,16,19,22,24))
+        if a.n==24:
+            from mathutils import Euler
+            fingers=fingers.copy()
+            for digit,values in enumerate([[-28,-39,-23],[-26,-36,-23],[-24,-35,-20],[-28,-41,-23],[-14,-4,-10]]):
+                for part,value in enumerate(values):
+                    rot=Euler((np.radians(value),.0,.0)).to_matrix()
+                    B=fingers[:,digit,part,:3,:3]
+                    B[:]=B@np.asarray(rot)
+        if a.n==18:
+            from mathutils import Euler
+            fingers=fingers.copy()
+            for digit,values in enumerate([[-12,-9,-8],[-13,-13,-8],[-16,-15,-8],[-19,-22,-12],[-12,-9,-12]]):
+                for part,value in enumerate(values):
+                    rot=Euler((np.radians(value),.0,.0)).to_matrix()
+                    B=fingers[:,digit,part,:3,:3]
+                    B[:]=B@np.asarray(rot)
+        v,fs,mid,tags=sculpt(a.n,s,fingers,a.n not in (13,16,18,19,22,24))
+        if a.n==25:
+            # Push the compliant finger pads just clear of the cylindrical
+            # steel bar. Then deproject the correction into the wrist space.
+            hand_matrix=d['hands'][:,j]
+            p=transform(hand_matrix,v)
+            length=norm(p[:,:,:2])
+            r=np.maximum(.0,.02087-length)*cyc(np.arange(len(p))[:,None],45.,51.)
+            p[:,:,:2]+=unitv(p[:,:,:2])*r[:,:,None]
+            v=transform(np.linalg.inv(hand_matrix),p)
+        if a.n==19:
+            from broadcast import fold
+            v=fold(a,d,j,v)
         if a.n==16:
             from escape_coat import breath
             v=breath(a,d,j,v,tags)
@@ -314,6 +343,7 @@ def tailor(a,d):
             sooty+=.32*np.exp(-((x+9.)/6.)**2-((y+50.)/6.)**2)*dorsal*(s>0)
             sooty+=.128*cyc(-y,72.,81.)
         sooty+=.056*(1.+np.cos((x+y)*.783)*np.cos(.521*z))
+        if a.n==19:sooty*=.007
         attr.data.foreach_set('value',np.float32(np.clip(sooty,0.,.79)))
         if a.n in (7,35):
             for h in (-1.,1.):
