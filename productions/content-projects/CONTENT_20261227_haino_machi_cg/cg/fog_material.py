@@ -43,6 +43,30 @@ def advection(tag,origin,thickness=83,light=.756,place=None,shape=(1,1,1),spin=0
         rough=variation(t,axis.outputs[0],2.811,4.8,.634,(-797,-291),.417)
         breakup=ramp(t,rough,[(.242,(.027,)*3),(.432,(.297,)*3),(.543,(1.286,)*3),(.727,(2.476,)*3)],(-514,-363))
         mix=mathop(t,'MULTIPLY',mix,breakup,(-315,493))
+    if info['model']==6:
+        socket(vol,'Color',color('738a91'))
+        # Keep the fine filaments where the rising cloud breaks apart.
+        tc=newnode(t,'ShaderNodeTexCoord',(-1361,-391))
+        xyz=newnode(t,'ShaderNodeSeparateXYZ',(-1160,-543))
+        q=tc.outputs['Object'];t.links.new(q,xyz.inputs[0])
+        rise=newnode(t,'ShaderNodeMapRange',(-944,-611))
+        rise.interpolation_type='SMOOTHERSTEP'
+        for slot,factor in [('From Min',.119),('From Max',.853),('To Min',.816),('To Max',1.776)]:
+            rise.inputs[slot].default_value=factor
+        t.links.new(xyz.outputs['Z'],rise.inputs[0])
+        axis=newnode(t,'ShaderNodeVectorMath',(-1081,-287));axis.operation='ADD'
+        t.links.new(q,axis.inputs[0]);u=axis.inputs[1]
+        u.default_value=(0,0,0);u.keyframe_insert('default_value',frame=1)
+        u.default_value=(-.321,.112,-1.073);u.keyframe_insert('default_value',frame=120)
+        no=variation(t,axis.outputs[0],14.283,4.478,.573,(-703,-322),.392)
+        breakup=ramp(t,no,[(.324,(.011,)*3),(.427,(.249,)*3),(.534,(1.139,)*3),(.681,(1.817,)*3)],(-486,-371))
+        mix=mathop(t,'POWER',rho,.923,(-577,213))
+        mix=mathop(t,'MULTIPLY',mix,breakup,(-325,624))
+        mix=mathop(t,'MULTIPLY',mix,rise.outputs[0],(-213,803))
+        on=newnode(t,'ShaderNodeValue',(-281,938))
+        for f,v in [(1,0),(6,0),(8,.14),(10,.86),(14,1)]:
+            on.outputs[0].default_value=v;key(on.outputs[0],f,'default_value')
+        mix=mathop(t,'MULTIPLY',mix,on.outputs[0],(-43,685))
     density=mathop(t,'MULTIPLY',mix,thickness,(-171,493))
     t.links.new(density,vol.inputs['Density'])
     lightfield=newnode(t,'ShaderNodeAttribute',(-807,37));lightfield.attribute_name='skylight'
@@ -52,6 +76,10 @@ def advection(tag,origin,thickness=83,light=.756,place=None,shape=(1,1,1),spin=0
         grades=[(0,'484d39'),(.217,'686c4b'),(.57,'99a173'),(.791,'c6ce94'),(.917,'dee6af'),(1,'f5ffda')]
     if info['model'] in (4,5):
         grades=[(0,'8b9232'),(.173,'a3ac43'),(.424,'b4c142'),(.69,'c4ce5a'),(.892,'d0d771'),(1,'d5df86')]
+    if info['model']==6:
+        grades=[(0,'819eaa'),(.305,'8eb0b7'),(.718,'bddce4'),(.924,'d8f7fe'),(1,'f9ffff')]
+        o.name='Steam • broken valve'
+        m.name='White vapour • under fluorescent lights'
     col=ramp(t,illum,grades,(351,153))
     t.links.new(col,vol.inputs['Emission Color'])
     t.links.new(mathop(t,'MULTIPLY',density,light,(725,109)),vol.inputs['Emission Strength'])

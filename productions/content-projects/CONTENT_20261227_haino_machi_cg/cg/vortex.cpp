@@ -94,6 +94,30 @@ struct Domain {
         }
     }
     int outdoor=0;
+    void steam_valve(){
+        const float t=time;
+        float start=S((t-.236f)/.138f);
+        float pulse=1.f-.834f*S((t-1.483f)/.327f)+.834f*S((t-2.63f)/.46f);
+        float r=.0376f+.0043f*std::cos(t*8.431f)+.0148f*std::exp(-sq((t-.419f)/.238f));
+        float tilt=.051f+.041f*std::cos(8.143f*t);
+        float pressure=(.646f+.091f*std::cos(t*3.43f)+.076f*std::sin(t*11.213f))*(.017f+.983f*start)*pulse;
+        for(int k=1;k<=int(.051f/h);k++){
+            for(int y=1;y<Y-1;y++){
+                float v=(y*h-.375f+.095f*k*h*std::cos(13.f*t))/r;
+                if(std::abs(v)>1.17f)continue;
+                for(int x=1;x<X-1;x++){
+                    float u=(x*h-.35f-.175f*k*h*std::sin(7.143f*t))/r;
+                    float w=(1.f-S((u*u+v*v-.407f)/.881f))*(1-S((h*k-.026f)/.025f));
+                    if(w<=0)continue;
+                    float spin=std::sin(3.783f*u-6.177f*t)*std::cos(5.331f*v+13.487f*t);
+                    int i=x+X*y+k*U;
+                    a[i]=mix(a[i],{(tilt-.116f*v+.109f*u+.084f*spin)*scale*start,
+                           (.123f*u+.092f*v-.083f*spin+.043f*std::sin(4.19f*t))*scale*start,
+                           pressure*(.921f+.253f*spin)*scale,(.331f+.618f*start)*(.874f+.143f*spin)*(.61f+.39f*pulse)},w);
+                }
+            }
+        }
+    }
     void outdoor_inlet(){
         // Stage fog. A rising column blown off a flue, or opposing currents in an alley.
         const float t=time;
@@ -150,7 +174,7 @@ struct Domain {
         }
     }
     void step(){
-        if(outdoor)outdoor_inlet();else supply();
+        if(outdoor==6)steam_valve();else if(outdoor)outdoor_inlet();else supply();
         const float t=time;
         const float wind=(-.015f-.062f*std::exp(-sq((t-1.812f)/.725f))+.051f*S((t-3.01f)/1.27f))*scale;
         const float down=h*scale*scale;
@@ -186,7 +210,15 @@ struct Domain {
                         float rho=v.d;
                         if (rho<0 || rho>1.12f || rho>1.9f*b[i].d+.01f)rho=b[i].d;
                         float wall=sat(.529f*std::min(std::min(x-1,X-2-x),std::min(y-1,Y-2-y)));
-                        if(outdoor){
+                        if(outdoor==6){
+                            float curl=S((z-.114f)/.598f);
+                            float ux=.041f+.073f*curl+.057f*oscillation+.057f*std::cos(7.21f*z-2.741f*t);
+                            float uy=.037f*oscillation-.046f*std::sin(1.71f*t+5.36f*z);
+                            v.d=rho*(1.f-(.218f+.086f*curl)*dt)*cap*wall;
+                            v.x+=1.17f*dt*(ux*scale-v.x);
+                            v.y+=.926f*dt*(uy*scale-v.y);
+                            v.z=(v.z*(1-1.093f*dt)+down*((.497f-.327f*curl)*v.d+.236f+.079f*oscillation))*cap;
+                        }else if(outdoor){
                             const bool stack=outdoor==4 || outdoor==5;
                             // Entrain ambient air; relaxation provides a broad vertical
                             // shear while the pressure solve redirects the inlets.

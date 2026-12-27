@@ -39,8 +39,9 @@ def simulate(tag,h,steps,seed,threads,revision):
     native.stop_flow.restype=None
     extent,origin,extinction={3:((12.2,8.96,6.82),[-12.,23.5,.029],.842),
         4:((6.8,4.6,11.6),[-3.4,-2.3,-.035],1.397),
-        5:((6.8,4.6,11.6),[-3.4,-2.3,-.035],2.03)}.get(revision,((.537,.976,.296),[-.19,.095,.006],126.))
-    if revision>2 and h>.14:raise ValueError('grid too coarse for inlet')
+        5:((6.8,4.6,11.6),[-3.4,-2.3,-.035],2.03),
+        6:((1.085,.739,1.738),[-.35,-.375,-.019],11.85)}.get(revision,((.537,.976,.296),[-.19,.095,.006],126.))
+    if (revision==6 and not .0035<=h<=.01) or revision>2 and h>.14:raise ValueError('grid too coarse for inlet')
     dims=tuple(int(8*np.ceil(d/(h*8))) for d in extent)
     start=int(seed*steps)
     print('FLOW',dims,h,steps,seed,threads,flush=True)
@@ -81,6 +82,6 @@ if __name__=='__main__':
     a=argparse.ArgumentParser()
     a.add_argument('tag');a.add_argument('h',type=float)
     a.add_argument('steps',type=int);a.add_argument('--preroll',type=int,default=29);a.add_argument('--threads',type=int,default=6)
-    a.add_argument('--model',type=int,default=1,choices=(1,2,3,4,5))
+    a.add_argument('--model',type=int,default=1,choices=(1,2,3,4,5,6))
     z=a.parse_args(sys.argv[sys.argv.index('--')+1:])
     simulate(z.tag,z.h,z.steps,z.preroll,z.threads,z.model)
