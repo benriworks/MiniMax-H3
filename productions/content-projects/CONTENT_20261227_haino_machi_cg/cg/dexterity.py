@@ -11,12 +11,12 @@ def device_boxes(n):
         ((-36.61,0.,21.),(.95,1.95,7.5)),((36.61,0.,27.),(.95,1.95,11.5))])
     elif n==35:parts.append(((0.,-6.82,16.),(8.,.86,13.)))
     return [(np.array(p)*.001,np.array(r)*.001) for p,r in parts]
-def offset_surface(v,trans,n,regions):
+def offset_surface(v,trans,n,regions,staged=False):
     p=transform(trans,v)
     # The glass is rigid. Skin follows the normal of the nearest edge, with
     # clearance also around the lens island. Never move the phone itself.
     before=p.copy()
-    if n==22:
+    if n==22 and not staged:
         if p[0,0,0]>0.:
             for i,distance in enumerate([-.0014,-.0054,-.00243,-.001,0.]):
                 sel=np.flatnonzero(regions==i)
@@ -238,10 +238,10 @@ def sculpt(n,side,bones,with_glove):
 
 def materials(a):
     n=a.n
-    dermis=mat('Temperature • fingertips','ce998b' if n in (2,3) else 'c2968d' if n==7 else 'b49e91' if n==22 else 'c79985' if n==19 else '776865' if n==18 else 'a78e7b',.529,.012,
-            (.093 if n==22 else .034)*a.gain,grain=.197,scale=521,bump=.000191)
+    dermis=mat('Temperature • fingertips','ce998b' if n in (2,3) else 'c2968d' if n==7 else 'c4a495' if n==22 else 'c79985' if n==19 else '776865' if n==18 else 'a78e7b',.529,.012,
+            (.068 if n==22 else .034)*a.gain,grain=.197,scale=521,bump=.000191)
     t=dermis.node_tree;bs=next(p for p in t.nodes if p.type=='BSDF_PRINCIPLED')
-    socket(bs,'Specular IOR Level',.249)
+    socket(bs,'Specular IOR Level',.278 if n==22 else .249)
     co=newnode(t,'ShaderNodeTexCoord',(-1436,-614))
     marble=newnode(t,'ShaderNodeTexNoise',(-1164,-597));socket(marble,'Scale',72.1);socket(marble,'Detail',3.716)
     t.links.new(co.outputs['Object'],marble.inputs[0])
@@ -252,7 +252,7 @@ def materials(a):
         h.position=x;h.color=color(c)
     t.links.new(marble.outputs[0],var.inputs[0])
     mask=newnode(t,'ShaderNodeMixRGB',(-215,583));mask.blend_type='MULTIPLY'
-    mask.inputs[0].default_value=.297
+    mask.inputs[0].default_value=.347 if n==22 else .297
     base=bs.inputs['Base Color'].links[0].from_socket
     t.links.new(base,mask.inputs[1]);t.links.new(var.outputs[0],mask.inputs[2])
     t.links.new(mask.outputs[0],bs.inputs['Base Color'])
@@ -272,9 +272,9 @@ def materials(a):
     t.links.new(shade.outputs[0],bs.inputs['Base Color']);t.links.new(shade.outputs[0],bs.inputs['Emission Color'])
     cloth=mat('Palm • cotton twill','0d1015',.687,.039,.022,grain=.877,scale=1007,bump=.00068,luster=.025)
     seam=mat('Edge • jersey','182025',.761,.032,grain=.671,scale=983,bump=.000409,luster=.029)
-    nails=mat('Nail • pearl','dbaca2' if n in (2,3) else 'bca69c' if n==22 else 'ac9386',.367,.039,glow=.065*a.gain,grain=.134,scale=611,bump=.000046)
+    nails=mat('Nail • pearl','dbaca2' if n in (2,3) else 'cca898' if n==22 else 'ac9386',.367,.039,glow=.065*a.gain,grain=.134,scale=611,bump=.000046)
     edge=mat('Edge of the nail','c7b4a9',.373,grain=.218,scale=333,bump=.000136)
-    mark=mat('Joint creases','a18a7f' if n==22 else '8a7465',.739,grain=.277,scale=461,bump=.000141)
+    mark=mat('Joint creases','ae9387' if n==22 else '8a7465',.739,grain=.277,scale=461,bump=.000141)
     if n in (2,3):
         for fabric in (cloth,seam):
             nt=fabric.node_tree
@@ -282,6 +282,19 @@ def materials(a):
             socket(coat,'Specular IOR Level',.157)
             socket(coat,'Roughness',.873)
             socket(coat,'Sheen Weight',.0183)
+    if n==22:
+        # Keep very fine creases from reading as rings of a uniform colour.
+        socket(bs,'Subsurface Weight',.154)
+        socket(bs,'Subsurface Scale',.00224)
+        socket(bs,'Subsurface Radius',(1.,.512,.291))
+        mark=dermis.copy();mark.name='Hand • fold in the skin'
+        node=next(p for p in mark.node_tree.nodes if p.type=='BSDF_PRINCIPLED')
+        shade=node.inputs['Base Color'].links[0].from_socket
+        deep=newnode(mark.node_tree,'ShaderNodeMixRGB',(471,731));deep.blend_type='MULTIPLY'
+        deep.inputs[0].default_value=.226
+        deep.inputs[2].default_value=color('7b4530')
+        mark.node_tree.links.new(shade,deep.inputs[1])
+        mark.node_tree.links.new(deep.outputs[0],node.inputs['Base Color'])
     return [dermis,cloth,seam,nails,edge,mark]
 
 def tailor(a,d):
@@ -336,7 +349,12 @@ def tailor(a,d):
             v=finger_contact(a,d,j,v,tags)
         if 'device' in d:
             space=np.linalg.inv(d['device'])@d['now'][:,j]
-            v,dev=offset_surface(v,space,a.n,tags)
+            if a.n==22:
+                ctl=np.load(DATA/'controls_22_vfx14.npz')
+                assert str(ctl['source'])==d['origin_controls']
+                assert np.array_equal(tags,ctl[side+'tags'])
+                v=d['sculpted'][side].copy()
+            v,dev=offset_surface(v,space,a.n,tags,staged=a.n==22)
             print('Hand correction',side,np.round(np.percentile(dev*1000,[99,99.9,100]),4),flush=True)
         hand=surface('Glove and fingertip • '+side if a.n!=22 else 'Hand • '+side,
                      v,fs,mats,wrist,mid=mid,level=2,step=1)
@@ -353,7 +371,11 @@ def tailor(a,d):
         if a.n==22:
             sooty+=.52*np.exp(-((x+14.)/5.)**2-((y+24.)/4.)**2)*dorsal*(s<0)
             sooty+=.32*np.exp(-((x+9.)/6.)**2-((y+50.)/6.)**2)*dorsal*(s>0)
-            sooty+=.128*cyc(-y,72.,81.)
+            sooty+=.107*cyc(-y,72.,81.)
+            sooty+=.143*np.exp(-((y+76.)/8.)**2)*dorsal
+            sooty*=.883
+            sooty+=.517*np.exp(-((x-12.)/4.)**2-((y+31.)/3.1)**2)*dorsal*(s<0)
+            sooty+=.411*np.exp(-((x-7.)/3.7)**2-((y+62.)/2.9)**2)*dorsal*(s>0)
         sooty+=.056*(1.+np.cos((x+y)*.783)*np.cos(.521*z))
         if a.n==19:sooty*=.007
         if a.n in (2,3):sooty*=.294

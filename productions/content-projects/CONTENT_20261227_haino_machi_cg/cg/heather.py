@@ -1,10 +1,10 @@
 """Soft knit fabric with fine pilling and continuous folded sweatshirt openings."""
 from cvplayer import *
 def jersey(a):
-    c={4:'3c4350',7:'303b46',9:'303844',13:'444a58',16:'33383d',22:'50535b',25:'333944',26:'363f49',31:'3b4653',32:'414952',35:'39454a'}.get(a.n,'333c49')
+    c={4:'3c4350',7:'303b46',9:'303844',13:'444a58',16:'33383d',22:'41454b',25:'333944',26:'363f49',31:'3b4653',32:'414952',35:'39454a'}.get(a.n,'333c49')
     m=mat('Indigo • woven jersey',c,.832,0,.015*a.gain,grain=.579,scale=769,bump=.000432,luster=.029)
     t=m.node_tree;bs=next(q for q in t.nodes if q.type=='BSDF_PRINCIPLED')
-    socket(bs,'Specular IOR Level',.108)
+    socket(bs,'Specular IOR Level',.162 if a.n==22 else .108)
     coord=newnode(t,'ShaderNodeTexCoord',(-1674,-831))
     q=newnode(t,'ShaderNodeVectorMath',(-1461,-841));q.operation='MULTIPLY'
     q.inputs[1].default_value=(1.534,1.014,2.157)
@@ -57,7 +57,7 @@ def neck_opening(a,body,d,mats):
     theta=np.arange(W)*pi2/W
     ux=np.sin(theta);uy=np.cos(theta);near=np.maximum(uy,0.)
     v=np.arange(H)[:,None]/(H-1.)
-    center=.479 if n==22 else .508
+    center=.496 if n==22 else .508
     top=.556 if n==22 else .545
     z0=top-(top-center)*near**2.06-.0123*np.exp(-(ux/.241)**2)*near+.0103*np.maximum(-uy,0.)
     x=r*ux+.0067*np.sin(theta*5.77+v*5.12)*ux**2
@@ -100,8 +100,20 @@ def neck_opening(a,body,d,mats):
         z-=.0211*cyc(-ux,.381,.921)*cyc(v,.97,.521)
         x*=.876+.124*near**2
     if n==22:
-        x*=.93
-        y-=.0145*near
+        x*=.896+.015*cyc(v,.73,.105)
+        x-=.017*ux*near*cyc(v,.0,.713)
+        z+=.0171*ux**2-.019*near**4*cyc(v,.27,.89)
+        z+=.00681*np.sin(3*theta+4.57*v)
+        y-=.0214*near
+        y+=.0129*near*np.sin(7.13*v+1.57*ux)
+        y-=.00743*near**4*np.sin(theta*6.+.408)
+        z+=.0121*near*ux-.0097*near**7
+        z-=.021*near**1.8*cyc(v,.0,.84)
+        z+=.0071*np.sin(6.41*theta+4.87*v)*near
+        g=cyc(near,.18,.813)
+        y+=g*.489*(y.mean(0,keepdims=True)-y)
+        y+=.00811*near*np.sin(2.37*theta+v*8.174)
+        y-=.0077*cyc(v,.6,.31)*near
     # Asymmetric diagonal folds where the two channels cross near the throat.
     f=near**2.2
     u=ux-(.031 if n==35 else -.083)
@@ -142,8 +154,8 @@ def neck_opening(a,body,d,mats):
     if n==22:
         for side in (-1,1):
             cord=mat('Braided tie','2c2d32',.74,grain=.648,scale=781,bump=.000381)
-            ps=[(.032*side,-.143,.463),(.031*side,-.155,.436),(.027*side,-.165,.39),
-                (.031*side,-.178,.349),(.044*side,-.203,.279)]
+            ps=[(.032*side,-.134,.489),(.033*side,-.158,.451),(.034*side,-.165,.411),
+                (.036*side,-.179,.358),(.037*side,-.202,.279)]
             line('Drawstring',ps,.0038,cord,body,2)
     print('Hood controls',np.round(np.percentile(shift,[10,90],axis=0)*1000,3),flush=True)
 def dress(a,d):
@@ -164,7 +176,10 @@ def dress(a,d):
         from turning_coat import sew
         sew(a,body,d,(m,welt,thread))
     else:neck_opening(a,body,d,(m,welt,thread))
-    if a.n==22:lower_legs(a,root)
+    if a.n==22:
+        lower_legs(a,root)
+        from closet_fleece import fold
+        fold(a,root,(m,welt,thread),d)
 
 def lower_legs(a,root):
     # Washed dark cotton under the light from the storeroom opening.
@@ -198,7 +213,8 @@ def lower_legs(a,root):
         side=1 if o.name.startswith('L') else -1
         for h in list(o.children):
             if h.name.startswith('Trouser hem'):hide(h)
-            if h.name.startswith('Ankle'):h.scale.x*=.898;h.scale.y*=.872
+            if h.name.startswith('Ankle'):
+                h.scale.x*=.846;h.scale.y*=.865;h.scale.z*=.602
             if h.name.startswith(('White midsole','Tread','Sole piping')):h.data.materials[0]=rand
             if h.name.startswith(('Toe box','Tongue')):h.data.materials[0]=panels
             if h.name.startswith('Flat lace'):h.data.materials[0]=laces
@@ -210,6 +226,7 @@ def lower_legs(a,root):
                (.114,.042,.045),(.118,.042,.046),(.12,.037,.038),(.123,.052,.056),(.126,.053,.055),
                (.133,.052,.053),(.145,.054,.053),(.151,.051,.054),(.157,.045,.049),(.163,.051,.054),
                (.172,.052,.056),(.18,.05,.054),(.19,.043,.047)]
+        if a.n==22:shape=shape[:10]+[(.118,.036,.035),(.125,.034,.035)]
         if a.n in (31,32,33):shape=[]
         def purl(i,t,p):
             low=1-ease(i,8,11)

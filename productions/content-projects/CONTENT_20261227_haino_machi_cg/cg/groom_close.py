@@ -30,6 +30,16 @@ def flight(a):
         v[:,:,:,2]+=(np.maximum(0.,ztarget-z)*influence)[:,None,None]*np.linspace(0,1,14)[None,:,None]**3
         p=v.mean(axis=2,keepdims=True)
         scale=(.781 if fine else .713) if a.n==22 else (.922 if fine else .872)
+        if a.n==22:
+            tc=np.linspace(0.,1.,14)[None,:]
+            gap=.54+.37*np.sin(angle*29.17)+.09*np.cos(angle*17.)
+            ripple=np.sin(angle[:,None]*14.21+1.93*tc)
+            plus=np.zeros((len(v),14,3))
+            plus[:,:,2]=influence[:,None]*tc**3*(.006+.0091*gap[:,None])
+            plus[:,:,2]+=.0037*ripple*np.sin(tc*pi)+.0032*np.cos(3.91*tc+angle[:,None]*29.19)
+            plus[:,:,0]=.0041*ripple*np.sin(pi*tc)+.0021*tc**3*np.sin(angle[:,None]*27.7)
+            v+=plus[:,:,None]
+            p+=plus[:,:,None]
         if a.n==7:
             t0=np.linspace(0.,1.,14)[None,:]
             shade=cyc(abs(angle),.796,1.39)[:,None]
@@ -89,7 +99,7 @@ def flight(a):
         fly=rng.random((cnt,1))<.106
         width=rng.uniform(.000052,.000169,(cnt,1))*(np.where(fly,.668,1.))
         width[:5]*=1.53
-        if a.n==22:width*=.781
+        if a.n==22:width*=.90+.135*np.sin(base*18.31)
         if a.n==13:width*=1.296
         if a.n in (31,32):width*=1.366
         end=lower+roll(.00317)+rng.uniform(.0,.0073,(cnt,1))-np.where(fly,rng.random((cnt,1))*.00687,0.)
@@ -99,8 +109,21 @@ def flight(a):
         bend=.035*sin(6*base)+.071*cos(14*base-.911)
         u=angle+.048*cos(17.7*angle+.66)+roll(.0155)+fly*roll(.0269)
         if a.n==22:
+            # Locks separated by the dark negative spaces measured across
+            # the middle of the brow. Pull the fine hairs into the centre
+            # of each damp lock, leaving a few flyaways over the forehead.
+            arc=np.array([-.939,-.871,-.765,-.682,-.612,-.528,-.459,-.344,
+                          -.246,-.182,-.045,.017,.131,.177,.297,.438,.503,.619,.744,.837,.94])
+            at=arc[np.argmin(abs(arc-base))]
+            taper=cyc(abs(base),.917,.512)
             u+=.026*np.sin(30*base-1.27)+.056*sin(19*base-.82)
-            end+=.00111+.00318*cos(13*base+1.73)
+            u=taper*(.121*u+.879*at+.0118*np.sin(7.11*angle)+roll(.0093))+(.0+1.-taper)*u
+            u+=.0147*np.cos(25.3*base)+.023*sin(26.41*at)
+            lower=np.clip(np.interp(at,theta,cut),.072,.096)
+            aligned=lower-.0076+.0031*cos(13*at+1.73)+.0062*abs(roll(.707))
+            end=(1.-taper)*end+taper*aligned
+            bend+=.049*np.cos(15.79*at+1.02)
+            volume+=.0027+.0022*sin(19.*at)
         if a.n==7:
             u+=.054*cos(27.3*angle+1.853)+.033*cos(18.8*angle)
             end+=.0029+.0035*sin(23*base)+.00147*cos(38*base)
@@ -123,6 +146,11 @@ def flight(a):
         z=h0+(.1215+r)*np.cos(ang)+.0037*np.sin(6.3*t+phase)*travel
         y+=.0139*cyc(np.abs(s),.476,.976)*travel
         z+=.00141*np.sin(7.61*t+phase)*(.6+t)
+        if a.n==22:
+            x+=.00325*np.cos(17.6*base+4.88*t)*np.sin(pi*t)
+            y-=.00371*np.sin(pi*t)*np.sin(15.41*base+5.06*t)
+            z+=.0038*np.cos(18.*base+2.71*t)+.004739*np.sin(16.21*base+8.1*t)*np.sin(pi*t)
+            z-=.0088*t**3*cyc(abs(base),.96,.66)*(1.-.721*fly)
         if a.n==35:y-=.00341*t**2
         if a.n in (31,32):
             z-=(.0069+.0029*cos(27*base))*t**3

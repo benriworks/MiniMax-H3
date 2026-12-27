@@ -30,10 +30,12 @@ def mobile(a,d):
         d['posed']=change['wrist']
         M=change['phone']@np.linalg.inv(d['phone'])
     elif a.n==22:
-        # Shift both hands by a fraction of the measured motion of the phone.
-        top=transform(d['phone'],np.repeat([[[0.,0.,.07485]]],N,0))[:,0]
-        q=screen(d,top)
-        M=adjust(a,d,None,np.zeros(N),top,q+np.clip(targets[:,6]-q,-7.,7.)*.556*cyc(f,104,93)[:,None])
+        take=np.load(DATA/'cradle_pivot2.npz')
+        assert str(take['sha'])==str(d['sha'])
+        d['case_grip']=take['pose']
+        d['sculpted']={side:take[side] for side in 'RL'}
+        d['origin_controls']=str(take['mesh'])
+        M=d['case_grip'][:,0]@np.linalg.inv(d['phone'])
     else:return None
     M[:,3,:]=[0.,0.,0.,1.]
     return M
@@ -76,6 +78,7 @@ def arms(a,d):
             assert str(gesture['sha'])==str(d['sha'])
             g=gesture['hands'][:,j].copy()
         elif a.n==35:g=d['posed'][:,j]
+        elif a.n==22:g=d['case_grip'][:,1+j].copy()
         elif M is not None:g=M@g
         b=rooti@g
         keypose(wrist,b)
@@ -85,7 +88,15 @@ def arms(a,d):
             p,el=poses[k,j]
             pos=V(b[k,:3,3])
             pole=V(el-p)
-            e,stretch=sk.pose(k+1,'arm',s,p,pos,pole)
+            if a.n==22:
+                from closet_fleece import elbow
+                p,pin=elbow(d,p,el,pos,s,k)
+                e,stretch=sk.pose(k+1,'arm',s,p,pos,pole,pin)
+                q=(e-V(p)).rotation_difference(pos-e)@sk.prev['arm',s]
+                forward=Matrix(b[k]).to_quaternion()@V((0.,-1.,0.))
+                if 'cuff' not in d:d['cuff']={-1:[],1:[]}
+                d['cuff'][s].append((np.array(pos),np.array(q.to_matrix()),np.array(forward),(pos-e).length/.255))
+            else:e,stretch=sk.pose(k+1,'arm',s,p,pos,pole)
             extension.append(stretch)
             if len(collar)==2:
                 v=unit(pos-e)
