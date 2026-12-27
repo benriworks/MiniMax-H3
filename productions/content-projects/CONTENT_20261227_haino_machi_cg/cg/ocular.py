@@ -41,13 +41,13 @@ def limbus(a,target,side):
     col=arithmetic(t,'MULTIPLY',radius,.544,-1557,146)
     wh='838693' if a.n==22 else '8d818b' if a.n==7 else '69585d' if a.n==35 else '776863'
     if a.n in (7,35):
-        wh='929eab' if a.n==7 else '928080'
+        wh='8795a4' if a.n==7 else '928080'
     if a.n==29:wh='dcf393'
     if a.n==19:wh='c4b6af'
     if a.n==18:wh='51484a'
     iris=shades(t,col,[(.018,'010203'),(.247,'040509'),(.292,'080509'),(.374,'291d17' if a.doctor else '100a0c'),
        (.452,'0d080b'),(.496,'080911'),(.523,'0b0c12'),(.544,'343334'),(.587,'8e9084' if a.n==29 else '483b3e'),
-       (.661,wh),(.927,'aba389' if a.n==29 else '77727b' if a.n==7 else '574449' if a.n not in (18,22) else '373136' if a.n==18 else '52556a')],-1225,356)
+       (.661,wh),(.927,'aba389' if a.n==29 else '6f696e' if a.n==7 else '574449' if a.n not in (18,22) else '373136' if a.n==18 else '52556a')],-1225,356)
     # A reflected soft box occupies only the upper portion of the corneal cap.
     node=newnode(t,'ShaderNodeSeparateXYZ',(-1769,-177));t.links.new(xy.outputs[0],node.inputs[0])
     def spot(cx,cy,dx,dy,x,y,loss=.0):
@@ -133,7 +133,7 @@ def orbit(a,j,up,down):
     if a.n==29:rmm*=1.021
     if a.n in (31,32):rmm*=.929
     if a.n==35:rmm*=1.084
-    if a.n==7:rmm*=1.023
+    if a.n==7:rmm*=.992
     wx=norm(a.project(top)[:,-1]-a.project(top)[:,0])
     aspect=np.clip(wx/np.maximum(current[:,2]*4.55,1),.81,1.)
     for f in range(N):
@@ -147,6 +147,8 @@ def orbit(a,j,up,down):
     ap=eye.data.attributes.new(name='Shadow of eyelid',type='FLOAT',domain='POINT')
     shade=(.178+.822*cyc(vertical,.034,.612)-.353*cyc(vertical,.81,1))[:,None]
     shade=shade*(.369+.631*cyc(u,.02,.679))
+    if a.n==7:
+        shade*=.471+.529*cyc(u,.074,.619)
     if a.n==29:
         shade=(.027+1.023*cyc(vertical,.041,.594)-.683*cyc(vertical,.756,1.))[:,None]
         shade=shade*(.021+.98*cyc(u,.09,.791))
@@ -169,15 +171,15 @@ def orbit(a,j,up,down):
     trace('Tear lake • '+side,rim,(.000128 if a.n==29 else .000194)*(.397+u)*(1.-.821*a.shut[j][:,None]),wet,a.skull)
     rim[:,:,2]+=.00017;rim[:,:,1]-=.00021
     trace('Lower glint • '+side,rim,(.0000701 if a.n==29 else .000082)*(.063+u)*(1.-.927*a.shut[j][:,None]),border,a.skull,k=5)
-    if a.n==29:
+    if a.n in (7,29):
         # Warm, slightly uneven lacrimal papilla, attached to the inside of the
         # moving lid. A wet dot appears where it catches the overhead light.
-        mucosa=mat('Tear duct • fibrous','816250',.273,.09,.121*a.gain,grain=.44,scale=794,bump=.000421)
+        mucosa=mat('Tear duct • fibrous','816250' if a.n==29 else '73423e',.273,.09,.112*a.gain,grain=.44,scale=794,bump=.000421)
         glint=mat('Tear duct • glint','b6b69a',.112,.31,.774*a.gain,alpha=.72)
-        u=np.linspace(.764,1.,18)
+        u=np.linspace(.764 if a.n==29 else .796,1.,18)
         t=np.linspace(0.,1.,12)
         A,B=[curve(z,101)[:,np.rint(100*u).astype(int)] for z in (top,bottom)]
-        scale=.985-.987*cyc(u,.819,.981)
+        scale=.985-.987*cyc(u,.819 if a.n==29 else .848,.981)
         scale+=.111*np.exp(-((u-.913)/.035)**2)
         block=B[:,None]+(A-B)[:,None]*t[None,:,None,None]*(1-scale)[None,None,:,None]
         z=np.sin(t[:,None]*pi)*np.sin((u[None,:]-.764)*pi/.236)

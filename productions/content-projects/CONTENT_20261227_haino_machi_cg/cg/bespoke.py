@@ -72,7 +72,7 @@ def arms(a,d):
         wrist=next(q for q in root.children if q.name.startswith(name+' • wrist'))
         g=wrists[:,j].copy()
         if a.n==7:
-            gesture=np.load(DATA/'gesture_07.npz')
+            gesture=np.load(DATA/'clench_c3.npz')
             assert str(gesture['sha'])==str(d['sha'])
             g=gesture['hands'][:,j].copy()
         elif a.n==35:g=d['posed'][:,j]

@@ -1,7 +1,7 @@
 """Soft knit fabric with fine pilling and continuous folded sweatshirt openings."""
 from cvplayer import *
 def jersey(a):
-    c={4:'3c4350',7:'30384a',9:'303844',13:'444a58',16:'33383d',22:'50535b',25:'333944',26:'363f49',31:'3b4653',32:'414952',35:'39454a'}.get(a.n,'333c49')
+    c={4:'3c4350',7:'303b46',9:'303844',13:'444a58',16:'33383d',22:'50535b',25:'333944',26:'363f49',31:'3b4653',32:'414952',35:'39454a'}.get(a.n,'333c49')
     m=mat('Indigo • woven jersey',c,.832,0,.015*a.gain,grain=.579,scale=769,bump=.000432,luster=.029)
     t=m.node_tree;bs=next(q for q in t.nodes if q.type=='BSDF_PRINCIPLED')
     socket(bs,'Specular IOR Level',.108)
@@ -15,10 +15,10 @@ def jersey(a):
         socket(n,'Detail',1.75);socket(n,'Roughness',.517)
         t.links.new(q.outputs[0],n.inputs[0])
         b=newnode(t,'ShaderNodeBump',(-818+245*j,-433-273*j))
-        socket(b,'Distance',amp);socket(b,'Strength',.47)
+        socket(b,'Distance',amp);socket(b,'Strength',.574 if a.n==7 else .47)
         t.links.new(n.outputs[0],b.inputs['Height']);t.links.new(old,b.inputs['Normal']);old=b.outputs[0]
     t.links.new(old,bs.inputs['Normal'])
-    welt=mat('Raised seam • hem','202532' if a.n==7 else '2f3338',.792,grain=.415,scale=731,bump=.00022,luster=.02)
+    welt=mat('Raised seam • hem','242b32' if a.n==7 else '2f3338',.792,grain=.415,scale=731,bump=.00022,luster=.02)
     stitch=mat('Cotton stitches','404550' if a.n==7 else '50575e',.871,grain=.648,scale=367,bump=.000167)
     return m,welt,stitch
 
@@ -161,16 +161,8 @@ def dress(a,d):
             if a.n==7 and ma.name.startswith(('Purl','Cover stitch • marl')):o.data.materials[i]=welt
         if a.n==7 and o.name.startswith('Lockstitch'):o.data.materials[0]=thread
     if a.n==7:
-        for obj in body.children:
-            if obj.name.startswith(('Lockstitch','Drawstring channel','Dropped hood','Cowl • facing')):
-                obj.location.y+=.014
-                obj.location.z-=.0074
-                obj.scale.x*=1.104
-            elif obj.name.startswith('Sleeve • joined'):
-                obj.location.y-=.014
-                obj.rotation_euler.z+=R(11.1)
-                obj.location.z-=.008
-                cap(a,body,d,obj,(m,welt,thread))
+        from turning_coat import sew
+        sew(a,body,d,(m,welt,thread))
     else:neck_opening(a,body,d,(m,welt,thread))
     if a.n==22:lower_legs(a,root)
 

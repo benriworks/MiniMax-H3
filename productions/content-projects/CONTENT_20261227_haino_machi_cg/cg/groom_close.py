@@ -30,6 +30,20 @@ def flight(a):
         v[:,:,:,2]+=(np.maximum(0.,ztarget-z)*influence)[:,None,None]*np.linspace(0,1,14)[None,:,None]**3
         p=v.mean(axis=2,keepdims=True)
         scale=(.781 if fine else .713) if a.n==22 else (.922 if fine else .872)
+        if a.n==7:
+            t0=np.linspace(0.,1.,14)[None,:]
+            shade=cyc(abs(angle),.796,1.39)[:,None]
+            nape=cyc(abs(angle),1.15,2.01)[:,None]*t0**1.914
+            phase=angle[:,None]*13.77
+            lift=cyc(v[:,:,0,2]+(.11 if fine else 0.),.064,-.046)
+            d0=np.sin(14.3*angle)+.411*np.sin(26.7*angle+1.553)
+            offsets=np.zeros((len(v),14,3))
+            offsets[:,:,0]=nape*(.0103*np.sin(phase+6.27*t0)+.00471*np.cos(2*phase-11.1*t0))
+            offsets[:,:,1]=.0106*shade*np.sin(pi*t0)+lift*(.0261*shade+.0143*nape*np.sin(phase+t0))
+            offsets[:,:,2]=lift*shade*(.0061*np.sin(phase+11.13*t0)+.0062*d0[:,None])
+            offsets[:,:,2]+=cyc(abs(angle),1.13,.85)[:,None]*t0**3*(.00123-.0054*d0[:,None])
+            v+=offsets[:,:,None]
+            p+=offsets[:,:,None]
         v=p+(v-p)*scale
         obj.data.vertices.foreach_set('co',np.float32(v.ravel()))
         obj.data.update()
@@ -41,7 +55,7 @@ def flight(a):
     for m in bpy.data.materials:
         if not m.name.startswith('Groom '):continue
         bs=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
-        for k,val in [('Roughness',.432 if a.n in (22,7) else .391),('Specular IOR Level',.167),
+        for k,val in [('Roughness',.432 if a.n in (22,7) else .391),('Specular IOR Level',.114 if a.n==7 else .167),
                        ('Sheen Weight',.012),('Metallic',.019),('Anisotropic IOR Level',.376)]:
             socket(bs,k,val)
     rng=np.random.default_rng(61221)
@@ -50,7 +64,7 @@ def flight(a):
     for i,m in enumerate(palette):
         bs=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
         socket(bs,'Anisotropic IOR Level',.67)
-        socket(bs,'Specular IOR Level',.197+.021*i)
+        socket(bs,'Specular IOR Level',.127+.015*i if a.n==7 else .197+.021*i)
     # Find local minima of the measured height before seeding smaller groups
     # within each lock. Sparse tips make a broken, not a hard geometric edge.
     locks=np.linspace(-.952,.952,42)
@@ -88,8 +102,8 @@ def flight(a):
             u+=.026*np.sin(30*base-1.27)+.056*sin(19*base-.82)
             end+=.00111+.00318*cos(13*base+1.73)
         if a.n==7:
-            u+=.035*cos(27.3*angle+1.853)
-            end+=.00215+.00181*sin(23*base)
+            u+=.054*cos(27.3*angle+1.853)+.033*cos(18.8*angle)
+            end+=.0029+.0035*sin(23*base)+.00147*cos(38*base)
         beta=np.arccos(np.clip((end-h0)/.1215,-1.,1.))
         start=.811*angle+roll(.097)+.136*cos(3*angle-1.846)
         h=.032+roll(.026)
@@ -133,4 +147,49 @@ def flight(a):
             drift=np.clip(motion[f-1,k],-.003,.003)
             put(obj,f,rot=(pulse*1.437*sin(rate*t0+idx)-288*drift,
                  pulse*(1.17*sin(4.163*t0-base*2)+.691*sin(rate*t0+.811*idx)),pulse*.671*sin(4.6*t0+idx)))
+    if a.n==7:gust(a,palette)
     print('MEASURED FRINGE',len(locks)*cnt,'strands',len(locks),'locks',flush=True)
+
+def gust(a,palette):
+    # On the rooftop the gust catches a handful of crown hairs over the part.
+    # Separate the lifted roots from the fine arcs that carry across the fringe.
+    rng=np.random.default_rng(327455)
+    count=37
+    t=np.linspace(0,1,count)[None,None,:]
+    u=np.linspace(0,1,count)[None,:]
+    guides=[
+       [[-24,8,157],[-20,1,168],[-25,-2,178],[-24,-8,186],[-11,-19,189],
+        [6,-32,186],[19,-42,178],[31,-55,165],[40,-65,143],[51,-69,113]],
+       [[-31,19,142],[-26,12,162],[-21,5,174],[-24,0,179],[-15,-8,185],
+        [-1,-11,189],[21,-19,185],[42,-25,171],[67,-38,142],[76,-33,119]],
+       [[-27,31,134],[-25,24,148],[-19,10,169],[-13,-2,183],[-6,-20,186],
+        [11,-35,182],[36,-41,176],[49,-46,157],[58,-57,140],[62,-58,122]],
+       [[31,-22,152],[37,-31,162],[31,-33,173],[18,-34,184],[-4,-23,186],
+        [-28,-14,181],[-42,-4,172],[-56,23,149],[-71,31,113],[-83,36,76]]]
+    for j,g in enumerate(guides):
+        cnt=[22,9,6,5][j]
+        base=curve(np.asarray(g,float)[None]*.001,count)
+        phase=rng.uniform(-pi,pi,(cnt,1))
+        fuzz=rng.uniform(0,1,(cnt,1))**2.64
+        wander=.000565+.00577*fuzz
+        shape=base+rng.normal(0,[.0025,.00311,.00119],(cnt,1,3))
+        if j==0:
+            shape[:,:,2]+=.00411*np.sin(pi*u)
+        elif j==1:shape[:,:,0]-=.012*np.sin(pi*u)
+        shape+=wander[:,:,None]*np.stack([np.sin(9.163*u+phase),np.sin(13.1*u+phase),np.cos(8.31*u+phase)],2)
+        shape[:,:,2]+=np.sin(pi*u)*fuzz*rng.normal(0,.00683,(cnt,1))
+        v=a.age[:,None,None]*.041667
+        lift=np.sin(v*(3.13+j*.66)+u*3.03+phase*.387+j)*.00276
+        swing=np.cos(v*(4.321-.317*j)+u*4.71+phase*.613-j*1.39)*.00317
+        flow=np.sin(v*2.163+j+.64*phase)*np.cos(6*u+v*1.61)*.0029
+        p=shape[None]+np.stack([swing,flow,lift],3)*cyc(t,.0,.39)[:,:,:,None]
+        axis=unitv(np.gradient(p,axis=2))
+        across=unitv(np.cross(axis,[.63,.764,.174]))
+        side=unitv(np.cross(axis,across))
+        wide=rng.uniform(.000047,.000141,(1,cnt,1))*(1.-u**2.14)*(.82-.523*fuzz)
+        off=wide[:,:,:,None,None]*np.stack([across,side,-across,-side],3)
+        verts=p[:,:,:,None]+off
+        fs=np.concatenate([np.array(grid(4,count,True))+i*4*count for i in range(cnt)])
+        shade=rng.choice([0,1,2,3,4],cnt,p=[.341,.296,.185,.114,.064])
+        obj=surface('Crown • loop %02d'%(j+1),verts,fs,palette,a.skull,mid=np.repeat(shade,(count-1)*4),step=5)
+        obj.visible_shadow=False

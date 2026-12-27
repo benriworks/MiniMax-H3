@@ -148,6 +148,8 @@ def sculpt(n,side,bones,with_glove):
                 width=unitv(np.cross(zaxis,tangent))
                 o=t0+(-A[:,:,1] if u<0 else -B[:,:,1])*(u*L)
                 bare=not glove or k>1 or k==1 and u>.119
+                if n==7:
+                    bare=k>1 or (k==1 and u>(.428 if side>0 else .63))
                 ma=np.zeros(12,dtype=int)
                 if not bare:ma+=1
                 if glove and k==1 and .061<=u<=.119:ma[:]=2
@@ -236,7 +238,7 @@ def sculpt(n,side,bones,with_glove):
 
 def materials(a):
     n=a.n
-    dermis=mat('Temperature • fingertips','ce998b' if n in (2,3) else 'b49e91' if n==22 else 'c79985' if n==19 else '776865' if n==18 else 'a78e7b',.529,.012,
+    dermis=mat('Temperature • fingertips','ce998b' if n in (2,3) else 'c2968d' if n==7 else 'b49e91' if n==22 else 'c79985' if n==19 else '776865' if n==18 else 'a78e7b',.529,.012,
             (.093 if n==22 else .034)*a.gain,grain=.197,scale=521,bump=.000191)
     t=dermis.node_tree;bs=next(p for p in t.nodes if p.type=='BSDF_PRINCIPLED')
     socket(bs,'Specular IOR Level',.249)
