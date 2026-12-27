@@ -97,7 +97,7 @@ struct Domain {
     void outdoor_inlet(){
         // Stage fog. A rising column blown off a flue, or opposing currents in an alley.
         const float t=time;
-        if(outdoor==4){
+        if(outdoor==4 || outdoor==5){
             const float plume=3.143f+.593f*std::sin(t*4.373f)+.39f*std::cos(t*10.491f);
             float ex=.081f*std::cos(t*8.12f),ey=.061f*std::sin(t*7.74f);
             #pragma omp parallel for schedule(static)
@@ -187,26 +187,32 @@ struct Domain {
                         if (rho<0 || rho>1.12f || rho>1.9f*b[i].d+.01f)rho=b[i].d;
                         float wall=sat(.529f*std::min(std::min(x-1,X-2-x),std::min(y-1,Y-2-y)));
                         if(outdoor){
-                            const bool stack=outdoor==4;
+                            const bool stack=outdoor==4 || outdoor==5;
                             // Entrain ambient air; relaxation provides a broad vertical
                             // shear while the pressure solve redirects the inlets.
                             float relax=(stack?.592f:.654f)*dt;
                             float mixair=stack?S((z-.242f)/2.58f):S((y*h-3.51f)/1.92f);
                             float decay=stack?.201f+.16f*mixair:.222f+.065f*gx;
+                            if(outdoor==5)decay=.138f+.115f*mixair;
                             v.d=rho*(1.f-decay*dt)*cap*wall;
                             float ux=stack?(.221f+.678f*mixair+.379f*oscillation):1.52f-2.753f*mixair+.366f*oscillation;
                             float uy=stack?.214f*oscillation:.23f-.513f*mixair+.3f*oscillation;
+                            if(outdoor==5){
+                                ux=.242f*oscillation+.323f*std::cos(2.37f*t-1.45f*z)+.104f*std::sin(1.93f*y*h+2.51f*t);
+                                uy=.167f*oscillation+.217f*std::sin(z*2.412f-3.28f*t);
+                            }
                             v.x+=relax*(ux*scale-v.x);
                             v.y+=relax*(uy*scale-v.y);
                             v.z=v.z*(1-relax)+down*(stack?((2.715f-.473f*mixair)*v.d+.425f):
                                                            (.078f+.177f*oscillation+.392f*mixair-.126f*z));
+                            if(outdoor==5)v.z+=down*(.799f+.324f*v.d);
                             v.z*=cap;
                         }else{
-                        v.d=rho*(1.f-(.593f+.511f*gx)*dt)*cap*wall;
-                        v.x=v.x*damp+(1-damp)*gust*(.378f+1.19f*gx);
-                        v.y=v.y*damp+(1-damp)*drift;
-                        v.z=v.z*(1-1.27f*dt)+down*((.087f*fall-.295f*gx)*v.d-.0031f*gx);
-                        v.z*=cap;
+                            v.d=rho*(1.f-(.593f+.511f*gx)*dt)*cap*wall;
+                            v.x=v.x*damp+(1-damp)*gust*(.378f+1.19f*gx);
+                            v.y=v.y*damp+(1-damp)*drift;
+                            v.z=v.z*(1-1.27f*dt)+down*((.087f*fall-.295f*gx)*v.d-.0031f*gx);
+                            v.z*=cap;
                         }
                         c[i]=v;
                     }
