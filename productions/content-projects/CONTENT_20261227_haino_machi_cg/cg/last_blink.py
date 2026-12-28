@@ -96,6 +96,15 @@ def material(o,gain,pass_no):
             sky=arithmetic(t,'MULTIPLY',one,.263,-1141,-4562)
             lift=arithmetic(t,'SUBTRACT',1.16,side,-1027,-4825)
             fold=mixrgb(t,fold,(1.32,1.273,1.194,1.),lift,-835,-4853,'MULTIPLY')
+            if pass_no>=4:
+                # The old scar tapers before the lash follicles.
+                screen=arithmetic(t,'SUBTRACT',d,.494,-1862,-6394)
+                band=arithmetic(t,'MULTIPLY',screen,6.837,-1641,-6409)
+                band.node.use_clamp=True
+                band=arithmetic(t,'MULTIPLY',band,.527,-1407,-6362)
+                band=arithmetic(t,'ADD',band,.234,-1175,-6405)
+                fold=mixrgb(t,tone,fold,band,-849,-6098)
+                sky=arithmetic(t,'MULTIPLY',sky,band,-696,-6246)
         tone=mixrgb(t,fold,spec,sky,-654,-3904,'ADD')
         # Shade the lower edge of the lash line a little in the closed pose.
         edge=arithmetic(t,'MULTIPLY',edge,show.outputs[0],-1838,-3749)
@@ -194,15 +203,36 @@ def cornea(s,pass_no):
             glow=next(k for k in s.objects['Lower glint • '+side].data.materials[0].node_tree.nodes if k.type=='BSDF_PRINCIPLED')
             socket(glow,'Alpha',.676)
             socket(glow,'Emission Strength',.687)
+            if pass_no>=4:
+                upper=s.objects['Lower glint • '+side]
+                socket(b,'Base Color',color('613d43'))
+                socket(b,'Specular IOR Level',.105)
+                socket(b,'Roughness',.341)
+                socket(b,'Emission Strength',.026)
+                # Only small sections catch the light under the lashes.
+                loc=np.linspace(0.,1.,49)
+                band=cyc(loc,.14,.383)*cyc(loc,.843,.569)
+                shape=band*(.26+.51*np.sin(17.*loc+.5)**2+.19*np.sin(157.*loc)**2)
+                shape+=.127*band*np.sin(43.23*loc)
+                attr=upper.data.attributes.new('Wet edge','FLOAT','POINT')
+                attr.data.foreach_set('value',np.float32(.034+.773*np.repeat(shape,5)))
+                ap=newnode(glow.id_data,'ShaderNodeAttribute',(-359,-817));ap.attribute_name='Wet edge'
+                glow.id_data.links.new(ap.outputs['Fac'],glow.inputs['Alpha'])
+                socket(glow,'Emission Strength',.382)
+                socket(glow,'Specular IOR Level',.101)
+                if side=='R':socket(b,'Alpha',.752)
             flash.inputs[2].default_value=tint('e4e5da',1.267)
             other.inputs[2].default_value=tint('b1d7e4',1.054)
+            if pass_no>=4:
+                flash.inputs[2].default_value=tint('edefdf',1.66)
+                other.inputs[2].default_value=tint('a4d6ca',1.438)
             for k in t.nodes:
                 if k.type=='MATH' and k.operation=='ADD' and abs(k.location.x+1554)<1:
                     socket1=k.inputs[1]
-                    if abs(socket1.default_value-.368)<.0001:socket1.default_value=.108
+                    if abs(socket1.default_value-.368)<.0001:socket1.default_value=.108 if pass_no<4 else .033
                     elif abs(socket1.default_value+.328)<.0001:socket1.default_value=-.372
                     elif abs(socket1.default_value+.362)<.0001:socket1.default_value=-.416
-                    elif abs(socket1.default_value+.194)<.0001:socket1.default_value=-.164
+                    elif abs(socket1.default_value+.194)<.0001:socket1.default_value=-.164 if pass_no<4 else -.141
 def build(tag,gain=.897,length=1.,sag=1.,pass_no=1):
     src=BUILD/'still7'/'35.blend'
     p=np.load(DATA/'eyelid_35_still7.npz')
@@ -214,6 +244,9 @@ def build(tag,gain=.897,length=1.,sag=1.,pass_no=1):
     material(o,gain,pass_no)
     if pass_no>=2:cornea(s,pass_no)
     lashes(s,length,sag)
+    if pass_no>=5:
+        from rain_iris import fit
+        fit(s,pass_no)
     s['Blink study']=str(p['scene'])
     s['Orbit test']=[float(x) for x in (pass_no,gain,length,sag)]
     s.frame_set(1)

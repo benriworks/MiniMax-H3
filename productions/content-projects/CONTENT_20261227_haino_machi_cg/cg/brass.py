@@ -1,14 +1,15 @@
 """Rolled mask hardware and its woven straps. Millimetres in the cutting pattern."""
 from cvplayer import *
 
-def keeper(m,points,side):
+def keeper(m,points,side,pivot=None,tilt=14.37):
     centre=V((-.06239,-.02311,-.01168) if side<0 else (.03821,-.02231,-.01164))
+    if pivot is not None:centre=V(pivot)
     # u runs away from the ear, v rises towards the orbits. The buckle
     # twists around the cheek, so even its back must have a turned return.
     u=V((-side*.682,-.731,.0)).normalized()
     v=V((0.,0.,1.))
     n=-side*u.cross(v)
-    w=R(14.37)
+    w=R(tilt)
     u,v=u*cos(w)-v*sin(w),v*cos(w)+u*sin(w)
     dark=mat('Latch • dark nickel','183439',.386,.269,.055,grain=.221,scale=921,bump=.000061)
     seat=mat('Latch • dark seat','0d1d24',.643,.115,.074)

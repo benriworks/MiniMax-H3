@@ -21,7 +21,7 @@ def dot(x,y):
     return np.sum(x*y,axis=-1)
 def cross(x,y):
     return np.cross(x,y,axis=-1)
-def plate(j,hem=724.,count=56):
+def plate(j,hem=724.,count=56,ease=0.):
     # A continuous strip from the seat to the turned-up hems. The profile
     # narrows at the kneecap. Increase the sampling around the piping.
     sign=1-2*j
@@ -57,6 +57,18 @@ def plate(j,hem=724.,count=56):
     radius=smooth(z,-32.,96.)*smooth(z,727.,711.)*(crease+dart+yarn+phase)
     x=(profile[None,:,0,None]+radius)*np.cos(a)
     y=(profile[None,:,1,None]+radius)*np.sin(a)
+    if ease:
+        # Additional room over the outer thigh. Do not push the cloth
+        # into the flexion crease or the shin under the knee.
+        thigh=smooth(z,83.,261.)*smooth(z,558.,358.)
+        calf=smooth(z,401.,523.)*smooth(z,713.,584.)
+        bottom=smooth(z,679.,711.)
+        across=.874+.126*np.sin(a+phase)
+        x+=ease*(thigh*across+.697*calf+.31*bottom)*np.cos(a)
+        y+=ease*(.374*thigh+.319*calf+.161*bottom)*smooth(np.sin(a),-.3,.713)*np.sin(a)
+        bias=(.623*crease+.313*dart)*smooth(z,69.,316.)*smooth(z,731.,518.)
+        x+=ease*.076*bias*np.cos(a)
+        y+=ease*.047*bias*np.sin(a)
     return x,y,level,rows,outer
 
 def skin(m,z):
@@ -67,8 +79,8 @@ def skin(m,z):
     v=q[:,0,None,:]*(1.-u)+q[:,1,None,:]*u
     return Rotation.from_quat(v.reshape(-1,4)).as_matrix().reshape(len(m),-1,3,3)
 
-def bend(k,m,j):
-    x,y,z,rows,outer=plate(j)
+def bend(k,m,j,ease=0.):
+    x,y,z,rows,outer=plate(j,ease=ease)
     hi=m[:,0,:,1];lo=m[:,1,:,1]
     A=unit(cross(hi,lo))
     B=unit(hi+lo)
@@ -148,7 +160,7 @@ def limit_hem(P,K,M,z,parts,slack):
         P[:,ids]-=normal[:,:,None]*shrink[...,None]
         print('CONTACT',name,round(float(shrink.max()),2),flush=True)
     return P
-def solve(tag,fit='step5',base='stand3',slack=6.35,seat=0.):
+def solve(tag,fit='step5',base='stand3',slack=6.35,seat=0.,ease=0.,release=0.):
     out=D/f'trouser_{tag}.npz'
     if out.exists():raise FileExistsError(out)
     d=np.load(D/f'balance_fit_{fit}.npz')
@@ -160,7 +172,13 @@ def solve(tag,fit='step5',base='stand3',slack=6.35,seat=0.):
         chest=mesh['Chest']
         for j,c in enumerate('LR'):
             k=K[i,j];m=R[i,j]
-            pos,rows,seam=bend(k,m,j)
+            pos,rows,seam=bend(k,m,j,ease*(1. if j==0 else .662))
+            if ease and release and n==31:
+                # Through the slide the legs are in contact with the sleeve
+                # and the prop. Let the fabric relax as the torso rises.
+                tight=bend(k,m,j)[0]
+                t=smooth(np.arange(1.,121.),release,release+16.5)
+                pos=tight+(pos-tight)*t[:,None,None,None]
             z=rows-402.
             pos=limit_hem(pos,k,m,z,[('chest',chest),('sleeve'+c,mesh['Arm'+c])],slack)
             if seat:pos=inset_seam(pos,K[i],R[i],z,j,seat)

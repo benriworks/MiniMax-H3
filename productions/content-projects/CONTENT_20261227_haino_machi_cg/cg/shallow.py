@@ -77,7 +77,7 @@ def waterline(s,n,beats,wet=0):
         delta=dist[None]-.543*seconds-.053
         tail=np.exp(-np.square((delta+.046)/(.127+.049*seconds)))
         drop=np.exp(-2.48*seconds)*cyc(seconds,0.,.076)*cyc(seconds,1.54,1.29)
-        z[ids]+=scale*.00371*tail*drop*(.634*np.cos(97.42*delta+.236)+.462*np.sin(171.743*delta+.143*phi))
+        z[ids]+=scale*(.00241 if wet>=4 else .00371)*tail*drop*(.634*np.cos(97.42*delta+.236)+.462*np.sin(171.743*delta+.143*phi))
     co=np.stack([np.broadcast_to(x,z.shape),np.broadcast_to(y,z.shape),z],-1)
     pool=surface('Ripples in the shallow pool',co,grid(w,h),mat0,None,step=2 if n==31 else 5)
     pool.visible_shadow=False
@@ -131,7 +131,7 @@ def fast_spray(s,n,beats,wet=0):
     for ob in s.objects:
         if ob.name=='Ripple' or ob.name.startswith('Ripple.'):ob.hide_render=True
     for i,(start,x,y,phase,k) in enumerate(beats):
-        n0=round((357 if wet else 214)*k)
+        n0=round((461 if wet>=4 else 357 if wet else 214)*k)
         phi=phase+rng.uniform(-2.,2.,n0)+rng.normal(0,.321,n0)
         off=np.stack([np.cos(phi),np.sin(phi),np.zeros(n0)],-1)
         origin=np.array([x,y,.0065])+off*rng.uniform(.031,.104,(n0,1))
@@ -141,13 +141,21 @@ def fast_spray(s,n,beats,wet=0):
             # A narrow wake breaks into larger beads and fine, short-lived mist.
             u[:,2]*=.739
             u[:,:2]*=.874
+            if wet>=3 and 1.591<start<2.414:
+                u[:,2]*=1.342
+                u[:,:2]*=1.243
             radius=rng.uniform(.000211,.001292,n0)
             radius[rng.uniform(0.,1.,n0)<.11]*=1.437
-            drops(n0,rng.uniform(start-.036,start+.114,n0),origin,u,radius,1.23)
+            if wet>=4:
+                radius*=.837
+                if 1.61<start<2.44:
+                    u[:,1]-=.137
+                    u[:,0]+=.163
+            drops(n0,rng.uniform(start-.036,start+.114,n0),origin,u,radius,1.19 if wet>=4 else 1.23)
         else:drops(n0,rng.uniform(start-.045,start+.092,n0),origin,u,rng.uniform(.00033,.00186,n0))
         # A thin curved sheet rises from under the tread before it breaks up.
         if k<.63:continue
-        cuts=np.linspace(phase-2.471,phase+2.471,172)
+        cuts=np.linspace(phase-2.471,phase+2.471,284 if wet>=4 else 172)
         fac=.162+.347*np.sin(8.*cuts+.62)+.264*np.cos(7.*cuts+.267*i)+.417*np.cos(17*cuts)+rng.random(len(cuts))*.257
         amp=np.clip(.413+fac*.577,.023,1.151)*np.cos(np.linspace(-1.563,1.563,len(cuts)))**.657
         rng2=np.random.default_rng(52+i)
@@ -160,6 +168,14 @@ def fast_spray(s,n,beats,wet=0):
             shape=np.clip(1.572*s1-4.905*s1*s1,0.,1.)
             r=radius+max(.0,min(.336,dt))*(.344+.431*ripple+.077*np.sin(6.*cuts+2.34))
             z=amp*ripple*shape*k**.56*(.655 if wet else .543)-.002
+            if wet>=3 and 1.64<start<2.29:
+                delta=np.clip(dt,0.,.339)
+                z+=ripple*amp*shape*(.017 if wet>=4 else .389)
+                r+=delta*(.493+.191*np.sin(cuts*7.731))
+            if wet>=4:
+                r+=.021*ripple*np.sin(23*cuts+phase+dt*7.9)
+                z+=ripple*.0073*np.sin(cuts*24.+2.34+dt*6.57)*cyc(shape,.021,.112)
+                z*=.817+.157*np.sin(37*cuts+phase)+.156*np.cos(65*cuts-.756)
             co=np.stack([x+r*np.cos(cuts),y+r*np.sin(cuts),z],-1)
             frames.append(co)
         ids=np.zeros((5,len(cuts)-1),'i');ids[4,:]=1
@@ -198,6 +214,12 @@ def after_rain(s,n,wet=0):
          (1.631,-.302,-.352,-1.212,.996),(1.81,-.369,-.314,-1.126,.959),
          (1.975,-.271,-.354,-1.672,.814),(2.129,.127,-.877,-1.699,.411),
          (3.182,.234,-.448,-1.315,.946),(3.326,.211,-.472,-1.691,.572)]
+    if n==31 and wet>=3:
+        # The knee pushes a curtain in front of the shin as she slides
+        # to a stop. Lateral waves travel in the opposite direction.
+        beats.extend([(1.739,-.334,-.388,-.819,1.151),(1.912,-.371,-.404,-.944,1.12),
+                      (2.057,-.277,-.414,-.911,1.213),(2.174,-.326,-.368,-.71,.924),
+                      (2.263,-.251,-.449,-.914,.842),(2.348,-.189,-.471,-.25,.642)])
     pool=waterline(s,n,beats,wet)
     fast_spray(s,n,beats,wet)
     if pool.hide_render or not pool.visible_camera:raise RuntimeError(pool.name+' is hidden')

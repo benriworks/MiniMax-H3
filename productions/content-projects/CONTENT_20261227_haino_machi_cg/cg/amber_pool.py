@@ -88,4 +88,7 @@ def lift(s,n,wet):
                 cam.shift_y=y*mult+.0076*cyc(f,23.,83.)
                 cam.shift_x=x*mult+.0008*cyc(f,1.,60.)
                 for prop in ['lens','shift_x','shift_y']:key(cam,f,prop)
+    if wet>=3:
+        from service_light import underpass
+        underpass(s,n,wet)
     s.frame_set(1)

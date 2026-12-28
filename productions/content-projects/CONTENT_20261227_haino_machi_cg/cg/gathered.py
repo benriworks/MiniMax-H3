@@ -7,7 +7,7 @@ from scipy.interpolate import CubicSpline
 from scipy.spatial import cKDTree
 from scipy.ndimage import gaussian_filter,maximum_filter
 
-def envelope(cut,cloth,join):
+def envelope(cut,cloth,join,ease):
     d=np.load(D/f'shirt_{cut}_joint6.npz')
     base=d['rows']*1000.
     loops=np.linspace(0.,27.,109)
@@ -39,6 +39,14 @@ def envelope(cut,cloth,join):
         # The rear of the prop grazes the front panel as she leans.
         pressure=smooth(-around,.03,.753)*smooth(z,187.,285.)*smooth(z,491.,429.)
         d0-=pressure*(join+.741*np.maximum(d0,0.))
+    if ease:
+        # Let the back and side seams fall away from the waist while
+        # leaving clearance for the forearms at the front.
+        spread=smooth(z,15.,94.)*smooth(z,418.,306.)
+        drape=spread*(.81+.148*np.cos(2.314*a+.015*z))
+        room=(.11+.891*smooth(around,-.44,.64))*(.671+.329*abs(side))
+        d0+=ease*(drape*room+.51*width*smooth(around,-.379,.15))
+        d0+=1.38*spread*np.sin(3*a-z*.016)
     r=R+d0
     fixed=np.stack([np.cos(a)*r,np.sin(a)*r,z],-1)
     m=np.linalg.inv(d['body'])
@@ -51,8 +59,8 @@ def envelope(cut,cloth,join):
     cost=np.maximum(255.-heights,0.)*.86
     return fixed,a,r,z,cloud,cost
 
-def gather(cut,style,gap,join):
-    base,angle,r,z,other,cost=envelope(cut,style,join)
+def gather(cut,style,gap,join,ease):
+    base,angle,r,z,other,cost=envelope(cut,style,join,ease)
     start=np.broadcast_to(base,(120,*base.shape)).copy()
     a=angle.reshape(-1)
     p=z.ravel()
@@ -85,12 +93,12 @@ def gather(cut,style,gap,join):
     print('KNIT',cut,'compression',np.percentile(end,[50,85,98,100]).round(2),'min radius',np.min(r-end).round(2),flush=True)
     return start*.001
 
-def solve(tag,fold,gap=12.6,join=0.):
+def solve(tag,fold,gap=12.6,join=0.,ease=0.):
     file=D/f'knit_{tag}.npz';s=D/f'trouser_{fold}.npz'
     if file.exists():raise FileExistsError(file)
     a=np.load(s)
     result=dict(fold=fold,sha=sha(s),source=a['source'],gap=gap)
     for cut in (31,32):
-        result['v'+str(cut)]=np.float32(gather(cut,a,gap,join))
+        result['v'+str(cut)]=np.float32(gather(cut,a,gap,join,ease))
     np.savez(file,**result)
 if __name__=='__main__':solve(*sys.argv[1:3],*map(float,sys.argv[3:]))

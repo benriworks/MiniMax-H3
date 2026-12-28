@@ -172,7 +172,7 @@ def bridge(m,points,face):
     for j in (51,54,57,60):
         line('Stamp • strike',[section[j*11+i]+V((0,-.000122,0)) for i in (4,5,6)],.000169,alloy,m,bz=False)
 
-def filters(s,m,points):
+def filters(s,m,points,centres=None):
     bezel=mat('Cartridge • blue steel','566670',.337,.342,.129,grain=.158,scale=1132,bump=.000046)
     lining=mat('Cartridge • dark bead','0d232b',.657,.14,.013)
     body=mat('Cartridge • bevel','5b717b',.348,.314,.097,grain=.146,scale=876,bump=.000027)
@@ -181,6 +181,8 @@ def filters(s,m,points):
     gauze=mat('Filter • black gauze','213737',.692,.146,.243,grain=.572,scale=1589,bump=.00044)
     for i,(side,yaw,tip,xyz) in enumerate([(-1,-35.2,8.,(-45.72,-52.1,-21.78)),
                                           (1,37.35,7.81,(17.97,-52.43,-21.95))]):
+        if centres is not None:
+            xyz=centres[i]
         frame=empty('Filter • removable cup',np.array(xyz)*.001,m,rot=(tip,0,yaw))
         points[7+i]=np.asarray(frame.location)
         profile=[(-24.,13.4),(-22.,15.3),(-19.,16.1),(-15.,16.3),(-12.1,16.77),
@@ -232,7 +234,7 @@ def filters(s,m,points):
         mesh('Breathing screen',v,fs[sel].tolist(),[face,bezel,lining],frame,smooth=True,mid=ink[sel])
         hoop('Beaded edge',(0,.000251,0),.01273,.000291,face,frame,(90,0,0),76)
         # A drop of condensate forms at the bottom of the near filter.
-        if side<0:
+        if side<0 and centres is None:
             glass=mat('Water • on metal','667477',.17,.216,.141)
             bs=principal(glass)
             socket(bs,'Transmission Weight',.811);socket(bs,'IOR',1.334)

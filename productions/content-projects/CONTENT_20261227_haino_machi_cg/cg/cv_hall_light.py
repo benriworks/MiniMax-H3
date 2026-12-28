@@ -31,6 +31,13 @@ def stats(n,tag=None,spp=49,derive=False):
     prev,data=base_data(n)
     c=Cut(n,tag,spp) if tag else prev
     label=f'{n}_{c.tag}'
+    if tag and tag!=prev.tag:
+        # A changed pose and focal length must have their own screen-space
+        # coverage. Never measure a new shoulder with the previous mask.
+        path=CAST/f'plant_id_{n:02d}_{tag}.npz'
+        if derive:path=path.with_stem(path.stem+'_test')
+        data=dict(np.load(path))
+        assert data['scene']==sha(c.scene)
     folder=QC/'plant'
     folder.mkdir(parents=True,exist_ok=True)
     masks=data['masks']

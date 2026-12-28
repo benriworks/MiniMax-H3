@@ -1,12 +1,12 @@
-"""Project the actual lid openings and mesh vertices through camera 35."""
+"""Project the actual lid openings and mesh vertices through the chosen camera."""
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from cvplayer import *
 
-def read(tag):
-    src=BUILD/tag/'35.blend'
-    path=DATA/f'eyelid_35_{tag}.npz'
+def read(tag,n=35):
+    src=BUILD/tag/f'{n}.blend'
+    path=DATA/f'eyelid_{n}_{tag}.npz'
     if path.exists():
         assert np.load(path)['scene']==sha(src)
         return
@@ -31,4 +31,7 @@ def read(tag):
     print('IRIS',uv[35,EYES[0][0]].round(1))
     print('LASH',[(o.name,len(o.data.vertices),len(o.data.shape_keys.key_blocks)) for o in s.objects if o.name.startswith('Eyelashes')])
     np.savez_compressed(path,scene=sha(src),points=pts,uv=uv,camera=tr,gap=gaps)
-if __name__=='__main__':read(sys.argv[-1])
+if __name__=='__main__':
+    for job in sys.argv[sys.argv.index('--')+1:]:
+        cut,_,name=job.partition(':')
+        read(name or cut,int(cut) if name else 35)

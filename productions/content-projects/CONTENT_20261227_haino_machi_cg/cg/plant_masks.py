@@ -12,6 +12,7 @@ import bpy
 from collections import Counter
 
 def group(o):
+    if o.get('Ash grey seal'):return 9
     name=o.name
     if name.startswith(('Performance •','Pinna','Mastoid','Neck')):return 1
     if name.startswith(('Brow and temples','Supercilium','Eyelash','Sclera','Tear','Lower glint','Tarsal')):return 2
@@ -40,9 +41,10 @@ def engine():
     paint.restype=None
     return paint
 
-def capture(n,tag):
+def capture(n,tag,test=False):
     p=BUILD/tag/f'{n:02d}.blend'
     out=CACHE/'cast'/f'plant_id_{n:02d}_{tag}.npz'
+    if test:out=out.with_stem(out.stem+'_test')
     if out.exists():raise FileExistsError(out)
     paint=engine()
     bpy.ops.wm.open_mainfile(filepath=str(p),load_ui=False,use_scripts=False)
@@ -57,6 +59,9 @@ def capture(n,tag):
     W,H=405,720
     masks=[]
     fs=sorted(set(range(1,121,8))|{16,40,59,83,100,119,120})
+    if test:
+        fs=sorted(int(c.stem) for c in (DAILY/tag/f'{n:02d}').glob('????.png'))
+        if not fs:raise FileNotFoundError(tag)
     for f in fs:
         s.frame_set(f)
         cam=s.camera.evaluated_get(dg)
@@ -84,5 +89,5 @@ def capture(n,tag):
     print('SAVED',out.name,len(masks),flush=True)
 if __name__=='__main__':
     for cut in sys.argv[sys.argv.index('--')+1:]:
-        n,tag=cut.split(':')
-        capture(int(n),tag)
+        n,tag,*mode=cut.split(':')
+        capture(int(n),tag,mode==['test'])

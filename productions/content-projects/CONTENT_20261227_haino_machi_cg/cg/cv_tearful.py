@@ -80,6 +80,13 @@ def stats(tags):
             if not len(q):continue
             baseline=base[np.isin(base[:,0],q[:,0])]
             print(t,l,h,len(np.unique(q[:,0])),end=' ')
+            if t.endswith('-test'):
+                # A crop can omit (or bisect) the far eye as she turns. Only
+                # compare the exact (frame, eye, band) keys inside the ROI.
+                keys=set(map(tuple,q[:,:3]))
+                assert len(q)==len(keys)
+                if len(q)!=len(baseline):print('partial',len(q),'of',len(baseline),end=' ')
+                baseline=baseline[[tuple(row) in keys for row in baseline[:,:3]]]
             for area in range(5):
                 z=q[q[:,2]==area]
                 if not len(z):continue
