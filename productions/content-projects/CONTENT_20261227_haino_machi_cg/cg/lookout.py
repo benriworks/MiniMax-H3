@@ -3,7 +3,7 @@ from report import treatment
 from streets import *
 from fog_material import advection
 from footpath import Steps
-from squall import fold_back,tufts
+from north_wind import dress as north_wind
 
 def skyline():
     # More small windows between the roofs. Farthest blocks below the ridge.
@@ -120,7 +120,7 @@ def overlook_stack(tag='sm08'):
         a=Actor(wind=1.285)
         from closeup import grime
         grime(a,1.678)
-        fold_back(a);tufts(a.face)
+        north_wind(a)
         a.torso.scale=(1.028,1.083,1)
         a.face.scale=(1.032,1.051,1.068)
         for hand in a.hands.values():hand.root.scale=(.932,.941,.933)
