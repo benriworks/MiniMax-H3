@@ -14,7 +14,7 @@ def xyz(R,x):
     return (R@x[...,None]).squeeze(-1)
 def marked(n,tag):
     return dict(np.load(OUT/f'brace_fit_{n}_{tag}.npz'))
-def stage(n,tag,initial='reach2',stock=.25,steps=62,rounds=9,limit=1.,performance=0.,ease_coat=0.,heave=0.,phase=0.,turn_elbow=0.,momentum=1.,prime=5):
+def stage(n,tag,initial='reach2',stock=.25,steps=62,rounds=9,limit=1.,performance=0.,ease_coat=0.,heave=0.,phase=0.,turn_elbow=0.,momentum=1.,prime=5,fidelity=1.):
     timer=time.monotonic()
     out=OUT/f'brace_fit_{n}_{tag}.npz'
     if out.exists():raise FileExistsError(out)
@@ -102,14 +102,16 @@ def stage(n,tag,initial='reach2',stock=.25,steps=62,rounds=9,limit=1.,performanc
         warm=marked(n,f'arc{int(prime)}')['q'].copy()
         cut=(f>28)&(f<41)
         x0=warm
-        x0[cut]=PchipInterpolator(f[~cut],warm[~cut])(f[cut])
+        # q stores the raw coefficients. Do not filter it twice.
+        if prime<8:
+            x0[cut]=PchipInterpolator(f[~cut],warm[~cut])(f[cut])
         guide=smooth(f,25.,33.)*(1.-smooth(f,34.,43.))
         x0[:,4]-=phase*guide
         x0[:,3]-=phase*.416*guide
         early_weight=array(smooth(f,17.,28.)*(1.-smooth(f,48.,61.)))
         if turn_elbow:
             rate=smooth(f,15.,31.)*(1.-smooth(f,34.,49.))
-            x0[:,7]=x0[:,7]*(1.-rate)+rate*turn_elbow
+            if prime<8:x0[:,7]=x0[:,7]*(1.-rate)+rate*turn_elbow
             lean=array(smooth(f,23.,30.)*(1.-smooth(f,39.,47.)))
     kernel=np.exp(-.5*np.square((f[None]-f[:,None])/2.25))
     kernel=array(.22*np.eye(N)+.78*kernel/kernel.sum(1,keepdims=True))
@@ -231,7 +233,7 @@ def stage(n,tag,initial='reach2',stock=.25,steps=62,rounds=9,limit=1.,performanc
                 L+=performance*(soft(uv[:,2]-body[:,2],23.).sum(-1)*measured[:,2]*support).sum()*.303
             if closeup and phase:
                 v=mark[:,0]-ref_target[:,0]
-                L+=square(v*early_weight[:,None])*.939
+                L+=square(v*early_weight[:,None])*.939*fidelity
                 L+=square((mark[1:,0]-mark[:-1,0])*early_weight[1:,None])*4.35
                 L+=square((mark[2:,0]+mark[:-2,0]-2*mark[1:-1,0])*early_weight[1:-1,None])*14.
                 if turn_elbow:
@@ -243,6 +245,11 @@ def stage(n,tag,initial='reach2',stock=.25,steps=62,rounds=9,limit=1.,performanc
                     L+=momentum*(square(a[1:]-a[:-1])*18671.+square(a)*451.6)
                     L+=momentum*(square(dx[1:]-dx[:-1])*12.27+square(dx)*.612)
                     L+=momentum*(square(b[1:]-b[:-1])*10.5+square(b)*.338)
+                    if prime>=8:
+                        dw=(wrist[1:,0]-wrist[:-1,0])
+                        de=(mid[1:,0]-mid[:-1,0])
+                        L+=momentum*(square(dw[1:]-dw[:-1])*7.45+square(dw)*.562)
+                        L+=momentum*(square(de[1:]-de[:-1])*3.5+square(de)*.311)
                     L+=square(tf.relu(uv[:,1,0]-18.)*lean)*.354
                     L+=square((x[:,7]-turn_elbow)*lean)*14.5
             if closeup:
@@ -286,7 +293,7 @@ def stage(n,tag,initial='reach2',stock=.25,steps=62,rounds=9,limit=1.,performanc
               prior=d0['prior'],uv=mark.numpy(),target=d['target'],lk=d['lk'],body_prior=d0['body_prior'],
               body_after=uv.numpy(),prior_error=d0['prior_error'],error=err,visible=d0['visible'],scene=d['scene'],
               original=sha(MASTER),raw=d['pose'],q=X.detach().numpy(),best=gap,pairs=pairs,names=names,
-              stock=stock,timeline=timeline,backend=T.__version__,performance=performance,ease_coat=ease_coat,heave=heave,phase=phase,turn_elbow=turn_elbow,momentum=momentum,prime=prime)
+              stock=stock,timeline=timeline,backend=T.__version__,performance=performance,ease_coat=ease_coat,heave=heave,phase=phase,turn_elbow=turn_elbow,momentum=momentum,prime=prime,fidelity=fidelity)
         np.savez_compressed(out,**record)
         print('SAVED',out.name,flush=True)
 if __name__=='__main__':

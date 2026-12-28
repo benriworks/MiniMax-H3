@@ -1,7 +1,7 @@
 """Use the motion of the leg controls and compress knit against the ground."""
 from cvplayer import *
 
-def soft_contact():
+def soft_contact(relax=False):
     # A smooth, monotone normal displacement. At 24 mm above the concrete the
     # garment is completely free. Nothing is projected onto a single plane.
     ng=bpy.data.node_groups.new('Bunched cotton • concrete','GeometryNodeTree')
@@ -24,14 +24,24 @@ def soft_contact():
             if isinstance(parameter,float):ob.inputs[j].default_value=parameter
             else:link(parameter,ob.inputs[j])
         return ob.outputs[0]
-    # offset = w²/(4(w-z)) below w/2, with an asymptotic gap to the floor.
-    d=op('SUBTRACT',.02621,z,-590,44)
-    div=op('MAXIMUM',d,.013,-405,106)
-    val=op('DIVIDE',.000169,div,-397,-126)
-    h=op('SUBTRACT',.00021,z,-386,-316)
+    # A shallow bulge settles the folded knee onto its point of support.
+    k=.00318 if relax else .013
+    gap=.00021
+    lvl=z
+    if relax:
+        t=op('SUBTRACT',.071,z,-574,-534)
+        w=op('MAXIMUM',t,0.,-364,-536)
+        fade=op('MINIMUM',w,.047,-357,-756)
+        push=op('MULTIPLY',fade,.162,-112,-657)
+        lvl=op('SUBTRACT',z,push,147,-675)
+    d=op('SUBTRACT',2.*k+gap,lvl,-590,44)
+    div=op('MAXIMUM',d,k,-405,106)
+    val=op('DIVIDE',k*k,div,-397,-126)
+    h=op('SUBTRACT',gap,lvl,-386,-316)
     p=op('ADD',val,h,-186,-122)
-    mask=op('LESS_THAN',z,.01321,-186,128)
+    mask=op('LESS_THAN',lvl,k+gap,-186,128)
     v=op('MULTIPLY',mask,p,2,54)
+    if relax:v=op('SUBTRACT',v,push,206,-310)
     link(v,channel.inputs['Z'])
     link(geo.outputs['Geometry'],lift.inputs['Geometry'])
     link(channel.outputs['Vector'],lift.inputs['Offset'])

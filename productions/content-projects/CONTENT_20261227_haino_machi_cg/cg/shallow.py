@@ -18,7 +18,7 @@ def surface_light(s,n,ob):
     else:
         window((-.69,1.874,.382),(-.717,.441,.003),.814,.276,4.873,'8cd6f9')
     s.frame_set(1)
-def waterline(s,n,beats):
+def waterline(s,n,beats,wet=0):
     # The reflections come from rays cast in the actual set. Fragments of
     # concrete break through the thin sheet and the crest breaks up the tubes.
     name='Flooded service hall'
@@ -82,8 +82,12 @@ def waterline(s,n,beats):
     pool=surface('Ripples in the shallow pool',co,grid(w,h),mat0,None,step=2 if n==31 else 5)
     pool.visible_shadow=False
     surface_light(s,n,pool)
+    if wet:
+        from amber_pool import reflected
+        reflected(s,n,pool,bs,wet)
+    return pool
 
-def fast_spray(s,n,beats):
+def fast_spray(s,n,beats,wet=0):
     dark=mat('Drops • rim','446167',.114,.567,glow=.31,alpha=.66)
     lite=mat('Drops • reflection','a2ccdf',.083,.353,glow=1.016,alpha=.784)
     pearl=mat('Spray • pinpricks','d0efff',.124,.216,glow=1.288,alpha=.726)
@@ -125,15 +129,22 @@ def fast_spray(s,n,beats):
         from response import timing
         timing(obs,first,last)
     for ob in s.objects:
-        if ob.name.startswith('Ripple'):ob.hide_render=True
+        if ob.name=='Ripple' or ob.name.startswith('Ripple.'):ob.hide_render=True
     for i,(start,x,y,phase,k) in enumerate(beats):
-        n0=round(214*k)
+        n0=round((357 if wet else 214)*k)
         phi=phase+rng.uniform(-2.,2.,n0)+rng.normal(0,.321,n0)
         off=np.stack([np.cos(phi),np.sin(phi),np.zeros(n0)],-1)
         origin=np.array([x,y,.0065])+off*rng.uniform(.031,.104,(n0,1))
         u=off*rng.uniform(.283,1.316,(n0,1))*k**.471
         u[:,1]-=.169;u[:,2]=rng.uniform(.31,1.874,n0)*k**.774
-        drops(n0,rng.uniform(start-.045,start+.092,n0),origin,u,rng.uniform(.00033,.00186,n0))
+        if wet:
+            # A narrow wake breaks into larger beads and fine, short-lived mist.
+            u[:,2]*=.739
+            u[:,:2]*=.874
+            radius=rng.uniform(.000211,.001292,n0)
+            radius[rng.uniform(0.,1.,n0)<.11]*=1.437
+            drops(n0,rng.uniform(start-.036,start+.114,n0),origin,u,radius,1.23)
+        else:drops(n0,rng.uniform(start-.045,start+.092,n0),origin,u,rng.uniform(.00033,.00186,n0))
         # A thin curved sheet rises from under the tread before it breaks up.
         if k<.63:continue
         cuts=np.linspace(phase-2.471,phase+2.471,172)
@@ -148,7 +159,7 @@ def fast_spray(s,n,beats):
             s1=dt*(1.-np.exp(-min(21.,max(.0,dt*31.))))
             shape=np.clip(1.572*s1-4.905*s1*s1,0.,1.)
             r=radius+max(.0,min(.336,dt))*(.344+.431*ripple+.077*np.sin(6.*cuts+2.34))
-            z=amp*ripple*shape*k**.56*.543-.002
+            z=amp*ripple*shape*k**.56*(.655 if wet else .543)-.002
             co=np.stack([x+r*np.cos(cuts),y+r*np.sin(cuts),z],-1)
             frames.append(co)
         ids=np.zeros((5,len(cuts)-1),'i');ids[4,:]=1
@@ -163,18 +174,31 @@ def fast_spray(s,n,beats):
         s.frame_set(f);source.append(np.array(obj.matrix_world.translation))
     x=np.array(source)
     speed=np.gradient(x,axis=0)*24.
-    count=372
-    depart=np.int32(rng.uniform(51.,84.,count))
+    count=514 if wet else 372
+    depart=np.int32(rng.uniform(50.,73.,count) if wet else rng.uniform(51.,84.,count))
     dt=depart/24.+rng.uniform(.0,1./24.,count)
     origin=x[depart]+rng.normal(0.,.00374,(count,3))
     vel=speed[depart]*rng.uniform(.16,.661,(count,1))+rng.normal(0.,.071,(count,3))
-    drops(count,dt,origin,vel,rng.uniform(.000487,.001741,count),.893)
+    if wet:
+        vel=.726*vel+.274*speed[depart]
+        drops(count,dt,origin,vel,rng.uniform(.000327,.001326,count),1.063)
+    else:drops(count,dt,origin,vel,rng.uniform(.000487,.001741,count),.893)
     s.frame_set(1)
 
-def after_rain(s,n):
+def after_rain(s,n,wet=0):
     beats=[(-.142,.382,-.484,-1.17,1.292),(.018,.238,-.618,-1.382,1.193),(.268,.355,-.673,-1.141,.84),
         (.519,.178,-.578,-2.712,.66),(1.186,.303,-.521,.213,.612),(1.69,-.196,-.357,-1.834,.718),
         (1.902,-.253,-.358,-2.171,.564),(2.267,-.121,-.677,-1.311,.329),
         (3.32,.191,-.505,-1.283,1.061),(3.459,.184,-.538,-1.176,.641)] if n==31 else [(-.284,.194,-.578,-1.14,.25)]
-    waterline(s,n,beats)
-    fast_spray(s,n,beats)
+    if wet and n==31:
+        # Ground contacts sampled from the articulated rig in the service hall.
+        beats=[(-.161,.294,-.453,-1.23,1.139),(-.034,.327,-.498,-1.446,1.188),
+         (.254,.29,-.469,-1.64,.831),(.516,.251,-.476,-2.346,.744),
+         (.955,.461,-.405,-.83,.542),(1.253,.372,-.346,.447,.451),
+         (1.631,-.302,-.352,-1.212,.996),(1.81,-.369,-.314,-1.126,.959),
+         (1.975,-.271,-.354,-1.672,.814),(2.129,.127,-.877,-1.699,.411),
+         (3.182,.234,-.448,-1.315,.946),(3.326,.211,-.472,-1.691,.572)]
+    pool=waterline(s,n,beats,wet)
+    fast_spray(s,n,beats,wet)
+    if pool.hide_render or not pool.visible_camera:raise RuntimeError(pool.name+' is hidden')
+    s['Shallow water']=int(wet)

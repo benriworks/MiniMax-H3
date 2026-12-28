@@ -202,15 +202,24 @@ def main(args):
                         if mode.startswith('step'):
                             from balance_set import set_pose
                             set_pose(s,n,mode)
+                        elif mode.startswith('cuff'):
+                            from wet_cotton import garment
+                            garment(s,n,mode)
+                        elif mode.startswith('knit'):
+                            from wet_cotton import shoulder
+                            shoulder(s,n,mode)
             from rain_hair import comb,glass
             comb(s,n)
             if n==26:glass(s)
             elif fit and len(fit)>1 and fit[1]=='water':
                 from shallow import after_rain
-                after_rain(s,n)
+                after_rain(s,n,next((int(v[4:]) for v in fit if v.startswith('pool')),0))
             if 'edge' in fit:
                 from sunbreak import hem
                 hem(s,n)
+            if any(v.startswith('pool') for v in fit):
+                from amber_pool import lift
+                lift(s,n,int(next(v[4:] for v in fit if v.startswith('pool'))))
         configure(s,1080,spp,'cpu')
         save(s,BUILD/tag/f'{n:02d}.blend')
 if __name__=='__main__':main(sys.argv[sys.argv.index('--')+1:])

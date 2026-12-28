@@ -34,7 +34,7 @@ def pct(v):
     return np.round(np.percentile(v,[50,90,100]),2)
 def low(q):
     return q.amin(-1)
-def solve(tag,iterations=210,protect=0,stiffness=1.,steps=73):
+def solve(tag,iterations=210,protect=0,stiffness=1.,steps=73,roll=0.,reach=4):
     out=D/f'balance_fit_{tag}.npz'
     if out.exists():raise FileExistsError(out)
     start=time.monotonic()
@@ -101,6 +101,11 @@ def solve(tag,iterations=210,protect=0,stiffness=1.,steps=73):
     X=T.zeros((N,2,6),requires_grad=True)
     eye=T.eye(3).expand(N,2,3,3)
     index_f=array(np.interp(f,[1,63,75,82,84,240],[1.,1.,1.,.37,.0,.0]))
+    if roll:
+        from stance_roll import Roll
+        guide=Roll(H,planned,X,curve,f)
+        rest[:,1]=guide.baseline[:,1]
+        planned[:,1]=guide.baseline[:,1]
     def evaluate():
         z=T.einsum('ij,jkl->ikl',fitter,X[:84])[ix]
         xy=foot_rest[:,:,:2]+z[:,:,:2]*78.
@@ -127,7 +132,7 @@ def solve(tag,iterations=210,protect=0,stiffness=1.,steps=73):
         return m,r
     edges=None
     if protect:
-        edges=Guard(R,['arc4','arc3'])
+        edges=Guard(R,[f'arc{int(reach)}','arc3'])
     for run in range(1+protect):
         with T.no_grad():
             k,p,q,toe1,dist,scr=evaluate()
@@ -160,6 +165,8 @@ def solve(tag,iterations=210,protect=0,stiffness=1.,steps=73):
             loss+=square(tf.relu(113.-length(p[:,0]-p[:,1])))*11.6
             loss+=square(tf.relu(116.-length(toe1[:,0]-toe1[:,1])))*11.6
             local=(unit(k-p)[:,:,None,:]@q)[:,:,0]
+            if roll:
+                loss+=roll*guide.loss(k,p,q,local)
             loss+=square(tf.relu(.45-local[:,:,2]))*2531.6
             loss+=square(tf.relu(.198-local[:,:,2]))*12835.0
             loss+=square(tf.relu(local[:,:,0].abs()-.432))*1332.2
@@ -209,7 +216,7 @@ def solve(tag,iterations=210,protect=0,stiffness=1.,steps=73):
         print('HOLD',np.max(np.abs(np.diff(shoe[83:],axis=0))),flush=True)
         np.savez_compressed(out,bones=bones,feet=shoe,change=change,knee=k.numpy(),prior=prior.numpy(),
                      screen=scr.numpy(),target=targets.numpy(),visible=see,error=error,previous=previous,
-                     controls=X.detach().numpy(),baseline=uids,source=sha(MASTER),links=links.numpy(),torch=T.__version__)
+                     controls=X.detach().numpy(),baseline=uids,source=sha(MASTER),links=links.numpy(),torch=T.__version__,roll=roll,reach=reach)
 if __name__=='__main__':
     opt=sys.argv[2:]
-    solve(sys.argv[1],*([int(opt[0]),int(opt[1]),float(opt[2]),int(opt[3])] if opt else []))
+    solve(sys.argv[1],*([int(opt[0]),int(opt[1]),float(opt[2]),int(opt[3]),*map(float,opt[4:])] if opt else []))
