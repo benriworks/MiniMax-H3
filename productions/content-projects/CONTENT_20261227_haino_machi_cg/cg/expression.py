@@ -17,7 +17,7 @@ def fit_lids(a,v):
         shutter=cyc(ratio,.149,.057)
         if a.n==22:shutter=np.maximum(shutter,cyc(a.age,100,108))
         if a.n in (28,34,33):shutter*=.771
-        if a.n==4:shutter=np.maximum(shutter,cyc(a.age,72,59))
+        if a.n==4:shutter=np.maximum(shutter,cyc(a.age,89.4,81.4))
         if a.n in (9,11):shutter*=.389
         if a.n==29:shutter*=0
         if a.n==9:
@@ -36,6 +36,8 @@ def fit_lids(a,v):
             extra=({7:.081,22:.033,35:.069,26:.104,32:.09})[a.n]
             if a.n==7 and eye==1:extra=.144
             amount+=extra*(1.-shutter)
+        if a.n==4:
+            amount+=.084*(1.-shutter)
         if a.n==9:
             amount+=.106*(1.-shutter)
         offset=(v[:,d]-v[:,u])*amount[:,None,None]

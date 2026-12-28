@@ -136,6 +136,8 @@ def cloth(a,body,color):
         z-=.00137*scale*np.sin(5.73*a0+21.*z)
         z+=.0348*cyc(z,.054,-.049)
         z+=.0095*cyc(z,.249,.018)*cyc(s,.213,-.736)
+        from hood_tailor import fall
+        fall(x,y,z,d,s,c)
         zmin=.013
     if a.n in (5,36):
         # These two backs need large, quiet planes and a roll at the hem.

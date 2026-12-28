@@ -14,11 +14,18 @@ def probe(tag,step,low=1,hi=120):
     if 'Relay pocket' in s.objects:
         names[9]='Pullover • shaped back'
         names[11]='Relay pocket'
+    fused='Raglan • fleece' in s.objects
+    if fused:
+        for j in (7,8,9):names[j]='Raglan • fleece'
+    facing='Hood • facing under throat' in s.objects
+    if facing:names.append('Hood • facing under throat')
     parts=[s.objects[n] for n in names]
     pairs=[(0,2),(0,3),(0,4),(2,4),(3,4),(0,5),(1,6),(0,9),(1,9),(0,10),(7,2),(7,3),(7,4),(0,11),(1,11)]
+    if fused:pairs.extend([(8,2),(8,3),(8,4)])
+    if facing:pairs.extend([(0,12),(1,12)])
     contacts=[(0,3),(0,2),(0,5),(1,6)]
     u=s.objects['R • wrist'];v=s.objects['Motion • nagi'];rig=next(o for o in v.children if o.type=='ARMATURE')
-    poly={};result=[];errors={};peaks={}
+    panel_idx={};poly={};result=[];errors={};peaks={}
     from bpy_extras.object_utils import world_to_camera_view
     def uv(x):
         pt=world_to_camera_view(s,s.camera,Vector(x))
@@ -28,8 +35,11 @@ def probe(tag,step,low=1,hi=120):
         s.frame_set(f);coords={};trees={};bounds={}
         def points(i):
             if i not in coords:
-                p=samples(parts[i],dg,Matrix.Identity(4));coords[i]=p
-                bounds[i]=p.min(0),p.max(0)
+                if fused and i in (7,8):p=points(9)
+                else:p=samples(parts[i],dg,Matrix.Identity(4))
+                coords[i]=p
+                portion=p[panel_idx[i]] if i in panel_idx else p
+                bounds[i]=portion.min(0),portion.max(0)
             return coords[i]
         def tree(i):
             if i not in trees:
@@ -40,11 +50,20 @@ def probe(tag,step,low=1,hi=120):
                     ix=np.empty(3*len(data.loop_triangles),np.int32)
                     data.loop_triangles.foreach_get('vertices',ix)
                     poly[i]=ix.reshape(-1,3)
+                    if fused and i in (7,8,9):
+                        panel=data.attributes['Panel id']
+                        codes=np.empty(len(panel.data),np.int32)
+                        face_idx=np.empty(len(data.loop_triangles),np.int32)
+                        panel.data.foreach_get('value',codes)
+                        data.loop_triangles.foreach_get('polygon_index',face_idx)
+                        poly[i]=poly[i][codes[face_idx]=={7:1,8:2,9:0}[i]]
+                        assert len(poly[i])>0
+                        panel_idx[i]=np.unique(poly[i].ravel())
                 trees[i]=BVHTree.FromPolygons(p,poly[i],all_triangles=True)
             return trees[i]
         flags=[];gaps=[]
         for i,j in pairs:
-            if (f<40 and (j in (2,3,4) and i!=2 and i!=3)) or (f>58 and j in (5,6)):
+            if not fused and ((f<40 and (j in (2,3,4) and i!=2 and i!=3)) or (f>58 and j in (5,6))):
                 flags.append(0);continue
             p=points(i);q=points(j)
             x,y=bounds[i];a,b=bounds[j]

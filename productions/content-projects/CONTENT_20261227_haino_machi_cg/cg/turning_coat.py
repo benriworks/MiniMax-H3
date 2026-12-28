@@ -35,6 +35,10 @@ def facing(body,m,welt,thread):
     rail[8:,1:,1]+=.0087*cyc(np.arange(5.)[:,None],.25,2.55)
     rail[9:12,2,2]+=[.004,.001,.0035]
     rail[7:11,1,2]-=[.007,.006,.004,.002]
+    # Turn the hood back over itself to reveal the base of the jaw.
+    rail[6:12,:,2]+=np.array([-.0013,-.0014,.0026,.0034,.0046,.0021])[:,None]
+    rail[7:12,:,1]+=np.array([.0031,.0021,.0017,-.0001,-.0012])[:,None]
+    rail[8:11,2,2]-=[.0029,.0051,.0063]
     grid0=curve(rail.transpose(1,0,2),nx)
     s=np.linspace(0.,1.,nx)[:,None]
     t=np.linspace(0.,1.,ny)[None,:]
@@ -67,7 +71,10 @@ def facing(body,m,welt,thread):
         v=path[:,None,:]+(join-path)[:,None,:]*t[:,:,None]
         drape=(.0081+height+.47*pull+fold+gather)*cyc(t,.0,.114)*cyc(t,1.,.902)
         drape+=.00283*np.sin(8*s+4.3*t)*np.sin(pi*t)
-        drape*=1.-.419*cyc(s,.692,.912)
+        ridge=cyc(s,.217,.503)*cyc(s,1.,.867)*np.sin(pi*t)
+        drape+=.0021*np.cos(22.41*s-14.1*t+np.sin(16.1*s))*ridge
+        drape+=.00187*np.sin(42.9*s+11.13*t+2.1*np.sin(7.61*s))*ridge
+        drape*=1.-.447*cyc(s,.692,.912)
         v+=normal[:,None,:]*drape[:,:,None]
         v[:,:,0]-=.00766*np.sin(pi*t)**.867*cyc(s,.572,.822)
         v[:,:,1]-=.0047*np.sin(pi*t)**.811*cyc(s,.637,.893)
@@ -77,6 +84,14 @@ def facing(body,m,welt,thread):
         v[:,:,2]+=.0041*np.sin(2.1*pi*t+11.09*s)*np.sin(pi*s)
         v[:,:,2]-=.00481*np.exp(-((s-.462)/.127)**2)*np.sin(pi*t)*np.sin(6.73*t+2.41*s)
         v[:,:,2]+=.006*np.exp(-np.square((s-.678)/.19))*cyc(t,.88,.462)
+        # Across the near shoulder give the two layers of the hood a real
+        # rolled profile. Interrupted waves keep the knitted hem supple.
+        sag=cyc(s,.487,.736)*cyc(s,1.,.884)
+        v[:,:,0]-=.00941*sag*np.sin(pi*t)
+        v[:,:,2]-=.0123*sag*cyc(t,.051,.933)
+        v[:,:,2]+=.00191*np.cos(48.7*s-6.4*t)*sag
+        v[:,:,1]-=.00437*sag*np.sin(pi*t)
+        v[:,:,2]+=.0021*np.cos(73.*s-4.71*t)*sag*np.sin(pi*t)**2
         if sign>0:
             v[:,:,2]+=-.01746*np.sin(pi*s)
             v[:,:,0]*=-1.
@@ -112,7 +127,7 @@ def facing(body,m,welt,thread):
     # The cord appears again under the fold, passes by the shoulder and falls.
     cord=mat('Draw cord • slate','202a33',.783,grain=.561,scale=707,bump=.000317)
     for side in (-1,1):
-        ctr=[(side*.075,-.035,.538),(side*.092,-.041,.521),(side*.102,-.053,.505),
+        ctr=[(side*.065,-.012,.498),(side*.078,-.027,.506),(side*.102,-.046,.502),
              (side*.11,-.065,.488),(side*.113,-.081,.463),(side*.114,-.087,.433),
              (side*.115,-.104,.391),(side*.119,-.114,.344),(side*.123,-.121,.301),(side*.128,-.129,.274)]
         line('Braided cord',ctr,.0041,cord,body,roundness=3)
@@ -183,6 +198,15 @@ def yoke(a,d,body,m,welt,thread):
     amount+=.00323*np.exp(-np.square((fold-.014)/.013))*over
     amount+=.00176*np.cos(188*z+2.47*u)*np.exp(-((fold+.023)/.027)**2)*over
     amount+=.00771*np.sin(u*4.69+z*17.)*np.exp(-((u-2.75)/1.714)**2)*below
+    # Spread a sharp crease over the shoulder. There is a slight flat
+    # where the padded fabric meets the top of the sleeve.
+    shoulder=cyc(z,.318,.403)*cyc(z,.533,.508)*cyc(u,3.78,5.67)*cyc(u,9.211,7.12)
+    for _ in range(22):
+        p[:,1:-1,:2]+=.239*shoulder[:,1:-1,None]*(p[:,2:,:2]+p[:,:-2,:2]-2.*p[:,1:-1,:2])
+    p[:,:,0]+=.0102*shoulder
+    p[:,:,1]-=.0086*shoulder*cyc(u,5.43,6.99)*cyc(z,.372,.447)
+    p[:,:,0]-=.0089*shoulder*cyc(u,6.626,7.289)
+    amount*=1.-.499*shoulder
     normal=-unitv(np.cross(np.gradient(p,axis=1),np.gradient(p,axis=0)))
     p+=normal*(amount*s*active)[:,:,None]
     # A restrained displacement follows the shifting arm as the lens approaches.
@@ -267,5 +291,30 @@ def sew(a,body,d,mats):
     # Indirect light bounced by sunlit masonry below her shoulder.
     q=body.matrix_world
     area('Light off the parapet',q@V((-.275,-.684,.478)),q@V((-.14,-.03,.452)),'ffd5ac',1.73*a.gain,.505)
-    if 'Wind light' in a.s.objects:a.s.objects['Wind light'].data.energy*=.746
+    if 'Wind light' in a.s.objects:a.s.objects['Wind light'].data.energy*=.846
+    edge(a,q,m,welt,thread)
     a.s.frame_set(1)
+
+def edge(a,q,m,welt,thread):
+    # A streak of warm light from the horizon grazes the damp cotton. Limit
+    # this bounce to the fleece so it does not wash out her profile or eyes.
+    reflectors=bpy.data.collections.new('Dusk • textile receivers')
+    for obj in list(a.s.objects):
+        if obj.hide_render or obj.type not in {'MESH','CURVE'}:continue
+        if not any(mat in (m,welt,thread) for mat in obj.data.materials):continue
+        reflectors.objects.link(obj)
+    rim=area('Skyline • reflected sunset',q@V((-.303,-.447,.672)),q@V((-.167,-.038,.411)),'ffc3a8',3.91*a.gain,.317)
+    rim.light_linking.receiver_collection=reflectors
+    edge=area('Skyline • reflected blue',q@V((-.288,.489,.786)),q@V((-.161,.043,.481)),'87c9fc',.673*a.gain,.529)
+    edge.light_linking.receiver_collection=reflectors
+    hair=bpy.data.collections.new('Dusk • hair sheen')
+    for obj in list(a.s.objects):
+        if obj.hide_render or obj.type not in {'MESH','CURVE'}:continue
+        if obj.name.startswith(('Short cut','Layered taper','Fringe •','Free hair','Crown • loop','Wind strands',
+                                'Hair • lifted','Flagged lock','Temple locks','Lock crossing')):
+            hair.objects.link(obj)
+    gleam=area('Wind • silver edge',q@V((-.529,.465,1.176)),q@V((-.013,.048,.683)),'89b8fc',11.7*a.gain,.583)
+    gleam.light_linking.receiver_collection=hair
+    warm=area('Wind • evening rim',q@V((.139,-.383,.993)),q@V((-.051,-.011,.679)),'ffd6c1',3.42*a.gain,.351)
+    warm.light_linking.receiver_collection=hair
+    print('Raking light',len(reflectors.objects),len(hair.objects),'receivers',flush=True)

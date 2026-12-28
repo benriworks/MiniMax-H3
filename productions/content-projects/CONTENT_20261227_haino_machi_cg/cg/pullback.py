@@ -50,8 +50,12 @@ def knit_hood(a,d,top,rib,seam):
     wt=.00337*np.sin(theta[None,None,:]*11.+v*21.4+np.cos(t*2.9)*.45)+.00115*np.sin(theta[None,None,:]*13.-v*11.1)
     section[:,:,:,0]+=wt*strength*tilt
     section[:,:,:,2]+=wt*strength*c
+    from hood_tailor import fold,channel
+    band=p[:,count:count+84*8]
+    section=fold(a,section,band)
+    channel(a,body,section,top,rib,seam)
     fs=grid(84,28,True);fs.append(tuple(range(count-84,count)))
-    roof=surface('Hood • fitted',outer,fs,[top,lining],body,mid=np.zeros(len(fs),np.int32),level=1)
+    roof=surface('Hood • fitted',outer,fs,[top,lining,rib],body,mid=np.where(np.arange(len(fs))<168,2,0),level=1)
     thick(roof,.00361)
     roof.modifiers[-1].material_offset=1
     # The bound edge is the actual point of contact. It remains a closed
@@ -85,7 +89,10 @@ def remove_hood(a):
         if ob.name.startswith('Knit waist'):hide(ob)
     chest=sew(a,body,color)
     pocket_front(body,chest,cloth,rib)
-    knit_hood(a,d,cloth,rib,seam)
     overarm(a,body,cloth)
     tailor(a,d)
+    if a.edition!='grip07':
+        from raglan import jumper
+        jumper(a,body)
+    knit_hood(a,d,cloth,rib,seam)
     a.s.frame_set(1)

@@ -70,7 +70,7 @@ def overarm(a,body,material=None):
             pull+=.00137*np.sin(11*phi+.4*np.cos(104.*T)+T*33.)
             width=mean+shape*.339+pull+.00153*np.cos(A+.473)**98
             width+=.00363*cyc(Z,.405,.449)*cyc(Z,.478,.453)
-            if a.n in (5,10,12,23,36):
+            if a.n in (4,5,10,12,23,36):
                 # Incline the shoulder seam. Subdue the old horizontal rolls.
                 along=np.interp(fine,np.arange(len(zbar)),np.array([np.hypot(v[:,0],v[:,1]).mean() for v in data]))
                 for _ in range(6):
@@ -130,7 +130,7 @@ def overarm(a,body,material=None):
                     taper*=.924+.068*cyc(Z,-.059,.128)
                 points[:,:,2]+=.0041*cyc(Z,.373,.483)*np.sin(2.71*phi+1.6)
             if a.n==4:
-                taper*=1.111+.083*cyc(Z,.318,.463)+.093*cyc(Z,.151,.0)
+                taper*=1.079+.094*cyc(Z,.318,.463)+.061*cyc(Z,.157,.052)
                 points[:,:,2]-=.0089*cyc(Z,.371,.52)
             if a.n in (8,9,11,13):
                 taper*=1.077+.052*cyc(Z,.194,.0)+.034*cyc(Z,.34,.421)

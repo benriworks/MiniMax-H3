@@ -40,6 +40,18 @@ def flight(a):
             plus[:,:,0]=.0041*ripple*np.sin(pi*tc)+.0021*tc**3*np.sin(angle[:,None]*27.7)
             v+=plus[:,:,None]
             p+=plus[:,:,None]
+        if a.n==4:
+            t0=np.linspace(0.,1.,14)[None,:]
+            tip_wave=np.sin(angle*21.7)+.42*np.cos(angle*33.1+.426)
+            fac=influence[:,None]*t0**3.1
+            style=np.zeros((len(v),14,3))
+            style[:,:,0]=fac*(.00731*np.sin(angle[:,None]*16.+1.31*t0))
+            style[:,:,2]=fac*(.0113+.0062*tip_wave[:,None])
+            style[:,:,2]+=.00382*np.cos(t0*8.31+14.1*angle[:,None])*np.sin(pi*t0)
+            style[:,:,1]=.00567*np.cos(angle[:,None]*16.261+t0*6.97)*np.sin(pi*t0)
+            v+=style[:,:,None]
+            p+=style[:,:,None]
+            scale*=.898
         if a.n==7:
             t0=np.linspace(0.,1.,14)[None,:]
             shade=cyc(abs(angle),.796,1.39)[:,None]
@@ -97,6 +109,7 @@ def flight(a):
         volume=rng.uniform(.00146,.00661)
         cnt=128 if a.n in (7,22,35,29) else 111 if a.n in (31,32) else 67
         if a.n==13:cnt=124
+        if a.n==4:cnt=133
         count=21
         t=np.linspace(0.,1.,count)[None,:]
         def roll(sh=1.):return rng.normal(0,sh,(cnt,1))
@@ -105,6 +118,8 @@ def flight(a):
         width[:5]*=1.53
         if a.n==22:width*=.90+.135*np.sin(base*18.31)
         if a.n==13:width*=1.296
+        if a.n==4:width*=1.44
+        if a.n==7:width*=1.34
         if a.n in (31,32):width*=1.366
         end=lower+roll(.00317)+rng.uniform(.0,.0073,(cnt,1))-np.where(fly,rng.random((cnt,1))*.00687,0.)
         end=np.clip(end,.056,.111)
@@ -128,9 +143,16 @@ def flight(a):
             end=(1.-taper)*end+taper*aligned
             bend+=.049*np.cos(15.79*at+1.02)
             volume+=.0027+.0022*sin(19.*at)
+        if a.n==4:
+            # Soft, split tips falling forward when the hood opens.
+            u+=.075*np.cos(22.14*base+1.133)-.037*np.sin(11.8*base)+.026
+            end+=.00532*np.sin(17*base+.882)+.0043*np.cos(27.61*base-1.15)-.0058*cyc(abs(base),.841,.287)
+            bend+=.043*np.sin(11.117*angle+.663)
+            volume+=.00183*np.cos(14.67*angle)+.003
         if a.n==7:
             u+=.054*cos(27.3*angle+1.853)+.033*cos(18.8*angle)
-            end+=.0029+.0035*sin(23*base)+.00147*cos(38*base)
+            end+=.0029+.0049*sin(23*base)+.00279*cos(38*base)
+            u+=.0371*np.cos(21.84*base-.981)+.0238*np.sin(31.*base)
         beta=np.arccos(np.clip((end-h0)/.1215,-1.,1.))
         start=.811*angle+roll(.097)+.136*cos(3*angle-1.846)
         h=.032+roll(.026)
@@ -155,6 +177,11 @@ def flight(a):
             y-=.00371*np.sin(pi*t)*np.sin(15.41*base+5.06*t)
             z+=.0038*np.cos(18.*base+2.71*t)+.004739*np.sin(16.21*base+8.1*t)*np.sin(pi*t)
             z-=.0088*t**3*cyc(abs(base),.96,.66)*(1.-.721*fly)
+        if a.n==4:
+            z-=.0054*t**3*cyc(abs(base),.901,.627)
+            z+=.0027*np.sin(17.*base+4.4*t)*np.sin(t*pi)
+            y-=.0034*np.sin(5.87*t+22.3*base)*np.sin(pi*t)
+            x-=.00188*np.cos(13.1*base+3.6*t)
         if a.n==35:
             y-=.00383*t**2
             z+=(.00416*np.sin(22.*base+1.021)+.00224*cos(19.18*base))*t**3
@@ -184,8 +211,35 @@ def flight(a):
             drift=np.clip(motion[f-1,k],-.003,.003)
             put(obj,f,rot=(pulse*1.437*sin(rate*t0+idx)-288*drift,
                  pulse*(1.17*sin(4.163*t0-base*2)+.691*sin(rate*t0+.811*idx)),pulse*.671*sin(4.6*t0+idx)))
+    if a.n==4:
+        # The lining temporarily presses her hair to the brow. Release the
+        # profile gradually as the rim moves from the crown to the nape.
+        profile=[(1,.836,.839),(44,.832,.833),(55,.827,.834),(62,.819,.846),
+                 (66,.85,.867),(69,.916,.882),(72,.933,.891),(75,.973,.921),
+                 (78,.989,.957),(81,1.024,1.012),(84,.994,1.016),(90,1.,1.)]
+        for f,axial,high in profile:
+            root.scale=(.98+.02*axial,axial,high)
+            key(root,f,'scale')
+        for obj in list(a.skull.children_recursive):
+            if not obj.name.startswith(('Layered taper','Groom foundation','Wind strands')):continue
+            initial=np.asarray(obj.scale[:])
+            for f,axial,high in profile:
+                t=cyc(f,64.,85.)
+                y=.787+.213*t
+                sx=.834+.166*t
+                height=high
+                if obj.name.startswith('Wind strands'):
+                    unfold=cyc(f,73.,83.)
+                    y=.644+.356*unfold
+                    sx=.699+.301*unfold
+                    height=.588+.412*unfold
+                obj.scale=initial*np.array([sx,y,height])
+                key(obj,f,'scale')
     if a.n==35:temples(a,palette)
     if a.n==7:gust(a,palette)
+    if a.n in (4,7):
+        from windstrands import loose
+        loose(a,palette)
     print('MEASURED FRINGE',len(locks)*cnt,'strands',len(locks),'locks',flush=True)
 
 def temples(a,palette):

@@ -1,10 +1,10 @@
 """Soft knit fabric with fine pilling and continuous folded sweatshirt openings."""
 from cvplayer import *
 def jersey(a):
-    c={4:'3c4350',7:'303b46',9:'303844',13:'444a58',16:'33383d',22:'41454b',25:'333944',26:'363f49',31:'3b4653',32:'414952',35:'39454a'}.get(a.n,'333c49')
+    c={4:'3c4350',7:'343e4a',9:'303844',13:'444a58',16:'33383d',22:'41454b',25:'333944',26:'363f49',31:'3b4653',32:'414952',35:'39454a'}.get(a.n,'333c49')
     m=mat('Indigo • woven jersey',c,.832,0,.015*a.gain,grain=.579,scale=769,bump=.000432,luster=.029)
     t=m.node_tree;bs=next(q for q in t.nodes if q.type=='BSDF_PRINCIPLED')
-    socket(bs,'Specular IOR Level',.162 if a.n==22 else .108)
+    socket(bs,'Specular IOR Level',.162 if a.n==22 else .156 if a.n==7 else .108)
     coord=newnode(t,'ShaderNodeTexCoord',(-1674,-831))
     q=newnode(t,'ShaderNodeVectorMath',(-1461,-841));q.operation='MULTIPLY'
     q.inputs[1].default_value=(1.534,1.014,2.157)
@@ -98,7 +98,26 @@ def neck_opening(a,body,d,mats):
         z+=.00471*near**2+.021*ux**2+.01*uy**2
         z-=.008*near**3*ux
         z-=.0211*cyc(-ux,.381,.921)*cyc(v,.97,.521)
-        x*=.876+.124*near**2
+        x*=.881+.119*near**2
+        reach=cyc(near,.124,.876)
+        z-=.0114*reach*v-.0145*reach*(1.-v)
+        y+=.0071*reach
+        y+=.643*reach*(y.mean(0,keepdims=True)-y)
+        x+=.00523*reach*np.sin(5.*v+4.2*theta)
+        # A low crossover spreading into the chest as the hood rolls behind
+        # the head. Reduce the volume of the second fold in the throat.
+        throat=cyc(near,.083,.868)
+        z-=.0162*throat*cyc(v,.016,.691)
+        y+=.0191*throat*cyc(v,.353,.942)
+        z+=.0063*ux*near
+        x*=1.-.099*cyc(v,.496,.913)
+        z-=.0403*throat+.0063*near**6
+        y-=.0089*throat
+        z-=.0184*cyc(v,.01,.673)*near**3
+        y+=.0243*throat*cyc(v,.24,.611)
+        z+=.0134*near**3-.0061*ux*near
+        y+=.0012*throat+.0028*cyc(v,.052,.381)*near**2
+        z-=.0131*throat*cyc(v,.316,.641)
     if n==22:
         x*=.896+.015*cyc(v,.73,.105)
         x-=.017*ux*near*cyc(v,.0,.713)
