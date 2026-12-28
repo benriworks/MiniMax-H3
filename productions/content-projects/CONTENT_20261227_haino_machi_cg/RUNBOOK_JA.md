@@ -514,3 +514,23 @@ python -B portable_proof.py check
 ```
 
 `match.py final --full`、`motion_review.py final`、`parallel_check.py`、`audit.py both`、編集・再生検査と `receipt.py --seal`、`receipt.py --check` を終えた後、`python -B release_report.py` で軽量な検査要約を出力する。検査対象の動画や編集シーンと同じ版であることを確かめ、公開範囲に入れない原素材と検査中の一時ファイルはローカルに保つ。
+
+## 01〜03　空の光、跳躍と着地
+
+旧シーンは順に `r45e`、`fold8`、`rise8`。OpenCVを利用する通常のPythonに加え、空の色の変換にOpenColorIOを使う。Blender 5.1の `datafiles/colormanagement/config.ocio` と同じ環境を参照する。検証環境では `python -m pip install --no-deps --target "$env:HAI_PROJECT/Cache/v001/tools/ocio" opencolorio==2.6.0` で制作先に分けた。既存の環境でモジュールが読める場合は追加不要。
+
+```powershell
+Invoke-HaiScene rooftop_view @('1','2','3')
+Invoke-HaiScene cuff_geometry @('survey','2:fold8','3:rise8')
+python -B cv_twilight.py fit glow1
+Invoke-HaiScene reknit @('1:eve04:sky','2:eve06:sky','3:eve06:sky')
+Invoke-HaiScene launch_probe @('eve04')
+Invoke-HaiScene rooftop_view @('1:eve04','2:eve06','3:eve06')
+Invoke-HaiScene cuff_geometry @('1','3:eve06','2:eve06')
+Invoke-HaiScene pov_probe @('eve06','1')
+python -B renderbatch.py 1:eve04:34 2:eve06:39 3:eve06:36
+python -B finish.py parts 1 2 3
+python -B cv_twilight.py compare glow1 1 2 3
+```
+
+形状や照明を再調整する際は新しいテイク名を使う。`Cache/v001/rooftop` の手首とカメラの計測結果を保存し、シーンの識別子を検証する。空の比較には新旧両方の色調整済みファイルが必要。推定とは別のコマを復号し、原作と新旧テイクの3点で共通して空が見える位置に限定する。帯の測定結果から画面全体や人物の再現度を推定しない。
