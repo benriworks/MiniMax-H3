@@ -17,7 +17,7 @@ def coral(a,target,side):
         t=(k+1)
         # Squash the highlight into a sliver beneath the descending eyelid.
         co=(np.clip(x,-.385,.555),-np.clip(y,-.713,-.154),0.)
-        sx=.497-.208*ease(t,53,93)
+        sx=.482-.201*ease(t,53,93)
         sy=np.clip(data[k,5]/(2.*radius[k]),.036,.169)*.939
         co=(co[0],co[1]+.0286,co[2])
         put(holder,t,co,rot=(0,0,(2*j-1)*(3.5+.931*sin(t*.122))),sc=(sx,sy,1.))
@@ -88,10 +88,10 @@ def coral(a,target,side):
     bright=shades(t,wing,[(0.,'e6eec6'),(.042,'c3e5b4'),(.169,'96b46b'),(.314,'486f45'),(.581,'21332a'),(.923,'030709')],-1119,-486)
     stripe=op('MULTIPLY',u,22.174,-1558,-935)
     stripe=op('SINE',stripe,0.,-1331,-946)
-    portion=op('MULTIPLY',stripe,.47,-1094,-933)
+    portion=op('MULTIPLY',stripe,.347,-1094,-933)
     portion=op('ADD',portion,.674,-911,-933)
     tubes=mixrgb(t,bright,portion,1.,-749,-448,'MULTIPLY')
-    lighting=dyn('Reflection energy',np.clip((data[:,4]/193.)**2.71,.334,1.3),-675,-832)
+    lighting=dyn('Reflection energy',np.clip((data[:,4]/203.)**2.71,.334,1.3),-675,-832)
     shine=mixrgb(t,tubes,lighting,1.,-453,-431,'MULTIPLY')
     spill=op('MULTIPLY',wing,.104,-737,-1245)
     bump=shades(t,spill,[(0.,'334824'),(.12,'1e2319'),(.33,'0b1711'),(.68,'020505'),(1.,'000001')],-541,-1215)
