@@ -11,6 +11,8 @@ import bpy,numpy as np
 def main(tag,step):
     bpy.ops.wm.open_mainfile(filepath=str(BUILD/tag/'19.blend'),load_ui=False,use_scripts=False)
     s=bpy.context.scene;dg=bpy.context.evaluated_depsgraph_get();cam=s.camera
+    if s.objects.get('Glove and fingertip • R'):
+        raise ValueError('This is the rebuilt cast. Use desk_probe.py and hand_probe.py on the performance meshes.')
     def uv(q):
         p=projection(s,cam,q)
         return np.array([p.x*405,(1.-p.y)*720])

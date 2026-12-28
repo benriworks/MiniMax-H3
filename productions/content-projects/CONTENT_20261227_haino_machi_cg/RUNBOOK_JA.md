@@ -303,3 +303,54 @@ scene delivery_scene --read --volume 1-36
 ```
 
 `editor_proof.py` は初回書き出しのコピーと台帳がある場合の一度限りの比較検査。シーンを入れ替えた後に実行する必要はない。修正版は別ディレクトリで開き直し、画角と時刻を固定してCPUで各コマを描画し、ピクセルを照合する。現行版は `delivery_scene.py` 内の検査で表示設定を確認できる。チェック後の旧版は `Blender/v001/Legacy_delivery` の下に、必要なVDBを相対位置を保って保存する。
+
+## 04 フードを押し上げる姿勢の追加調整
+
+`grip14` の保存シーンを入力とする。手と衣装を計測済みなら `read_drape04` は再実行しない。`Cache/v001/cast/bend04_grip14.npz` の版を照合する。次の例の `bias06` は作成済みのため、新たに解き直すときは別の名を付ける。`--measure` は保存した手直し後の形状を読み直す。
+
+```text
+scene read_drape04
+python -B cv_drape04.py bias06
+python -B cv_drape04.py bias06 --measure
+scene drape04 bias06 1,45,70,103 504 10
+scene elbow_probe bias06 all
+scene hand_probe 4:bias06:1
+scene hood_probe bias06 1
+scene raglan_probe bias06 1
+scene junction_probe 4:bias06:1
+```
+
+外縁の誤差は、原作の縁が見えている前屈時間だけを対象に、右の袖の1〜36、左の袖の1〜49コマで算出した。各断面から外端の投影点を取り、その高さにある原作の輪郭と比べた。面の交差は120コマを対象とし、フードと指、手と膝、袖と体などを確認する。マスキングや見え方の問題は別途原作と並べて確認する。
+
+
+## 19 キャスターの口元
+
+`wrap_19.npz` の全120コマの特徴点を使う。初めに原版と `read14` の計測用データを作成する。顎と唇の元の動きは保ち、見える歯の高さ、唇の内側の色と、下唇より奥で動く舌の面を調整する。目の反射光と首の陰影もスタジオの照明に合わせる。
+
+```text
+python -B cv_anchor_mouth.py read14
+scene on_mic radio4 .81 .14 .391 .557 .177
+scene film 19 radio4 -w 1080 -s 30 -e cpu -f 10,32,58,87,93,117 --open --region 0.134,0.363,0.41,0.538
+python -B cv_anchor_mouth.py radio4 0.134,0.363,0.41,0.538
+scene speech_probe radio4
+scene hand_probe 19:radio4:1
+scene desk_probe radio4 1
+python -B renderbatch.py 19:radio4:46 --engine cpu
+python -B finish.py parts 19
+python -B cv_broadcast.py radio4
+python -B cv_anchor_mouth.py radio4
+```
+
+`desk_check.py` は初回の演技用の検査で、非表示の旧パーツを含む改訂後のシーンには適用できない。`desk_probe.py` は本編に映る袖、手指と原稿の間隔を確認する。口元の濃度は唇の上下の特徴点から補間した領域で採る。狭い口の開きを数画素で測るため、計測を発音や台詞の意味の正しさに読み替えない。
+
+## 36 扉から差す光
+
+`ebb5` から歩行・扉の軌道を引き継ぎ、足元と戸口の逆光を変更。床と靴底、敷居、左右の扉と体の最短距離を計測する。扉の開きは原版と完成映像の同じ列・高さで得た光の帯の幅を比較する。以下の最後のコマンドは本編の全編書き出し後に実行する。
+
+```text
+scene daybreak36 gilt09 113,47,28,63,81,15,93 342 14 10.5 .291 .189 2.37 4760 .742
+scene threshold_probe gilt09
+python -B aperture_track.py
+python -B aperture_track.py gilt09
+python -B aperture_track.py final
+```

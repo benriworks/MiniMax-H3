@@ -65,6 +65,15 @@
 - [cv_flare](cg/cv_flare.py) と [cv_catchlight](cg/cv_catchlight.py) は原版から開閉、角膜の光、頬の明るさと光る薬きょうの短い軌跡を読む。[reflected_arc](cg/reflected_arc.py) はカメラを寄せた後の目印の誤差を頭の動きで補正し、マスクは逆の変換で保つ。薬きょうは手前を通り、地面で跳ねる。反射と陰影は [smoke_light](cg/smoke_light.py)、まぶたと袖は [return_light](cg/return_light.py) で仕上げる。
 - [frame_support](cg/frame_support.py) が保存済みシーンを読み込み、マスクと肌の頂点を取得。[support_angle](cg/support_angle.py) で接触を避けるための面と最終カメラの投影を用意し、[brace_relax](cg/brace_relax.py) で左右の肩と肘、道具の位置を再計算する。袖の付け根と肘については [damp_jersey](cg/damp_jersey.py) で生地の厚みと陰影を調整する。道具に対する手の相対位置は固定し、目に重なりやすい縁の投影も制限する。探索中の近似判定とは別に、[sight_probe](cg/sight_probe.py) が目とカメラの間、[stitch_probe](cg/stitch_probe.py) が袖と胸の接続、[arc_probe](cg/arc_probe.py) が薬きょうと動作の干渉を調べる。条件は[再現手順](RUNBOOK_JA.md)に記した。
 
+## キャスターの発話
+
+`cv_anchor_mouth.py` は原作の唇の内側から、歯とその下に対応する部分の明るさを読む。`on_mic.py` が元の唇の形状キーを使い、曲面で作った歯列と舌の奥行き・色・照明を合わせる。閉じる直前はサンプル数が不足するため前後を補間する。`speech_probe.py` は保存したシーンの顔表面・歯・舌・口の奥で指定した面の重なりを調べる。`desk_probe.py` が原稿と手、袖の当たりを確認する。
+
+## 袖と床を確かめる場面
+
+- 04。膝に触れる手と袖口の位置を決め、胸のローカル座標で両腕の断面を作り直す。`read_drape04.py` は保存済みの衣装と評価後のズボンの面を読む。`cv_drape04.py` は原作を405×720に縮小して左右の袖の縁を測り、肘の外形と生地の重みを反映する。`waist04.py` と `crease04.py` は前屈による裾の動きと肘のしわを分担し、`drape04.py` が手、ポケットと縫い目を含めて保存する。`elbow_probe.py` はカメラの裏で重なる布も検出する。
+- 36。`threshold_probe.py` は足裏と床の間隔、支持脚の移動、扉と通過中の人物の距離を調べる。`daybreak36.py` は扉の開きに応じた環境光、光を散らす霧、靴底の影と床の材質を変更する。`finish.py` の光のにじみは明部から合成し、`aperture_track.py` で原作と映像化後の光の幅を同じ基準で確認する。光の幅の一致は歩き方の精度を示さない。
+
 ## 科学者の動作と衣装
 
 `white_slots.py` が部品の見えている範囲と奥行きを書き出す。`cv_fiber.py` は原作から追った明暗の筋を該当する袖の面へ写す。座った姿勢の2カットでは同じ変位を引きと寄りの両方に適用する。`oil_stains.py` から衣装の重なり、膝の曲がり、支えた手、ボタン、光、レンズと髪のすき間を調整する。`coat_contact.py` は脚の周りで裾が足にめり込む場所を求め、必要な変位を近くの面にも分散する。

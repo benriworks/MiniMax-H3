@@ -42,7 +42,7 @@ TONE={
  33:((0,12,43,89,147,201,252),(-4,1,2),.98,.037),
  34:((0,14,54,109,168,213,251),(-5,1,6),1.02,.041),
  35:((0,9,44,92,156,209,250),(2,-1,0),.934,.038),
- 36:((1,22,61,111,165,216,252),(-3,1,3),.971,.108)}
+ 36:((2,21,57,101,163,217,254),(-3,0,6),.962,.148)}
 assert TONE.keys()==CUTS.keys()
 def grade(n):
     y,trim,sat,bloom=TONE[n]
@@ -57,6 +57,17 @@ def grade(n):
     knee="clip((val-149)*2.34,0,255)"
     glow=f"[pick]lutrgb=r='{knee}':g='{knee}':b='{knee}',gblur=sigma=18:steps=2,format=gbrp[halo]"
     screen=f"[plate][halo]blend=all_mode=screen:all_opacity={bloom:.3f}:shortest=1,format=gbrp"
+    if n==36:
+        # Broad scattered light. Keep it independent of the key on the shoes.
+        # Narrow cyan bloom remains in the final slit after the courtyard is concealed.
+        head=head.replace('split[plate][pick]','split=3[plate][pick][sun]')
+        bright="clip((val-191)*4.5,0,255)"
+        broad=(f"[sun]scale=540:960:flags=area,format=gbrp,lutrgb=r='{bright}':g='{bright}':b='{bright}',"
+               "colorchannelmixer=rr=.98:gg=0:gr=.805:bb=0:br=.522,gblur=sigma=33:steps=3,"
+               "scale=1080:1920:flags=bilinear,format=gbrp[scatter]")
+        scatter="[local][scatter]blend=all_mode=screen:all_opacity=.179:shortest=1,format=gbrp"
+        glow=glow.replace("sigma=18:steps=2,format", "sigma=20:steps=3,colorchannelmixer=rr=.73:gg=.947:bb=1.32,format")
+        return [head,glow,screen+'[local]',broad,scatter],sat
     if n==21:
         # Bloom of the floodlights is applied to linear-time moving images upstream
         # of the news captions. The buses and faces are below the second knee.
