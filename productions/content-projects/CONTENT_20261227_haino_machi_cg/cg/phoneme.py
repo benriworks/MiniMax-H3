@@ -13,7 +13,7 @@ def mouth(a):
     material=[]
     for i,c in enumerate(['67534f','564144','3c2b28','332527']):
         if a.doctor:
-            c=(['a49671','a39063','79684d','715d48'] if a.n==28 else ['8e8476','827868','70625a','594b46'] if a.n==30 else ['626653','524e47','3c3c31','33342b'])[i]
+            c=(['a49671','a39063','79684d','715d48'] if a.n==28 else ['b0a391','a89882','8d7d70','645147'] if a.n==30 else ['626653','524e47','3c3c31','33342b'])[i]
         elif a.n==18:c=['333034','2b2628','241c1b','201717'][i]
         elif a.n==22:c=['696775','605960','4d474f','3f2d3a'][i]
         shader=mat('Enamel • '+str(i),c,.417,.047,glow=a.gain*(.352 if a.n==22 else .63))
@@ -22,7 +22,7 @@ def mouth(a):
     black=mat('Occluded mouth','1a1014',.738)
     full=[];faces=[];mid=[]
     boundaries=[.09,.16,.243,.349,.497,.65,.757,.848,.91]
-    upper=.149 if a.n==18 else .762 if a.n==22 else .529 if a.n==7 else .601 if a.n==28 else .493 if a.n==30 else .382 if a.doctor else .63
+    upper=.149 if a.n==18 else .762 if a.n==22 else .529 if a.n==7 else .647 if a.n==28 else .756 if a.n==30 else .382 if a.doctor else .63
     for idx,(left,right) in enumerate(zip(boundaries,boundaries[1:])):
         g=3-idx if idx<4 else idx-4
         trim=(right-left)*.033
@@ -40,7 +40,10 @@ def mouth(a):
             d=dn[:,ids]*(1-prop)+dn[:,ids+1]*prop
             gap=norm((d-c)[:,:,:2])
             ratio=(upper-.114*g+.031*(idx%2)-.073*pol**4)*phi
-            ratio*=1.0+.21*sin(idx*1.31-.324)
+            if a.n in (28,30):
+                ratio=(upper-.071*g+.013*(idx%2)-.081*pol**4)*phi
+                ratio*=1.+.041*sin(idx*1.31-.324)
+            else:ratio*=1.0+.21*sin(idx*1.31-.324)
             F=c+(d-c)*ratio[None,:,None]
             F[:,:,1]-=offset[:,None]*.00026*(phi+.21)*(1.+.374*pol)
             F[:,:,2]+=offset[:,None]*(.00116+.00085*pol**2+.00091*(phi-.61)**2)
@@ -73,6 +76,7 @@ def mouth(a):
             energy=shade.inputs['Emission Strength']
             for f in a.age:
                 energy.default_value=a.gain*(.027+min(.676,float(light[f-1]/201.)**1.88))
+                if a.n==30:energy.default_value*=1.219
                 key(energy,int(f),'default_value')
     mouthshade=up[:,None]*(1.-np.linspace(0,1,5)[None,:,None,None])+dn[:,None]*np.linspace(0,1,5)[None,:,None,None]
     mouthshade[:,:,:,2]+=.0034*offset[:,None,None]

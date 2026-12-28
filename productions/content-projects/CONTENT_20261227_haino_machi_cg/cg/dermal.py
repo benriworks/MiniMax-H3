@@ -159,7 +159,7 @@ def portrait(a,g,idx,refine):
         t.links.new(co0.outputs['Object'],split.inputs[0])
         hz=arithmetic(t,'SUBTRACT',split.outputs[2],.1138 if n==18 else .077 if n in (8,13) else .0938,-1804,-1104)
         shade=arithmetic(t,'MULTIPLY',hz,46.38,-1592,-1156);shade.node.use_clamp=True
-        base=blend.inputs[1].links[0].from_socket if blend.inputs[1].links else color(('473a26' if n==28 else '675244' if n==30 else '485246') if a.doctor else '493731' if n in (7,9,35) else '37343a' if n==22 else '483a3f' if n==18 else '7e5e55')
+        base=blend.inputs[1].links[0].from_socket if blend.inputs[1].links else color(('624a2f' if n==28 else '675244' if n==30 else '485246') if a.doctor else '493731' if n in (7,9,35) else '37343a' if n==22 else '483a3f' if n==18 else '7e5e55')
         dark=mixrgb(t,base,color('110f14'),shade,-997,-473)
         t.links.new(dark,blend.inputs[1])
     if 181<=n<=184:blend.inputs[1].default_value=color('1a1b26')

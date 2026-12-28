@@ -102,6 +102,7 @@ def make(a):
         # Connect the radial and ulnar sides to the turned gauntlet, allowing
         # the fabric to bend in the same direction as the wrist.
         controls=next(t for t in root.children if t.name.startswith('Rubber gauntlet') and ('.001' in t.name)==(j==1))
+        if a.n==30 and j==1:wrist_frames=matrices(a,wrist)
         fore=np.linalg.inv(wrist_frames)@matrices(a,controls)
         axis=unitv(.483*unitv(fore[:,:3,2])+np.array([.0,1.,.0]))
         for k in range(6):
@@ -115,6 +116,18 @@ def make(a):
                 x=unitv(x)*goal
                 x=x@r.T+axis[u]*y
                 at[u]+=w*(x-at[u])
+        if a.n==30 and j==1:
+            # His hanging hand relaxes when the other hand lifts the switch.
+            # A slight curl at the thumb base points down the outside seam.
+            ij=np.flatnonzero(tags==4).reshape(-1,12)
+            p=v[:,ij].copy()
+            c=p[:,0].mean(1)[:,None,None,:]
+            q=p-c
+            r=-.758*cyc(np.arange(len(ij)),.0,14.)
+            co=np.cos(r)[None,:,None];sn=np.sin(r)[None,:,None]
+            p[:,:,:,1]=c[:,:,:,1]+co*q[:,:,:,1]-sn*q[:,:,:,2]
+            p[:,:,:,2]=c[:,:,:,2]+sn*q[:,:,:,1]+co*q[:,:,:,2]
+            v[:,ij]=p
         if a.n==30 and j==0:
             # The two pads meet as his wrist turns over. Flatten the opposed
             # sides, keeping the tips anchored to the wall of the case.

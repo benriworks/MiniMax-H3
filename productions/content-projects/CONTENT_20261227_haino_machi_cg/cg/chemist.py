@@ -11,8 +11,8 @@ def shoulder(a,body,amount):
         b=rig.pose.bones[side]
         m=body.matrix_world.inverted()@rig.matrix_world@b.matrix@b.bone.matrix_local.inverted()
         shift=V((.0095 if side.endswith('.R') else -.0095,.001,-(.0053+(.271 if a.n in (33,34) else .429)*amount)))
-        if a.n==28:shift.z+=.0418
-        if a.n==30:shift.z+=.0083
+        if a.n==28:shift.z+=.0541
+        if a.n==30:shift.z+=.0327
         d=np.array(m.to_3x3().inverted()@shift)
         v=o.data.vertices
         value=np.empty(len(v)*3,np.float32)
@@ -96,15 +96,19 @@ def sternum(a,body,amount):
     width=.06-.012*narrow+.0063*cyc(t,.757,1.)
     depth=.061-.006*narrow+.0057*cyc(t,.77,.981)
     if a.n in (33,34):
-        width+=.0118*cyc(t,.74,.49)
-        depth+=.0126*cyc(t,.83,.38)
+        width+=.0079*cyc(t,.74,.49)+.0063*cyc(t,.56,.864)
+        depth+=.0134*cyc(t,.83,.38)+.0061*cyc(t,.57,.872)
+        width+=.0066*cyc(t,.496,.216)
+        if a.n==33:
+            width+=.0034;depth+=.0046
+            Y-=.0089*cyc(t,.077,.436)
     sinew=.00463*np.exp(-((np.abs(sn)-(.233+.595*t))/.13)**2)+.00245*np.cos(9*u+t*2.61)
     bump=.00252*np.sin(7*phase+.474)*np.cos(3*phase-.726*t)
     wrinkle=.00198*np.cos(39*t+1.632*np.sin(3.*phase)+1.196*np.cos(2*u))*cyc(t,.22,.452)
     relief=np.sin(pi*t)**1.26*(sinew+bump+wrinkle)
     base=np.stack([X+(width+relief)*sn,Y-(depth+relief)*cs,Z+.00171*np.sin(7*phase)*np.sin(t*pi)],axis=-1)
     pigment='6d5744' if a.n==30 else '745f42' if a.n==28 else '625844'
-    if a.n in (33,34):pigment='655e4d'
+    if a.n in (33,34):pigment='79664c'
     sk=mat('Age • neck',pigment,.686,.0,.114*a.gain,grain=.196,scale=218,bump=.000622)
     socket(next(x for x in sk.node_tree.nodes if x.type=='BSDF_PRINCIPLED'),'Specular IOR Level',.172)
     t0=sk.node_tree
@@ -120,7 +124,7 @@ def sternum(a,body,amount):
         socket(note,'Roughness',.581);socket(note,'Detail',4.7)
         t0.links.new(tex.outputs['Object'],note.inputs['Vector'])
         mul=newnode(t0,'ShaderNodeMixRGB',(-409,1062));mul.blend_type='MULTIPLY'
-        mul.inputs[0].default_value=.708
+        mul.inputs[0].default_value=.571
         t0.links.new(src,mul.inputs[1]);t0.links.new(note.outputs[0],mul.inputs[2])
         t0.links.new(mul.outputs[0],combine.inputs[1])
     t0.links.new(combine.outputs[0],bs.inputs['Base Color'])
@@ -128,6 +132,10 @@ def sternum(a,body,amount):
     neck=surface('Neck • sternomastoid',base,grid(115,47,True),sk,body,level=1,step=3)
     v=neck.data.attributes.new(name='Submental shadow',type='FLOAT',domain='POINT')
     shade=(.893+.087*np.sin(u*8))*cyc(t,1.,.539)+.153
+    if a.n in (33,34):
+        # Shadows from the jaw cross the softer folds under the chin.
+        shade+=.119*cyc(t,.74,.404)
+        shade*=1.+.087*np.sin(10.1*u+3.19*t)+.064*np.cos(51.*t-3.71*np.cos(u*2.))
     v.data.foreach_set('value',np.float32(shade.ravel()))
 
 def specs(a):
@@ -189,10 +197,16 @@ def outfit(a):
     amount=trim(a,body)
     from lapels import tailor
     tailor(a,body)
-    from sleeve_drape import overarm
-    overarm(a,body)
+    if a.n==28:a.s.objects['Rubber gauntlet.001'].scale.z*=.811
     sternum(a,body,amount)
     specs(a)
+    if a.n in (28,30):
+        from counterlight import lit
+        lit(a,body)
+        from canvas_sleeves import bend_fabric
+        bend_fabric(a,body)
     if a.n in (33,34):
         from restcoat import cuffs
         cuffs(a,body)
+        from last_breath import settle
+        settle(a,body)

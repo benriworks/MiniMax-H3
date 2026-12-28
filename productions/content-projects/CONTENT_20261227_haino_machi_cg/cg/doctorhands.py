@@ -74,6 +74,8 @@ def glove(a):
         v[:,digit]=c+(q-c)*k[None,:,None,None]
     pad(v,old,regions)
     v,fs,regions=join_cuff(v,fs,regions,old)
+    from canvas_sleeves import press
+    press(a,v,regions)
     for k in range(4):
         digit=np.where(regions==k)[0].reshape(-1,12)
         v[:,digit[1:6],2]+=.00176*np.sin(np.linspace(.1,pi,5))[:,None]
@@ -103,8 +105,10 @@ def glove(a):
         v[:,digit]=p
     latex=bpy.data.materials['Protective latex']
     bs=next(t for t in latex.node_tree.nodes if t.type=='BSDF_PRINCIPLED')
-    socket(bs,'Roughness',.327);socket(bs,'Coat Weight',.148)
-    socket(bs,'Specular IOR Level',.122);socket(bs,'Coat Roughness',.285)
+    socket(bs,'Roughness',.388);socket(bs,'Coat Weight',.098)
+    socket(bs,'Specular IOR Level',.097);socket(bs,'Coat Roughness',.36)
+    for label,mul in [('Key light',.794),('Fresnel strip',.791),('Cool line on glove',1.19)]:
+        if label in a.s.objects:a.s.objects[label].data.energy*=mul
     g=surface('Gauntlet • continuous',v,fs,latex,wrist,level=2)
     g['finger_boundary']=[int(np.max(np.where(regions==j)[0])+1) for j in range(5)]
     mark=g.data.attributes.new(name='Anatomical region',type='FLOAT',domain='POINT')

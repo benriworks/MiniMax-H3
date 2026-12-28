@@ -27,12 +27,23 @@ def brush(a):
         x=.0785*sn*r-.0067*t*t
         y=.0048-.102*cs*r+.005*t*t
         z=.039+.114*np.cos(arc)-.0029*t
+        if a.n in (28,30):
+            z+=.0016*cyc(cs,.34,.92)*cyc(t,.45,.05)
+            y+=.0034*cyc(cs,.34,.92)*cyc(t,.38,.06)
         return np.stack([x,y,z],axis=-1)
     nz,na=24,96
     q,t=np.meshgrid(np.arange(na)*pi2/na,np.linspace(.062,.999,nz))
     crown=scalp(q,t).reshape(-1,3)
     crown[:,1]+=.0031; crown[:,2]-=.0025
+    if a.n in (28,30):
+        # Keep the base of the part inside the crown at grazing angles.
+        crown[:,2]+=.0187*cyc(-crown[:,1],.021,.072)*cyc(crown[:,2],.142,.081)
+        crown[:,1]+=.0056*cyc(-crown[:,1],.043,.077)
     moss=mesh('Underpaint • greying roots',crown,grid(na,nz,True),layers[2],cloud,smooth=True)
+    if a.n in (28,30):
+        moss.data.materials[0]=layers[1]
+        moss.location.y=.002
+        moss.location.z=.0035
     subdiv(moss,1)
     def conform(obj):
         if a.n in (33,34):
@@ -145,6 +156,7 @@ def brush(a):
         ph=scatter(ran(0.,pi2),.471)
         twist=scatter(ran(5.9,11.87),.719)
         k=(pin+fly*.00224)*np.sin(.652*pi*u)**.937
+        if a.n in (28,30):k*=.866
         P[:,:,0]+=k*(np.sin(twist*u+ph)+.348*np.cos(24*u+.816*ph))
         P[:,:,1]+=k*(np.cos(twist*u+.743*ph)+.684*np.sin(18*u-.607*ph))
         P[:,:,2]+=k*(np.cos(1.247*twist*u+ph)+.487*np.sin(17*u+1.107*ph))
@@ -192,6 +204,39 @@ def brush(a):
             P[:,:,2]-=.0053*cyc(P[:,:,2],.14,.051)
         P[:,:,2]-=.0046*cyc(P[:,:,2],.155,.176)*cyc(np.abs(P[:,:,0]),.04,.0)
         P[:,:,2]+=.0043*cyc(P[:,:,2],.112,.171)*cyc(np.abs(P[:,:,0]),.016,.063)
+        if a.n in (28,30):
+            # The crest follows the parting up over the forehead, turns toward
+            # his right temple, then rolls away from the lenses. Keep the
+            # darker base visible behind wisps in front of the top rim.
+            x,y,z=(P[:,:,i] for i in range(3))
+            front=cyc(-y,.001,.064)
+            fine=cyc(np.abs(x),.097,.024)
+            lift=cyc(z,.05,.125)*cyc(z,.195,.159)
+            if kind=='fray':
+                y+=.0149*u*lift*front
+                z+=.0241*u*lift*front
+                x-=.0167*lift*front*u
+            if kind in ('hairline','brush','crest'):
+                z+=(.0067 if a.n==28 else .0053)*front*lift*(.521+.479*fine)
+                y+=.0081*front*cyc(z,.194,.136)*cyc(z,.043,.101)
+                x-=.0251*cyc(z,.114,.162)*front*cyc(u,.1,.77)
+            path=cyc(z,.098,.151)
+            z+=path*(-.0044+.0081*cyc(abs(x),.078,.011)+.0025*np.sin(x*84.71-1.781))
+            if kind=='hairline':
+                x+=.0027*front*lift*np.sin(5.71*u-.838)
+                z-=(.0081 if a.n==28 else .0037)*front*lift*cyc(u,.68,.01)
+                y-=.0027*front*lift*cyc(u,.68,.01)
+            if kind=='crest':
+                x-=.0263*path*np.sin(1.377*pi*u)*cyc(abs(x),.089,.051)
+                z+=.0031*path*np.sin(pi*u)
+            if a.n==30:
+                x-=.0033*path*np.sin(28.1*x-1.671)
+                z+=.0054*path*cyc(abs(x),.068,.006)+.0042*path*np.sin(46*x+1.066)
+            x+=.0127*path*cyc(abs(x),.085,.012)*cyc(z,.143,.189)
+            y+=.0047*path*cyc(-y,.014,.09)
+            # The reduced lateral volume exposes the temples as he turns.
+            x*=1.-(.034 if a.n==28 else .108)*cyc(abs(x),.029,.113)
+            if kind=='side':z-=.0043*cyc(z,.11,.044)
         axis=unitv(np.gradient(P,axis=1))
         orient=np.stack([np.cos(ph),.569*np.sin(1.36*ph),np.sin(ph)],axis=2)
         width=unitv(np.cross(axis,orient))
@@ -209,6 +254,13 @@ def brush(a):
         if a.n==28:bright=bright-.89*cyc(-P[:,:-1,1],.024,.068)*cyc(P[:,:-1,2],.168,.119)
         shadow=(.216+.784*cyc(u,.0,.412)) if kind in ('brush','hairline') else (.491+.509*cyc(u,.0,.173))
         if kind=='fray':shadow=.417+.527*cyc(u,.0,.637)
+        if a.n in (28,30):
+            body=.5+.5*np.sin(49.6*P[:,:-1,0]+.98*np.cos(10*P[:,:-1,1]))
+            arc=cyc(P[:,:-1,2],.117,.179)
+            dark=cyc(-P[:,:-1,1],.011,.073)*(1.-arc)
+            bright=bright+arc*(.341+body*1.203)-dark*(1.461 if a.n==28 else 1.946)
+            if kind=='side':bright-=.926
+            if kind=='fray':bright-=1.227
         pigment=np.clip(np.rint(bright*shadow[:,:-1]),0,len(layers)-1).astype(int)
         # A standalone mesh is several times faster to build with foreach_set.
         name={'crest':'Asymmetric parting','brush':'Crown • lifted','hairline':'Fine roots • hairline','side':'Temple curls','fray':'Wisps above the goggles'}[kind]
@@ -237,5 +289,9 @@ def brush(a):
         return no
     total=0
     for args in [('brush',153,22,19,9401),('crest',106,18,19,887),('side',166,20,17,11924),('hairline',127,17,15,91191),('fray',97,8,17,1109)]:
+        if a.n in (28,30) and args[0]=='fray':args=('fray',103,5,17,1109)
         total+=fibers(*args)
+    if a.n in (28,30):
+        from silver_fine import tousle
+        total+=tousle(a,cloud,layers)
     print('White crown',total,'strands',flush=True)

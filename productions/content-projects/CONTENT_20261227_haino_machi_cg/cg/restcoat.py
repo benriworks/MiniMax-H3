@@ -39,6 +39,10 @@ def refit(a,body):
     Z=np.maximum(Z,.0093+.00361*np.sin(19.6*u+1.42))
     # Wrap the material outwards before it turns down over the thigh.
     X=np.minimum(X,-.206+.036*cyc(Z,.091,.034)+.133*cyc(Z,.19,.27)+.00297*np.cos(u*15+v*12))
+    # Turn the floor-level hem inwards where his palm pins the coat down.
+    pad=cyc(Z,.084,.034)*cyc(Y,-.107,-.176)*cyc(Y,-.271,-.205)
+    X+=pad*(.051+.0027*np.cos(u*14.5))
+    Z-=.00124*pad
     base=np.stack((X,Y,Z),-1)
     w=cyc(v,.0,.325)[...,None]
     free=edge+(source[:,split:split+1]-source[:,split+1:split+2])*(v*34)[...,None]
@@ -49,6 +53,32 @@ def refit(a,body):
     trace('Braid • turned edge',p[:,:,0],.00206,m,root,level=0)
     trace('Seam • over the knee',p[:,:,1],.000785,thread,root,level=0)
     line('Broken hem',p[0,0],.00249,m,root,bz=False)
+    # A palm-sized rust smear sits in the weave by the open buttons.
+    # Carry its weight on the vertices so it moves with the cloth.
+    wear=o.data.attributes.new(name='Rust and grit',type='FLOAT',domain='POINT')
+    j,u=np.meshgrid(np.arange(p.shape[1]),np.arange(26),indexing='ij')
+    fleck=.773*np.exp(-((j-63.2)/7.56)**2-((u-6.91)/3.21)**2)
+    fleck+=.891*np.exp(-((j-41.17)/6.12)**2-((u-5.14)/4.36)**2)
+    fleck+=.417*np.exp(-((j-16.12)/12.47)**2-((u-7.51)/4.68)**2)
+    fleck+=.77*np.exp(-((j-72.48)/5.12)**2-((u-8.41)/2.92)**2)
+    wear.data.foreach_set('value',np.float32(fleck).ravel())
+    t=m.node_tree
+    pbr=next(q for q in t.nodes if q.type=='BSDF_PRINCIPLED')
+    att=newnode(t,'ShaderNodeAttribute',(-1450,1865));att.attribute_name='Rust and grit'
+    cloth=newnode(t,'ShaderNodeTexCoord',(-1490,1578))
+    grain=newnode(t,'ShaderNodeTexNoise',(-1230,1580))
+    for name,value in [('Scale',59.21),('Roughness',.691),('Detail',8.),('Distortion',.177)]:socket(grain,name,value)
+    t.links.new(cloth.outputs['Object'],grain.inputs['Vector'])
+    out=newnode(t,'ShaderNodeMapRange',(-881,1600))
+    out.clamp=True
+    socket(out,'From Min',.284);socket(out,'From Max',.613);socket(out,'To Max',1.782)
+    t.links.new(grain.outputs[0],out.inputs['Value'])
+    amount=newnode(t,'ShaderNodeMath',(-631,1648));amount.operation='MULTIPLY';amount.use_clamp=True
+    t.links.new(att.outputs['Fac'],amount.inputs[0]);t.links.new(out.outputs[0],amount.inputs[1])
+    flake=newnode(t,'ShaderNodeMixRGB',(-322,1393));flake.blend_type='MULTIPLY';flake.inputs[2].default_value=color('79472c')
+    t.links.new(amount.outputs[0],flake.inputs[0])
+    t.links.new(pbr.inputs['Base Color'].links[0].from_socket,flake.inputs[1])
+    t.links.new(flake.outputs[0],pbr.inputs['Base Color'])
     # A fine seam on the opposite lapel.
     second=a.s.objects.get('Front edge.001')
     if second:
@@ -74,7 +104,7 @@ def refit(a,body):
             x0=.149+.377*d+.051*sin(u*pi)+.008*cos(13*u+7*t)
             y0=-d+.163*u+.0041*sin(11*u-4*t)
             z0=.163+.139*d-.261*u+.007*sin(13.7*u+8*t)
-            verts.append((x0,y0,max(.0073+.0037*sin(t*11+2*u),z0)))
+            verts.append((x0,y0,max(.0096+.0037*sin(t*11+2*u),z0)))
     o=mesh('Coat • far hip',verts,grid(26,35),m,root,smooth=True)
     subdiv(o,1);thick(o,.0041)
 
@@ -94,7 +124,7 @@ def cuffs(a,body):
             t=atan2(y,x)
             w=ease(z,.031,.072)
             size=1.-.158*w+.047*cos(4.1*t+43*z)*w+.036*sin(141*z+sin(t*2.))*w
-            v.co=(x*size,y*size,z-.031*ease(z,.051,.193)+.0035*sin(4*t-17*z)*w)
+            v.co=(x*size,y*size,z-.056*ease(z,.02,.193)+.0027*sin(4*t-17*z)*w)
         v=o.data.vertices
         for ring,r in [(16,.0023),(15,.00121)]:
             pts=[]
@@ -103,5 +133,5 @@ def cuffs(a,body):
                 pts.append((x*1.016,y*1.016,z))
             line('Rolled latex',pts,r,m,o,bz=False,loop=True)
     # Indirect cool light glances off the fingers, exposing their curves.
-    o=area('Reflection • pump cabinet',(.204,-.604,.821),(.112,-.227,.271),'a4c6d8',.977,.391,parent=body.parent)
+    o=area('Reflection • pump cabinet',(.204,-.604,.821),(.112,-.227,.271),'b5cfdb',1.977,.391,parent=body.parent)
     o.visible_camera=False
