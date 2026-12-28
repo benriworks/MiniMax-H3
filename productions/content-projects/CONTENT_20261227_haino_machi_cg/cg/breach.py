@@ -117,7 +117,7 @@ def shoulder(a,f):
     a.pose(f,p,r,hip=hip,torso=h,head=head,neck=neck,arms=arms)
 
 
-def sentry(a,f,pt,az,phase,stride,level=0,index=0,ready=0,energy=1,steps=None):
+def sentry(a,f,pt,az,phase,stride,level=0,index=0,ready=0,energy=1,steps=None,clearance=0.):
     t=timeat(f)+index*.82
     motion=gait(phase,False,stride,energy=.632*energy,lean=9,wide=1.12)
     if steps is not None:steps.plant(pt,az,motion['feet'])
@@ -127,13 +127,15 @@ def sentry(a,f,pt,az,phase,stride,level=0,index=0,ready=0,energy=1,steps=None):
     # Both gloves are keyed in prop coordinates. A small roll exposes the leading forearm.
     k=1-ready
     snug=(.032+.016*index)*(1-ease(f,70,93)) if Set.shot==5 else 0
-    p=hip+V((-.127+.052*ready,-.378-.061*k+snug,.488-.164*k+.004*sin(t*3.431)))
+    p=hip+V((-.127+.052*ready,-.378-.061*k+snug,.488-.164*k+.004*sin(t*3.431)-clearance))
     draw=21.37*index*(1-ease(f,76,92)) if Set.shot==5 else 0
-    q=Q((4.13+34.16*k+.51*sin(t*2.67),-4.22-12.4*k,2.45+30.91*k-draw+1.47*sin(t*1.723)))
+    q=Q((4.13+clearance*41.2+34.16*k+.51*sin(t*2.67),-4.22-12.4*k,2.45+30.91*k-draw+1.47*sin(t*1.723)))
     arms={}
     for side in (-1,1):
         v=prop_hand(side,5.)
         pole=(-.497,.179,-.886) if side<0 else (.143,.321,-1.19)
+        if clearance:
+            pole=(-.746+.181*index,.19,-.773-.027*index) if side<0 else (.127,.347,-1.113)
         arms[side]=(p+q@(V(v[:3])*.001),q@Q(v[3:6]),.5,.06,pole)
     motion['arms']=arms
     a.pose(f,(*pt,level),(0,0,az),**motion,weapon=(p,q),
@@ -209,7 +211,7 @@ def corner():
     tube('Raised miter',(p[0]-.126,p[1]-.124,.978),(p[0]+.124,p[1]+.126,.978),.0071,cap,n=10)
     roofing(.27,.34,5.82,5.269,0,True)
 
-def pickup():
+def pickup(clearance=0.):
     with group('Threshold • oblique reverse'):
         d=landing_door(True)
         d.rotation_euler.z=R(80.1)
@@ -258,7 +260,7 @@ def pickup():
         for i,(m,g) in enumerate(zip(men,tracks)):
             xy,phase=walk[i].sample(f)
             yaw=degrees(atan2(cp.x-xy[0],xy[1]-cp.y))
-            sentry(m,f,xy,yaw+1.183+.6*cos(t*1.91+i),phase,walk[i].stride,0,i,1,.537,walk[i])
+            sentry(m,f,xy,yaw+1.183+.6*cos(t*1.91+i),phase,walk[i].stride,0,i,1,.537,walk[i],clearance)
         shoot(c,f,cp,target,degrees(2*atan(240/l)),men[0].wp((0,-.107,.024)))
     for m in men:m.report()
 

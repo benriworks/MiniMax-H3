@@ -135,6 +135,15 @@ figcaption strong{font-size:16px;color:#eef2ef}
 @media(min-width:1100px){.col-studies:has(figure:nth-child(4)):not(:has(figure:nth-child(5))){grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:730px) and (max-width:1099px){.col-studies:has(figure:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
 .col-studies .keyphoto img{height:clamp(278px,32vw,520px)}
+@media(min-width:1100px){
+  .col-studies:has(figure:nth-child(7):last-child){grid-template-columns:repeat(12,minmax(0,1fr))}
+  .col-studies:has(figure:nth-child(7):last-child) figure{grid-column:span 3}
+  .col-studies:has(figure:nth-child(7):last-child) figure:nth-child(n+5){grid-column:span 4}
+  .col-studies:has(figure:nth-child(7):last-child) figure:nth-child(-n+4) img{height:clamp(242px,24vw,392px)}
+}
+@media(min-width:730px) and (max-width:1099px){
+  .col-studies figure:nth-child(7):last-child{grid-column:span 2;width:calc(50% - 10px);justify-self:center}
+}
 .miniature .keyphoto img{max-height:300px;object-fit:contain}
 .eyebrow{font:600 12px var(--mono);color:var(--amber);letter-spacing:.16em}
 .where{font-size:15px;color:#c0cdcc;padding-bottom:10px}

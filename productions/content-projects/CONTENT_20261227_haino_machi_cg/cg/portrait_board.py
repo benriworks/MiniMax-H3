@@ -36,7 +36,15 @@ OPTICS=[
  (28,102,'lens14',(342,478,618,560),'光を遮る手袋　　影と反射'),
  (28,118,'lens14',(266,364,616,574),'顔を上げる　　笑みと額のしわ')
 ]
+GLANCE=[
+ (6,57,'r50b',(184,564,360,344),'ドアの灯り　　手前の追手の視線'),
+ (6,85,'r50b',(586,588,338,344),'奥の追手　　夕日とレンズ'),
+ (24,14,'sideI',(530,378,548,586),'横顔と襟足　　首からフードまで'),
+ (24,62,'sideI',(492,608,588,648),'振り向く　　肩と袖の付け根'),
+ (24,112,'sideI',(562,266,518,528),'風が吹く　　髪とフード')
+]
 BOARDS={
+ 'glance':(GLANCE,'Glance_Comparison.jpg','glance-guide.json','追手の目元と凪の肩越し','目元と輪郭を調整した版'),
  'actions':(ACTION,'Action_Comparison.jpg','action-guide.json','手の演技と衣服の動き','手と衣装を調整した版'),
  'rooftop':(ROOFTOP,'Rooftop_Comparison.jpg','roof-guide.json','屋上の動きと風','衣装と動きを調整した版'),
  'optics':(OPTICS,'Visor_Comparison.jpg','visor-guide.json','科学者の目元と笑み','反射と口元を調整した版')

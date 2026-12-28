@@ -1,4 +1,4 @@
-"""Shots 4, 11 and 13. Fit one knitted shirt across both animated sleeve heads.
+"""Shots 4, 11, 13 and 24. Fit one knitted shirt across both animated sleeve heads.
 
 Resample the two dual-quaternion guides in the moving torso frame. Front, back,
 hem, collar and sleeves share vertex indices. No frame handlers are required.
@@ -6,7 +6,7 @@ hem, collar and sleeves share vertex indices. No frame handlers are required.
 from cvplayer import *
 
 
-def layout(u,market=False,jump=False):
+def layout(u,market=False,jump=False,lookout=False):
     arms=u['arm']
     n=len(arms)
     blocks=[];polys=[];panels=[];ids=[];count=0
@@ -59,6 +59,10 @@ def layout(u,market=False,jump=False):
         # Spread torsion between the collar and the upper arm. The cuff
         # retains exactly the original wrist fit.
         order=(36+6*s-s*np.arange(48))%48
+        if lookout:
+            # Her right arm hangs well forward. Register the upper
+            # side of the elbow before cutting the pattern on the bias.
+            order=np.roll(order,-(15 if s<0 else 4))
         start=100
         p=arm[:,start:,order]
         C=c[:,start:]
@@ -246,8 +250,8 @@ def layout(u,market=False,jump=False):
     # her head is down, and drops her elbow as the hood slips back. Increase
     # ease across the ribs and taper the one-piece pattern into the wrists.
     f=np.arange(1,n+1)[:,None]
-    pose=cyc(f,47.,30.) if not market and not jump else np.zeros_like(f,dtype=float)
-    release=cyc(f,74.,89.) if not market and not jump else np.zeros_like(f,dtype=float)
+    pose=cyc(f,47.,30.) if not (market or jump or lookout) else np.zeros_like(f,dtype=float)
+    release=cyc(f,74.,89.) if not (market or jump or lookout) else np.zeros_like(f,dtype=float)
     guide=np.ones(pos.shape[1])
     for tube in darts:
         guide[tube]*=cyc(np.arange(len(tube)),166.,86.)[:,None]
@@ -262,6 +266,9 @@ def layout(u,market=False,jump=False):
     lift=cyc(ax,.073,.155)*cyc(Z,.19,.452)
     fall=cyc(-X,.008,.207)*cyc(Z,.273,.463)*cyc(Z,.644,.568)
     Z+=guide[None]*(.0434*lift*pose-.038*fall*release)
+    if lookout:
+        from rain_yoke import tailor
+        tailor(pos,darts,stem,loads)
     if jump:
         from jump_tailor import sail
         sail(pos,darts)

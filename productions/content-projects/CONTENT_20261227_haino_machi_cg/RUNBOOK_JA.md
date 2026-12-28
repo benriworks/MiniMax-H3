@@ -582,6 +582,47 @@ python -B cv_visor.py check
 
 `smile_check.py` が調べるのは歯列と口の外側、奥の面、歯列の接続していない面同士の交差。`cv_visor.py check` が比べるのは同じ光線に対応する位置で色がしきい値を満たすかどうか。光る箇所を画面上で均一に数えた面積とは異なる。係数を直接求めなかった87コマも、同じ動作内で補間した結果である。
 
+## 06　追手の視線とマスク
+
+`r50b` のBlenderシーンと調色済みカットを保存した状態で、新しい解析先に対して実施する。原作と同じ縦1,920px。正面寄りの3コマ（1、63、120）のレンズの縁を目視で合わせ、間を双方向追跡する。計測対象には瞳そのものを含めない。
+
+```powershell
+python -B cv_patrol.py follow
+python -B cv_patrol.py reflection
+Invoke-HaiScene patrol_probe @('r50b')
+python -B cv_patrol.py before
+Invoke-HaiScene crosslight @('amber06')
+Invoke-HaiScene breach_probe @('amber06','1','6')
+Invoke-HaiScene patrol_probe @('amber06')
+Invoke-HaiScene patrol_clearance @('amber06')
+python -B renderbatch.py 6:amber06:42
+python -B finish.py parts 6
+python -B cv_patrol.py check
+```
+
+解析値と各版の照合は `Cache/v001/cast/crosslight01`。旧モデルで小道具が目を遮るコマを特定し、腕と手先、目の周りの形とレンズの表面を作り直す。カメラから4つの瞳までの光線で透明な窓を除外した検査と、同じコマで保護面が目元の9部品に食い込まないかの検査を分ける。後者には眉のカーブを厚み付きの面に変換して含める。`breach_probe` は扉・壁・足元を調べる。最終的な反射の強さは映像の目視と各窓内の輝度で確認する。
+
+## 24　髪、襟足、振り向く肩
+
+`sideI` のBlenderシーンと調色済みカット、`cv_profile.py` の横顔の追跡結果 `profile_24.npz`、煙の `sm08` が必要。既存の観測ファイルがあれば別の素材を同じ場所に置かない。中間シーンは `gale01`。肩と袖の断面を接ぐときは一周48点の対応を左右別々に合わせる。
+
+```powershell
+python -B cv_nape.py show
+python -B cv_nape.py drive
+Invoke-HaiScene look_back @('gale01')
+Invoke-HaiScene read_tailoring @('gale01','24')
+Invoke-HaiScene read_yoke @()
+Invoke-HaiScene rain_yoke @('gale07')
+Invoke-HaiScene horizon_probe @('gale07','1')
+Invoke-HaiScene hand_probe @('24:gale07:1')
+Invoke-HaiScene junction_probe @('24:gale07:1')
+python -B renderbatch.py 24:gale07:44
+python -B finish.py parts 24
+python -B cv_nape.py check
+```
+
+`read_yoke.py` は手首の位置と上着の下のズボンを取得し、`look_back02/clearance.npz` を確認する。31と32のマスクを測る `read_rim.py` とは別の処理。服が腕の内側で交差したら袖の起点を見直す。装飾の縫い目が古い袖の位置に残ることもある。画像の肩・袖・髪の誤差は原作の同じ帯を調整にも利用した結果であり、未使用のカットへの適用精度は測っていない。
+
 ## 技術検査後に見る比較資料
 
 原作・旧テイク・本編用の連番を用意し、`reel.py` の版を照合する。次のコマンドは本編解像度の連番を使う。調色後の仕上がりは動画で確認する。試作時の仮画像をここに流用しない。
@@ -590,7 +631,8 @@ python -B cv_visor.py check
 python -B portrait_board.py final actions
 python -B portrait_board.py final rooftop
 python -B portrait_board.py final optics
+python -B portrait_board.py final glance
 python -B portrait_board.py final scientist
 ```
 
-`03_GUIDE` の `Action_Comparison.jpg`、`Rooftop_Comparison.jpg`、`Visor_Comparison.jpg` は各5時点。最初の2枚は手、衣装、髪と姿勢、3枚目はゴーグルと口の動きを確認する。`Scientist_Current_Comparison.jpg` は発話のカットも含む。試写ページの人物資料にある画像と対応させる。
+`03_GUIDE` の `Action_Comparison.jpg`、`Rooftop_Comparison.jpg`、`Visor_Comparison.jpg`、`Glance_Comparison.jpg` は各5時点。最初の2枚は手、衣装、髪と姿勢、3枚目はゴーグルと口の動き、4枚目は追手の目元と振り向く凪の髪や肩を確認する。`Scientist_Current_Comparison.jpg` は発話のカットも含む。試写ページの人物資料にある画像と対応させる。

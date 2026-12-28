@@ -5,11 +5,11 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from cvplayer import *
 
 def read(tag,n=4):
-    assert n in (4,11,13)
+    assert n in (4,11,13,24)
     src=BUILD/tag/f'{n:02}.blend'
     bpy.ops.wm.open_mainfile(filepath=str(src),use_scripts=False,load_ui=False)
     s=bpy.context.scene
-    chest=s.objects['Pullover • shaped back'] if n==4 else s.objects['Sweatshirt']
+    chest=s.objects['Pullover • shaped back'] if n in (4,24) else s.objects['Sweatshirt']
     rig=chest.parent
     layers=[s.objects['Fleece • folds '+str(i)] for i in (-1,1)]
     for o in layers:
@@ -32,7 +32,7 @@ def read(tag,n=4):
             row.append((co@pose[:3,:3].T+pose[:3,3]).reshape(-1,48,3))
         sleeve.append(row)
     q=np.asarray(sleeve,dtype='f')
-    base=mesh0(chest).reshape(-1,144 if n==4 else 48,3)
+    base=mesh0(chest).reshape(-1,144 if n in (4,24) else 48,3)
     if n in (11,13):
         from sleeve_drape import cubic
         # Keep the original hip, waistband and pocket in the fitted pattern.
