@@ -119,7 +119,16 @@ def orbit(a,j,up,down):
     pts=transform(a.undone,tx.reshape(N,-1,3))
     target=empty('Corneal axis • '+side,parent=a.skull)
     current=a.iris[:,j]
-    uv_pupil=current[:,:2]
+    uv_pupil=current[:,:2].copy()
+    if a.n==9:
+        glance=cyc(a.age,15.,9.)+cyc(a.age,93.,96.)*cyc(a.age,109.,105.)
+        uv_pupil[:,0]-=glance*current[:,2]*(.423 if j else .177)
+        uv_pupil[:,1]+=glance*current[:,2]*(.152 if j else .142)
+        shift=cyc(a.age,109.,113.)*cyc(a.age,120.,116.)
+        uv_pupil[:,0]+=shift*current[:,2]*(.229 if j else .184)
+        eyelids=.5*(a.project(top)[:,int(w//2)]+a.project(bottom)[:,int(w//2)])
+        rest=cyc(a.shut[j],.25,.75)
+        uv_pupil[:,1]+=(eyelids[:,1]+.283*current[:,2]-uv_pupil[:,1])*rest
     loc=a.unproject(uv_pupil[:,None],z.mean(1)[:,None])[:,0]
     plane=np.eye(4)[None].repeat(N,axis=0)
     magnification=norm(a.proj[:,2,:3])
@@ -134,8 +143,10 @@ def orbit(a,j,up,down):
     if a.n in (31,32):rmm*=.929
     if a.n==35:rmm*=.979
     if a.n==7:rmm*=.992
+    if a.n==9:rmm*=1.-.054*glance
     wx=norm(a.project(top)[:,-1]-a.project(top)[:,0])
     aspect=np.clip(wx/np.maximum(current[:,2]*4.55,1),.81,1.)
+    if a.n==9:aspect*=1.-.242*glance
     if a.n==29:
         center=.5*(a.project(top)[:,0,0]+a.project(top)[:,-1,0])
         aspect*=1.-.104*cyc(abs(current[:,0]-center),17.1,70.)

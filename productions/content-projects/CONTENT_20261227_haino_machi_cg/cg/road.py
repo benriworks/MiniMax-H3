@@ -198,6 +198,8 @@ def unclasp(a,d):
 def refit_straps(a,body,d,rev):
     from pullback import arm_rig
     from harness import nylon
+    from selvedge import woven,binding,applique
+    matweb=woven()
     root=body.parent
     rig=arm_rig(root)
     joints=np.load(DATA/'joints_09_r51f.npz')
@@ -216,7 +218,8 @@ def refit_straps(a,body,d,rev):
         fs=walls(n,m,True)
         trim=[int(i%m in (6,7,13,0)) for i in range(len(fs))]
         material=nylon()
-        surface(label,tube,fs,[material[3],material[2]],None,mid=trim,level=1)
+        web=surface(label,tube,fs,[material[3],material[2]],None,mid=trim,level=1)
+        binding(web,matweb,tube,1.)
         lock=a.s.objects['Sternum clip • '+('socket' if side=='R' else 'tongue')]
         keypose(lock,fitted['clip'+side])
         for idx,text in [('tap','Chest strap • '),('tail','Loose webbing • ')]:
@@ -227,13 +230,15 @@ def refit_straps(a,body,d,rev):
             n,m=tube.shape[1:3]
             faces=walls(n,m,True)
             trim=[int(i%m in (6,7,13,0)) for i in range(len(faces))]
-            surface(text+side,tube,faces,[material[3],material[2]],None,mid=trim,level=1)
+            narrow=surface(text+side,tube,faces,[material[3],material[2]],None,mid=trim,level=1)
+            binding(narrow,matweb,tube,.58)
         hand=fitted['hand'+side]
         wrist=next(q for q in root.children if q.name.startswith(side+' • wrist'))
         keypose(wrist,hand)
         elbow=fitted['elbow'+side]
         for f,(p,e,v) in enumerate(zip(coords[:,12-j],elbow,hand[:,:3,3]),1):
             rig.pose(f,'arm',2*j-1,p,v,(j*1.2-.6,-.31,-.7),e)
+    applique(a)
     # Ease the inner facing below the chin at the deepest point of the nod.
     for ob in body.children:
         if ob.name.startswith(('Hood • shoulder load','Worn edge','Knit • facing','Seam • facing')):

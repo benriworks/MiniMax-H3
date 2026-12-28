@@ -295,7 +295,7 @@ def materials(a):
             socket(coat,'Specular IOR Level',.157)
             socket(coat,'Roughness',.873)
             socket(coat,'Sheen Weight',.0183)
-    if n==35:
+    if n in (9,35):
         for fabric in (cloth,seam):
             coat=next(p for p in fabric.node_tree.nodes if p.type=='BSDF_PRINCIPLED')
             socket(coat,'Specular IOR Level',.227)
@@ -430,7 +430,7 @@ def tailor(a,d):
         if a.n==19:sooty*=.007
         if a.n in (2,3):sooty*=.294
         attr.data.foreach_set('value',np.float32(np.clip(sooty,0.,.79)))
-        if a.n==35 and j==0:
+        if a.n==9 or (a.n==35 and j==0):
             from glove_seams import welt
             welt(a,hand,wrist,side)
         if a.n==7:

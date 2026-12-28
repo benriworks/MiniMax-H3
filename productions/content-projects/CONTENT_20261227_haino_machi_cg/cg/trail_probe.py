@@ -70,7 +70,7 @@ def run(n,tag,step=1,low=1,hi=120):
     bpy.ops.wm.open_mainfile(filepath=str(BUILD/tag/f'{n:02d}.blend'),load_ui=False,use_scripts=False)
     s=bpy.context.scene;dg=bpy.context.evaluated_depsgraph_get();o=s.objects
     hand=['R','L']
-    pieces={j:Part([o['Glove and fingertip • '+j]]) for j in hand}
+    pieces={j:Part([o['Glove and fingertip • '+j]]+[x for x in s.objects if x.get('embroidered')==j]) for j in hand}
     pieces.update(face=Part([o['Performance • skin']]),chest=Part([next(v for v in o['Expression | nagi'].parent.parent.children if v.name.startswith('Sweatshirt'))]))
     names=[]
     for j,r in enumerate(hand):

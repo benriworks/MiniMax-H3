@@ -20,6 +20,15 @@ def fit_lids(a,v):
         if a.n==4:shutter=np.maximum(shutter,cyc(a.age,72,59))
         if a.n in (9,11):shutter*=.389
         if a.n==29:shutter*=0
+        if a.n==9:
+            # In profile the detector follows the shadow in the socket.
+            # Two observed downcasts: shouldering the load, then finding
+            # the split buckle by touch. Reopen sharply on the second turn.
+            t=a.age
+            blink=cyc(t,9.,12.)*(1.-cyc(t,40.,47.))
+            tuck=cyc(t,51.,57.)*(1.-cyc(t,93.,96.))
+            shut=cyc(t,62.,70.)*(1.-cyc(t,92.,95.))
+            shutter=np.maximum(shutter,.891*blink+.693*tuck+.247*shut)
         amount=shutter*.923
         if a.n in (7,35,22,26,32):
             # The landmark runs inside the dark root of the lashes. Narrow by
@@ -27,6 +36,8 @@ def fit_lids(a,v):
             extra=({7:.081,22:.033,35:.069,26:.104,32:.09})[a.n]
             if a.n==7 and eye==1:extra=.144
             amount+=extra*(1.-shutter)
+        if a.n==9:
+            amount+=.106*(1.-shutter)
         offset=(v[:,d]-v[:,u])*amount[:,None,None]
         v[:,u]+=.711*offset
         v[:,d]-=.289*offset
@@ -44,7 +55,7 @@ def batch(a,tag,path,direction,width,colors,rng):
     g.visible_shadow=False
     return g
 def brow_action(a):
-    if a.n not in (4,7,22,28,29,30,31,32,34,35,26,13):return
+    if a.n not in (4,7,9,22,28,29,30,31,32,34,35,26,13):return
     rng=np.random.default_rng(42704)
     high=([70,63,105,66,107],[300,293,334,296,336])
     low=([46,53,52,65,55],[276,283,282,295,285])
@@ -80,6 +91,7 @@ def brow_action(a):
             radius*=.098+.902*cyc(abs(u-.364),.033,.087)
         if a.n==22:radius*=.872
         if a.n==35:radius*=.767
+        if a.n==9:radius*=.711
         if a.n==29:radius*=.359
         direct=unitv(np.cross((end-begin),np.asarray([sg*.34,-1.,.33])))[:,:,None,:]
         batch(a,'Supercilium • '+name,hair,direct,radius,colors,rng)
