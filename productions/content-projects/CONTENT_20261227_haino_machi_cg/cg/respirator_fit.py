@@ -84,6 +84,8 @@ def fit(a):
     if a.n==35:
         from mask_finish import hardware
         hardware(a,m)
+        from silicone import adjust
+        adjust(a,m)
     m['original rim']=sha(src) if src.exists() else sha(a.actor)
     m['mask_worn']=True
     print('Respirator',a.n,'fit',np.round(np.median(fitted,0)*1000,2),'mm',flush=True)

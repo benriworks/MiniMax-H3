@@ -176,6 +176,9 @@ def dress(a,d):
         from turning_coat import sew
         sew(a,body,d,(m,welt,thread))
     else:neck_opening(a,body,d,(m,welt,thread))
+    if a.n==35:
+        from parted import sew
+        sew(a,body,d,(m,welt,thread))
     if a.n==22:
         lower_legs(a,root)
         from closet_fleece import fold

@@ -33,8 +33,8 @@ def webbing(a,m,strap,j):
     pts+=N[:,None,:]*.000123*np.cos(20*pi*width)[None,:,None]
     tex=mat('Compressed elastic','242e32',.517,.163,.114*a.gain,grain=.489,scale=1889,bump=.00057,luster=.056)
     shadow=mat('Elastic • backing','101d23',.772)
-    braid=mat('Warp • refraction','47626a',.39,.081,.129*a.gain,grain=.379,scale=1058,bump=.000134)
-    wht=mat('Edge of the braid','6c8288',.315,.177,.177*a.gain)
+    braid=mat('Warp • refraction','2e4143',.44,.073,.099*a.gain,grain=.379,scale=1058,bump=.000134)
+    wht=mat('Edge of the braid','496668',.325,.154,.116*a.gain)
     cover=mesh('Elastic • wrap',pts.reshape(-1,3),grid(len(width),length),tex,m,smooth=True)
     shell=mesh('Elastic • lining',(pts-.00119*N[:,None,:]).reshape(-1,3),grid(len(width),length),shadow,m,smooth=True)
     thick(shell,.00144)
@@ -78,9 +78,10 @@ def lock(a,m,side):
                 phi=pi*.5*(i+f/10.)
                 x=(w-b)*u+cos(phi)*b+c
                 y=(h-b)*v+sin(phi)*b
-                pts.append((x+.0092*y*y,y))
+                waist=1.-.316*exp(-(y/6.834)**2)*ease(-x,.0,8.)
+                pts.append((waist*x+.0172*y*y-.272,y))
         return pts
-    edge=roundrect(9.26,14.91,6.397)
+    edge=roundrect(9.692,15.074,7.497)
     hole=roundrect(3.777,10.1,3.31,-.93)
     outline=[at(u,v,.0) for u,v in edge]
     mesh('Recess • under plate',outline,[tuple(range(len(edge)))],black,m)

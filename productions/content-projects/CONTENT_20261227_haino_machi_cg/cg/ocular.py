@@ -132,7 +132,7 @@ def orbit(a,j,up,down):
     if a.n==7:rmm*=1.055 if j==0 else 1.071
     if a.n==29:rmm*=1.002
     if a.n in (31,32):rmm*=.929
-    if a.n==35:rmm*=1.084
+    if a.n==35:rmm*=.979
     if a.n==7:rmm*=.992
     wx=norm(a.project(top)[:,-1]-a.project(top)[:,0])
     aspect=np.clip(wx/np.maximum(current[:,2]*4.55,1),.81,1.)
@@ -150,6 +150,9 @@ def orbit(a,j,up,down):
     ap=eye.data.attributes.new(name='Shadow of eyelid',type='FLOAT',domain='POINT')
     shade=(.178+.822*cyc(vertical,.034,.612)-.353*cyc(vertical,.81,1))[:,None]
     shade=shade*(.369+.631*cyc(u,.02,.679))
+    if a.n==35:
+        shade*=.491+.508*cyc(u,.111,.792)
+        shade*=1.-.24*cyc(vertical,.679,1.)[:,None]
     if a.n==7:
         shade*=.471+.529*cyc(u,.074,.619)
     if a.n==29:
@@ -175,7 +178,7 @@ def orbit(a,j,up,down):
     trace('Tear lake • '+side,rim,(.000198 if a.n==29 else .000194)*(.397+u)*(1.-.821*a.shut[j][:,None]),wet,a.skull)
     rim[:,:,2]+=.00017;rim[:,:,1]-=.00021
     trace('Lower glint • '+side,rim,(.0000482 if a.n==29 else .000082)*(.063+u)*(1.-.927*a.shut[j][:,None]),border,a.skull,k=5)
-    if a.n in (7,29):
+    if a.n in (7,29,35):
         # Warm, slightly uneven lacrimal papilla, attached to the inside of the
         # moving lid. A wet dot appears where it catches the overhead light.
         mucosa=mat('Tear duct • fibrous','926755' if a.n==29 else '73423e',.273,.09,.112*a.gain,grain=.44,scale=794,bump=.000421)

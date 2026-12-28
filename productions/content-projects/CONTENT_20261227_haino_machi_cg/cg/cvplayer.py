@@ -229,6 +229,7 @@ def rebuild(args):
         print('REBUILD',n,tag,flush=True)
         start=time.perf_counter()
         a=Character(int(n))
+        a.edition=tag
         a.build()
         a.write(tag,int(spp))
         print('NEW CAST',n,tag,'sec',round(time.perf_counter()-start,3),flush=True)

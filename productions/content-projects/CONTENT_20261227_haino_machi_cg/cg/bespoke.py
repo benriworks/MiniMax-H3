@@ -25,7 +25,9 @@ def mobile(a,d):
     f=a.age
     original=wrists[:,0]
     if a.n==35:
-        change=np.load(DATA/'handoff_35b.npz')
+        edition=getattr(a,'edition','')
+        fit={'griefH':'move5','griefI':'polish1','griefJ':'polish2','griefK':'polish3'}.get(edition,'polish4')
+        change=np.load(DATA/f'transfer_{fit}.npz')
         assert str(change['sha'])==str(d['sha'])
         d['posed']=change['wrist']
         M=change['phone']@np.linalg.inv(d['phone'])

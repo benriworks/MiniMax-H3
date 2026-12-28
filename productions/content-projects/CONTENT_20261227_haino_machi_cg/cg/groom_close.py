@@ -74,6 +74,10 @@ def flight(a):
     for i,m in enumerate(palette):
         bs=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
         socket(bs,'Anisotropic IOR Level',.67)
+        if a.n==35:
+            socket(bs,'Roughness',.34-.0117*i)
+            socket(bs,'Coat Weight',.261)
+            socket(bs,'Coat Roughness',.298)
         socket(bs,'Specular IOR Level',.127+.015*i if a.n==7 else .197+.021*i)
     # Find local minima of the measured height before seeding smaller groups
     # within each lock. Sparse tips make a broken, not a hard geometric edge.
@@ -151,7 +155,12 @@ def flight(a):
             y-=.00371*np.sin(pi*t)*np.sin(15.41*base+5.06*t)
             z+=.0038*np.cos(18.*base+2.71*t)+.004739*np.sin(16.21*base+8.1*t)*np.sin(pi*t)
             z-=.0088*t**3*cyc(abs(base),.96,.66)*(1.-.721*fly)
-        if a.n==35:y-=.00341*t**2
+        if a.n==35:
+            y-=.00383*t**2
+            z+=(.00416*np.sin(22.*base+1.021)+.00224*cos(19.18*base))*t**3
+            x+=.0015*np.cos(13.7*base+7.3*t)
+            y-=.0032*np.cos(27.*base-1.13*t)*np.sin(np.pi*t)
+            z+=.00247*np.cos(18.*base-6.27*t)*np.sin(np.pi*t)
         if a.n in (31,32):
             z-=(.0069+.0029*cos(27*base))*t**3
             z+=.0031*np.sin(4.*t+phase)*np.sin(t*pi)
@@ -175,8 +184,50 @@ def flight(a):
             drift=np.clip(motion[f-1,k],-.003,.003)
             put(obj,f,rot=(pulse*1.437*sin(rate*t0+idx)-288*drift,
                  pulse*(1.17*sin(4.163*t0-base*2)+.691*sin(rate*t0+.811*idx)),pulse*.671*sin(4.6*t0+idx)))
+    if a.n==35:temples(a,palette)
     if a.n==7:gust(a,palette)
     print('MEASURED FRINGE',len(locks)*cnt,'strands',len(locks),'locks',flush=True)
+
+def temples(a,palette):
+    # Break the old cone of thick locks into damp groups caught under the
+    # elastic. Each free tip has a different endpoint near the ear lobe.
+    for o in list(a.skull.children):
+        if o.name.startswith('Temple locks'):hide(o)
+    rng=np.random.default_rng(7442)
+    for sign in [-1,1]:
+        cnt=297
+        u=np.linspace(0.,1.,19)[None,:]
+        def rnd(scale):return rng.normal(0.,scale,(cnt,1))
+        group=np.repeat(np.arange(11),27)[:,None]
+        ratio=group*.1+rnd(.055)
+        fly=(rng.uniform(0,1,(cnt,1))<.132)
+        phase=group*1.69+rnd(.296)
+        slope=np.sin(phase)*.0059+rnd(.0014)
+        low=.0092-.0167*ratio+slope+rnd(.0045)+fly*rnd(.0081)
+        fall=u*(1.-low/.078)
+        z=.084-.078*fall+.00174*np.sin(phase+3.37*u)
+        x=.069+.0059*ratio+.00291*np.sin(u*3.37+ratio)+.00244*u
+        x+=.00119*np.cos(phase-2.68*u)+rnd(.0012)+.00083*np.sin(phase+4.92*u)
+        y=-.0415+.0148*ratio-.0072*np.sin(u*3.27)+.0175*fall**2
+        y+=.00548*np.sin(phase+3.52*u)*u**2+rnd(.000859)
+        y+=u**2*(rnd(.00273)+.00151*np.cos(4.*phase)+rnd(.0073)*fly)
+        # No broad pointed terminal. Both the grouping and the light break
+        # apart below the compressed segment under the near strap.
+        x+=.00342*cyc(z,.044,.017)*cyc(y,-.027,-.014)
+        x-=.00157*cyc(z,.014,.0)
+        wisp=cyc(z,.042,.003)
+        x+=.0023*wisp+.00176*fly*wisp
+        y+=.0028*wisp*np.sin(phase+2.7*u)+.00478*rnd(1.)*wisp
+        z-=.00564*wisp*fly+.00297*wisp*rnd(1.)
+        width=(.000155+rng.uniform(.0,.000146,(cnt,1)))*(.032+.97*(1.-u**1.95)**.899)
+        width*=np.where(fly,.557,1.)
+        p=np.stack([x*sign,y,z],axis=2)
+        side=unitv(np.stack([.339*np.sin(phase+5.83*u),np.ones_like(z),.23*np.cos(phase+7.*u)],2))
+        v=np.stack([p-width[:,:,None]*side,p+width[:,:,None]*side],axis=2).reshape(-1,3)
+        ids=np.arange(len(v)).reshape(cnt,u.size,2)
+        fs=np.stack([ids[:,:-1,0],ids[:,:-1,1],ids[:,1:,1],ids[:,1:,0]],2).reshape(-1,4)
+        shades=rng.choice(6,cnt,p=[.24,.27,.187,.181,.084,.038])
+        mesh('Damp temples • wisps',v,fs,palette,a.skull,smooth=True,mid=np.repeat(shades,u.size-1))
 
 def gust(a,palette):
     # On the rooftop the gust catches a handful of crown hairs over the part.

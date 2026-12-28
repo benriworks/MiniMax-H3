@@ -116,6 +116,7 @@ def sculpt(n,side,bones,with_glove):
         radius=BREADTH[finger]
         if n==7:radius*=.932
         if n==22:radius*=.992
+        if n==35 and not thumb:radius*=.965
         if not thumb:
             digit=finger if side>0 else 3-finger
             last=end[digit*4:digit*4+5]+[border[digit+1]]+end[18+(3-digit)*4:18+(3-digit)*4+5]+[border[digit]]
@@ -150,10 +151,16 @@ def sculpt(n,side,bones,with_glove):
                 bare=not glove or k>1 or k==1 and u>.119
                 if n==7:
                     bare=k>1 or (k==1 and u>(.428 if side>0 else .63))
+                if n==35 and not thumb:
+                    bare=k>0 or (k==0 and u>(.63 if finger in (0,1) else .711))
                 ma=np.zeros(12,dtype=int)
                 if not bare:ma+=1
                 if glove and k==1 and .061<=u<=.119:ma[:]=2
+                if n==35 and thumb and k==1:ma[:]=1 if u<.45 else 2
                 if glove and k==0 and .516<=u<=.519:ma[:]=2
+                if n==35 and not thumb:
+                    if k==1:ma[:]=0
+                    if k==0 and .613<=u<=.71 and finger>=2:ma[:]=2
                 depth=radius*w*(1-.068*k)
                 if not bare:depth*=1.044
                 ry=depth*(1.108 if k==0 else 1.018)
@@ -161,6 +168,9 @@ def sculpt(n,side,bones,with_glove):
                 if k!=0:
                     ry*=1.-.052*exp(-((u+.03)/.044)**2)
                     if bare and number in (4,6):ma[6:10]=5
+                if n==35 and k==0 and not thumb:
+                    ridge=exp(-((u-(.517 if finger in (0,1) else .644))/.048)**2)
+                    rx*=1.+.061*ridge;ry*=1.+.049*ridge
                 x=cos0*rx
                 z=sin0*ry
                 if k==0:
@@ -172,6 +182,9 @@ def sculpt(n,side,bones,with_glove):
                     z-=.00091*nail*(1.-cos0*cos0)
                     z+=.00064*nail*np.maximum(.0,sin0)
                     z-=.00084*nail*np.maximum(.0,-sin0)
+                    if n==35:
+                        z+=.000627*nail*np.maximum(.0,sin0)
+                        x*=1.-.0267*ease(u,.723,1.39)
                     if .533<=u<=1.089:
                         edge=(u>.997)
                         ma[7:9]=4 if edge else 3
@@ -238,8 +251,8 @@ def sculpt(n,side,bones,with_glove):
 
 def materials(a):
     n=a.n
-    dermis=mat('Temperature • fingertips','ce998b' if n in (2,3) else 'c2968d' if n==7 else 'c4a495' if n==22 else 'c79985' if n==19 else '776865' if n==18 else 'a78e7b',.529,.012,
-            (.068 if n==22 else .034)*a.gain,grain=.197,scale=521,bump=.000191)
+    dermis=mat('Temperature • fingertips','ce998b' if n in (2,3) else 'c2968d' if n==7 else 'c4a495' if n==22 else 'c79985' if n==19 else '776865' if n==18 else 'bd938b' if n==35 else 'a78e7b',.529,.012,
+            (.068 if n in (22,35) else .034)*a.gain,grain=.197,scale=521,bump=.000191)
     t=dermis.node_tree;bs=next(p for p in t.nodes if p.type=='BSDF_PRINCIPLED')
     socket(bs,'Specular IOR Level',.278 if n==22 else .249)
     co=newnode(t,'ShaderNodeTexCoord',(-1436,-614))
@@ -272,7 +285,7 @@ def materials(a):
     t.links.new(shade.outputs[0],bs.inputs['Base Color']);t.links.new(shade.outputs[0],bs.inputs['Emission Color'])
     cloth=mat('Palm • cotton twill','0d1015',.687,.039,.022,grain=.877,scale=1007,bump=.00068,luster=.025)
     seam=mat('Edge • jersey','182025',.761,.032,grain=.671,scale=983,bump=.000409,luster=.029)
-    nails=mat('Nail • pearl','dbaca2' if n in (2,3) else 'cca898' if n==22 else 'ac9386',.367,.039,glow=.065*a.gain,grain=.134,scale=611,bump=.000046)
+    nails=mat('Nail • pearl','dbaca2' if n in (2,3) else 'cca898' if n==22 else 'cb8e89' if n==35 else 'ac9386',.367,.039,glow=.065*a.gain,grain=.134,scale=611,bump=.000046)
     edge=mat('Edge of the nail','c7b4a9',.373,grain=.218,scale=333,bump=.000136)
     mark=mat('Joint creases','ae9387' if n==22 else '8a7465',.739,grain=.277,scale=461,bump=.000141)
     if n in (2,3):
@@ -282,7 +295,27 @@ def materials(a):
             socket(coat,'Specular IOR Level',.157)
             socket(coat,'Roughness',.873)
             socket(coat,'Sheen Weight',.0183)
-    if n==22:
+    if n==35:
+        for fabric in (cloth,seam):
+            coat=next(p for p in fabric.node_tree.nodes if p.type=='BSDF_PRINCIPLED')
+            socket(coat,'Specular IOR Level',.227)
+            socket(coat,'Roughness',.586)
+            socket(coat,'Sheen Weight',.013)
+            # Knitted sections run across the back and along the wrists.
+            # At the finger openings the cotton turns into a double welt.
+            nt=fabric.node_tree
+            uv=newnode(nt,'ShaderNodeTexCoord',(-1587,874))
+            stitch=newnode(nt,'ShaderNodeTexWave',(-1323,969))
+            stitch.wave_type='BANDS';stitch.bands_direction='DIAGONAL'
+            socket(stitch,'Scale',129.7);socket(stitch,'Distortion',1.13)
+            socket(stitch,'Detail',2.237);socket(stitch,'Detail Scale',34.43)
+            nt.links.new(uv.outputs['Object'],stitch.inputs[0])
+            w=newnode(nt,'ShaderNodeMixRGB',(-547,769));w.blend_type='MULTIPLY'
+            w.inputs[0].default_value=.391
+            nt.links.new(coat.inputs['Base Color'].links[0].from_socket,w.inputs[1])
+            nt.links.new(stitch.outputs['Color'],w.inputs[2])
+            nt.links.new(w.outputs[0],coat.inputs['Base Color'])
+    if n in (22,35):
         # Keep very fine creases from reading as rings of a uniform colour.
         socket(bs,'Subsurface Weight',.154)
         socket(bs,'Subsurface Scale',.00224)
@@ -354,6 +387,23 @@ def tailor(a,d):
                 assert str(ctl['source'])==d['origin_controls']
                 assert np.array_equal(tags,ctl[side+'tags'])
                 v=d['sculpted'][side].copy()
+            if a.n==35 and j==0:
+                # The thumb rolls around the far edge of the phone.
+                p=transform(space,v)
+                keep=1.-cyc(a.age,43.,54.)
+                sel=np.where(tags==4)[0].reshape(-1,12)
+                t=cyc(np.linspace(0.,1.,len(sel)),.122,.918)[None,:,None]
+                p[:,sel,0]+=.00514*t*keep[:,None,None]
+                p[:,sel,1]+=.00018*t*keep[:,None,None]
+                p[:,sel,2]+=.00192*t*keep[:,None,None]
+                v=transform(np.linalg.inv(space),p)
+            if a.n==35 and j==1:
+                p=transform(space,v)
+                sel=np.where(tags==4)[0].reshape(-1,12)
+                t=cyc(np.linspace(0.,1.,len(sel)),.24,.869)[None,:,None]
+                lift=np.exp(-((a.age-77.)/1.65)**2)[:,None,None]*t
+                p[:,sel,1]+=.00164*lift
+                v=transform(np.linalg.inv(space),p)
             v,dev=offset_surface(v,space,a.n,tags,staged=a.n==22)
             print('Hand correction',side,np.round(np.percentile(dev*1000,[99,99.9,100]),4),flush=True)
         hand=surface('Glove and fingertip • '+side if a.n!=22 else 'Hand • '+side,
@@ -380,7 +430,10 @@ def tailor(a,d):
         if a.n==19:sooty*=.007
         if a.n in (2,3):sooty*=.294
         attr.data.foreach_set('value',np.float32(np.clip(sooty,0.,.79)))
-        if a.n in (7,35):
+        if a.n==35 and j==0:
+            from glove_seams import welt
+            welt(a,hand,wrist,side)
+        if a.n==7:
             for h in (-1.,1.):
                 k=h*.0184
                 pts=[(k*.89,.006,.023),(k,-.004,.022),(k*1.28,-.028,.018),(k*1.478,-.048,.017),(k*1.413,-.066,.0143)]
