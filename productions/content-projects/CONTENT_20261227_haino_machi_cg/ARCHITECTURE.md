@@ -49,6 +49,9 @@
 17. 31・32では `read_brace.py` と `read_balance.py` が手足・カメラの座標を取り出し、`cv_brace.py`、`cv_heave.py`、`cv_footfall.py` が原版の基準点をフレーム間で往復追跡。`brace_fit.py`、`brace_relax.py` と `balance_fit.py` は指の接触を保った腕の動き、靴底と膝の支持、カットをまたぐ足の位置を合わせる。`lean_forward.py`、`palm_turn.py` と `balance_set.py` でシーンに反映する。
 18. `brace_shapes.py` で得た形状から `brace_contacts.py`、`sliding_arms.py`、`balancing_guard.py` が服と小物を分割し、`contacts.cpp` で形状を近似する凸包同士の距離を計算。保存したシーンを再評価し、`brace_probe.py`、`floor_probe.py`、`hand_probe.py` で交差と接地を検査する。`build_flow.py` の各拡張は作業用ディレクトリにビルドし、`support_check.py` で接触と前後関係を確かめる。Blenderでの再生にはこれらの拡張は不要。
 
+19. 工場で姿勢が大きく変わる区間は `stance_roll.py` で靴の向きを連続化し、`arm_gesture.py` と `sweep_block.py` で重心移動前の左手を調整する。`wet_fold.py`、`shirt_pattern.py`、`gathered.py` が膝の折れ、裾と胴の生地を構成し、`wet_cotton.py` が骨の動きと床の高さに合わせる。`pleat_probe.py` はヒップの内側でつなぐ縫い代を区別し、露出する部分の折り返しと体や上着との干渉を測る。`amber_pool.py` は床の反射や髪、服の光沢とカメラの寄りを調整する。
+20. 35の閉眼は `read_farewell.py` でまぶたの上下9点ずつを画面に投影する。`last_blink.py` が上まぶたに追従する面の色とまつ毛の形をキーで変える。`cv_tearful.py` が同じ位置の目頭・眼球周辺や上下の皮膚の輝度を同時刻の原版と比較する。瞳や白目が隠れる時間はその測定から除外する。
+
 ## 煙とボリューム
 
 排水口、路地、屋上の捜索灯、煙突、配管では、流体の計算と最終描画を分ける。C++ の `vortex.cpp`、Blenderの `flow.py` 等で得た時間変化を OpenVDB 連番に保存。計算結果を使うシーンは元の連番を読み込む。煙の1コマ目しか埋め込まれない構成を避けるため、画像とフォントをパックし、煙の連番は編集用シーンに付属する別フォルダーに置く。使用する版と確認の範囲は案件記録に残す。
