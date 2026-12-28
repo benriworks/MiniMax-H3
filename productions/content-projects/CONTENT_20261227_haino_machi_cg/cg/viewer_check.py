@@ -322,10 +322,13 @@ def case(view,extended):
             shown(7,'color',-42)
         else:assert state('d.rehearsal')
         if not state('d.rehearsal'):
-            assert state('d.studies.length===6 && d.studies[5].path.endsWith("Action_Comparison.jpg")')
-            assert pg.locator('#studies figure').count()==4
-            pg.locator('#studies figure').last.scroll_into_view_if_needed()
-            pg.locator('#studies img').last.evaluate('im=>im.decode()')
+            assert state('d.studies.length===8 && d.studies[4].path.endsWith("Scientist_Current_Comparison.jpg")')
+            assert state('d.studies[5].path.endsWith("Action_Comparison.jpg") && d.studies[6].path.endsWith("Rooftop_Comparison.jpg") && d.studies[7].path.endsWith("Visor_Comparison.jpg")')
+            assert pg.locator('#studies figure').count()==6
+            for i in range(6):
+                item=pg.locator('#studies img').nth(i)
+                item.scroll_into_view_if_needed()
+                assert item.evaluate('im=>im.decode().then(()=>im.naturalWidth>500 && im.naturalHeight>500)')
             save('05b-actions')
         nav('publish')
         pg.wait_for_function("()=>document.querySelector('.poster img').naturalWidth>0")

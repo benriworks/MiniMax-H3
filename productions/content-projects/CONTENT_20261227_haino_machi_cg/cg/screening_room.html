@@ -132,7 +132,7 @@ figure a:hover img{opacity:.84}
 figcaption{color:#91a7a9;font-size:13px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 0 0}
 figcaption strong{font-size:16px;color:#eef2ef}
 .col-studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-@media(min-width:1100px){.col-studies:has(figure:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1100px){.col-studies:has(figure:nth-child(4)):not(:has(figure:nth-child(5))){grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:730px) and (max-width:1099px){.col-studies:has(figure:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
 .col-studies .keyphoto img{height:clamp(278px,32vw,520px)}
 .miniature .keyphoto img{max-height:300px;object-fit:contain}

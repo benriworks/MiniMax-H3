@@ -534,3 +534,63 @@ python -B cv_twilight.py compare glow1 1 2 3
 ```
 
 形状や照明を再調整する際は新しいテイク名を使う。`Cache/v001/rooftop` の手首とカメラの計測結果を保存し、シーンの識別子を検証する。空の比較には新旧両方の色調整済みファイルが必要。推定とは別のコマを復号し、原作と新旧テイクの3点で共通して空が見える位置に限定する。帯の測定結果から画面全体や人物の再現度を推定しない。
+
+## 10　屋上を走る凪の輪郭
+
+`view5` のシーンと色調整済みカット、`cloth_10_r52e.npz`、`profile_10_x1.npz` を保存してから調整した。顔の小さな横走りで、目の位置を基準にする。髪と一緒にフードや建物まで測らないよう、目より上で帯を2つに分ける。先端の位置と毛束の太さは異なる指標なので、試写でも判断する。
+
+```powershell
+Invoke-HaiScene dash_read @('view5','show')
+python -B cv_updraft.py measure
+Invoke-HaiScene rooftop_view @('10:view5')
+python -B cv_twilight.py dash glow2
+Invoke-HaiScene crosswind @('wind06')
+Invoke-HaiScene hand_probe @('10:wind06:1')
+Invoke-HaiScene air_probe @('10:wind06:1')
+Invoke-HaiScene stride_probe @('wind06')
+Invoke-HaiScene dash_read @('wind06')
+Invoke-HaiScene rooftop_view @('10:wind06')
+python -B renderbatch.py 10:wind06:49
+python -B finish.py parts 10
+python -B cv_updraft.py check
+python -B cv_twilight.py compare glow2 10
+```
+
+風による後ろ髪と前髪の曲がり、リュックの金具やベルト、握りから跳躍に移る親指の開き、足首の見え方を変更。足の接地と顔位置に使う関節は引き継ぐ。`wind06` では手の内側や左右の交差、荷物・腕・脚など25組の重なりを確認する。最後の2つの確認は映像化の後に行う。髪の長さは原版から取った同じ目の座標を起点にする。動きに合わせて毛束を調整したため、未知のカットでの精度を示す値にはならない。
+
+
+## 28　科学者のゴーグルと口元
+
+ゴーグルと顔の位置を選び直すと、光源の測定も変わる。初めに `lens14` のシーンと調色後の映像を保存し、その版で光線と原作の対応を取る。頭を伏せるときに反射する発光部の係数を33時点で推定し、残りを滑らかにつなぐ。レンズ面上の3,025点を同じ順序で扱う。図面はシーン内にあるものを引き継ぐ。次の例は新しいフォルダーでの作業順。保存済みのファイルを再確認するなら、造形と描画を省く。
+
+```powershell
+Invoke-HaiScene visor_rays @('lens14','show')
+python -B cv_visor.py show
+python -B cv_visor.py fit
+Invoke-HaiScene glasswork @('mica03')
+Invoke-HaiScene visor_rays @('mica03')
+Invoke-HaiScene visor_probe @('28:mica03:1')
+Invoke-HaiScene junction_probe @('28:mica03:1')
+Invoke-HaiScene smile_check @('mica03','1')
+Invoke-HaiScene switch_probe @('mica03')
+Invoke-HaiScene bench_probe @('28:mica03:1:1')
+Invoke-HaiScene latex_probe @('mica03','1','1')
+python -B renderbatch.py 28:mica03:54
+python -B finish.py parts 28
+python -B cv_visor.py check
+```
+
+`smile_check.py` が調べるのは歯列と口の外側、奥の面、歯列の接続していない面同士の交差。`cv_visor.py check` が比べるのは同じ光線に対応する位置で色がしきい値を満たすかどうか。光る箇所を画面上で均一に数えた面積とは異なる。係数を直接求めなかった87コマも、同じ動作内で補間した結果である。
+
+## 技術検査後に見る比較資料
+
+原作・旧テイク・本編用の連番を用意し、`reel.py` の版を照合する。次のコマンドは本編解像度の連番を使う。調色後の仕上がりは動画で確認する。試作時の仮画像をここに流用しない。
+
+```powershell
+python -B portrait_board.py final actions
+python -B portrait_board.py final rooftop
+python -B portrait_board.py final optics
+python -B portrait_board.py final scientist
+```
+
+`03_GUIDE` の `Action_Comparison.jpg`、`Rooftop_Comparison.jpg`、`Visor_Comparison.jpg` は各5時点。最初の2枚は手、衣装、髪と姿勢、3枚目はゴーグルと口の動きを確認する。`Scientist_Current_Comparison.jpg` は発話のカットも含む。試写ページの人物資料にある画像と対応させる。

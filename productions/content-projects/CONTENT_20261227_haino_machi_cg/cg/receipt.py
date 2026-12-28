@@ -74,15 +74,18 @@ def validate(found,partial):
         path=RECORDS/(name+'.jpg')
         if partial and not path.exists():continue
         check(path)
-    if not partial or (RECORDS/'Action_Comparison.jpg').is_file():
-        from portrait_board import ACTION
-        action=jget(QC/'action-guide.json')
-        assert action['image']=='Action_Comparison.jpg' and action['source']==SOURCE_SHA
+    from portrait_board import BOARDS
+    if not partial or (RECORDS/'Scientist_Current_Comparison.jpg').is_file():
+        check(RECORDS/'Scientist_Current_Comparison.jpg')
+    for entries,image,info,_,_ in BOARDS.values():
+        if partial and not (RECORDS/image).is_file():continue
+        action=jget(QC/info)
+        assert action['image']==image and action['source']==SOURCE_SHA
         check(RECORDS/action['image'],action['sha256'])
-        for (n,f,old,rect,heading),row in zip(ACTION,action['rows'],strict=True):
+        for (n,f,old,rect,heading),row in zip(entries,action['rows'],strict=True):
             assert (n,f,old,list(rect),heading)==(row['cut'],row['frame'],row['old'],row['crop'],row['description'])
             assert row['now']==CUTS[n].tag
-            assert row['hashes']==[sha(FRAMES[t]/f'{n:02d}'/f'{f:04d}.png') for t in (old,CUTS[n].tag)]
+            assert row['hashes']==[sha(FRAMES/t/f'{n:02d}'/f'{f:04d}.png') for t in (old,CUTS[n].tag)]
     from arc_gallery import LOG,BASE,verify,files
     if not partial or LOG.is_file():
         arc=verify()

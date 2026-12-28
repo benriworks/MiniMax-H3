@@ -95,10 +95,15 @@ def metadata(test=None):
       ('灰原 凪','視線と表情の変化','Nagi_Expression_Comparison.jpg'),
       ('指の動き','スマートフォンを持つ手','Nagi_Hands_Comparison.jpg'),
       ('科学者','操作盤から最期の言葉まで','Scientist_Expression_Comparison.jpg')]
+    if not rehearsal or (RECORDS/'Scientist_Current_Comparison.jpg').is_file():
+        studies[-1]=(*studies[-1][:2],'Scientist_Current_Comparison.jpg')
     if rehearsal and not (RECORDS/studies[-1][2]).exists():
         studies[-1]=(*studies[-1][:2],'Scientist_Model_Comparison.jpg')
     if not rehearsal or (RECORDS/'Action_Comparison.jpg').exists():
         studies.append(('手と衣服','原作と手直し前後の５つの動作','Action_Comparison.jpg'))
+    for label,desc,path in [('屋上の風','袖口から走る凪の毛先まで','Rooftop_Comparison.jpg'),
+                            ('レンズと表情','光を遮る手と科学者の笑み','Visor_Comparison.jpg')]:
+        if not rehearsal or (RECORDS/path).is_file():studies.append((label,desc,path))
     refs={k:r(p) for k,p in extra.items() if p.exists()}
     if not rehearsal:assert refs.keys()==extra.keys(),set(extra)-set(refs)
     art=[dict(title=a,description=b,path=r(RECORDS/c)) for a,b,c in studies]

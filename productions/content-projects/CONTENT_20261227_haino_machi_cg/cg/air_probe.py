@@ -18,6 +18,10 @@ def check(n,tag,step):
     groups['pack']=Part([o['Canopy • padded case']])
     pairs=[(c,v,1,120) for c in hand for v in ('chest','hip','pack','legR','legL','arm'+('L' if c=='R' else 'R'))]
     pairs+= [('R','L',1,120)]+[('arm'+c,v,1,120) for c in hand for v in ('leg'+c,'hip','pack')]
+    if n==10 and o.get('Bridge • upper yoke') is not None:
+        groups['yoke']=Part([o['Bridge • upper yoke'],o['Lumbar pads']])
+        pairs+=[(a,'yoke',1,120) for a in ('R','L','armR','armL')]
+        pairs+=[(a,'leg'+v,1,120) for a,v in [('armR','L'),('armL','R')]]
     measured=[]
     if n==12:
         groups['release']=Part([o['Release • finger bar']])

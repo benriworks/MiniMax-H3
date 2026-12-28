@@ -46,6 +46,10 @@ Bキーで「原作と比較」と「重ねる」を切り替えます。
 3Dの修正方法と映像の入れ替えは 03_GUIDE/BLENDER_JA.txt にまとめました。
 形状や表情の比較には 03_GUIDE の Expression、Hands、Modeling の各画像を使います。
 Action_Comparison.jpg には原作、調整前、調整後の同じ時刻の手と衣装を並べました。
+Rooftop_Comparison.jpg は跳躍時のフード、着地の袖、風を受ける髪と指を比べる資料です。
+Visor_Comparison.jpg は操作盤をのぞき込んだときの保護眼鏡の反射と口元を比べられます。
+科学者の表情は Scientist_Current_Comparison.jpg が今回の映像の造形です。
+名前に Study が付く画像、Scientist_Expression_Comparison.jpg などには調整途中の造形も残しています。
 比較の時刻は１秒24コマで、各秒の最初のコマを00としています。
 Study、Model_Comparison は制作途中の形状や照明を含む経過資料です。
 
