@@ -47,7 +47,7 @@ Bキーで「原作と比較」と「重ねる」を切り替えます。
 形状や表情の比較には 03_GUIDE の Expression、Hands、Modeling の各画像を使います。
 Action_Comparison.jpg には原作、調整前、調整後の同じ時刻の手と衣装を並べました。
 Rooftop_Comparison.jpg は跳躍時のフード、着地の袖、風を受ける髪と指を比べる資料です。
-Glance_Comparison.jpg は防毒マスクを着けた２人の目元と、凪が振り向いたときの襟足・袖・髪を比べる資料です。
+Glance_Comparison.jpg では防毒マスクを着けた２人の目元、振り向く凪の髪と服、床に倒れた警備兵を７つの場面で見比べられます。
 Visor_Comparison.jpg は操作盤をのぞき込んだときの保護眼鏡の反射と口元を比べられます。
 科学者の表情は Scientist_Current_Comparison.jpg が今回の映像の造形です。
 名前に Study が付く画像、Scientist_Expression_Comparison.jpg などには調整途中の造形も残しています。

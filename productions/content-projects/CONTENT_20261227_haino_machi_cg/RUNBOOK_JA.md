@@ -621,11 +621,56 @@ Invoke-HaiScene horizon_probe @('gale07','1')
 Invoke-HaiScene hand_probe @('24:gale07:1')
 Invoke-HaiScene junction_probe @('24:gale07:1')
 python -B renderbatch.py 24:gale07:44
+python -B -c "from finish import Cut,render_cut;render_cut(Cut(24,'gale07',44))"
+Invoke-HaiScene read_drape24 @('sideI','gale07')
+python -B cv_drape24.py drive
+Invoke-HaiScene coast_knit @('mist03')
+Invoke-HaiScene coast_detail @('mist04')
+Invoke-HaiScene read_drape24 @('mist04')
+Invoke-HaiScene horizon_probe @('mist04','1')
+python -B renderbatch.py 24:mist04:48
+python -B -c "from finish import Cut,render_cut;render_cut(Cut(24,'mist04',48))"
+python -B cv_jersey24.py read
+Invoke-HaiScene read_hold @()
+python -B cv_hold.py
+Invoke-HaiScene salt_air @('harbor03')
+Invoke-HaiScene read_drape24 @('harbor03')
+python -B cv_jersey24.py fold
+Invoke-HaiScene sea_fold @('harbor06')
+Invoke-HaiScene read_drape24 @('harbor06')
+Invoke-HaiScene horizon_probe @('harbor06','1')
+Invoke-HaiScene hand_probe @('24:harbor06:1')
+Invoke-HaiScene junction_probe @('24:harbor06:1')
+python -B renderbatch.py 24:harbor06:48
 python -B finish.py parts 24
-python -B cv_nape.py check
+python -B cv_drape24.py check
+python -B cv_jersey24.py check
+python -B cv_hold.py check
 ```
 
 `read_yoke.py` は手首の位置と上着の下のズボンを取得し、`look_back02/clearance.npz` を確認する。31と32のマスクを測る `read_rim.py` とは別の処理。服が腕の内側で交差したら袖の起点を見直す。装飾の縫い目が古い袖の位置に残ることもある。画像の肩・袖・髪の誤差は原作の同じ帯を調整にも利用した結果であり、未使用のカットへの適用精度は測っていない。
+
+`sideI` と `gale07` に加えて、いったん袖の形を合わせた `mist04` も残す。`look-back.json` は当時の明るさによる推定記録。`cv_nape.py check` は当時の記録を書き換えるため、現行版は上記の３検査で確認する。カット別の `sleeve-…` は同じ高さの三角形を投影した外縁、`knit-…` は服の６領域における色の違い、`cuff-…` は袖の下に見える手の高さを記録する。肌色推定が働かないコマを高さ０にしない。カット別フォルダーで元の観測を作り直す場合は、同じ名前で異なる入力を混ぜず、依存するハッシュを確認する。
+
+## 26　倒れた警備兵の頭と装具
+
+`drain7` の本番シーンと調色済みカット、`sm09` の煙、原作を保存した状態で行う。`read_guard26.py` は警備兵の親子関係を使って目、耳、鋲、留め具を取り出す。原作の最初のコマで指定した４点を双方向に追い、近くに似た反射がある鋲は原寸に戻して再確認する。投影位置は本人の特徴や奥行きの正解を与えない。
+
+```powershell
+Invoke-HaiScene read_guard26 @('drain7')
+python -B cv_guard26.py
+Invoke-HaiScene buckle @('resin06')
+Invoke-HaiScene read_guard26 @('resin06')
+Invoke-HaiScene passage_probe @('resin06','1')
+Invoke-HaiScene hand_probe @('26:resin06:1')
+Invoke-HaiScene plant_masks @('26:resin06')
+python -B renderbatch.py 26:resin06:44
+python -B finish.py parts 26
+python -B cv_hall_light.py 26:resin06:44
+python -B cv_guard26.py check
+```
+
+編集用シーンをこの後に再作成するときは、旧シーンと相対参照する煙の組を保持する。`delivery_scene.py --volume` で保存したシーンを開き直し、再生位置によって各フレームのVDBが読まれることを確認する。`portable_proof.py` の対象にも24・26を再指定する。
 
 ## 本編と編集用素材の全コマの照合
 
@@ -656,4 +701,4 @@ python -B portrait_board.py final glance
 python -B portrait_board.py final scientist
 ```
 
-`03_GUIDE` の `Action_Comparison.jpg`、`Rooftop_Comparison.jpg`、`Visor_Comparison.jpg`、`Glance_Comparison.jpg` は各5時点。最初の2枚は手、衣装、髪と姿勢、3枚目はゴーグルと口の動き、4枚目は追手の目元と振り向く凪の髪や肩を確認する。`Scientist_Current_Comparison.jpg` は発話のカットも含む。試写ページの人物資料にある画像と対応させる。
+`03_GUIDE` の `Action_Comparison.jpg`、`Rooftop_Comparison.jpg`、`Visor_Comparison.jpg` は各5時点。最初の2枚は手、衣装、髪と姿勢、3枚目はゴーグルと口の動きを確認する。`Glance_Comparison.jpg` は追手の目元、振り向く凪の髪と袖、通路の警備兵の7時点を比べる。`Scientist_Current_Comparison.jpg` は発話のカットも含む。試写ページの人物資料にある画像と対応させる。

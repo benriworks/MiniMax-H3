@@ -31,11 +31,47 @@ def hair():
         (2,'back_mean_px'),(3,'fringe_mean_px'),(4,'crown_mean_px')]}
 
 def outline():
-    d=jget(QC/'look-back.json')
+    c=CUTS[24]
+    d=jget(QC/f'sleeve-{c.ident}.json')
     original(24,d)
-    vals=[d['observations'][k] for k in ('sideI',CUTS[24].tag)]
+    assert d['shot']==c.ident and d['clearance_tests']==2520
+    assert d['bands']==[943,1043,1130]
+    keys=['sideI','gale07',c.tag]
+    assert len(set(keys))==3
+    for key in keys:
+        assert d['scenes'][key]==sha(BUILD/key/'24.blend')
+        assert d['measurements'][key]['samples']==360
+    vals=[d['observations'][k] for k in ('sideI',c.tag)]
     assert all(q['count']==120 for q in vals)
-    return {key+'_mean_px':[q[key] for q in vals] for key in ['nape','shoulder','arm','upper_edges']}
+    observed={key+'_mean_px':[q[key] for q in vals] for key in ['nape','shoulder','arm','upper_edges']}
+    observed.update(sleeve_projected_mean_px=[d['measurements'][k]['mae'] for k in keys],
+                    sleeve_samples=360,clearance_tests=d['clearance_tests'])
+    colour=jget(QC/f'knit-{c.ident}.json')
+    wrist=jget(QC/f'cuff-{c.ident}.json')
+    prior=Cut(24,'mist04',48)
+    before=sha(clip(prior)[0])
+    for report in (colour,wrist):
+        original(24,report)
+        assert report['prior']==before and report['scene']==sha(c.scene)
+    assert colour['samples']==720 and wrist['self_intersections']==0 and wrist['geometry_frames']==120
+    observed['rgb_mae']=[colour[k]['mae_channels'] for k in ('before','after')]
+    observed['cloth_samples']=colour['samples']
+    observed['hand_height_mae_px']=[wrist[k]['height_mae_px'] for k in ('before','after')]
+    observed['hand_common_frames']=wrist['all_valid']
+    return observed
+
+def sentry():
+    c=CUTS[26]
+    d=jget(QC/f'sentry-{c.ident}.json')
+    original(26,d)
+    assert d['samples']==480 and d['contact_frames']==d['hand_test']==120 and d['floor_prop_unchanged']
+    assert d['negative_floor_groups']==0 and d['max_round_trip_px']<2. and d['light_samples']==22
+    parts=d['measurements']
+    values=[parts[k] for k in ('drain7',c.tag)]
+    assert parts[c.tag]['film']==d['output'] and parts[c.tag]['scene']==sha(c.scene)
+    return dict(samples=d['samples'],mean_px=[v['mean'] for v in values],
+        eye_median_px=[v['median'][0] for v in values],round_trip_max_px=d['max_round_trip_px'],
+        held_prop=d['floor_prop_unchanged'],checked_frames=d['contact_frames'])
 
 def reflection():
     d=jget(QC/'visor28.json')
@@ -75,7 +111,7 @@ def eyes():
 
 def model_summary():
     assert sha(MASTER)==SOURCE_SHA
-    data={f'C{n:02d}':fn() for n,fn in [(6,guards),(10,hair),(24,outline),(28,reflection),(29,eyes)]}
+    data={f'C{n:02d}':fn() for n,fn in [(6,guards),(10,hair),(24,outline),(26,sentry),(28,reflection),(29,eyes)]}
     from speech_check import measured
     data.update(measured())
     data['basis']='C06 to C28 compare earlier and current takes with the fitting reference. C29 uses the final film at 405x720. C33 to C34 measure lip controls projected from the camera. No identity score.'
@@ -89,7 +125,7 @@ def description(v):
     def luminance(label):return '、'.join(f'{x:g}' for x in v['C06'][label+'_luma'])
     return f"""人物の計測　OpenCVとBlender
 06〜28の矢印は旧造形から今回の造形への変化です。各120コマを測定しました。
-06、10、24は横1,080pxの画面上で測った平均のずれです。原作を調整にも使っており、
+06、10、24、26は横1,080pxの画面上で測った平均のずれです。原作を調整にも使っており、
 人物全体の再現率を表す値ではありません。
 
 06  追手２人のレンズ４枚の中心は {pair('C06','lens_center_mean_px')} px。
@@ -98,8 +134,19 @@ def description(v):
     ４枚のレンズ内の明るさの中央値（0～255）は原作で{luminance('reference')}、
     調色後で{luminance('film')}。瞳の向きは映像に合わせて演出しました。
 10  走る凪の後ろ髪の端は {pair('C10','back_mean_px')} px。頭頂の高さは {pair('C10','crown_mean_px')} px。
-24  振り向く凪の肩は {pair('C24','shoulder_mean_px')} px、袖は {pair('C24','arm_mean_px')} px、
-    襟足の下端は {pair('C24','nape_mean_px')} px。髪と衣装の境目は明るさにも左右されます。
+24  振り向く凪の肩は {pair('C24','shoulder_mean_px')} px、襟足は {pair('C24','nape_mean_px')} px。
+    袖は明るさを基準にすると {pair('C24','arm_mean_px')} px。生地の反射で輪郭を誤るため、
+    同じ高さ３か所で、カメラから見た袖の立体の外縁を原作の輪郭と比べました。
+    360点での平均は、旧造形、中間版、今回の順で {pair('C24','sleeve_projected_mean_px')} px。
+    さらに袖４か所と背中２か所の色を比べて生地の明るさを調整。720領域のRGB各成分の
+    差の絶対値の平均は、調整前から今回までで {pair('C24','rgb_mae')}（0～255の尺度）です。
+    袖口からのぞく手の高さのずれは平均 {pair('C24','hand_height_mae_px')} px。肌の色を検出できた
+    {v['C24']['hand_common_frames']}コマでの概算です。陰や反射によって肌が一部隠れて見えることがあります。
+    手や衣装は全120コマで21組の交差を検査し、対象の交差は検出されませんでした。
+26  床に倒れた警備兵の閉じた目、耳、ヘルメットの鋲、あごひもの金具を比較しました。
+    初めの位置を目視で指定し、原作上の動きを光学フローで追跡。CGの投影位置との距離は
+    480点の平均で {pair('C26','mean_px')} px。閉じた目のずれの中央値は {pair('C26','eye_median_px')} px。
+    床に残るマスクの配置を保ったまま、頭の角度とヘルメットに押される袖を調整しました。
 28  科学者のゴーグルは、同じ3,025点で明部を比較しました。調整値を補間した87コマで、
     原作とCGのどちらかが明るい点のうち、両方が明るい割合は {pair('C28','interpolated_iou',True)}。
 29  凪の目のアップは原作と今回の本編を405×720に縮小して比較しました。

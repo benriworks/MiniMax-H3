@@ -8,8 +8,8 @@ TOTAL=4296
 PLAN='''1:eve04:34 2:eve06:39 3:eve06:36 4:bias06:50 5:ebb3:44 6:amber06:42
 7:turn9:54 8:roofF:44 9:cinch15:48 10:wind06:49 11:leap7:47 12:view10:46
 13:knit14:48 14:r56i:38 15:r57e:39 16:step5:40 17:r59d:39 18:runman10:46
-19:wire02:46 20:r62e:40 21:r63h:44 22:press10:54 23:rain6:48 24:gale07:44
-25:woven02:44 26:drain7:44 27:tilt6:46 28:mica03:54 29:signal6:54 30:satin06:54
+19:wire02:46 20:r62e:40 21:r63h:44 22:press10:54 23:rain6:48 24:harbor06:48
+25:woven02:44 26:resin06:44 27:tilt6:46 28:mica03:54 29:signal6:54 30:satin06:54
 31:stand13:54 32:ember05:54 33:oil10:54 34:oil10:54 35:weep5:54 36:gilt09:54'''
 JOB='v01'
 EDIT=CACHE/'edit'/JOB

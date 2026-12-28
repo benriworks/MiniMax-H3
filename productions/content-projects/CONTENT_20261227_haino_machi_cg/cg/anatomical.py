@@ -154,14 +154,14 @@ def neck(a):
         lamp.visible_glossy=False
         for f in range(1,a.N+1):
             lamp.data.energy=.272*(1-ease(f,97,107))+.008;key(lamp.data,f,'energy')
-def pinna(a):
+def pinna(a,material_name='Pinna • skin'):
     if a.n not in (7,22,35,26,25,32,31,4,13,9,24,18,19,30,34,28,33):return
     for child in a.skull.children:
         if child.name.startswith(('Ear ridge','Ear • ','Behind the tragus','Concha','Helix','Antihelix','Pinna','Auricle')):
             hide(child)
     # Sculpt both conchae as a continuous polar surface with a rolled helix.
     # Distance from the acoustic meatus measures the relief of the antihelix.
-    epidermis=mat('Pinna • skin','93695a' if a.n==35 else '885649' if not a.doctor else '726149' if a.n==28 else '6f604d' if a.n==30 else '58634d',.618,grain=.283,scale=441,bump=.000172)
+    epidermis=mat(material_name,'93695a' if a.n==35 else '885649' if not a.doctor else '726149' if a.n==28 else '6f604d' if a.n==30 else '58634d',.618,grain=.283,scale=441,bump=.000172)
     nt=epidermis.node_tree;bs=next(h for h in nt.nodes if h.type=='BSDF_PRINCIPLED')
     old=bs.inputs['Base Color'].links[0].from_socket
     vtx=newnode(nt,'ShaderNodeAttribute',(-623,781));vtx.attribute_name='Concha falloff'

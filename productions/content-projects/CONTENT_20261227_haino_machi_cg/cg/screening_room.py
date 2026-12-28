@@ -103,7 +103,7 @@ def metadata(test=None):
         studies.append(('手と衣服','原作と手直し前後の５つの動作','Action_Comparison.jpg'))
     for label,desc,path in [('屋上の風','袖口から走る凪の毛先まで','Rooftop_Comparison.jpg'),
                             ('レンズと表情','光を遮る手と科学者の笑み','Visor_Comparison.jpg'),
-                            ('追手と凪','追手の目元と振り向く凪の横顔','Glance_Comparison.jpg')]:
+                            ('追手と凪','追手の目元、凪の服と横顔、倒れた警備兵','Glance_Comparison.jpg')]:
         if not rehearsal or (RECORDS/path).is_file():studies.append((label,desc,path))
     refs={k:r(p) for k,p in extra.items() if p.exists()}
     if not rehearsal:assert refs.keys()==extra.keys(),set(extra)-set(refs)

@@ -40,11 +40,13 @@ GLANCE=[
  (6,57,'r50b',(184,564,360,344),'ドアの灯り　　手前の追手の視線'),
  (6,85,'r50b',(586,588,338,344),'奥の追手　　夕日とレンズ'),
  (24,14,'sideI',(530,378,548,586),'横顔と襟足　　首からフードまで'),
+ (24,53,'mist04',(492,1070,312,354),'指を握る　　袖口から見える手'),
  (24,62,'sideI',(492,608,588,648),'振り向く　　肩と袖の付け根'),
- (24,112,'sideI',(562,266,518,528),'風が吹く　　髪とフード')
+ (24,112,'sideI',(562,266,518,528),'風が吹く　　髪とフード'),
+ (26,1,'drain7',(512,1204,448,444),'通路に倒れた警備兵　　目元・耳・あごひも')
 ]
 BOARDS={
- 'glance':(GLANCE,'Glance_Comparison.jpg','glance-guide.json','追手の目元と凪の肩越し','目元と輪郭を調整した版'),
+ 'glance':(GLANCE,'Glance_Comparison.jpg','glance-guide.json','追手と凪　目元、衣服、風の中の横顔','造形と動きを調整した版'),
  'actions':(ACTION,'Action_Comparison.jpg','action-guide.json','手の演技と衣服の動き','手と衣装を調整した版'),
  'rooftop':(ROOFTOP,'Rooftop_Comparison.jpg','roof-guide.json','屋上の動きと風','衣装と動きを調整した版'),
  'optics':(OPTICS,'Visor_Comparison.jpg','visor-guide.json','科学者の目元と笑み','反射と口元を調整した版')
@@ -98,7 +100,7 @@ def compare(final=False,scientist=False,hands=False,gesture=False,proof=None):
     y=189
     notes=[title('灰の街',left,39,54),title(legend if gesture else '凪の手とスマホ' if hands else '科学者の表情と視線' if scientist else '凪の表情と視線',left+216,56,32,'a2c6bc'),
            title('同じ時刻・同じ画角    ／    '+('本編用のレンダー' if final else '造形確認用の試写'),width-606,60,25,'b5c1c3')]
-    headings=('原作','ひとつ前の造形',heading) if gesture else ('原作','前のモデル','OpenCVで計測・再造形')
+    headings=('原作','調整前の造形' if gesture=='glance' else 'ひとつ前の造形',heading) if gesture else ('原作','前のモデル','OpenCVで計測・再造形')
     for i,label in enumerate(headings):
         notes.append(title(label,cols[i],130,32,'fcce8b' if i==2 else 'f2f6f7'))
     for row,(n,idx,h) in enumerate(bands):
