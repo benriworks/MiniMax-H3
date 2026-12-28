@@ -91,6 +91,16 @@ def apply(s,n,level):
         lighting(s,n,level)
         from sleeve_high import relief
         relief(s,n,level)
+    if level>=8:
+        from temple_glass import plate,edge
+        plate(s,n,level)
+        edge(s,n,level)
+        if n==31:
+            from sliver import glimmer
+            glimmer(s,level)
+    if n==32 and level>=9:
+        import reflected_arc
+        reflected_arc.apply(s,level)
     s.frame_set(1)
 
 def take(n,tag,base,level):

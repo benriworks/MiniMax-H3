@@ -2,7 +2,7 @@
 from cvplayer import *
 from ocular import arithmetic,mixrgb
 
-def spots(s,i,track):
+def spots(s,i,track,shot=35):
     tag='RL'[i]
     ob=s.objects['Sclera and cornea • '+tag]
     t=ob.material_slots[0].material.node_tree
@@ -23,7 +23,15 @@ def spots(s,i,track):
         a[:,1]-=np.interp(np.arange(120),[0,23,48,68,119],[.032,.028,.061,.087,.066])
         a[:,2:4]=np.clip(a[:,2:4],.062,.197)
         a[:,4]=1.638*(np.clip(a[:,4]/220.,0.,1.15)**1.94)
-        a[24:46,4]=0.
+        if shot==35:a[24:46,4]=0.
+        elif shot==32:
+            a=np.copy(q)
+            a[:,:2]*=np.array([1.021,.956])
+            a[:,1]-=.039
+            a[:,2:4]=np.clip(a[:,2:4]*2.016,.037,.224)
+            a[:,4]=1.936*np.clip(q[:,4]/218.,0.,.94)**1.793
+            a[7:13,4]=0.
+        else:raise ValueError(shot)
         values=[]
         for k,what in enumerate(('horizontal','vertical','width','height','gain')):
             val=newnode(t,'ShaderNodeValue',(x0,y-k*168))
@@ -44,6 +52,7 @@ def spots(s,i,track):
         gain=arithmetic(t,'MULTIPLY',ring,values[4],x0+1314,y-367)
         col=('dbe1d9','e2ede9','bbf6e4')[j]
         if i:col=('c5d5d2','b8e5e3','91cdce')[j]
+        if shot==32:col=('fff1dd','d5ddd5','b7e5e9')[j]
         spot=mixrgb(t,color(col),gain,1.,x0+1567,y-263,'MULTIPLY')
         prev=mixrgb(t,prev,spot,1.,x0+1798,y-175,'ADD')
     for pin in pins:t.links.new(prev,pin)

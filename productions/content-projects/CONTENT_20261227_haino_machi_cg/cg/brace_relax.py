@@ -14,7 +14,7 @@ def xyz(R,x):
     return (R@x[...,None]).squeeze(-1)
 def marked(n,tag):
     return dict(np.load(OUT/f'brace_fit_{n}_{tag}.npz'))
-def stage(n,tag,initial='reach2',stock=.25,steps=62,rounds=9,limit=1.,performance=0.,ease_coat=0.,heave=0.,phase=0.,turn_elbow=0.,momentum=1.,prime=5,fidelity=1.):
+def stage(n,tag,initial='reach2',stock=.25,steps=62,rounds=9,limit=1.,performance=0.,ease_coat=0.,heave=0.,phase=0.,turn_elbow=0.,momentum=1.,prime=5,fidelity=1.,framing=0.,refit=0.,stance=0.,extend=0.,shrug=0.,reach=0.,plane=0.,cap=0.,sight=0.,iris=0.):
     timer=time.monotonic()
     out=OUT/f'brace_fit_{n}_{tag}.npz'
     if out.exists():raise FileExistsError(out)
@@ -26,6 +26,13 @@ def stage(n,tag,initial='reach2',stock=.25,steps=62,rounds=9,limit=1.,performanc
     if heave and n==31:
         from sliding_arms import update
         pairs,penalty=update(hulls,'step4','stand2',stock)
+    elif refit:
+        assert n==32 and framing
+        from support_angle import fitted
+        pairs,penalty=fitted(hulls,d)
+        shell=[x for x in ('mask','band','nose2','elastic','tape','face skin')]
+        j=np.isin(hulls['groups'][pairs[:,1]],shell)
+        penalty[j,0]=np.maximum(1.56,penalty[j,0]-refit)
     else:
         pairs,penalty=constraints(hulls)
     shapes=hulls['shapes']
@@ -45,6 +52,19 @@ def stage(n,tag,initial='reach2',stock=.25,steps=62,rounds=9,limit=1.,performanc
     film=array(d['lens'])
     N=len(j)
     f=np.arange(1,121)
+    A0=A
+    if shrug or reach:
+        assert n==32 and refit and stance
+        # As the right shoulder lifts the other one follows the reaching
+        # arm. Both rotations still have to connect their own bone ends.
+        t=smooth(f,32.,113.)[:,None]
+        dleft=np.array([4.6,-53.,-4.8])*reach*(.764+t*.236)
+        if cap:
+            # Lead with the left shoulder and extend progressively into
+            # the reaction. This avoids locking out the elbow at recoil.
+            dleft+=cap*(1.-t)*np.array([8.,-21.4,-25.7])
+        dright=(np.array([23.5,29.4,47.7])+np.array([1.5,9.2,12.7])*t)*shrug
+        A=A0+array(np.stack([dleft,dright],1))
     def camera(x):
         q=x@film[:,:,:3].transpose(1,2)+film[:,None,:,3]*1000.
         return q[:,:,:2]/q[:,:,3:]*array([202.5,-360.])+array([202.5,360.])
@@ -65,7 +85,7 @@ def stage(n,tag,initial='reach2',stock=.25,steps=62,rounds=9,limit=1.,performanc
     prior=array(d0['uv'])
     old_d=array(1.e3*d0['prop'][:,:3,3]-pv)
     old_R=array(Rotation.from_matrix(M0[:,:3,:3]).as_rotvec())
-    source_arm=array(d0['elbow'])*1000.-A
+    source_arm=array(d0['elbow'])*1000.-A0
     original_body=array(d0['body_after'])
     items=array(d['items'][:,:5])*1000.-P[:,None]
     target_w=array(((d['lk']*.6+.57)*np.sqrt(.039+.961*smooth(d['target'][:,:,0],-39.,9.)))*
@@ -85,6 +105,8 @@ def stage(n,tag,initial='reach2',stock=.25,steps=62,rounds=9,limit=1.,performanc
         # the end of the move. Use only a soft bound for that elbow.
         if n==32:
             shift=np.array([[1,129,351],[17,130,355],[52,128,370],[89,116,388],[120,95,407]])
+            if stance:
+                shift=np.array([[1,132,353],[17,131,355],[52,132,375],[89,120,429],[120,115,469]])
             gate_right=np.ones(N)
         else:
             shift=np.array([[1,75,301],[60,46,337],[75,74,334],[84,101,327],[96,111,333],[120,132,350]])
@@ -113,6 +135,60 @@ def stage(n,tag,initial='reach2',stock=.25,steps=62,rounds=9,limit=1.,performanc
             rate=smooth(f,15.,31.)*(1.-smooth(f,34.,49.))
             if prime<8:x0[:,7]=x0[:,7]*(1.-rate)+rate*turn_elbow
             lean=array(smooth(f,23.,30.)*(1.-smooth(f,39.,47.)))
+    if framing:
+        # In the tight angle the rear sight is visible between her eyes
+        # and her glove. Give the visible end priority over the one outside
+        # the left edge of the frame. The hands stay rigid on their grips.
+        assert n==32 and not phase
+        x0=marked(32,'arc3')['q'].copy()
+        last=array(smooth(f,18.,97.))
+        boundary=array(smooth(f,39.,105.))
+        near_hand=array(PchipInterpolator([1,6,10,21,50,73,90,108,120],
+                [[136,285],[145,277],[136,278],[133,288],[134,298],[127,313],
+                 [117,337],[107,359],[99,376]])(f))
+        weight=array([.436,1.83,.851,.674,1.363])[None]+boundary[:,None]*array([-.411,2.11,.768,-.586,.389])
+        if stance:
+            target_rear=array(PchipInterpolator([1,7,30,65,90,120],
+                    [[150,285],[152,276],[143,284],[138,297],[126,317],[116,339]])(f))
+        if extend:
+            # Seed a second elbow position out in front of the mask.
+            # Kept constant over the shot to avoid jumping across branches.
+            x0[:,4]-=extend*3.11
+            x0[:,3]+=extend*1.669
+            x0[:,5]-=extend*.242
+            x0[:,1]+=extend*1.364
+            x0[:,2]-=extend*.641
+        if plane:
+            x0[:,:8]=PchipInterpolator([1,12,27,66,91,116,120],np.array([
+                [-.116,-.11,.32,.57,-2.41,.14,.36,.16],
+                [-.091,-.18,.41,.593,-2.35,.08,.31,-.21],
+                [-.06,-.1,.24,.63,-2.2,.01,.31,-.1],
+                [.10,-.19,.29,.59,-2.15,.30,.31,-.01],
+                [-.06,.08,.36,.54,-2.39,.54,.39,-.22],
+                [.25,-.10,-.12,.87,-2.,.54,.36,-.06],
+                [.25,-.10,-.14,.81,-2.,.53,.38,-.06]]))(f)
+            x0[:,4]=(-416.-1e3*d0['prop'][:,1,3])/53.
+        if sight:
+            assert plane
+            # The rear silhouette must stay below and to the left of
+            # her right eye. The support point is the centre, not the corner.
+            reaction=array(smooth(f,21.,97.))
+            rear_x=ref_target[:,1,0]-(6.71+11.3*reaction)
+            rear_y=ref_target[:,1,1]+(1.13+1.287*reaction)
+        if iris:
+            assert sight and refit
+            from brace_contacts import extreme
+            hull=np.load(D/'brace_shapes_32_drain2.npz')['tool']
+            back=hull[:,1]>96.
+            hull[back,1]=96.+stock*(hull[back,1]-96.)
+            pts=hull[(hull[:,2]>42.)&(hull[:,1]>-201.)]
+            tips0=np.unique(extreme(pts,774),axis=0)
+            outline=array(tips0@d['prop'][:,:3,:3].transpose(0,2,1))
+            zone=np.load(D/'eyelid_32_stand17.npz')['uv'][:,[33,7,163,144,145,153,154,155,133,173,157,158,159,160,161,246]]
+            # A diagonal supporting line separates her outer canthus from
+            # the top corner as the camera tracks in. Measure at 1080px.
+            window=array(((zone[:,:,0]-zone[:,:,1]).min(1)-iris)*.375)
+            x0=marked(32,'arc19')['q'].copy()
     kernel=np.exp(-.5*np.square((f[None]-f[:,None])/2.25))
     kernel=array(.22*np.eye(N)+.78*kernel/kernel.sum(1,keepdims=True))
     msk=array(gate)[:,None]
@@ -142,9 +218,9 @@ def stage(n,tag,initial='reach2',stock=.25,steps=62,rounds=9,limit=1.,performanc
         radius=T.sqrt(T.clamp(285.**2-joint**2,min=162.))
         axis=unit(wrist-A)
         mid=A+axis*joint[...,None]+hinge(axis,source_arm,twist)*radius[...,None]
-        top=rotate_to(E-A,mid-A)
+        top=rotate_to(E-A0,mid-A)
         low=rotate_to(W-E,wrist-mid)
-        tv=A-xyz(top,A)
+        tv=A-xyz(top,A0)
         lv=mid-xyz(low,E)
         M=T.stack([fixed,roll,top[:,0],top[:,1],low[:,0],low[:,1],roll,roll],1)
         h=T.stack([zero,p1,tv[:,0],tv[:,1],lv[:,0],lv[:,1],p1+shift,p1],1)
@@ -227,6 +303,29 @@ def stage(n,tag,initial='reach2',stock=.25,steps=62,rounds=9,limit=1.,performanc
             L+=(soft(mark-ref_target,17.).sum(-1)*target_w).sum()*.826
             L+=((soft(mark-prior,18.).sum(-1)*array([1.572,.498,.446,.381,.437])).sum(-1)*(midprior if closeup else 1.)).sum()*.773
             L+=(soft(uv-body,23.).sum(-1)*measured).sum()*.312
+            if framing:
+                L+=framing*(soft(mark-ref_target,23.).sum(-1)*weight).sum()
+                L+=framing*(soft(uv[:,2]-near_hand,19.).sum(-1)*(.291+last*.438)).sum()
+                L+=framing*(soft(uv[:,0]-body[:,0],21.).sum(-1)*(.123+.411*last)).sum()
+                # Keep the far wrist from sliding down below the cuff.
+                L+=framing*(soft(uv[:,3,1]-(near_hand[:,1]+15.-22.*last),26.)*last).sum()*.317
+            if plane:
+                point=xyz(M[:,1],P)+h[:,1]
+                power=point[1:]-point[:-1]
+                L+=square(tf.relu(point[:,1]+400.))*plane
+                L+=square(power)*.921+square(power[1:]-power[:-1])*14.
+                L+=square(M[1:,1]-M[:-1,1])*1367.
+            if sight:
+                L+=sight*(square(tf.relu(mark[:,1,0]-rear_x))*.869+square(tf.relu(rear_y-mark[:,1,1]))*1.153)
+                L+=sight*square(tf.relu(mark[:,1,0]-rear_x-2.91))*.671
+                L+=sight*square(tf.relu(rear_y-mark[:,1,1]-4.03))*.542
+            if iris:
+                top=camera(outline@M[:,1].transpose(1,2)+point[:,None])
+                edge=(top[:,:,0]-top[:,:,1]).amax(1)
+                L+=square(tf.relu(edge-window))*(4.172+min(gain*2.108,511.))
+            if stance:
+                L+=stance*(soft(uv[:,1]-right,22.).sum(-1)*(.765+last*.925)).sum()
+                L+=stance*(soft(uv[:,3]-target_rear,22.).sum(-1)*(.636+last*1.39)).sum()
             if performance:
                 L+=performance*(soft(uv[:,1]-right,25.).sum(-1)*active_right).sum()*.331
                 L+=performance*(soft(uv[:,0]-body[:,0],23.).sum(-1)*measured[:,0]*support).sum()*.691
@@ -293,7 +392,7 @@ def stage(n,tag,initial='reach2',stock=.25,steps=62,rounds=9,limit=1.,performanc
               prior=d0['prior'],uv=mark.numpy(),target=d['target'],lk=d['lk'],body_prior=d0['body_prior'],
               body_after=uv.numpy(),prior_error=d0['prior_error'],error=err,visible=d0['visible'],scene=d['scene'],
               original=sha(MASTER),raw=d['pose'],q=X.detach().numpy(),best=gap,pairs=pairs,names=names,
-              stock=stock,timeline=timeline,backend=T.__version__,performance=performance,ease_coat=ease_coat,heave=heave,phase=phase,turn_elbow=turn_elbow,momentum=momentum,prime=prime,fidelity=fidelity)
+              stock=stock,timeline=timeline,backend=T.__version__,performance=performance,ease_coat=ease_coat,heave=heave,phase=phase,turn_elbow=turn_elbow,momentum=momentum,prime=prime,fidelity=fidelity,framing=framing,refit=refit,stance=stance,extend=extend,shrug=shrug,reach=reach,plane=plane,cap=cap,sight=sight,iris=iris)
         np.savez_compressed(out,**record)
         print('SAVED',out.name,flush=True)
 if __name__=='__main__':
