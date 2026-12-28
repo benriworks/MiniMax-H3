@@ -92,14 +92,16 @@ def checks(shot_status):
     angles=arc['angles']
     images=[r for _,r in files(arc,BASE)]
     assert len(images)==web['checks']['arc_views']
+    from mixcheck import summary as soundtrack
+    from mixdown_check import summary as sequencer_audio
     return dict(schema=1,edition=JOB,verified_scope='local technical review',
         production='CONTENT_20261227_haino_machi_cg',reference_sha256=SOURCE_SHA,
         adoption='pending',publication='not published by this workflow',movies=movies,
-        model_checks=model_summary(),presentation=summary(),
+        model_checks=model_summary(),presentation=summary(),stereo_check=soundtrack(),
         panel_checks=panels['panels'],timecode='24 fps, zero-based first frame',
         motion=dict(steps=flow['steps'],triplets=flow['triplets'],comparison_samples=len(header['samples'])),
         edit_proof=dict(render=raw['render'],measure=raw['measure'],per_shot=1,comparison='Ungraded production PNG, same frame, downscaled to 144x256.'),
-        timeline=dict(cut_edges=len(edges['checks']),maximum_per_edge=peak),
+        timeline=dict(cut_edges=len(edges['checks']),maximum_per_edge=peak,audio=sequencer_audio()),
         portrait_study=dict(roles=2,styles=['color','clay','wire'],angles_per_style=len(angles),
             range=[angles[0],angles[-1]],step=angles[1]-angles[0],images=len(images),
             dimensions=[arc['width'],arc['height']],max_compression_rgb_mae=max(r['rgb_mae'] for r in images)),

@@ -84,7 +84,11 @@ python -B edit_bin.py
 python -B frame_match.py
 Invoke-HaiScene timeline @('all','--check')
 python -B edit_check.py
+& $env:HAI_BLENDER -b --factory-startup --disable-autoexec -noaudio -t 8 --python-exit-code 1 -P mixdown_check.py -- all
+if ($LASTEXITCODE -ne 0) { throw 'Blender audio check' }
 ```
+
+`mixdown_check.py` はタイムラインを開き直し、Blenderの音声書き出しを使って32ビット浮動小数点のWAVを作業用キャッシュへ保存する。検査対象は左右とも最初の8,592,000サンプル。出力末尾に128サンプル以下の余りがある場合は、同じ長さの直前の音声と照合し、一致しなければ止める。ゼロの符号が異なる場合は数値の一致とバイト列の違いを記録する。これは検査用WAV。MP4は原版のAAC、編集用WAVは原版を実尺で復号したものを使う。
 
 `portable_cache.py` で5種類×120枚のVDBを依存ファイルとして照合し、動作資料のライセンスも同梱する。`delivery_scene.py` は新しく保存したシーンを別途読み込み、パック・外部参照を検査。`timeline.py` はBlenderのビデオシーケンサーで画像と原音を編集するためのシーンを作り、各カットの最初と最後をレンダーする。`edit_check.py` でその72枚を対応する映像フレームと照合する。編集用の音を再エンコードした場合、原版とバイト単位で一致する保証はなくなる。
 
@@ -235,9 +239,12 @@ Invoke-HaiScene film @('7','turn9','--open','-w','2160','-s','84','-e','cpu','-f
 python -B posters.py uhd
 python -B publish_materials.py
 python -B publish_materials.py --check --final
+python -B mixcheck.py final
 ```
 
 本編の高解像度表紙はC07の116コマ目を2160×3840で再描画。比較版の左右は本編と原作の同一コマを同じ範囲で切り出し、3840×2160の台紙へ配置。比較版の元映像の解像度は1080×1920。投稿案と字幕は `04_YOUTUBE`。表示の倍率、見出しと被写体、字幕の切れ、動画と字幕の終端を確認する。`--final` はファイルを検査し、YouTubeへの投稿操作は行わない。
+
+`mixcheck.py original` は原音とこの字幕を使って先に確認するときの指定。`mixcheck.py final` は `audit.py both` と字幕の検査後に、原音と両方のMP4で同じ測定を行う。FFmpegの `ebur128` フィルターを使い、提示する8,592,000サンプルの範囲でラウドネス、レンジ、トゥルーピークを記録。次に左右を等分で足した場合の平均二乗値を、左右個別の平均二乗値の平均と比較する。対象は全編、１秒単位と台詞字幕の22〜27、41〜44。環境音や音楽を含む。音声の加工や会話だけの分離は行っていない。`qa/v01/stereo-check.json` を技術検査メモと検査要約に使う。
 
 ## 科学者の手、姿勢と白衣を再計算する場合
 
@@ -387,7 +394,7 @@ python -B cv_burst.py final
 
 ## オフライン試写ページ
 
-2本の映像と編集用データを作り、`audit.py both`、`parallel_check.py`、`edit_check.py`、`motion_review.py final`、`publish_materials.py --check --final` とシーンの再読込検査を済ませる。人物比較・投稿用ファイル・記事の配置後に次の順で実行する。
+2本の映像と編集用データを作り、`audit.py both`、`parallel_check.py`、`edit_check.py`、`mixdown_check.py`、`motion_review.py final`、`publish_materials.py --check --final`、`mixcheck.py final` とシーンの再読込検査を済ませる。人物比較・投稿用ファイル・記事の配置後に次の順で実行する。
 
 ```powershell
 python -B concordance.py

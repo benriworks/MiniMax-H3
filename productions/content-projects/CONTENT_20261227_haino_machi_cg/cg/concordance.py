@@ -136,6 +136,9 @@ C33だけは1〜96、それ以外は1〜120コマです。カット表の開始�
 元のカットの開始コマに合わせます。元の表示をミュートし、重複がないかを確認してください。
 テロップ、色調整と発光は別の合成工程です。C13、19〜22、25は文字の出入りにもご注意ください。
 書き出し直した音声は再圧縮される場合があります。MP4本編・比較版には原版のAACをそのまま使用しました。
+音を変えずに別の編集ソフトで使う場合は、Edit/Media/Master_48k_Stereo.wav を読み込んでください。
+Blenderから音だけを再度書き出す場合は編集後の終端に合わせます。
+この版のままなら179秒です。書き出す設定によって最後のごく短い音が重複することがあります。
 
 ■ 移動と保管
 02_BLENDER フォルダーは丸ごと保ちます。Edit/Media、FX をばらばらにしないでください。
@@ -208,6 +211,10 @@ def checklist():
     modelling=description(model_summary())
     from frame_match import summary
     frames=summary()
+    from mixcheck import report,summary as soundtrack
+    stereo=report(soundtrack())
+    from mixdown_check import summary as mixdown
+    mix=mixdown()
     peak=max(e['y_mae'] for e in edges)
     return f"""灰の街　｜　v01　技術検査メモ
 
@@ -223,12 +230,17 @@ def checklist():
 両方のMP4で、原版と同じ圧縮音声を使用しています。
 AACパケットは{a['audio']['packets']:,}個。提示区間は片チャンネルあたり8,592,000サンプルです。
 圧縮音声の内容、パケットの時刻と長さ、復号した左右チャンネルのデータを比較しました。
+{stereo}
 日本語字幕は別ファイルに48区間。プレーヤーにより表示位置や改行は変わります。
 
 3Dと編集　Blender 5.1.2
 全36シーンを開き直し、パック済みの静止画や外部ファイルを照合しました。
 タイムラインの各カットの最初と最後を描画し、72枚を編集素材と比べました。
 8ビットで比較した1枚ごとの平均輝度差は、最大で{peak:.3f}階調です。
+編集シーンからも音声を取り出し、179秒に含まれる左右の全サンプルで原版と振幅が一致しました。
+浮動小数点のゼロの符号が変わった箇所は{mix['signed_zero_changes']}個です。
+Blenderの検査用WAVでは末尾の{mix['repeated_tail_samples']}サンプルが179秒の後に再度出力されました。
+同梱の編集用WAVと動画の再生区間には、この余分な部分はありません。
 
 {modelling}
 
