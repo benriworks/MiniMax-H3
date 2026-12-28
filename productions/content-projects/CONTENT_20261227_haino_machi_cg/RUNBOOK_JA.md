@@ -21,7 +21,7 @@
 
 - 映像・音声の基準は旧案件 `CONTENT_20261112_hooded_rooftop_landing` の `review/full-179s-v08-lastwords/haino-machi-full-179s-v08-lastwords-score.mp4`。長さ179.000秒、4,296フレーム、144,556,264 bytes。SHA-256 は `4f63b370dffa574c6bfcbc0b45c35124c1334be92809b4734fe22ba5506f806f`。メール版と混同しない。
 - 本編音は同じ原版のAACをストリームコピーする。圧縮音声ペイロードのSHA-256は `74fe449c1a4ce805b30bea119d9099839a29b1aa282f132af57f531ee2758444`。比較版にも同じ音を1回だけ載せる。編集用のみ48 kHzステレオの浮動小数点PCMへ展開し、各チャンネル8,592,000サンプルに合わせる。
-- Windows x64、Blender 5.1.2、Cycles、GeForce RTX 3070 Ti。検証用の抜粋ではCPUも使用。FFmpeg/ffprobe 8.1.2。OSのフォントは游明朝 Demibold、游ゴシック Medium・Bold、Segoe UI Black、Consolas Bold。フォントは同梱しない。
+- Windows x64、Blender 5.1.2、Cycles。[本番の36カット](REVIEW_v01.json)のうち34カットはGeForce RTX 3070 Tiを使用。C20（橋）とC21（避難施設）はCPUで描画した。配布用シーンを開き直して検査した各1コマもCPUを使用。FFmpeg/ffprobe 8.1.2。OSのフォントは游明朝 Demibold、游ゴシック Medium・Bold、Segoe UI Black、Consolas Bold。フォントは同梱しない。
 - 通常は Python 3.12.2、OpenCV 4.11.0、NumPy 1.26.4、SciPy 1.13.0、Pillow 12.3.0。人物計測用の別環境は Python 3.12.2、OpenCV 5.0.0、MediaPipe 1.1.1、NumPy 2.5.4、SciPy 1.18.1、PyTorch 2.6.0+cu124。MediaPipeのタスクは計測環境直下 `models/face_landmarker.task` など。頭部・姿勢や接触の制約付き最適化の一部でPyTorchをCPU実行した。
 - 3Dシーン処理はBlender内蔵Python。解析用環境と切り分けて `-b --factory-startup --disable-autoexec` で別プロセスにする。開いている他の制作シーンは触らない。
 - 本案件の相対的な位置は `productions/content-projects/CONTENT_20261227_haino_machi_cg/cg`。下記はそのフォルダーをカレントにしたPowerShellの例。作業環境が変わった場合はパスと解析用の実行ファイルを照合する。原作は旧案件の素材を持つ作業ツリーにある。Gitの複製だけでは付属しない。
