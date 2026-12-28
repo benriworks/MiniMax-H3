@@ -2096,3 +2096,26 @@ flowchart LR
 ```
 
 独立した設計・Mermaid図は`productions/content-projects/CONTENT_20261104_anthropic_departures/`。技術確認済み候補の保存まで実施し、人の最終試聴・完成品採用・公開は未実施。
+
+## 『灰の街』全編3DCG版（2026-12-27）
+
+```mermaid
+flowchart LR
+    A["原作 v08 と設定画"] --> B["時間対応とキャスト計測"]
+    B --> C["カットごとの3Dシーン"]
+    H["歩行・走行の動作資料"] --> C
+    A --> J["OpenCVによる顔と手の計測"]
+    C --> K["演技と衣装の修正"]
+    J --> K
+    K --> D["BlenderとCycles"]
+    L["煙のOpenVDB連番"] --> D
+    C --> D
+    D --> E["連番検査と編集"]
+    A -->|音声と表示| E
+    E --> F["3DCG版と左右比較版"]
+    F --> G["制作履歴・レビュー"]
+    D --> M["編集用シーンと煙の参照検査"] --> G
+    E --> N["36本の映像とWAVをタイムラインへ配置"] --> G
+```
+
+カットと素材の詳細は[案件の独立図](productions/content-projects/CONTENT_20261227_haino_machi_cg/ARCHITECTURE_DIAGRAM.md)を参照。
