@@ -166,6 +166,8 @@ def pack(c,path,test):
                 space.shading.color_type='MATERIAL'
                 space.clip_end=1200;space.clip_start=.01
                 space.camera=s.camera
+    from preview_visibility import sync_scene
+    sync_scene(s)
     configured(c)
     contents={o.name:checksum(o) for o in image_files()}
     assert not path.exists(),path
@@ -176,6 +178,9 @@ def pack(c,path,test):
 def validate(c,path,contents=None,volumes=False):
     bpy.ops.wm.open_mainfile(filepath=str(path),load_ui=False,use_scripts=False)
     s=configured(c)
+    from preview_visibility import drift
+    unaligned=drift(s)
+    if unaligned:raise ValueError('Viewport disagrees with render flags: '+str(list(unaligned.items())[:5]))
     assert s['base_sha256']==sha(c.scene)
     images={o.name:checksum(o) for o in image_files()}
     if contents is not None:
@@ -183,7 +188,7 @@ def validate(c,path,contents=None,volumes=False):
     assert all(o.filepath.replace(chr(92),'/').startswith('//Packed/') for o in image_files()),[o.filepath for o in image_files()]
     pack={'source_sha256':s['base_sha256'],'tag':c.tag,'shot':c.n,
         'blender':bpy.app.version_string,'destination_sha256':sha(path),
-        'filesize':path.stat().st_size,'objects':len(s.objects),'mesh_count':len(bpy.data.meshes),
+        'filesize':path.stat().st_size,'objects':len(s.objects),'mesh_count':len(bpy.data.meshes),'visibility_repairs':s.get('studio_visibility_repairs',0),
         'cameras':len(bpy.data.cameras),'actions':len(bpy.data.actions),'armatures':len(bpy.data.armatures),
         'key_blocks':sum(len(q.key_blocks) for q in bpy.data.shape_keys),
         'motion_blur_shutter':round(s.render.motion_blur_shutter,6) if s.render.use_motion_blur else 0.,

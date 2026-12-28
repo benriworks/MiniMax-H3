@@ -274,3 +274,32 @@ scene white_slots 30:oil12 33:oil10 34:oil10
 - `cloth_solid.cpp` の初期解を受け取れる版（SHA-256先頭 `83fd1de47e53`）で、上記5段階の各出力名を `chk03`、`chk04`、`chk06`、`chk15`、`chk17` に置換して別に再計算。各 `Cache/v001/cast/glove_*.npz` の `hand` と、存在する場合は `wrist_change` を比較した。この環境では元のデータを再現。圧縮ファイルの日時や別環境の浮動小数点計算結果は一致しないことがある。
 - 手、腕、装具、衣服の継ぎ目、床と机の接触は保存されたシーンを開き直して検査する。手袋単体の自己交差検査と、細分化後の別部品との干渉検査では対象の面が異なる。`glass_probe` は透明レンズと髪の交差を調べる。
 - 本描画と各カットの色調整後に `python -B cv_smock.py 30:oil12 33:oil10 34:oil10`。CGの深度と部品に基づく領域を原作にも当てて測るため、姿勢や重なりの違いで別素材の色が混ざる場合がある。顔・手・白衣の実画面も並べて確認する。
+
+## 人物を別の角度から確認する
+
+- `02_BLENDER/Portraits/Hai-no-Machi_Nagi_v01.blend` と `Hai-no-Machi_Scientist_v01.blend`。凪の116コマ目と科学者の45コマ目を基準にする。顔を右から84度、42度、正面、左から42度、84度で撮影する5台のカメラを `01   Five camera angles` 内に置く。
+- カメラを切り替えるときはアウトライナーで該当カメラを選択し、3Dビューにカーソルを置いて Ctrl＋テンキー0。F12で描画。SOLID表示では材質の見え方が異なる。各カメラは顔の移動に追従し、顔を振る演技は残す。120コマのシェイプキーと照明を保っている。
+- 人物確認用のシーンでは頬や髪の裏側、フードの合わせを補い、設定画の肌と新しい照明で撮影する。人物を基準にした別撮りで、本編の色やセットを再現するには `Shots` 側を使う。汎用アバターとしての他ソフトへの移植、任意のポーズや全天周の見え方は未検証。
+
+```text
+scene actor_studio pack release 7,34 10
+scene actor_studio verify release 7,34
+scene actor_studio render release 7,34 keylight 1200 40 cpu ref 0,-42,42,-84,84
+python -B portrait_sheet.py
+python -B model_book.py final34 7,34
+python -B article_assets.py
+```
+
+`actor_studio pack` は出力が存在すると停止する。試作時は `release` の代わりに空いている英数字のラベルを指定し、作業キャッシュ内で行う。目や肌の起伏を撮った `model_plate.py` のC07、C34の表面と陰影は `model_book.py` で本編の同じ時刻と並べる。`article_assets.py` は同じ版の確認用カメラ3台、最初の制作時のr47fとr44jの連番、C07の別撮り、原作、現行連番を使う。記事の挿絵4枚の入力、時刻、寸法、ハッシュは `05_ARTICLE/asset-manifest.json`。単体で見るには草稿と同じ場所に `assets` を置く。
+
+## 編集画面とレンダーの差
+
+`preview_visibility.py` が旧パーツの残りと表示時刻を照合する。時間変化のある部品は1コマずつ両方の値を評価する。元のレンダー可否、形状キー、3D座標は維持し、編集用の保存時だけビューの非表示とキーを同期する。画質の比較とは別に、表示の修正が既存のレンダーへ影響しないかを確認した。
+
+```text
+scene preview_visibility editor1 1 36
+scene editor_proof view2 2,4,7,8,11,15,16,18,21,22,31,35
+scene delivery_scene --read --volume 1-36
+```
+
+`editor_proof.py` は初回書き出しのコピーと台帳がある場合の一度限りの比較検査。シーンを入れ替えた後に実行する必要はない。修正版は別ディレクトリで開き直し、画角と時刻を固定してCPUで各コマを描画し、ピクセルを照合する。現行版は `delivery_scene.py` 内の検査で表示設定を確認できる。チェック後の旧版は `Blender/v001/Legacy_delivery` の下に、必要なVDBを相対位置を保って保存する。
