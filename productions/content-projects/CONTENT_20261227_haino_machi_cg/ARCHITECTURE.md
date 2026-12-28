@@ -45,6 +45,10 @@
 14. 22は `read_hideout.py` がカメラから見た顔と袖の位置を計測し、`cv_press.py` が原版と旧3Dの差から眉間やあごの起伏、肌の色の変化、袖のしわを計算する。`weight_of_news.py` で表情、歯、涙、衣服に反映し、`shelter_light.py`、`shelter_finish.py`、`half_light.py` でパーカーの合わせと縫い目、髪の光沢、スマホの反射を作る。光源を受ける物体を限定し、肌と端末を独立に調整する。
 15. 22の手元は `cradle_pivot2` の端末、カメラ、手首を保つ。`weigh_fingers.py` は原版の追跡と手作業の補助点から、3次元の関節位置をPyTorchのCPU上で最適化する。`knuckle_flow.py` は変位を手の内部まで滑らかに伝え、指を曲げた面の折り返しを抑える。`knuckle_probe.py` で下地を確認して、`weight_of_news.py` が端末の縁に当たる力を周囲に分配する。保存後に `hand_probe.py`、`closet_probe.py`、`reading_probe.py` で手指の交差、衣服や端末との干渉、投影と測定の差を別々に検査する。画面に映らない指先や関節の位置には推定が含まれる。`lining_probe.py` では視線が襟の裏の皮膚まで届く範囲を測定する。
 
+16. 26・31・32は `plant_masks.py` と `silhouette.cpp` で3Dの服や顔を部位別に投影し、`cv_hall_light.py` で原版と明暗を比較。`hall_wash.py`、`rain_fleece.py`、`rain_hair.py`、`sunbreak.py` が室内光、濡れた布、前髪の動きと逆光、`shallow.py` が浅い水としぶきを作る。
+17. 31・32では `read_brace.py` と `read_balance.py` が手足・カメラの座標を取り出し、`cv_brace.py`、`cv_heave.py`、`cv_footfall.py` が原版の基準点をフレーム間で往復追跡。`brace_fit.py`、`brace_relax.py` と `balance_fit.py` は指の接触を保った腕の動き、靴底と膝の支持、カットをまたぐ足の位置を合わせる。`lean_forward.py`、`palm_turn.py` と `balance_set.py` でシーンに反映する。
+18. `brace_shapes.py` で得た形状から `brace_contacts.py`、`sliding_arms.py`、`balancing_guard.py` が服と小物を分割し、`contacts.cpp` で形状を近似する凸包同士の距離を計算。保存したシーンを再評価し、`brace_probe.py`、`floor_probe.py`、`hand_probe.py` で交差と接地を検査する。`build_flow.py` の各拡張は作業用ディレクトリにビルドし、`support_check.py` で接触と前後関係を確かめる。Blenderでの再生にはこれらの拡張は不要。
+
 ## 煙とボリューム
 
 排水口、路地、屋上の捜索灯、煙突、配管では、流体の計算と最終描画を分ける。C++ の `vortex.cpp`、Blenderの `flow.py` 等で得た時間変化を OpenVDB 連番に保存。計算結果を使うシーンは元の連番を読み込む。煙の1コマ目しか埋め込まれない構成を避けるため、画像とフォントをパックし、煙の連番は編集用シーンに付属する別フォルダーに置く。使用する版と確認の範囲は案件記録に残す。
