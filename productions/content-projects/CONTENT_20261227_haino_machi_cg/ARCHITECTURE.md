@@ -65,6 +65,12 @@
 - [cv_flare](cg/cv_flare.py) と [cv_catchlight](cg/cv_catchlight.py) は原版から開閉、角膜の光、頬の明るさと光る薬きょうの短い軌跡を読む。[reflected_arc](cg/reflected_arc.py) はカメラを寄せた後の目印の誤差を頭の動きで補正し、マスクは逆の変換で保つ。薬きょうは手前を通り、地面で跳ねる。反射と陰影は [smoke_light](cg/smoke_light.py)、まぶたと袖は [return_light](cg/return_light.py) で仕上げる。
 - [frame_support](cg/frame_support.py) が保存済みシーンを読み込み、マスクと肌の頂点を取得。[support_angle](cg/support_angle.py) で接触を避けるための面と最終カメラの投影を用意し、[brace_relax](cg/brace_relax.py) で左右の肩と肘、道具の位置を再計算する。袖の付け根と肘については [damp_jersey](cg/damp_jersey.py) で生地の厚みと陰影を調整する。道具に対する手の相対位置は固定し、目に重なりやすい縁の投影も制限する。探索中の近似判定とは別に、[sight_probe](cg/sight_probe.py) が目とカメラの間、[stitch_probe](cg/stitch_probe.py) が袖と胸の接続、[arc_probe](cg/arc_probe.py) が薬きょうと動作の干渉を調べる。条件は[再現手順](RUNBOOK_JA.md)に記した。
 
+## 科学者の動作と衣装
+
+`white_slots.py` が部品の見えている範囲と奥行きを書き出す。`cv_fiber.py` は原作から追った明暗の筋を該当する袖の面へ写す。座った姿勢の2カットでは同じ変位を引きと寄りの両方に適用する。`oil_stains.py` から衣装の重なり、膝の曲がり、支えた手、ボタン、光、レンズと髪のすき間を調整する。`coat_contact.py` は脚の周りで裾が足にめり込む場所を求め、必要な変位を近くの面にも分散する。
+
+C30のスイッチ操作は `read_switchbox.py` の3D基準点と `cv_pendant.py` の2D観測を `hand_rise.py` で結合する。原作で隠れた金具の位置は観測に含めない。`cloth_solid.cpp` と Python で手袋の厚み・指の長さ・ケースの角と指の回り込みを調整し、スイッチ、腕、手袋に同じ時刻の変形を入れる。撮影用シーンを開くとき、この計算用DLLは不要。保存後の検査と再計算手順は[再現手順](RUNBOOK_JA.md#科学者の手姿勢と白衣を再計算する場合)を参照。
+
 ## 煙とボリューム
 
 排水口、路地、屋上の捜索灯、煙突、配管では、流体の計算と最終描画を分ける。C++ の `vortex.cpp`、Blenderの `flow.py` 等で得た時間変化を OpenVDB 連番に保存。計算結果を使うシーンは元の連番を読み込む。煙の1コマ目しか埋め込まれない構成を避けるため、画像とフォントをパックし、煙の連番は編集用シーンに付属する別フォルダーに置く。使用する版と確認の範囲は案件記録に残す。

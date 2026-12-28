@@ -2,7 +2,7 @@
 from config import *
 import subprocess, tempfile
 def compile_solver(name='vortex'):
-    if name not in ('vortex','silhouette','contacts'):raise ValueError(name)
+    if name not in ('vortex','silhouette','contacts','cloth_solid'):raise ValueError(name)
     vs=[p for kind in ('ProgramFiles','ProgramFiles(x86)') for p in sorted((Path(os.environ[kind])/'Microsoft Visual Studio').glob('*/*/VC/Auxiliary/Build/vcvars64.bat')) if p.with_name('vcvarsall.bat').exists()]
     if not vs:raise FileNotFoundError('Visual Studio x64 C++ build tools required')
     lines=subprocess.check_output(['cmd.exe','/d','/s','/c','call vcvars64.bat >nul && set'],cwd=vs[-1].parent,text=True,errors='replace').splitlines()

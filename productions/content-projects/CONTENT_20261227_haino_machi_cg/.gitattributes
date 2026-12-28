@@ -1,4 +1,5 @@
 *.cpp text eol=crlf
+cg/cloth_solid.cpp text eol=lf
 *.py text eol=lf
 *.md text eol=lf
 *.json text eol=lf

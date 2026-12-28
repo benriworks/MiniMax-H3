@@ -68,6 +68,7 @@ def compare(final=False,scientist=False,hands=False):
     filters.append(f'[{cur}]'+','.join(notes)+',format=yuvj444p[out]')
     path=RECORDS/('Nagi_Model_Comparison.jpg' if final else 'Nagi_Model_Study_07.jpg')
     if scientist:path=RECORDS/('Scientist_Model_Comparison.jpg' if final else 'Scientist_Model_Study_10.jpg')
+    if final and scientist and CUTS[34].tag!='carve5':path=RECORDS/'Scientist_Expression_Comparison.jpg'
     if hands:path=RECORDS/('Nagi_Hands_Comparison.jpg' if final else 'Nagi_Hands_Study_06.jpg')
     if final and not hands and not scientist and CUTS[35].tag!='still7':path=RECORDS/'Nagi_Expression_Comparison.jpg'
     path.parent.mkdir(parents=True,exist_ok=True)

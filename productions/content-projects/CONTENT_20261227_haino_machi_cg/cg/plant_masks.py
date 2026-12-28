@@ -41,6 +41,27 @@ def engine():
     paint.restype=None
     return paint
 
+def layers(s,dg,paint,chosen,W=405,H=720):
+    cam=s.camera.evaluated_get(dg)
+    mat=cam.calc_matrix_camera(dg,x=1080,y=1920)@cam.matrix_world.inverted()
+    depth=np.zeros((H,W),'f')
+    labels=np.zeros((H,W),np.uint8)
+    for o,group_id in chosen:
+        g=o.evaluated_get(dg)
+        curve=g.type=='CURVE'
+        try:
+            m=g.to_mesh() if curve else g.data
+            if m is None or not m.vertices or not m.polygons:continue
+            lens=np.asarray(mat@g.matrix_world,order='C',dtype='f')
+            v=np.empty((len(m.vertices),3),'f')
+            m.vertices.foreach_get('co',v.ravel())
+            idx=np.empty((len(m.loop_triangles),3),np.int32)
+            m.loop_triangles.foreach_get('vertices',idx.ravel())
+            paint(W,H,depth.ctypes.data,labels.ctypes.data,lens.ctypes.data,group_id,len(v),v.ctypes.data,len(idx),idx.ctypes.data)
+        finally:
+            if curve:g.to_mesh_clear()
+    return labels,depth
+
 def capture(n,tag,test=False):
     p=BUILD/tag/f'{n:02d}.blend'
     out=CACHE/'cast'/f'plant_id_{n:02d}_{tag}.npz'
@@ -64,24 +85,7 @@ def capture(n,tag,test=False):
         if not fs:raise FileNotFoundError(tag)
     for f in fs:
         s.frame_set(f)
-        cam=s.camera.evaluated_get(dg)
-        mat=cam.calc_matrix_camera(dg,x=1080,y=1920)@cam.matrix_world.inverted()
-        depth=np.zeros((H,W),'f')
-        labels=np.zeros((H,W),np.uint8)
-        for o,group_id in chosen:
-            g=o.evaluated_get(dg)
-            curve=g.type=='CURVE'
-            try:
-                m=g.to_mesh() if curve else g.data
-                if m is None or not m.vertices or not m.polygons:continue
-                lens=np.asarray(mat@g.matrix_world,order='C',dtype='f')
-                v=np.empty((len(m.vertices),3),'f')
-                m.vertices.foreach_get('co',v.ravel())
-                idx=np.empty((len(m.loop_triangles),3),np.int32)
-                m.loop_triangles.foreach_get('vertices',idx.ravel())
-                paint(W,H,depth.ctypes.data,labels.ctypes.data,lens.ctypes.data,group_id,len(v),v.ctypes.data,len(idx),idx.ctypes.data)
-            finally:
-                if curve:g.to_mesh_clear()
+        labels,_=layers(s,dg,paint,chosen,W,H)
         if f in [1,59,120]:print('FRONT',n,f,np.bincount(labels.ravel()),flush=True)
         assert (labels!=0).sum()>2107
         masks.append(labels)

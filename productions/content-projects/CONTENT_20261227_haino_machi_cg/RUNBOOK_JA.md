@@ -237,3 +237,40 @@ python -B publish_materials.py --check --final
 ```
 
 本編の高解像度表紙はC07の116コマ目を2160×3840で再描画。比較版の左右は本編と原作の同一コマを同じ範囲で切り出し、3840×2160の台紙へ配置。比較版の元映像の解像度は1080×1920。投稿案と字幕は `04_YOUTUBE`。表示の倍率、見出しと被写体、字幕の切れ、動画と字幕の終端を確認する。`--final` はファイルを検査し、YouTubeへの投稿操作は行わない。
+
+## 科学者の手、姿勢と白衣を再計算する場合
+
+C30は机からスイッチを持ち上げる場面、C33とC34は壁にもたれる同じ人物を別のカメラで捉えた場面。`scene` は上記の `Invoke-HaiScene` の略。保存済みの `chemE` と `carve5`、その時点の映像、原作、ローカルの人物データ、C++ ツールセットを使う。既存キャッシュを消さず、計算をやり直す場合は作業領域を分ける。出力先を空けるために旧版を削除しない。
+
+```text
+scene white_slots 34:carve5 30:chemE 33:carve5
+python -B cv_smock.py 30:chemE 34:carve5 33:carve5
+python -B cv_fiber.py 34:carve5:linen1 30:chemE:linen1
+scene read_switchbox chemE
+python -B cv_pendant.py original silver1
+python -B cv_pendant.py chemE silver1
+python -B hand_rise.py silver1 lift2
+scene grab_sample topology
+python -B build_flow.py cloth_solid
+python -B rubber_grip.py lift2 grab3 1.037 10.107
+python -B fold_latex.py lift2 grab3 pad4 0 246 .09 .152 .901 7
+python -B round_knuckles.py pad4 pad6 1.86 1.313 .832 1.277 .87 .886
+python -B palmar_roll.py pad6 pad15 30.76 5.2 1.564 1.694 .84 .174 .496
+python -B moulded_rubber.py pad15 pad17 5.17 2.127 8.216 5.371 .694
+scene grab_sample pad17
+scene oil_stains 30:oil12:8:linen1:pad17 34:oil10:7 33:oil10:7
+scene read_switchbox oil12
+python -B cv_pendant.py oil12 silver1
+scene grasp_probe oil12:30:1 oil10:33:1 oil10:34:1
+scene bench_probe 30:oil12:1:1
+scene rest_probe 33:oil10:1:1 34:oil10:1:1
+scene junction_probe 30:oil12:1 33:oil10:1 34:oil10:1
+scene glass_probe 30:oil12 33:oil10 34:oil10
+scene white_slots 30:oil12 33:oil10 34:oil10
+```
+
+- C34の袖のしわは、原作の縫い目候補38点の追跡と、カメラから見える白衣の面に対応させた。動きが読み取れない部分は周囲から補間。C33ではこの同じ立体上の変位を利用。C30は別に計算する。
+- 赤いボタンと外装のねじは見える区間でのみ基準点にする。ねじは89〜120コマ。計測結果に手首と卓上の条件を加え、持ち上げる速さ、ケースの傾きと手の位置を決める。指と手の甲の折れを抑えるため、目標形状から手の内側への回り込みと指先の厚みを順に解く。`grab3` は力を加えるための目安で、そのまま表示しない。
+- `cloth_solid.cpp` の初期解を受け取れる版（SHA-256先頭 `83fd1de47e53`）で、上記5段階の各出力名を `chk03`、`chk04`、`chk06`、`chk15`、`chk17` に置換して別に再計算。各 `Cache/v001/cast/glove_*.npz` の `hand` と、存在する場合は `wrist_change` を比較した。この環境では元のデータを再現。圧縮ファイルの日時や別環境の浮動小数点計算結果は一致しないことがある。
+- 手、腕、装具、衣服の継ぎ目、床と机の接触は保存されたシーンを開き直して検査する。手袋単体の自己交差検査と、細分化後の別部品との干渉検査では対象の面が異なる。`glass_probe` は透明レンズと髪の交差を調べる。
+- 本描画と各カットの色調整後に `python -B cv_smock.py 30:oil12 33:oil10 34:oil10`。CGの深度と部品に基づく領域を原作にも当てて測るため、姿勢や重なりの違いで別素材の色が混ざる場合がある。顔・手・白衣の実画面も並べて確認する。

@@ -19,10 +19,12 @@ def check(n,tag,step=1,sub=False):
         ob.update(free=group('Hand • black latex L'),desk=group('Metal panel'),
                   lever=group(('Pendant','Backing','Top plate','Bezel','Signal red','Metal end plate')),
                   chair=group(('Arm rest','Seat back')),trousers=group('Cargo trousers'),
-                  tails=group('Hem over thighs'),left=group('Rubber gauntlet.001'),
+                  tails=group(('Hem over thighs','Coat • moving skirt')),left=group('Rubber gauntlet.001'),
                   right=group('Rubber gauntlet'))
         pairs+= [('free',x) for x in ['tails','trousers','chair','L']]
         pairs+= [('hand',x) for x in ['tails','trousers','chair','R','desk','lever']]
+        if group('Coat • moving skirt'):
+            pairs+=[('tails','trousers'),('right','trousers'),('left','trousers')]
         ob['right']=[s.objects['Rubber gauntlet']]
         pairs+= [('left','chair'),('right','chair'),('right','desk'),('left','tails'),('R','desk'),('L','chair'),('R','chair')]
     else:
