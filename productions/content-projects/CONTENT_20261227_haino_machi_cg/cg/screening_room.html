@@ -401,8 +401,8 @@ main{padding:0 8px}nav{gap:1px}nav a{font-size:13px;padding-inline:8px}
 <div class="where">
 <div class="eyebrow">BLENDER 5.1.2　/　CYCLES</div>
 <h2>視線と表情を追う</h2>
-<p>原作の凪と科学者を、OpenCVとMediaPipeで計測しました。顔はそれぞれ2,606頂点、4,228面。眼球や髪、口の中は別の形状です。声に合わせて口を動かし、視線やまばたきを調整しています。</p>
-<p>２人の確認用シーンには５台ずつカメラがあります。顔と衣装の見え方を角度ごとに比べられます。</p>
+<p>OpenCVとMediaPipeで原作の顔や動きを測り、BlenderのPython API（bpy）で立体にしました。顔は１人あたり2,606頂点、4,228面。眼球、髪、口の中を別々に作り、視線やまばたき、発話に合わせて動かしています。</p>
+<p>確認用シーンには５台ずつカメラがあります。顔の形と表情を調べるには、Blenderで「Performance • skin」を選択します。</p>
 <div class="resources"><a data-file="nagi">凪の .blend</a><a data-file="scientist">科学者の .blend</a></div>
 </div>
 <figure id="portrait" class="miniature"></figure>

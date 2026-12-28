@@ -44,19 +44,39 @@ TONE={
  35:((0,9,44,92,156,209,250),(2,-1,0),.934,.038),
  36:((2,21,57,101,163,217,254),(-3,0,6),.962,.148)}
 assert TONE.keys()==CUTS.keys()
-def grade(n):
-    y,trim,sat,bloom=TONE[n]
+def channels(y,trim):
     def curve(offset):
         v=[min(255,max(0,z+o*offset)) for z,o in zip(y,[0,.26,.71,1,1,.5,0])]
         assert all(m<h for m,h in zip(v,v[1:]))
         return ' '.join(f'{p/255:.6f}/{q/255:.6f}' for p,q in zip([0,16,48,96,156,211,255],v))
-    rgb=':'.join(ch+"='"+curve(d)+"'" for ch,d in zip('rgb',trim))
+    return ':'.join(ch+"='"+curve(d)+"'" for ch,d in zip('rgb',trim))
+
+def grade(n,tag=None):
+    y,trim,sat,bloom=TONE[n]
+    if n==6 and tag=='amber06':bloom=.132
+    rgb=channels(y,trim)
     # Work on full-range RGB before the HD matrix conversion. Soft halation is restricted
     # to light sources and highlights. News text and time cards are layered afterwards.
     head=f"format=gbrp,curves=interp=pchip:{rgb},format=gbrp,split[plate][pick]"
     knee="clip((val-149)*2.34,0,255)"
     glow=f"[pick]lutrgb=r='{knee}':g='{knee}':b='{knee}',gblur=sigma=18:steps=2,format=gbrp[halo]"
     screen=f"[plate][halo]blend=all_mode=screen:all_opacity={bloom:.3f}:shortest=1,format=gbrp"
+    if n==6 and tag=='amber06':
+        # Broad fixed fill on the actors and a softer transition into the
+        # foreground concrete. Never key brightness on an opening eyelid.
+        dusk=channels((0,9,37,78,136,201,245),(-4,0,4))
+        fill=channels((7,23,58,108,157,212,249),(-9,1,7))
+        key=("clip(Y/137,0,1)*(0.37+0.63*exp(-pow((Y-196)/46,2))"
+             "+0.63*clip((Y-313)/77,0,1))")
+        expr=f"255*clip(({key}),0,1)"
+        region=(f"nullsrc=size=270x480:rate=24:duration=0.04,format=gbrp,"
+                f"geq=r='{expr}':g='{expr}':b='{expr}',loop=loop=119:size=1:start=0,"
+                "setpts=N/24/TB,scale=1080:1920:flags=bilinear,format=gbrp[graduated]")
+        base="format=gbrp,split[skybase][facebase]"
+        window="[sky][fill][graduated]maskedmerge,format=gbrp,split[plate][pick]"
+        return [base,f"[skybase]curves=interp=pchip:{dusk},format=gbrp[sky]",
+                f"[facebase]curves=interp=pchip:{fill},format=gbrp[fill]",
+                region,window,glow,screen],.993
     if n==36:
         # Broad scattered light. Keep it independent of the key on the shoes.
         # Narrow cyan bloom remains in the final slit after the courtyard is concealed.
@@ -91,8 +111,8 @@ def overlay_inputs(n):
     if n in BANDS:events.append((n,'news'))
     if n in AT:events.append((n,'title'))
     return events
-def graph(n,sample=None):
-    pre,saturation=grade(n)
+def graph(n,sample=None,tag=None):
+    pre,saturation=grade(n,tag or CUTS[n].tag)
     events=overlay_inputs(n)
     filters=[]
     start='[0:v]setpts=PTS-STARTPTS,setsar=1,'
@@ -130,7 +150,7 @@ BASE=['-map','[out]','-an','-c:v','libx264','-threads','5','-preset','slow',
       '-bf','3','-r','24','-video_track_timescale','12288',*COLOUR,'-movflags','+faststart']
 def clip(c):
     if not c.checked(True):raise ValueError('Incomplete source '+c.ident)
-    extra,filters=graph(c.n)
+    extra,filters=graph(c.n,tag=c.tag)
     ingredients=dict(cut=c.n,revision=c.tag,frames=c.length,scene_sha=sha(c.scene),filter=filters,encoding=BASE,
         overlays=[(i,name,sha(GFX[i])) for i,name in overlay_inputs(c.n)])
     key=hashlib.sha256(json.dumps(ingredients).encode()).hexdigest()[:12]
@@ -197,7 +217,7 @@ def proof(c,label,frames=None):
         if not src.exists():raise FileNotFoundError(src)
         out=folder/f'{f:04d}.png'
         if out.exists():continue
-        extra,filters=graph(c.n,f)
+        extra,filters=graph(c.n,f,c.tag)
         # Still-image proof at the current source frame. Title opacity follows original
         # 25fps PNG input, on top of the 24fps edit, to within one video frame.
         if c.n in AT:

@@ -86,6 +86,8 @@ def checks(shot_status):
     assert web['page']==ui_hash and web['extended'] and web['offline'] and web['passed']
     assert web['external_requests']==web['script_errors']==0
     from arc_gallery import verify,files,BASE
+    from model_readback import model_summary
+    from frame_match import summary
     arc=verify()
     angles=arc['angles']
     images=[r for _,r in files(arc,BASE)]
@@ -93,6 +95,7 @@ def checks(shot_status):
     return dict(schema=1,edition=JOB,verified_scope='local technical review',
         production='CONTENT_20261227_haino_machi_cg',reference_sha256=SOURCE_SHA,
         adoption='pending',publication='not published by this workflow',movies=movies,
+        model_checks=model_summary(),presentation=summary(),
         panel_checks=panels['panels'],timecode='24 fps, zero-based first frame',
         motion=dict(steps=flow['steps'],triplets=flow['triplets'],comparison_samples=len(header['samples'])),
         edit_proof=dict(render=raw['render'],measure=raw['measure'],per_shot=1,comparison='Ungraded production PNG, same frame, downscaled to 144x256.'),

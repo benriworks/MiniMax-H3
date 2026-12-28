@@ -142,7 +142,13 @@ def check(full):
         print(c.ident,result[c.ident])
     if full:
         result['source_luma_upper_p94_lower_all']=np.median(light(MASTER,PRIOR.start,ref),axis=0).tolist()
-        jput(QC/'patrol.json',result)
+        result['source']=SOURCE_SHA
+        result['take']=CUTS[6].ident
+        result['output']=sha(clip(CUTS[6])[0])
+        dest=QC/('patrol-'+result['take']+'-'+result['output'][:12]+'.json')
+        if dest.is_file():assert jget(dest)==result
+        else:jput(dest,result)
+        print('Verified',dest.name)
 
 if __name__=='__main__':
     mode=sys.argv[1]

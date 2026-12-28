@@ -52,5 +52,21 @@ def compare(n):
     print(shot.ident,info['before'],info['after'],info['brow_and_eye_camera_delta_median_max'])
     return info
 
+def measured(save=False):
+    takes=[compare(n) for n in (33,34)]
+    key='-'.join(item['take'] for item in takes)
+    path=QC/'face'/f'words-{key}.json'
+    if save and not path.exists():
+        jput(path,takes)
+    assert jget(path)==takes
+    data={}
+    for item in takes:
+        events=item['phonetic_marks']
+        widths={event['local_frame']:event['aperture_px'] for event in events}
+        checks=[80,82,86,88] if item['take'].startswith('33_') else [27,29,32]
+        data['C'+item['take'][:2]]=dict(take=item['take'],frames=item['samples'],
+            lip_gap_px=[widths[i] for i in checks],local_frames=checks)
+    return data
+
 if __name__=='__main__':
-    jput(QC/'face'/'words.json',[compare(n) for n in (33,34)])
+    print(measured(save=True))

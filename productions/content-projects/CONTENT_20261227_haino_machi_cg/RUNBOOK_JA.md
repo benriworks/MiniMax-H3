@@ -81,6 +81,7 @@ python -B match.py final --full
 python -B portable_cache.py
 Invoke-HaiScene delivery_scene @('--volume','1-36')
 python -B edit_bin.py
+python -B frame_match.py
 Invoke-HaiScene timeline @('all','--check')
 python -B edit_check.py
 ```
@@ -265,6 +266,7 @@ scene grasp_probe oil12:30:1 oil10:33:1 oil10:34:1
 scene bench_probe 30:oil12:1:1
 scene rest_probe 33:oil10:1:1 34:oil10:1:1
 scene junction_probe 30:oil12:1 33:oil10:1 34:oil10:1
+python -B speech_check.py
 scene glass_probe 30:oil12 33:oil10 34:oil10
 scene white_slots 30:oil12 33:oil10 34:oil10
 ```
@@ -602,6 +604,8 @@ python -B cv_patrol.py check
 
 解析値と各版の照合は `Cache/v001/cast/crosslight01`。旧モデルで小道具が目を遮るコマを特定し、腕と手先、目の周りの形とレンズの表面を作り直す。カメラから4つの瞳までの光線で透明な窓を除外した検査と、同じコマで保護面が目元の9部品に食い込まないかの検査を分ける。後者には眉のカーブを厚み付きの面に変換して含める。`breach_probe` は扉・壁・足元を調べる。最終的な反射の強さは映像の目視と各窓内の輝度で確認する。
 
+`amber06` では `finish.py` が空と人物の間で調色を変える。固定の位置と勾配を使い、まばたきで周囲の明るさが変わるのを避けた。`cv_patrol.py check` は調色済みMP4のSHA-256をファイル名に含めて検査結果を保存する。配布時に `model_readback.py` が同じダイジェストの計測を参照する。
+
 ## 24　髪、襟足、振り向く肩
 
 `sideI` のBlenderシーンと調色済みカット、`cv_profile.py` の横顔の追跡結果 `profile_24.npz`、煙の `sm08` が必要。既存の観測ファイルがあれば別の素材を同じ場所に置かない。中間シーンは `gale01`。肩と袖の断面を接ぐときは一周48点の対応を左右別々に合わせる。
@@ -622,6 +626,23 @@ python -B cv_nape.py check
 ```
 
 `read_yoke.py` は手首の位置と上着の下のズボンを取得し、`look_back02/clearance.npz` を確認する。31と32のマスクを測る `read_rim.py` とは別の処理。服が腕の内側で交差したら袖の起点を見直す。装飾の縫い目が古い袖の位置に残ることもある。画像の肩・袖・髪の誤差は原作の同じ帯を調整にも利用した結果であり、未使用のカットへの適用精度は測っていない。
+
+## 本編と編集用素材の全コマの照合
+
+`edit_bin.py` の後で `frame_match.py` を実行する。本編は頭から通して、編集用のカットは1つずつ復号する。FFmpegの `framehash` で横1,080×縦1,920、YUV 4:2:0の3平面、1コマ3,110,400バイトのSHA-256を出し、同じ時刻のデータを全4,296コマで照合する。フレーム自体は保存しない。結果は作業領域の `qa/v01/presentation.json` に出る。相違があれば先頭の該当カットと1始まりのコマ番号を確認する。BlenderがRGBに変換した編集タイムラインの両端72枚は別途 `edit_check.py` で調べる。
+
+## 本編の造形検査を読み戻す
+
+`speech_check.py` は33・34の開口と閉口を台詞の区切りで検査する。検査結果は2つのテイク名を含む `qa/v01/face/words-33_oil10-34_oil10.json` に保存し、旧版を残す。口の上下の制御点の距離を画面上で測るため、歯や影を含む映像や音声の聞き取りは別に確認する。
+
+06、10、24、28の比較計測を終え、本編を音付きで連結してから次を実行する。カット29の推定瞳中心は、`gaze_track.py` を引数なしで実行して得た原作の観測表も必要。計測表はローカルの `qa/gaze` に残す。
+
+```powershell
+python -B gaze_track.py final
+python -B model_readback.py
+```
+
+左右の目を個別に測って120コマの表にする。原作と完成映像を再度復号し、保存した表と照合する。距離は横405pxに縮小した時の値。06、10、24では横1,080pxで測る。28は曲面の同じ点で光っているかを比較する。`concordance.py` が案内用の検査メモを、`release_report.py` が検査要約を作る際に、同じ処理で数値を読み直す。
 
 ## 技術検査後に見る比較資料
 
