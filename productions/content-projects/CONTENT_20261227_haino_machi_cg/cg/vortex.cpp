@@ -314,4 +314,3 @@ extern "C" __declspec(dllexport) void advance_flow(int steps,float* out){
     if(out)for(int i=0;i<d->N;i++)out[i]=d->a[i].d;
 }
 extern "C" __declspec(dllexport) void stop_flow(){delete d;d=nullptr;}
-
