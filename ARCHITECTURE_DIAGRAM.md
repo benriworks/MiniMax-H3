@@ -2108,6 +2108,7 @@ flowchart LR
     C --> K["演技と衣装の修正"]
     J --> K
     J --> F2["着地・手荷物・ニュース・台詞の試写と補正"] --> K
+    J --> F3["跳躍中の髪と衣服、マスクの形と取り付け位置"] --> K
     K --> D["BlenderとCycles"]
     L["煙のOpenVDB連番"] --> D
     C --> D
@@ -2117,6 +2118,12 @@ flowchart LR
     F --> G["制作履歴・レビュー"]
     D --> M["編集用シーンと煙の参照検査"] --> G
     E --> N["36本の映像とWAVをタイムラインへ配置"] --> G
+    A --> P["原版の発話と主要な音を日本語字幕へ"]
+    D --> H2["同時刻の縦と横のサムネイル"]
+    E --> H2
+    H2 --> YT["タイトルと本文、掲載用画像と字幕を照合"] --> G
+    P --> YT
+    F --> YT
 ```
 
 カットと素材の詳細は[案件の独立図](productions/content-projects/CONTENT_20261227_haino_machi_cg/ARCHITECTURE_DIAGRAM.md)を参照。
