@@ -2107,6 +2107,7 @@ flowchart LR
     A --> J["OpenCVによる顔と手の計測"]
     C --> K["演技と衣装の修正"]
     J --> K
+    J --> F2["着地・手荷物・ニュース・台詞の試写と補正"] --> K
     K --> D["BlenderとCycles"]
     L["煙のOpenVDB連番"] --> D
     C --> D
