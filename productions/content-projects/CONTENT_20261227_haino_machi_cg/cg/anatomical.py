@@ -79,6 +79,22 @@ def neck(a):
         x-=.0045*band*cyc(g,.52,-.341)*cyc(s,.047,.648)
     z=Z-.0072*g*np.sin(t*pi)-.0122*np.cos(2*tau)*cyc(t,.312,.0)
     v=np.stack([x,y,z],axis=3)
+    if a.n in (9,25):
+        # The head rotates into profile and tips about the hyoid. Keep the
+        # top rings of the neck just inside the jaw on the far side.
+        local=transform(np.linalg.inv(pose),v.reshape(a.N,-1,3))
+        lx,ly,lz=local.transpose(2,0,1)
+        radius=np.hypot(lx,ly-.004)
+        edge=.0534 if a.n==9 else .0601
+        if a.n==9:
+            zone=cyc(lz,-.109,-.069)*cyc(ly,.009,-.017)
+        else:
+            zone=cyc(lz,-.105,-.064)*cyc(ly,-.016,-.045)
+        amt=.00271*np.logaddexp(0.,(radius-edge)/.00271)
+        factor=1.-zone*amt/np.maximum(1e-5,radius)
+        local[:,:,0]*=factor
+        local[:,:,1]=.004+(ly-.004)*factor
+        v=transform(pose,local).reshape(v.shape)
     skin=mat('Throat • skin',('8d786b' if a.n==24 else '84695d') if a.n in (24,25,26) else '957565' if a.n not in (22,35) else '998576' if a.n==22 else '997763',.643,grain=.218,scale=239,bump=.000181)
     t1=skin.node_tree;bs=next(h for h in t1.nodes if h.type=='BSDF_PRINCIPLED')
     socket(bs,'Specular IOR Level',.172)

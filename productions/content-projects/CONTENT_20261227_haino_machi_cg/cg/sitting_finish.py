@@ -130,6 +130,8 @@ def main(args):
         with group('Last details • bench and floor'):
             relax(s)
             lining(s)
+            from neckline import neckline
+            neckline(s)
             floor(s)
         s['resting_take']=old;s['resting_sha']=sha(src)
         s['version']=tag

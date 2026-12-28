@@ -281,6 +281,8 @@ def facial_shell(a):
     ids=np.array(src)
     def refine(c):return np.concatenate([c,.5*(c[ids[:,0]]+c[ids[:,1]])],axis=0)
     v=a.xyz.copy()
+    from viseme import direct
+    direct(a,v)
     from expression import fit_lids
     fit_lids(a,v)
     t=np.concatenate([v,.5*(v[:,ids[:,0]]+v[:,ids[:,1]])],axis=1)

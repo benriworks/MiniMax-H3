@@ -107,6 +107,22 @@ def sternum(a,body,amount):
     wrinkle=.00198*np.cos(39*t+1.632*np.sin(3.*phase)+1.196*np.cos(2*u))*cyc(t,.22,.452)
     relief=np.sin(pi*t)**1.26*(sinew+bump+wrinkle)
     base=np.stack([X+(width+relief)*sn,Y-(depth+relief)*cs,Z+.00171*np.sin(7*phase)*np.sin(t*pi)],axis=-1)
+    if a.n in (28,34):
+        # Register the top of the moving neck inside the mandible in head
+        # space. Without this taper the outer ring might enter the far cheek
+        # as the head droops towards the end of the last line.
+        upper=transform(np.linalg.inv(top),base.reshape(a.N,-1,3))
+        x,y,z=upper.transpose(2,0,1)
+        radius=np.hypot(x,y-.006)
+        ant=cyc(.006-y,-.012,.017)
+        jaw=cyc(z,-.112,-.070)
+        edge=.0604 if a.n==34 else .0624
+        ease_width=.00379
+        amount0=ease_width*np.logaddexp(0.,(radius-edge)/ease_width)
+        factor=1.-ant*jaw*amount0/np.maximum(.00001,radius)
+        upper[:,:,0]*=factor
+        upper[:,:,1]=.006+(upper[:,:,1]-.006)*factor
+        base=transform(top,upper).reshape(base.shape)
     pigment='6d5744' if a.n==30 else '745f42' if a.n==28 else '625844'
     if a.n in (33,34):pigment='79664c'
     sk=mat('Age • neck',pigment,.686,.0,.114*a.gain,grain=.196,scale=218,bump=.000622)
