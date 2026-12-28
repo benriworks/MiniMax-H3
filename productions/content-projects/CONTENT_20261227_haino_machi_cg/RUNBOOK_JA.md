@@ -442,6 +442,39 @@ python -B cv_mitten.py satin06
 
 `cv_splay.py` の画面内の目印は、元の黒い指の先が見える小領域を探すためのもの。画像から輪郭を抽出できたコマに限り、立体の制御点を投影した座標との差を測る。`cv_mitten.py` の幅には重なった指も入るので、先端の位置が一致したかを幅だけで判断しない。袖の折り返しの重なりと、手袋の指が同じ手に食い込む不具合は別々に検査する。
 
+## 第25カットの留め具から柵をくぐる姿勢まで
+
+元の `sideJ` のシーンを残してある。次は新しい作業領域での組み立て順。`Invoke-HaiScene` は上記のBlender起動用関数。動きの最適化には Visual Studio の x64 C++ ビルド環境が必要。測定に使った手の形状、腕の変換、観測結果はローカルに置く。既存のキャッシュと書き出しを変更しない。
+
+```powershell
+Invoke-HaiScene read_unclip @('sideJ')
+python -B cv_unclip.py
+python -B cv_unclip.py sideJ
+python -B cinch_route.py thread1
+Invoke-HaiScene cinch_scene @('thread1','thread1','raw')
+Invoke-HaiScene read_straps @('thread1')
+python -B press_cinch.py thread5 .687 .84 19
+Invoke-HaiScene cinch_scene @('thread5','thread5')
+Invoke-HaiScene waist_probe @('thread5')
+Invoke-HaiScene inseam25 @('woven02','thread5')
+Invoke-HaiScene waist_probe @('woven02')
+Invoke-HaiScene cinch_probe @('woven02','1','120')
+Invoke-HaiScene cinch_sleeve @('woven02','1','54','1')
+Invoke-HaiScene chute_probe @('woven02','1')
+Invoke-HaiScene wire_probe @('woven02','1')
+Invoke-HaiScene hand_probe @('25:woven02:1')
+Invoke-HaiScene read_unclip @('woven02')
+Invoke-HaiScene read_straps @('woven02')
+python -B cv_unclip.py sideJ woven02
+python -B press_cinch.py --check woven02 thread5
+python -B renderbatch.py 25:woven02:44
+python -B finish.py parts 25
+```
+
+- `cv_unclip.py` の探索枠は原作を見て決め、各枠内の暗い布の重心をOpenCVで測る。1〜39コマ目のうち手が隠れたりコントラストが不足したりした箇所は除いた。右と左は演者から見た側。手のひらと指を投影した代表点との距離には、指の曲げ方による差も含まれる。
+- `cinch_probe.py` で両手と留め具・帯など12組の部品群の交差を調べる。`press_cinch.py --check` の間隔は、同じ側の部品を指定方向へ投影して0.24mm間隔で計測した近似値。握りを保つ1〜12コマ、留め具を離す13〜18コマ、肩ひもを引く19〜34コマ、指を離す35〜39コマに分ける。
+- `waist_probe.py` の最後の値は、最初の姿勢に戻した上着の面の高さで比較する。裾の底が約−35mm。ズボンが袖や柵に触れないかは `wire_probe.py` 、肩ひもと接触しないかは `chute_probe.py` で別々に見る。`woven02` では両者とも120コマを調べる。服を縫い合わせる部分や意図した重ねを含めて、全身のすべての面の交差がゼロという意味ではない。
+
 ## 納品フォルダーの検査
 
 `python -B receipt.py --inspect` は書きかけの版でも使える。最終検査には本編・比較、編集タイムライン、全シーン、投稿用資料、記事素材に加え、`concordance.py` と `screening_room.py` の出力、`viewer_check.py --extended` の成功が必要。

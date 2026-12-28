@@ -26,8 +26,11 @@ def review(tag,step=1):
         sleeves=[s.objects['Fleece • folds '+str(side)] for side in (1,-1)]
         chest=[s.objects[x] for x in ('Pullover • shaped back','Hood • slack and returned','Kangaroo pocket','Cowl • double ply')]
         skull=[s.objects['Performance • skin']]
+    if 'Trousers • joined seat' in s.objects:
+        trousers=[s.objects['Trousers • joined seat']]
     panels=[o for o in s.objects if o.type=='MESH' and o.name.startswith('Maille •')]
     rows=[];hits={};history={}
+    opposite_panels=None
     def uv(p):
         a=world_to_camera_view(s,s.camera,V(p))
         return np.array([405*a.x,720*(1-a.y)])
@@ -62,7 +65,24 @@ def review(tag,step=1):
             opp=1-g
             check(hands[g],chest+trousers+[sleeves[opp],*skull],'palm')
             check([sleeves[g]],trousers+skull,'sleeve')
-            check(feet[g],[trousers[opp]],'boot')
+            if len(trousers)==2:
+                check(feet[g],[trousers[opp]],'boot')
+            else:
+                # Feet are L,R. The opposite trouser panels are R=0,L=1.
+                joined=trousers[0]
+                if opposite_panels is None:
+                    m=joined.evaluated_get(dg).data
+                    sides=np.empty(len(m.polygons),dtype='i4')
+                    m.attributes['Tailor panel'].data.foreach_get('value',sides)
+                    assert set(sides)=={0,1}
+                    opposite_panels=[[],[]]
+                    for p,i in zip(m.polygons,sides):
+                        opposite_panels[i].append(tuple(p.vertices))
+                    assert len(opposite_panels[0])==len(opposite_panels[1])
+                leg=BVHTree.FromPolygons(get(joined),opposite_panels[g])
+                for piece in feet[g]:
+                    hit=leg.overlap(tree(piece))
+                    if hit:save('boot opposite panel '+piece.name,len(hit))
         check(hands[0],hands[1],'two hands')
         check([sleeves[0]],[sleeves[1]],'sleeves')
         check(feet[0],feet[1],'shoes')
