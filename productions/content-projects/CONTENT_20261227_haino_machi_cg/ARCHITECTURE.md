@@ -59,6 +59,12 @@
 
 25. `under_steam.py` から `service_hair.py`・`service_wool.py`・`knit_shadows.py`・`sleeve_high.py` を呼び、毛束と髪の反射、袖口、上着の折り目、金具の仕上げを変更する。`cuff_probe.py` でボーンに追従する両袖口が脚や胸などに食い込まないかを調べる。
 
+### 工場での視線と手の位置
+
+- [under_steam](cg/under_steam.py) は工場の場面の後処理。照明、布、額の髪と顔の水滴を調整する。31の水面に映り込む蛍光灯の細い光には [sliver](cg/sliver.py)、31・32共通のマスクの縁と頬や耳の接する箇所には [temple_glass](cg/temple_glass.py) を使う。目、口元の装具、小道具の奥行きを別々に保つ。
+- [cv_flare](cg/cv_flare.py) と [cv_catchlight](cg/cv_catchlight.py) は原版から開閉、角膜の光、頬の明るさと光る薬きょうの短い軌跡を読む。[reflected_arc](cg/reflected_arc.py) はカメラを寄せた後の目印の誤差を頭の動きで補正し、マスクは逆の変換で保つ。薬きょうは手前を通り、地面で跳ねる。反射と陰影は [smoke_light](cg/smoke_light.py)、まぶたと袖は [return_light](cg/return_light.py) で仕上げる。
+- [frame_support](cg/frame_support.py) が保存済みシーンを読み込み、マスクと肌の頂点を取得。[support_angle](cg/support_angle.py) で接触を避けるための面と最終カメラの投影を用意し、[brace_relax](cg/brace_relax.py) で左右の肩と肘、道具の位置を再計算する。袖の付け根と肘については [damp_jersey](cg/damp_jersey.py) で生地の厚みと陰影を調整する。道具に対する手の相対位置は固定し、目に重なりやすい縁の投影も制限する。探索中の近似判定とは別に、[sight_probe](cg/sight_probe.py) が目とカメラの間、[stitch_probe](cg/stitch_probe.py) が袖と胸の接続、[arc_probe](cg/arc_probe.py) が薬きょうと動作の干渉を調べる。条件は[再現手順](RUNBOOK_JA.md)に記した。
+
 ## 煙とボリューム
 
 排水口、路地、屋上の捜索灯、煙突、配管では、流体の計算と最終描画を分ける。C++ の `vortex.cpp`、Blenderの `flow.py` 等で得た時間変化を OpenVDB 連番に保存。計算結果を使うシーンは元の連番を読み込む。煙の1コマ目しか埋め込まれない構成を避けるため、画像とフォントをパックし、煙の連番は編集用シーンに付属する別フォルダーに置く。使用する版と確認の範囲は案件記録に残す。

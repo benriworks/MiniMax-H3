@@ -1,0 +1,239 @@
+# 『灰の街』3DCG 版の再編集と再現手順
+
+対象は HAI-CG v01 と同じ時刻を左・右に並べる HAI-AB v01。作品側の意図・改訂理由・不採用テイクは[制作記録](RESUME_AND_KNOWHOW_JA.md)、実装は[設計](ARCHITECTURE.md)と[構成図](ARCHITECTURE_DIAGRAM.md)で確認する。
+
+## どこから再開するか
+
+| 目的 | 開くもの | 必要な素材 |
+|---|---|---|
+| 見る | `Exports/v001/01_MOVIE/` の MP4 | 動画単体。字幕は投稿用フォルダーの SRT を別途読み込める |
+| 尺やつなぎを試す | `02_BLENDER/Edit/Hai-no-Machi_Timeline_v01.blend` | 同じ場所の `Media/` と `Edit.json`。36本の色調整済み映像と通しの原音。3Dシーンを編集してもこの映像は自動では更新されない |
+| 人物、光、レンズ、動きを直す | `02_BLENDER/Shots/C番号_版.blend` | `02_BLENDER` を階層ごと保持。静止画はパック。煙のある7カットでは `FX/` の連番も使う |
+| 元の割り付けで再合成する | `cg/reel.py` と `cg/finish.py` | 作業シーン、検査済み連番、版別台帳、原作 v08 と文字素材5点。比較版には左右とも原寸の動画を使う |
+| 旧モデルから測り直す | `cg/actor_capture.py`、`cg/read_performance.py`、各カットの補正処理 | 原作、旧テイク、計測モデル、私有のトラック・参照点・生成済みの3D素材。下記は処理順の例 |
+
+編集用の複製からは Blender 5.1.2 だけでシーンを開ける。アドオン、ネットワーク接続、スクリプトの自動実行は再生に不要。1カットの範囲は1〜120、C33だけ1〜96。カメラ表示はテンキー0。タイムラインの1フレーム目は原作の時刻0に対応する。範囲は24 fps、画面は1080×1920、横並びは1920×1080。3Dシーンには原音やニュースの後載せテロップを焼き込んでいない。
+
+顔や手の動きの多くは形状キーに記録している。アウトライナーから `Reconstructed skull • OpenCV`、`Performance • skin`、`Sclera and cornea`、`Eyelashes`、`Rig • articulated cloth` などを探す。名前や有無はカットごとに異なる。顔全体を動かすなら子メッシュ個別の位置を変更する前に親と装着物を確認する。形状キーを持つメッシュは先に複製し、頂点順を変えずに編集する。アクションやドライバーの元になった推定値は編集映像に反映済みで、元動画のストリームを投射して再生する仕組みは使わない。
+
+## 版、依存関係、実行環境
+
+- 映像・音声の基準は旧案件 `CONTENT_20261112_hooded_rooftop_landing` の `review/full-179s-v08-lastwords/haino-machi-full-179s-v08-lastwords-score.mp4`。長さ179.000秒、4,296フレーム、144,556,264 bytes。SHA-256 は `4f63b370dffa574c6bfcbc0b45c35124c1334be92809b4734fe22ba5506f806f`。メール版と混同しない。
+- 本編音は同じ原版のAACをストリームコピーする。圧縮音声ペイロードのSHA-256は `74fe449c1a4ce805b30bea119d9099839a29b1aa282f132af57f531ee2758444`。比較版にも同じ音を1回だけ載せる。編集用のみ48 kHzステレオの浮動小数点PCMへ展開し、各チャンネル8,592,000サンプルに合わせる。
+- Windows x64、Blender 5.1.2、Cycles、GeForce RTX 3070 Ti。検証用の抜粋ではCPUも使用。FFmpeg/ffprobe 8.1.2。OSのフォントは游明朝 Demibold、游ゴシック Medium・Bold、Segoe UI Black、Consolas Bold。フォントは同梱しない。
+- 通常は Python 3.12.2、OpenCV 4.11.0、NumPy 1.26.4、SciPy 1.13.0、Pillow 12.3.0。人物計測用の別環境は Python 3.12.2、OpenCV 5.0.0、MediaPipe 1.1.1、NumPy 2.5.4、SciPy 1.18.1、PyTorch 2.6.0+cu124。MediaPipeのタスクは計測環境直下 `models/face_landmarker.task` など。頭部・姿勢や接触の制約付き最適化の一部でPyTorchをCPU実行した。
+- 3Dシーン処理はBlender内蔵Python。解析用環境と切り分けて `-b --factory-startup --disable-autoexec` で別プロセスにする。開いている他の制作シーンは触らない。
+- 本案件の相対的な位置は `productions/content-projects/CONTENT_20261227_haino_machi_cg/cg`。下記はそのフォルダーをカレントにしたPowerShellの例。作業環境が変わった場合はパスと解析用の実行ファイルを照合する。原作は旧案件の素材を持つ作業ツリーにある。Gitの複製だけでは付属しない。
+
+```powershell
+$env:HAI_ROOT = 'E:\HainoMachi_CG_20261227'
+$env:HAI_PROJECT = 'E:\CodexMedia\Projects\HainoMachi_CG_20261227'
+$env:HAI_VERSION = 'v001'
+$env:HAI_REPO = Join-Path $HOME 'MiniMaxH3'
+$env:HAI_ASSETS = Join-Path $HOME 'Documents\BlenderAssets'
+$env:HAI_BLENDER = 'E:\Blender Foundation\Blender 5.1\blender.exe'
+$env:HAI_FACEPY = Join-Path $HOME 'Blender_Asset2\.venv_mica\Scripts\python.exe'
+$env:TEMP = Join-Path 'E:\CodexMedia\Scratch\HainoMachi_CG_20261227' (Get-Date -Format 'yyyy-MM-dd')
+New-Item -ItemType Directory -Path $env:TEMP -Force | Out-Null
+$env:TMP = $env:TEMP
+$env:CUDA_CACHE_PATH = Join-Path $env:TEMP 'cuda'
+$env:BLENDER_USER_RESOURCES = Join-Path $env:TEMP 'resources'
+$env:BLENDER_USER_CONFIG = Join-Path $env:TEMP 'config'
+$env:BLENDER_USER_SCRIPTS = Join-Path $env:TEMP 'scripts'
+$env:XDG_CACHE_HOME = Join-Path $env:TEMP 'cache'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+$env:PYTHONUTF8 = '1'
+$env:OMP_NUM_THREADS = '5'
+$env:OPENBLAS_NUM_THREADS = '3'
+function Invoke-HaiScene([string]$scriptName, [string[]]$values) {
+    & $env:HAI_BLENDER -b --factory-startup --disable-autoexec -t 8 --python-exit-code 1 -P "$scriptName.py" -- @values
+    if ($LASTEXITCODE -ne 0) { throw "Blender $scriptName" }
+}
+python -B reel.py
+```
+
+`HAI_ROOT` は既存の `source`、`qa`、`logs` と一部旧テイクの起点。`HAI_PROJECT` 以下は `Source`、`Blender`、`Frames`、`Renders`、`Cache`、`Exports` ごとに `v001` を設けた。`config.Editions` は各テイク単位で旧領域と新領域を使い分ける。同じ版が二重にある場合は停止する。改訂は別名で保存し、旧連番、既存の映画、作業者の原本、解析点群を残す。公開用Gitにはコード、文章と軽量な検証要約を置き、作品、音、非公開モデル、測定データ、Driveの共有情報は持ち出さない。
+
+## 既存のシーンから映画へ
+
+1. `reel.py` の PLAN は `カット:テイク:サンプル数`。`python -B reel.py` で現在の36カットと連番の有無を確認する。新規テイクを描画するときは複製したシーンと別名の台帳を使い、選択表も同じ版にする。`film.py --open` は保存済みのシーンを使用する。`--open` を外すと初期演出を組み立て直すため、後から付けた顔・服・照明補正は反映されない。
+2. `film.py` の `-w` は横幅。`--region` は左上原点で正規化した左、上、右、下。`renderbatch.py` は既存の正常なフレームを保ち、`render.json` に機器・サンプル・シーンのハッシュ・検査結果を記録する。
+3. 各テイクを `finish.py parts` で調色・合成する。各MP4の識別子にはシーン、重ね素材、フィルターとエンコード設定が入る。ニュースは19〜21、時間表示は13と25。`picture` は36カットがそろった時点で通す。CG本編はH.264 High、YUV 4:2:0、BT.709、24fps、CRF14。比較用の並置とタイトルは `parallel_edit.py` が担当する。
+4. 書き出し先は `Exports/v001`。書き出しを再試行する時は `cg` の別作業ツリーで `reel.JOB` を別名にし、新しい `HAI_VERSION` へ必要素材と依存テイクをそろえる。出力が既にある場合は同じ名前で書き直さない。下記は当該版を制作した順番を示す。新しいショットの位置を決めるまでは一括実行しない。
+
+```powershell
+# 顔の1フレームを試写する例。初回は空のプレビュー領域を用意する
+Invoke-HaiScene film @('7','turn9','--open','-w','540','-s','12','-e','cpu','-f','116')
+# 本番は各テイクを選んで描画。PLAN一式を指定するときの例
+$jobs = (python -B -c "from reel import PLAN;print(' '.join(PLAN.split()))") -split ' '
+python -B -u renderbatch.py @jobs
+python -B -u finish.py parts all
+python -B -u finish.py picture
+python -B -u parallel_edit.py final
+python -B audit.py both
+python -B parallel_check.py
+python -B match.py final --full
+```
+
+### 編集用のシーンと音
+
+```powershell
+python -B portable_cache.py
+Invoke-HaiScene delivery_scene @('--volume','1-36')
+python -B edit_bin.py
+Invoke-HaiScene timeline @('all','--check')
+python -B edit_check.py
+```
+
+`portable_cache.py` で5種類×120枚のVDBを依存ファイルとして照合し、動作資料のライセンスも同梱する。`delivery_scene.py` は新しく保存したシーンを別途読み込み、パック・外部参照を検査。`timeline.py` はBlenderのビデオシーケンサーで画像と原音を編集するためのシーンを作り、各カットの最初と最後をレンダーする。`edit_check.py` でその72枚を対応する映像フレームと照合する。編集用の音を再エンコードした場合、原版とバイト単位で一致する保証はなくなる。
+
+
+## OpenCV による造形のやり直し
+
+元の v08 を24 fpsで読む。`source/mapping.json` でカットインは0始まり、終了位置は含めず計算する。Blender のキーとPNGの番号は1始まり。各カットの旧シーンから、元の立体メッシュ、フィルムバック、投影中心、カメラ空間への変換を保存する。追加で処理の必要なカットだけに絞り、元の `npz` を保存した別の領域で実行する。
+
+```powershell
+& $env:HAI_FACEPY -B actor_capture.py
+Invoke-HaiScene read_performance @('4:r48f','7:r47f','8:r50c','9:r51f','11:r53d','13:r55e','16:r58e','18:r60g','19:r61h','22:r44j','26:r67j','28:r69f','30:r39e','31:r40f','32:r40f','33:r41g','34:r41g','35:r42i')
+python -B cv_features.py 4 7 8 9 11 13 16 18 19 22 26 28 30 31 32 33 34 35
+python -B reconstruction.py 7 22 35
+```
+
+- 人物計測は21カットを走査した。`features_NN.npz` の `used` は検出できたコマを表す。478点の候補のうち、遮蔽、向き、映る大きさ、検出の安定性がカットによって違う。18カットを往復のLucas–Kanade法や虹彩の推定へ渡した。24・25の後ろ向きと29の極端な目の寄りは別工程。全4,296コマで両目を検出できたという意味ではない。
+- `reconstruction.py` では468点のうち遮蔽の少ない位置を使って頭の向きと奥行きを推定。複数フレームの凹凸、口・まぶた・眉の相対変位を頭部座標で合成する。`wrap_NN.npz`、輪郭の追加点、UVと顔色の参照から `cvplayer.py` を経て立体の顔・眼球・指・髪・衣装を作る。`read_performance.py` の入力版が複数残っている場合は測定版を明示する。
+- フルのシーンを作るには、旧カット、キャラクターの設定画、顔の参照色、手作業の補助点、衣服と小道具の接触形状、姿勢キャッシュが要る。測定値は顔や姿勢の完全な正解データではない。隠れた手、後頭部、マスク内側の形状、布の裏側は立体として補った。モデルの編集・再描画には計測のやり直しは要らない。
+
+### アップと手の演技
+
+以下は制作中のテイクと依存順を追うための抜粋。標準 `python`、`$env:HAI_FACEPY`（下記の `fit`）、`Invoke-HaiScene`（下記の `scene`）を使い分ける。`scene` の後の名前は `.py` を省略。実行時には先に紹介したPowerShell関数に引数を配列で渡す。データを作り直す段階と、保存済みのテイクを開いて検査する段階を区別する。
+
+| 対象 | 前提と処理順 | 保存後の確認 |
+|---|---|---|
+| C11 跳躍 | `scene read_dive roofA`、`scene read_tailoring roofA 11`、`python cv_dive.py roofA`、`python wind_jump.py a3`、`scene leap_gust leap7 a3` | `scene read_dive leap7`、`python dive_check.py leap7`、`python cv_dive.py leap7` |
+| C19 ニュース | desk4 → `python cv_broadcast.py desk4`、`scene on_air read8`、read8の描画、`python cv_broadcast.py read8`、`scene broadcast_return read14 .938 .701 1.17 1.235` | `scene desk_probe read14 1`、`scene hand_probe 19:read14:1`、`python cv_broadcast.py read14` |
+| C22 スマートフォン | stay7 → `scene read_hideout stay7`、`python cv_press.py skylight1`、`fit weigh_fingers.py s0 1 1 5`、`python knuckle_flow.py s0 flow3 24.8 .043 4 1.03 5.24 4.57 1.98`、`scene knuckle_probe flow3 1`、`scene weight_of_news press10 skylight1 .858 1.07 flow3` | 指と端末、親指と衣服を含む接触検査。原版だけでは隠れた指の位置は確定しない |
+| C26 工場通路 | sideH → `scene hall_wash drain7 26:44:edge` | `scene passage_probe drain7 1`、`scene hand_probe 26:drain7:1` と照明・投影の比較。実行形式は各スクリプト末尾を確認 |
+| C35 涙 | griefL → `scene read_valve griefL`、手動の `source/valve-marks.json`、`python cv_valve.py read`、`scene valve_fit still7`、`scene read_valve still7`、still7の描画、`scene read_farewell still7`、`python cv_tearful.py source still7`、`python cv_glints.py source still7 solve`、`scene last_blink weep5 .604 1.28 1.09 5` | `scene read_farewell 35:weep5`、`scene read_valve weep5`、`python cv_valve.py weep5`、`python cv_tearful.py weep5`、`python cv_glints.py weep5` |
+
+### C31〜32の連続する動作とマスク
+
+C31の水しぶきの中で立ち上がる手前からC32の発砲・まばたきまでの2カットをつないだ。フレームごとに手先だけを移動すると、袖や小物と体が交差する。肘、膝、靴の向きをまとめて合わせた後に、縫い代や装具を乗せる。`joint6` が腕と足を修正する前の共通の起点。装着物の目印は、頭部を動かした後にもカメラで測り直す。
+
+```text
+scene read_skeleton 31:joint6 32:joint6 26:sideH
+scene read_brace 31:joint6 32:joint6
+python cv_brace.py lift1
+fit brace_fit.py reach2 1.21 1.26
+scene hall_wash drain2 31:54 32:54
+scene brace_shapes 31:drain2 32:drain2
+fit brace_relax.py arc3 32,31 reach2 .25 79 11 1.51 1.073
+fit brace_relax.py arc4 31 reach2 .25 73 11 1.713 .827 10.73
+scene read_balance 31:joint6 32:joint6
+python cv_footfall.py base1
+fit balance_fit.py step4 275 10 .9 97
+scene hall_wash stand2 31:54:arc4:water:edge:step4 32:54:arc3:water:edge:step4
+scene brace_shapes 31:stand2
+python cv_heave.py lift2
+fit brace_relax.py arc8 31 reach2 .25 102 12 1.71 .89 10.16 1.33 -.375 -1.674 2.11 4
+fit brace_relax.py arc10 31 reach2 .25 128 12 1.71 .89 10.16 1.33 .001 -3.1 2.38 8 5.16
+fit balance_fit.py step5 291 10 .96 106 1. 10
+scene hall_wash stand3 31:54:arc10:water:edge:step5 32:54:arc3:water:edge:step5
+scene brace_shapes 31:stand3 32:stand3
+scene shirt_pattern 31:joint6 32:joint6
+python wet_fold.py cuff1 step5 stand3 7.1
+python gathered.py knit1 cuff1 12.37
+scene hall_wash stand6 31:54:arc10:water:edge:step5:cuff1:knit1:pool1 32:54:arc3:water:edge:step5:cuff1:knit1:pool1
+scene brace_shapes 31:stand6
+fit arm_gesture.py sweep1 131 12 1.04 1.18 1.08
+fit arm_gesture.py sweep2 128 11 1.16 1.03 1.11 1 .738 1.23
+python wet_fold.py cuff4 step5 stand3 7.1 63 14.9 64
+python gathered.py knit4 cuff4 12.37 7.36 22.37
+scene hall_wash stand9 31:54:sweep2:water:edge:step5:cuff4:knit4:pool4 32:54:arc3:water:edge:step5:cuff4:knit4:pool4
+scene read_rim 31:stand9 32:stand9
+python cv_rim.py 31 32
+fit rim_fit.py b2 3.72 .634 1.95
+scene hall_wash stand10 31:54:sweep2:water:edge:step5:cuff4:knit4:pool5 32:54:arc3:water:edge:step5:cuff4:knit4:pool5
+scene read_farewell 31:stand10 32:stand10
+scene under_steam stand13 stand10 8 31
+python cv_flare.py source
+python cv_catchlight.py source
+```
+
+- `cv_rim.py` の `source/filter-pattern-v1.json` は両カットの手動の基準点。小型フィルターや鼻の金具が隠れるコマでは観察できる点だけを使った。元映像上の推定点はGitに含めない。
+- `cv_flare.py` は一瞬光る薬きょうを色と連結領域から抽出し、主成分で角度を測る。`cv_catchlight.py` は虹彩の小さな反射と下まぶたの光の分布を別に扱う。差を測るときは原版とCGのそれぞれのまぶた位置を参照する。
+- `read_rim.py` は保存した実物のメッシュと金具を投影する。`read_farewell.py` はまぶたの間隔、`arc_probe.py` は動く反射物の位置、接触、床との距離と顔の再投影を検査する。`brace_probe`、`pleat_probe`、`floor_probe`、`cuff_probe`、`hand_probe`、`action_probe` には `カット:版:1` を指定。1は全整数フレーム。服の縫い合わせ部分と実際に避けたい交差を分け、保護した縫い代の外を検査する。これらは対象にした面・頂点の検査で、全オブジェクトとフレーム間補間の無干渉証明にはならない。
+
+
+### マスクの縁、まばたきと肩の動きの仕上げ
+
+C32 は最終カメラで、目とマスクを独立に追跡する。同じ場面でもカメラを寄せた後は、古いカメラで計算した腕や表情をそのまま使えない。`stand17` のシーンから、マスクのパーツ、頭の表面と撮影行列を読み取った。角度の異なる試作を経て、`arc19` を初期値に `arc20` を求める。視線に小道具が重なる区間は、目尻側に斜めの境界を設けて姿勢を解き直す。前に出た肩を服が覆うように袖の付け根を調整した。
+
+```text
+scene under_steam stand17 stand10 12 32
+scene read_farewell 32:stand17
+scene read_rim 32:stand17
+scene frame_support stand17
+fit brace_relax.py arc19 32 reach2 .25 102 11 1.61 .873 .72 0 0 0 1 5 1 2.158 1.25 .834 0 .261 1.59 13.47 1.027 31.1
+fit brace_relax.py arc20 32 reach2 .25 99 12 1.61 .873 .72 0 0 0 1 5 1 2.15 1.41 .846 0 .221 1.612 13.41 1.171 18.81 13.4
+scene hall_wash angle22 32:54:arc20:water:edge:step5:cuff4:knit4:pool5
+scene under_steam stand22 angle22 14 32
+scene read_farewell 32:stand22
+scene sight_probe stand22
+scene arc_probe stand22
+```
+
+- `sight_probe` は、目を開いているコマで、カメラから左右の目の表面の細分化後の頂点へ向かう線分と手に持つ小物の三角形の交差を調べる。まばたきの判定と、開いたときの遮蔽判定は別。光の拡散、髪や煙による遮蔽までの試験ではない。
+- `stitch_probe` は上着と袖の取り付け部分で面が接続するかを調べる。肩と袖は別メッシュで重ねてある。袖口と小道具の交差を避ける検査とは目的が異なる。
+- `cv_rim.py` の再投影差は濃淡と手で指定した基準点に対する距離。原版に写っていない物の奥行きや、画面外の姿を確定するデータではない。演技や質感は必ず試写も照合する。
+
+C32 の `stand24` では同じ `angle22` の肩位置で、古いフードを非表示にして襟の上端を作り直し、肘の内側のひだと手首のリブ編みを調整した。`cv_hall_light.py` は対象のシーンから再取得した領域マスクを使う。次の例では、`cv_rim.py` まではシーンを保存した後に実行できる。最後の3行は対応する連番の描画と `finish.py parts` の後に実行する。
+
+```text
+scene under_steam stand24 angle22 16 32
+scene read_farewell 32:stand24
+scene read_rim 31:stand13 32:stand24
+scene sight_probe stand24
+scene stitch_probe 32:stand24:1
+scene arc_probe stand24
+scene plant_masks 26:drain7 31:stand13 32:stand24
+python cv_rim.py 31:stand13 32:stand24
+python cv_hall_light.py 26:drain7:44 31:stand13:54 32:stand24:54
+python cv_flare.py stand24
+python cv_catchlight.py stand24
+```
+
+### 編集用に移すときの版名の検査
+
+C26 `drain7` と C35 `weep5` の初回の描画シーンは、シーン内の版名がそれぞれ `sideH`、`still7` のままだった。`delivery_scene.py` では該当する2ファイルに限り、シーン全体の既知のSHA-256、描画台帳のハッシュ、描画依頼のカットと版、検査済みの状態、参照元のシーンのハッシュを照合する。すべて一致した場合に限って、新しい編集用コピーのみに元のラベルと今回の版を両方記録する。後続の新規生成では保存時点で版を明記する。未知の組合せで停止した場合は版名を強制変更せず、どれを描画したか再確認する。
+
+## 煙の再利用と再計算
+
+5種類の120枚のOpenVDBを `02_BLENDER/FX` にまとめる。使われている煙は同じ番号のものを複数カットで参照できる。編集時は納品先の `Shots` と `FX` の相対位置を保つ。`portable_cache.py` が元の連番とコピーを照合し、`delivery_scene.py --volume` は各ファイルを参照した実際のシーンを開いて検査する。末端の1フレームでも欠けたら元キャッシュから復旧する。
+
+再実験が目的の場合のみ計算する。元キャッシュのない空の作業領域を指定する。WindowsのVisual Studio 2019 C++ x64 ツールセット14.29、C++17、OpenMP、/MT。`TEMP` フォルダー内のソースハッシュ別フォルダーに自作のDLLを作る。Gitの改行コードによってビルド先が変わる。DLLや書き出したVDBはGit管理しない。
+
+```text
+python -B build_flow.py
+python -B build_flow.py silhouette
+python -B build_flow.py contacts
+scene flow sm02 .00245 3 --threads 7
+scene flow sm04 .00205 4 --threads 5 --model 2
+scene flow sm05 .0575 2 --preroll 108 --threads 6 --model 3
+scene flow sm07 .040 3 --preroll 138 --threads 7 --model 5
+scene stack_wind sm07 sm08
+scene flow sm09 .0071 3 --preroll 0 --threads 7 --model 6
+```
+
+計算時の `vortex.cpp` は段階で異なる。`flow.json` の値を優先する。sm02は開発中の版（ソースハッシュ先頭486ced1d6446、元VDBを保持）、sm04は `30b30f7`、sm05は `0d1031b`、sm07は `b70a15f`、sm09は `52f5942` 時点の実装。sm08はsm07を屋外の風に合わせて3Dで移流したもの。現行ソース一式で過去のすべてのVDBとバイト単位で一致する保証はない。
+
+## YouTube用の素材
+
+```powershell
+python -B posters.py final
+Invoke-HaiScene film @('7','turn9','--open','-w','2160','-s','84','-e','cpu','-f','116','--output',"$env:HAI_PROJECT/Renders/v001/poster-uhd-01/07")
+python -B posters.py uhd
+python -B publish_materials.py
+python -B publish_materials.py --check --final
+```
+
+本編の高解像度表紙はC07の116コマ目を2160×3840で再描画。比較版の左右は本編と原作の同一コマを同じ範囲で切り出し、3840×2160の台紙へ配置。比較版の元映像の解像度は1080×1920。投稿案と字幕は `04_YOUTUBE`。表示の倍率、見出しと被写体、字幕の切れ、動画と字幕の終端を確認する。`--final` はファイルを検査し、YouTubeへの投稿操作は行わない。
