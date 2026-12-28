@@ -5,7 +5,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from cvplayer import *
 
 def read(tag,n=4):
-    assert n in (4,13)
+    assert n in (4,11,13)
     src=BUILD/tag/f'{n:02}.blend'
     bpy.ops.wm.open_mainfile(filepath=str(src),use_scripts=False,load_ui=False)
     s=bpy.context.scene
@@ -33,7 +33,7 @@ def read(tag,n=4):
         sleeve.append(row)
     q=np.asarray(sleeve,dtype='f')
     base=mesh0(chest).reshape(-1,144 if n==4 else 48,3)
-    if n==13:
+    if n in (11,13):
         from sleeve_drape import cubic
         # Keep the original hip, waistband and pocket in the fitted pattern.
         u=np.arange(144)/3.

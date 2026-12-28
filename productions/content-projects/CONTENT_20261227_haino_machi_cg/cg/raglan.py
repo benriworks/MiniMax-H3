@@ -1,4 +1,4 @@
-"""Shots 4 and 13. Fit one knitted shirt across both animated sleeve heads.
+"""Shots 4, 11 and 13. Fit one knitted shirt across both animated sleeve heads.
 
 Resample the two dual-quaternion guides in the moving torso frame. Front, back,
 hem, collar and sleeves share vertex indices. No frame handlers are required.
@@ -6,7 +6,7 @@ hem, collar and sleeves share vertex indices. No frame handlers are required.
 from cvplayer import *
 
 
-def layout(u,market=False):
+def layout(u,market=False,jump=False):
     arms=u['arm']
     n=len(arms)
     blocks=[];polys=[];panels=[];ids=[];count=0
@@ -246,8 +246,8 @@ def layout(u,market=False):
     # her head is down, and drops her elbow as the hood slips back. Increase
     # ease across the ribs and taper the one-piece pattern into the wrists.
     f=np.arange(1,n+1)[:,None]
-    pose=cyc(f,47.,30.) if not market else np.zeros_like(f,dtype=float)
-    release=cyc(f,74.,89.) if not market else np.zeros_like(f,dtype=float)
+    pose=cyc(f,47.,30.) if not market and not jump else np.zeros_like(f,dtype=float)
+    release=cyc(f,74.,89.) if not market and not jump else np.zeros_like(f,dtype=float)
     guide=np.ones(pos.shape[1])
     for tube in darts:
         guide[tube]*=cyc(np.arange(len(tube)),166.,86.)[:,None]
@@ -262,6 +262,9 @@ def layout(u,market=False):
     lift=cyc(ax,.073,.155)*cyc(Z,.19,.452)
     fall=cyc(-X,.008,.207)*cyc(Z,.273,.463)*cyc(Z,.644,.568)
     Z+=guide[None]*(.0434*lift*pose-.038*fall*release)
+    if jump:
+        from jump_tailor import sail
+        sail(pos,darts)
     if market:
         from market_knit import drape
         drape(pos,darts,stem,loads)

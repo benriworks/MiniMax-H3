@@ -80,7 +80,7 @@ def run(n,tag,step=1,low=1,hi=120):
     s=bpy.context.scene;dg=bpy.context.evaluated_depsgraph_get();o=s.objects
     hand=['R','L']
     pieces={j:Part([o['Glove and fingertip • '+j]]+[x for x in s.objects if x.get('embroidered')==j]) for j in hand}
-    joined=o.get('Raglan • fleece') if n==13 else None
+    joined=o.get('Raglan • fleece') if n in (11,13) else None
     coat=joined or next(v for v in o['Expression | nagi'].parent.parent.children if v.name.startswith('Sweatshirt'))
     pieces.update(face=Part([o['Performance • skin']]),chest=Part([coat],0 if joined else None))
     names=[]
@@ -128,7 +128,18 @@ def run(n,tag,step=1,low=1,hi=120):
         pairs.extend([('trousers','chest'),('L','trousers'),('satchel','trousers')])
         pieces['satchel']=Part(o['Navy bag | swing'].children_recursive)
         pairs.extend([('bagR','sleeveR'),('bagR','chest'),('bagR','cowl'),('satchel','sleeveR'),('satchel','chest')])
-    if joined:
+    if n==11 and joined:
+        pieces['canopy']=Part(o['Pack • canopy'].children_recursive)
+        pieces['legs']=Part([q for q in o['Motion • nagi'].children if q.name.startswith('Cargo trousers')])
+        pieces['roll']=Part([o['Rolled hood']])
+        pieces['hood']=Part([o['Hood • shoulder load']])
+        pieces['hanger']=Part([k for k in o['Parachute • harness'].children_recursive if
+            k.name.startswith(('Shoulder strap','Webbing • chest','Keeper','Socket','Retainer','Bright edge'))])
+        for k in ['canopy','legs','roll','hood','hanger']:
+            pairs += [(k,r) for r in ('R','L','face')]
+        pairs += [('R','sleeveL'),('L','sleeveR'),('roll','canopy')]
+        pairs += [(k,'sleeve'+a) for k in ('canopy','legs','roll') for a in hand]
+    if n==13 and joined:
         # The hand extends under its own elastic cuff. Compare it with
         # the other two panels and keep the three panels distinct.
         pairs += [('R','sleeveL'),('L','sleeveR'),('bagR','sleeveL'),('satchel','sleeveL')]
