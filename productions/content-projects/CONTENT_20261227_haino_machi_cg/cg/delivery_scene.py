@@ -48,6 +48,43 @@ def configured(c):
     assert not bpy.data.movieclips and not bpy.data.sounds
     return s
 
+# Blender records the source filename even on local data imported via Append.
+# Only retire this hint on the two self-contained profile rigs. Linked data,
+# an unrecognised origin or an unpacked image is an error.
+def local_head(c,s):
+    if c.n not in (10,27):return
+    raw=CACHE/'cast'/'rigs'/f'profile_{c.n}_x1.blend'
+    assert raw.is_file() and not bpy.data.libraries
+    fields=[]
+    for ob in bpy.data.user_map():
+        source=ob.library_weak_reference
+        if not source or not source.filepath:continue
+        if Path(bpy.path.abspath(source.filepath)).resolve()!=raw.resolve():continue
+        assert ob.library is None and ob.override_library is None
+        assert ob.id_type in {'IMAGE','MATERIAL','MESH','CURVE','COLLECTION','NODETREE'}
+        if ob.id_type=='IMAGE':checksum(ob)
+        fields.append((ob.id_type,ob.name,source.id_name))
+        source.filepath=''
+    assert fields and any(i[0]=='COLLECTION' and i[1].startswith('Head • ') for i in fields)
+    s['rig_origin']=raw.name
+    s['rig_origin_sha256']=sha(raw)
+    s['local_rig_ids']=len(fields)
+    s['local_rig_id_digest']=hashlib.sha256(json.dumps(sorted(fields)).encode()).hexdigest()
+    print('Appended data already local',raw.name,len(fields),'IDs',flush=True)
+
+def confirm_head(c,s):
+    if c.n not in (10,27):return {}
+    fields=[]
+    for ob in bpy.data.user_map():
+        source=ob.library_weak_reference
+        if not source or source.filepath:continue
+        assert ob.library is None and ob.override_library is None
+        fields.append((ob.id_type,ob.name,source.id_name))
+    assert len(fields)==s['local_rig_ids']
+    assert hashlib.sha256(json.dumps(sorted(fields)).encode()).hexdigest()==s['local_rig_id_digest']
+    assert s['rig_origin']==f'profile_{c.n}_x1.blend'
+    return {k:s[k] for k in ('rig_origin','rig_origin_sha256','local_rig_ids','local_rig_id_digest')}
+
 def pack(c,path,test):
     bpy.ops.wm.open_mainfile(filepath=str(c.scene),load_ui=False,use_scripts=False)
     # Restore bundled brush paths before changing the number of parent
@@ -85,6 +122,7 @@ def pack(c,path,test):
         else:
             o.filepath=ref
         assert checksum(o)==digest
+    local_head(c,s)
     for vol in bpy.data.volumes:
         assert vol.is_sequence and vol.frame_duration==120 and not vol.packed_file
         original=Path(bpy.path.abspath(vol.filepath)).resolve()
@@ -127,6 +165,7 @@ def validate(c,path,contents=None,volumes=False):
         'key_blocks':sum(len(q.key_blocks) for q in bpy.data.shape_keys),
         'motion_blur_shutter':round(s.render.motion_blur_shutter,6) if s.render.use_motion_blur else 0.,
         'packed':len(images),'frames':c.length,'volumes':len(bpy.data.volumes)}
+    pack.update(confirm_head(c,s))
     external=[]
     for value in bpy.utils.blend_paths(packed=False):
         if not value:continue
