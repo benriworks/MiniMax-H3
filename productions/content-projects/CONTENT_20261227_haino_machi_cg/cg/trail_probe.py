@@ -14,7 +14,8 @@ from bpy_extras.object_utils import world_to_camera_view
 from collections import defaultdict
 
 class Part:
-    def __init__(self,objects):
+    def __init__(self,objects,panel=None):
+        self.panel=panel
         self.objects=[o for o in objects if o and not o.hide_render and o.type in ('MESH','CURVE')]
         assert self.objects
         self.old={}
@@ -38,7 +39,15 @@ class Part:
                     data.calc_loop_triangles()
                     ix=np.empty(3*len(data.loop_triangles),np.int32)
                     data.loop_triangles.foreach_get('vertices',ix)
-                    self.old[key]=ix.reshape(-1,3)
+                    tri=ix.reshape(-1,3)
+                    if self.panel is not None:
+                        h=np.empty(len(tri),np.int32)
+                        data.loop_triangles.foreach_get('polygon_index',h)
+                        codes=np.empty(len(data.polygons),np.int32)
+                        data.attributes['Panel id'].data.foreach_get('value',codes)
+                        tri=tri[codes[h]==self.panel]
+                        assert len(tri)
+                    self.old[key]=tri
                 triangles.append(self.old[key]+size)
                 size+=len(x)
                 if not ok:ev.to_mesh_clear()
@@ -71,11 +80,13 @@ def run(n,tag,step=1,low=1,hi=120):
     s=bpy.context.scene;dg=bpy.context.evaluated_depsgraph_get();o=s.objects
     hand=['R','L']
     pieces={j:Part([o['Glove and fingertip • '+j]]+[x for x in s.objects if x.get('embroidered')==j]) for j in hand}
-    pieces.update(face=Part([o['Performance • skin']]),chest=Part([next(v for v in o['Expression | nagi'].parent.parent.children if v.name.startswith('Sweatshirt'))]))
+    joined=o.get('Raglan • fleece') if n==13 else None
+    coat=joined or next(v for v in o['Expression | nagi'].parent.parent.children if v.name.startswith('Sweatshirt'))
+    pieces.update(face=Part([o['Performance • skin']]),chest=Part([coat],0 if joined else None))
     names=[]
     for j,r in enumerate(hand):
         key='sleeve'+r
-        pieces[key]=Part([o['Fleece • folds '+str(2*j-1)]])
+        pieces[key]=Part([coat],j+1) if joined else Part([o['Fleece • folds '+str(2*j-1)]])
         if n==9:
             for short,title in [('wide','Shoulder webbing • '),('strap','Chest strap • '),('loose','Loose webbing • ')]:
                 pieces[short+r]=Part([o[title+r]]);names.append(short+r)
@@ -117,6 +128,13 @@ def run(n,tag,step=1,low=1,hi=120):
         pairs.extend([('trousers','chest'),('L','trousers'),('satchel','trousers')])
         pieces['satchel']=Part(o['Navy bag | swing'].children_recursive)
         pairs.extend([('bagR','sleeveR'),('bagR','chest'),('bagR','cowl'),('satchel','sleeveR'),('satchel','chest')])
+    if joined:
+        # The hand extends under its own elastic cuff. Compare it with
+        # the other two panels and keep the three panels distinct.
+        pairs += [('R','sleeveL'),('L','sleeveR'),('bagR','sleeveL'),('satchel','sleeveL')]
+        if 'Personal cable' in o:
+            pieces['wire']=Part([o[k] for k in ['Personal cable','In-line relief']])
+            pairs+=[('wire',k) for k in ('face','bagR','R','L','sleeveR','sleeveL','cowl','chest')]
     hands=[pieces[i].objects[0].parent for i in hand]
     for k in names:
         print('PART',k,len(pieces[k].objects),flush=True)

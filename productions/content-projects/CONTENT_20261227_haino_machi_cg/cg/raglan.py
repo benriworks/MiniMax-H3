@@ -1,4 +1,4 @@
-"""Shot 4. Fit one knitted shirt across both animated sleeve heads.
+"""Shots 4 and 13. Fit one knitted shirt across both animated sleeve heads.
 
 Resample the two dual-quaternion guides in the moving torso frame. Front, back,
 hem, collar and sleeves share vertex indices. No frame handlers are required.
@@ -6,7 +6,7 @@ hem, collar and sleeves share vertex indices. No frame handlers are required.
 from cvplayer import *
 
 
-def layout(u):
+def layout(u,market=False):
     arms=u['arm']
     n=len(arms)
     blocks=[];polys=[];panels=[];ids=[];count=0
@@ -246,8 +246,8 @@ def layout(u):
     # her head is down, and drops her elbow as the hood slips back. Increase
     # ease across the ribs and taper the one-piece pattern into the wrists.
     f=np.arange(1,n+1)[:,None]
-    pose=cyc(f,47.,30.)
-    release=cyc(f,74.,89.)
+    pose=cyc(f,47.,30.) if not market else np.zeros_like(f,dtype=float)
+    release=cyc(f,74.,89.) if not market else np.zeros_like(f,dtype=float)
     guide=np.ones(pos.shape[1])
     for tube in darts:
         guide[tube]*=cyc(np.arange(len(tube)),166.,86.)[:,None]
@@ -262,6 +262,9 @@ def layout(u):
     lift=cyc(ax,.073,.155)*cyc(Z,.19,.452)
     fall=cyc(-X,.008,.207)*cyc(Z,.273,.463)*cyc(Z,.644,.568)
     Z+=guide[None]*(.0434*lift*pose-.038*fall*release)
+    if market:
+        from market_knit import drape
+        drape(pos,darts,stem,loads)
     assert np.isfinite(pos).all()
     return pos,fs,ids,panels,np.unique(np.r_[A.ravel(),B.ravel(),top,darts[0][:27].ravel(),darts[1][:27].ravel()])
 
@@ -269,12 +272,15 @@ def layout(u):
 def jumper(a,body):
     name='Raglan • fleece'
     s=a.s
-    if not (DATA/'cloth_take04_grip07.npz').exists():
+    market=a.n==13
+    guide=DATA/('cloth_take13_bag9.npz' if market else 'cloth_take04_grip07.npz')
+    if not guide.exists():
         raise RuntimeError('Prepare the two authoring guides with read_tailoring.py first')
-    with np.load(DATA/'cloth_take04_grip07.npz') as u:
-        p,fs,ids,panels,shoulders=layout(u)
+    with np.load(guide) as u:
+        if market:assert u['sha']==sha(BUILD/'bag9'/'13.blend')
+        p,fs,ids,panels,shoulders=layout(u,market)
     a.yoke=p[:,shoulders]
-    chest=s.objects['Pullover • shaped back']
+    chest=s.objects['Sweatshirt' if market else 'Pullover • shaped back']
     collar=s.objects['Fleece • folds -1']
     fabrics=list(collar.data.materials)
     chest.hide_render=True

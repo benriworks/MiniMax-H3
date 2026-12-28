@@ -5,8 +5,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from junction_probe import data,faces,tree,bpy,np,BUILD,QC
 
 
-def scan(tag,step,low=1,high=120):
-    bpy.ops.wm.open_mainfile(filepath=str(BUILD/tag/'04.blend'),load_ui=False,use_scripts=False)
+def scan(tag,step,low=1,high=120,n=4):
+    bpy.ops.wm.open_mainfile(filepath=str(BUILD/tag/f'{n:02}.blend'),load_ui=False,use_scripts=False)
     s=bpy.context.scene
     jacket=s.objects['Raglan • fleece']
     dg=bpy.context.evaluated_depsgraph_get()
