@@ -119,6 +119,14 @@ flowchart TD
   JT --> YT
   Z --> YT
   Z --> L["レビュー用成果物"]
+  A --> EX32["発光した領域・頬の赤みと指先の角度"]
+  EX32 --> REF32["手の形状キー、光と影、手袋の端を修正"] --> B
+  A --> LK["隣接と3コマの差分、動きの往復追跡"]
+  V --> LK --> EM["原作の同時刻の前後と照合"] --> L
+  L --> DOC["concordance.py が検査記録を読み直し、編集手順とカット表を生成"]
+  DOC --> VI["screening_room.py でオフラインの試写ページを生成"]
+  JT --> VI
+  VI --> VQ["viewer_check.py で表示コマと字幕、画面幅を確認"]
 ```
 
 [設計本文](ARCHITECTURE.md) ／ [制作の再開記録](RESUME_AND_KNOWHOW_JA.md)

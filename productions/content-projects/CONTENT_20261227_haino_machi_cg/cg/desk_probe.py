@@ -26,7 +26,7 @@ def desk(tag,step):
     assert len(paper)==4
     def error(a):
         lowest=a[:,2]-824.
-        m=a[:,2]<829.96
+        m=a[:,2]<(np.min(a[:,2])+7.1)
         if m.any():
             b=a[m]
             for R,t,h in paper:

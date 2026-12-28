@@ -323,7 +323,7 @@ scene junction_probe 4:bias06:1
 外縁の誤差は、原作の縁が見えている前屈時間だけを対象に、右の袖の1〜36、左の袖の1〜49コマで算出した。各断面から外端の投影点を取り、その高さにある原作の輪郭と比べた。面の交差は120コマを対象とし、フードと指、手と膝、袖と体などを確認する。マスキングや見え方の問題は別途原作と並べて確認する。
 
 
-## 19 キャスターの口元
+## 19 キャスターの口元と机上の手
 
 `wrap_19.npz` の全120コマの特徴点を使う。初めに原版と `read14` の計測用データを作成する。顎と唇の元の動きは保ち、見える歯の高さ、唇の内側の色と、下唇より奥で動く舌の面を調整する。目の反射光と首の陰影もスタジオの照明に合わせる。
 
@@ -332,14 +332,17 @@ python -B cv_anchor_mouth.py read14
 scene on_mic radio4 .81 .14 .391 .557 .177
 scene film 19 radio4 -w 1080 -s 30 -e cpu -f 10,32,58,87,93,117 --open --region 0.134,0.363,0.41,0.538
 python -B cv_anchor_mouth.py radio4 0.134,0.363,0.41,0.538
-scene speech_probe radio4
-scene hand_probe 19:radio4:1
-scene desk_probe radio4 1
-python -B renderbatch.py 19:radio4:46 --engine cpu
+scene desk_rest wire02 6.5 7.23 2.838 1.77
+scene speech_probe wire02
+scene hand_probe 19:wire02:1
+scene desk_probe wire02 1
+python -B renderbatch.py 19:wire02:46
 python -B finish.py parts 19
-python -B cv_broadcast.py radio4
-python -B cv_anchor_mouth.py radio4
+python -B cv_broadcast.py wire02
+python -B cv_anchor_mouth.py wire02
 ```
+
+`radio4` の全画面を見た段階で指の間隔と手首の細さが残ったため、`desk_rest.py` で両手の指を寄せ、手首の厚さと手のひらが紙に届く高さを補正した。計測では左右ごとに手の最下点を基準にし、7.1 mm 上までの候補を取る。手全体が持ち上がる場合に、固定の高さを下回る頂点がないことを接地成功と扱わない。
 
 `desk_check.py` は初回の演技用の検査で、非表示の旧パーツを含む改訂後のシーンには適用できない。`desk_probe.py` は本編に映る袖、手指と原稿の間隔を確認する。口元の濃度は唇の上下の特徴点から補間した領域で採る。狭い口の開きを数画素で測るため、計測を発音や台詞の意味の正しさに読み替えない。
 
@@ -354,3 +357,59 @@ python -B aperture_track.py
 python -B aperture_track.py gilt09
 python -B aperture_track.py final
 ```
+
+## 隣接コマと発光の確認
+
+`motion_review.py` は原版と本編を別々に復号して計測する。フレームの変化量は288×512へ縮小した結果。表の `burst` は近傍との相対差、`flash19` は一度変わってすぐ戻る部分を19×19画素でならした局所差。着地の手、金網、照明と文字の切り替えでも数値は大きくなる。カット内の前後の実画面で理由を調べ、原作にもある変化や演出を誤って補間で消さない。カット番号は1から、通しの `abs0` は0から数える。
+
+```powershell
+python -B motion_review.py source
+python -B motion_review.py final
+python -B cv_burst.py final
+```
+
+## オフライン試写ページ
+
+2本の映像と編集用データを作り、`audit.py both`、`parallel_check.py`、`edit_check.py`、`motion_review.py final`、`publish_materials.py --check --final` とシーンの再読込検査を済ませる。人物比較・投稿用ファイル・記事の配置後に次の順で実行する。
+
+```powershell
+python -B concordance.py
+python -B screening_room.py
+python -B viewer_check.py --extended
+```
+
+- `concordance.py` が原版、動画とシーンのハッシュを検査記録へ照合。`README.txt`、Blenderの編集手順、技術検査の要約とCSVを作る。カット表はExcelで開けるUTF-8のBOM付き。終了時刻の境界には次のカットの先頭を記載した。両端を含む先頭・末尾の番号と混同しない。
+- `screening_room.py` は完成映像からカット別の静止画を1枚ずつ選び、一覧用の画像ファイルを作る。元のテンプレートは `cg/screening_room.html`。試写するファイルは `Exports/v001/START_HERE.html`。このファイルと5つのフォルダーを同じ階層に保つ。一部のみをコピーした場合はMP4を直接開く。
+- ブラウザー検査はPythonのPlaywrightとMicrosoft Edgeを使用する。検査中のブラウザーだけを消音・オフラインとする。画面幅は320〜1,440ピクセル、コピーのテストは試験用のメモリーだけを使う。キー操作、最終カットのループ、字幕、端末サイズの切り替えにも対応。実機のスピーカーやGoogle Driveのストリーミングは検証対象外。
+- 試運転は `--rehearsal` に試写ページ生成では作業用Scratchフォルダー、ブラウザー検証では試写HTMLの位置を渡す。試運転用のページは旧カットと絶対パスを含むので配布しない。一般向けのサイト公開も自動アップロードもない。
+
+
+## 第32カットの発光・手袋・左手
+
+stand24 のシーン、色調整済みのカットと記録から出発する。前の指定にある stand24 は比較対象として残し、今回の編集には `reel.py` の ember05 を使う。以下の `BL` は本書のバックグラウンド起動で当該スクリプトを指定し、`--` の後に引数を渡す操作の略記。
+
+```text
+python -B cv_burst.py source stand24
+python -B cv_pad.py measure source stand24
+BL read_thumb.py stand24
+python -B cv_pad.py pose bind1 6 7.25 3.0 2.95 .86 17 1.13
+BL two_beats.py ember05 - 456 11 184.5 16.3 1.013 5.421 1.376 1.277 7.216 bind1 .956 .87 .85
+BL hand_probe.py 32:ember05:1
+BL action_probe.py 32:ember05:1
+BL brace_probe.py 32:ember05:1
+BL cuff_probe.py 32:ember05:1
+BL pad_probe.py ember05 1
+BL read_farewell.py 32:ember05
+BL sight_probe.py ember05
+BL read_rim.py 32:ember05
+BL arc_probe.py ember05
+BL plant_masks.py 32:ember05
+BL stitch_probe.py 32:ember05:1
+BL floor_probe.py 32:ember05:1
+python -B renderbatch.py 32:ember05:54
+python -B finish.py parts 32
+python -B cv_burst.py ember05
+python -B cv_pad.py measure ember05
+```
+
+`bind1` は親指の形状と適用対象の識別子。使用済みなら生成済みのソースとハッシュを確認し、計算を変えるときは新しい識別子を採番する。閃光のある2コマは指の比較対象に含めない。`cv_pad.py` は画像内の指先の長軸を測定し、`support_pad.py` がその差と元の断面を使った立体形状を適用する。`glove_panel.py` が手袋に布、縫い目としわを補う。調整値の選択はこの場面に限り、他の手袋や指の角度に転用しない。全編の合成後には `python -B cv_burst.py final` で同じ発光を再確認する。

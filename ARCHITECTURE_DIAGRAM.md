@@ -2136,6 +2136,11 @@ flowchart LR
     H2 --> YT["タイトルと本文、掲載用画像と字幕を照合"] --> G
     P --> YT
     F --> YT
+    A --> OC["カット内の動きと明暗の変化を計測"]
+    E --> OC
+    OC --> QC2["原作の前後のコマと照合"] --> G
+    G --> VI["オフライン試写ページと36カットの頭出し"]
+    VI --> VX["ブラウザーで再生位置・字幕・端末幅を検査"]
 ```
 
 カットと素材の詳細は[案件の独立図](productions/content-projects/CONTENT_20261227_haino_machi_cg/ARCHITECTURE_DIAGRAM.md)を参照。

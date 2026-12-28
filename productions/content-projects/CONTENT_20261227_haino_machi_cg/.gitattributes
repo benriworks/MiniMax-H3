@@ -5,3 +5,4 @@ cg/cloth_solid.cpp text eol=lf
 *.json text eol=lf
 *.csv text eol=lf
 *.svg text eol=lf
+cg/screening_room.html text eol=lf
