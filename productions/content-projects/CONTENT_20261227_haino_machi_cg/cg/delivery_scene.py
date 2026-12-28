@@ -85,11 +85,34 @@ def confirm_head(c,s):
     assert s['rig_origin']==f'profile_{c.n}_x1.blend'
     return {k:s[k] for k in ('rig_origin','rig_origin_sha256','local_rig_ids','local_rig_id_digest')}
 
+# Two already rendered takes retained their predecessor's label. The
+# frame manifest and the linked fitting data identify them unambiguously.
+# Future captures write 'version' before saving in both builders.
+INHERITED={
+    '35_weep5':('still7','Blink study','4605ec7ce19f9ad95d78f93356da8137ca88a0fff0dd439afd00f8c5dd0e7bcc'),
+    '26_drain7':('sideH','Plant fit source','8ab533c86fd71d8e2adcf660623ce5958ff164532a3c595aa41a6c47a5d6be30')
+}
+def identify(c):
+    s=bpy.context.scene
+    if s['version']==c.tag:return
+    if c.ident not in INHERITED:raise ValueError((c.ident,s['version']))
+    prior,key,expected=INHERITED[c.ident]
+    source=BUILD/prior/(c.code+'.blend')
+    manifest=jget(c.slate)
+    if not (s['version']==prior and expected==sha(c.scene)==manifest['project_sha']
+            and manifest['status']=='checked' and manifest['requested']['revision']==c.tag
+            and manifest['requested']['shot']==c.n and s[key]==sha(source)):
+        raise ValueError('Unconfirmed source take '+c.ident)
+    print('Verified inherited label',prior,c.tag,key,flush=True)
+    s['source_version_label']=prior
+    s['version']=c.tag
+
 def pack(c,path,test):
     bpy.ops.wm.open_mainfile(filepath=str(c.scene),load_ui=False,use_scripts=False)
     # Restore bundled brush paths before changing the number of parent
     # directories in the copy. Media dependencies are remapped below.
     bpy.ops.file.make_paths_absolute()
+    identify(c)
     s=in_scene(c)
     configure(s,1080,c.spp,'cpu')
     s.frame_set(1)
@@ -165,6 +188,11 @@ def validate(c,path,contents=None,volumes=False):
         'key_blocks':sum(len(q.key_blocks) for q in bpy.data.shape_keys),
         'motion_blur_shutter':round(s.render.motion_blur_shutter,6) if s.render.use_motion_blur else 0.,
         'packed':len(images),'frames':c.length,'volumes':len(bpy.data.volumes)}
+    if 'source_version_label' in s:
+        old,field,known=INHERITED[c.ident]
+        assert old==s['source_version_label'] and s['base_sha256']==known
+        assert s[field]==sha(BUILD/old/(c.code+'.blend'))
+        pack.update(inherited_label=old,prior_sha256=s[field])
     pack.update(confirm_head(c,s))
     external=[]
     for value in bpy.utils.blend_paths(packed=False):

@@ -221,5 +221,6 @@ def main(args):
                 from amber_pool import lift
                 lift(s,n,int(next(v[4:] for v in fit if v.startswith('pool'))))
         configure(s,1080,spp,'cpu')
+        s['version']=tag
         save(s,BUILD/tag/f'{n:02d}.blend')
 if __name__=='__main__':main(sys.argv[sys.argv.index('--')+1:])

@@ -247,6 +247,7 @@ def build(tag,gain=.897,length=1.,sag=1.,pass_no=1):
     if pass_no>=5:
         from rain_iris import fit
         fit(s,pass_no)
+    s['version']=tag
     s['Blink study']=str(p['scene'])
     s['Orbit test']=[float(x) for x in (pass_no,gain,length,sag)]
     s.frame_set(1)
