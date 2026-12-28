@@ -2141,6 +2141,7 @@ flowchart LR
     OC --> QC2["原作の前後のコマと照合"] --> G
     G --> VI["オフライン試写ページと36カットの頭出し"]
     VI --> VX["ブラウザーで再生位置・字幕・端末幅を検査"]
+    VX --> HASHHAI["検査結果と納品物の一覧を照合してSHA-256を記録・再検査"]
 ```
 
 カットと素材の詳細は[案件の独立図](productions/content-projects/CONTENT_20261227_haino_machi_cg/ARCHITECTURE_DIAGRAM.md)を参照。

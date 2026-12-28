@@ -32,6 +32,8 @@ flowchart TD
   R0 --> WEAVE
   CV1 --> BTN["30 ねじ・赤ボタンの見える区間を計測"]
   R0 --> BTN --> GLOVE["ケースの傾き、手首と手袋の形状を解く"] --> OIL
+  R0 --> T30["見える指の輪郭と開き方を測る"] --> M30["親指・手の甲・手首を再造形"]
+  GLOVE --> M30 --> F30["細分化後の指と小道具、袖口の重なりを検査"] --> OIL
   OIL --> GLASS["眼鏡、手、膝と裾の干渉検査"] --> J
   CV1 --> AN["19 原版と初回映像で髪・襟・肩を再計測"] --> A2
   CV1 --> DR["28 ゴーグルと手袋、33・34 額や頬の起伏"] --> A2
@@ -127,6 +129,7 @@ flowchart TD
   DOC --> VI["screening_room.py でオフラインの試写ページを生成"]
   JT --> VI
   VI --> VQ["viewer_check.py で表示コマと字幕、画面幅を確認"]
+  VQ --> FILES01["receipt.py で全体の内訳と各工程の記録を検査"] --> SUMS01["SHA256SUMS.txt を保存して再読込"]
 ```
 
 [設計本文](ARCHITECTURE.md) ／ [制作の再開記録](RESUME_AND_KNOWHOW_JA.md)

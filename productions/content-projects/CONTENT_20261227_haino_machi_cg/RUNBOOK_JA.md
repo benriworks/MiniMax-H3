@@ -413,3 +413,42 @@ python -B cv_pad.py measure ember05
 ```
 
 `bind1` は親指の形状と適用対象の識別子。使用済みなら生成済みのソースとハッシュを確認し、計算を変えるときは新しい識別子を採番する。閃光のある2コマは指の比較対象に含めない。`cv_pad.py` は画像内の指先の長軸を測定し、`support_pad.py` がその差と元の断面を使った立体形状を適用する。`glove_panel.py` が手袋に布、縫い目としわを補う。調整値の選択はこの場面に限り、他の手袋や指の角度に転用しない。全編の合成後には `python -B cv_burst.py final` で同じ発光を再確認する。
+
+## 第30カットの手指と手袋を仕上げる
+
+上の白衣とスイッチで作成した `oil12`、`pad17` が必要。以下の `scene` もバックグラウンドの Blender で同名の .py を実行する表記。`span7` を適用して手首まで連続した `satin06` を作る。先に作った比較用シーンと各測定ファイルは残す。
+
+```text
+python -B cv_splay.py
+python -B cv_mitten.py oil12
+python -B thenar.py pad17 loft2 .837 .582 .723 .495 .25
+python -B pincer.py loft2 span7 .917 1.039 11.7 7.3 .063 .24 .184 12.84 3.7 49.89 6.47 6.282
+scene grab_sample span7
+scene mitt satin06 span7 5.847 .254 .439 1.289 .948 1.076 .823 .962 2.661 7.282 12.71 5.468
+scene grasp_probe satin06:30:1
+scene casing_probe satin06 1
+scene bench_probe 30:satin06:1:1
+scene junction_probe 30:satin06:1
+scene glass_probe 30:satin06
+scene read_switchbox satin06
+scene white_slots 30:satin06
+python -B cv_pendant.py satin06 silver1
+python -B cv_splay.py oil12 satin06
+python -B renderbatch.py 30:satin06:54
+python -B finish.py parts 30
+python -B cv_smock.py 30:satin06
+python -B cv_mitten.py satin06
+```
+
+`cv_splay.py` の画面内の目印は、元の黒い指の先が見える小領域を探すためのもの。画像から輪郭を抽出できたコマに限り、立体の制御点を投影した座標との差を測る。`cv_mitten.py` の幅には重なった指も入るので、先端の位置が一致したかを幅だけで判断しない。袖の折り返しの重なりと、手袋の指が同じ手に食い込む不具合は別々に検査する。
+
+## 納品フォルダーの検査
+
+`python -B receipt.py --inspect` は書きかけの版でも使える。最終検査には本編・比較、編集タイムライン、全シーン、投稿用資料、記事素材に加え、`concordance.py` と `screening_room.py` の出力、`viewer_check.py --extended` の成功が必要。
+
+```text
+python -B receipt.py --seal
+python -B receipt.py --check
+```
+
+前者は納品先に `SHA256SUMS.txt` を一度だけ保存する。後者は実体を読み直し、一覧自体を除いたすべてのファイル名、サイズとSHA-256を検査用の記録にも照合する。出所不明のファイルを含む場合や、リンクや再解析ポイントが置かれた場合は先へ進まない。検査後の別版には新しい保存先を使う。

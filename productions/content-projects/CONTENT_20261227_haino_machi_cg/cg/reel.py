@@ -9,7 +9,7 @@ PLAN='''1:r45e:34 2:fold8:39 3:rise8:36 4:bias06:50 5:ebb3:44 6:r50b:42
 7:turn9:54 8:roofF:44 9:cinch15:48 10:view5:49 11:leap7:47 12:view10:46
 13:knit14:48 14:r56i:38 15:r57e:39 16:step5:40 17:r59d:39 18:runman10:46
 19:wire02:46 20:r62e:40 21:r63h:44 22:press10:54 23:rain6:48 24:sideI:44
-25:sideJ:44 26:drain7:44 27:tilt6:46 28:lens14:54 29:signal6:54 30:oil12:54
+25:sideJ:44 26:drain7:44 27:tilt6:46 28:lens14:54 29:signal6:54 30:satin06:54
 31:stand13:54 32:ember05:54 33:oil10:54 34:oil10:54 35:weep5:54 36:gilt09:54'''
 JOB='v01'
 EDIT=CACHE/'edit'/JOB
