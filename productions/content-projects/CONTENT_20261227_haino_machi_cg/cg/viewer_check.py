@@ -20,6 +20,35 @@ PROBE="""()=>{
   }
   video.requestVideoFrameCallback(snap)
 }"""
+def actor_pixels(page):
+    # Element screenshots include fractional edge pixels rounded outwards.
+    # On a fine wire mesh an extra row changes the interpolation of every
+    # line. Use the actual device-pixel bounds on a 1:1 browser screenshot.
+    actor=page.locator('#actorFrame')
+    actor.scroll_into_view_if_needed()
+    box=actor.bounding_box()
+    viewport=page.viewport_size
+    assert page.evaluate('window.devicePixelRatio')==1
+    left,top,right,bottom=[int(np.floor(v+.5)) for v in
+        (box['x'],box['y'],box['x']+box['width'],box['y']+box['height'])]
+    assert 0<=left<right<=viewport['width'] and 0<=top<bottom<=viewport['height'],box
+    raw=page.screenshot(animations='disabled')
+    image=cv2.imdecode(np.frombuffer(raw,np.uint8),cv2.IMREAD_COLOR)
+    assert image.shape[:2]==(viewport['height'],viewport['width'])
+    actual=image[top:bottom,left:right]
+    assert actual.shape[0]>=200 and actual.shape[1]>=200
+    return actual
+
+
+def arc_difference(capture,path):
+    h,w=capture.shape[:2]
+    source=cv2.imread(str(path),cv2.IMREAD_COLOR)
+    assert source is not None
+    match=cv2.resize(source,(w,h),interpolation=cv2.INTER_LINEAR)
+    err=cv2.absdiff(match,capture)[h//6:h*5//6,w//6:w*5//6]
+    return round(float(err.mean()),4)
+
+
 def case(view,extended):
     if view is None:
         view=DST/'START_HERE.html'
@@ -28,11 +57,19 @@ def case(view,extended):
         assert 'Scratch' in view.parts and not view.is_relative_to(DST) and view.suffix=='.html'
     base=DEST/(view.stem+'-'+sha(view)[:12])
     base.mkdir(exist_ok=True,parents=True)
+    # A failed attempt may already have taken screenshots of the same page.
+    attempt=1
+    dest=base
+    while any(dest.glob('*.png')):
+        attempt+=1
+        dest=base/f'run-{attempt:02d}'
+    dest.mkdir(exist_ok=True,parents=True)
     errors=[]
     external=set()
     placed=[]
     counters=dict()
-    result=dict(page=sha(view),extended=extended,engine='msedge',captured=placed,checks=counters)
+    result=dict(page=sha(view),extended=extended,engine='msedge',captured=placed,checks=counters,
+                screenshots=dest.name if dest!=base else '.')
     with sync_playwright() as toolkit:
         browser=toolkit.chromium.launch(channel='msedge',headless=True,args=['--mute-audio','--disable-gpu'])
         result['version']=browser.version
@@ -51,7 +88,7 @@ def case(view,extended):
         def ready():pg.wait_for_function(READY)
         def state(expr):return pg.evaluate('()=>('+expr+')')
         def save(key):
-            out=base/(key+'.png')
+            out=dest/(key+'.png')
             pg.wait_for_timeout(100)
             if not out.exists():pg.screenshot(path=out,animations='disabled')
             placed.append(key)
@@ -296,20 +333,21 @@ def case(view,extended):
                     shown(role,style,-42 if role==7 else 42)
                     pg.evaluate("()=>Promise.all(Array.from(document.querySelectorAll('#arcPicks img'), im=>im.decode()))")
                     if (role,style) in [(7,'clay'),(34,'wire')]:save('05-'+str(role)+'-'+style)
-                    if style=='color' or (style=='wire' and role==34):
-                        buf=pg.locator('#actorFrame').screenshot(animations='disabled')
-                        capture=cv2.imdecode(np.frombuffer(buf,np.uint8),cv2.IMREAD_COLOR)
-                        h,w=capture.shape[:2]
-                        path=Path(state("document.querySelector('#actorFrame').dataset.shown"))
-                        if state('d.rehearsal'):
-                            from urllib.parse import urlparse,unquote
-                            path=Path(unquote(urlparse(state("document.querySelector('#actorFrame').dataset.shown")).path).lstrip('/'))
-                        else:path=DST/path
-                        match=cv2.resize(cv2.imread(str(path)),(w,h))
-                        err=cv2.absdiff(match,capture)[h//6:h*5//6,w//6:w*5//6]
-                        mae=round(float(err.mean()),4)
-                        assert mae<7,(role,style,mae)
-                        counters.setdefault('arc_display_mae',[]).append(mae)
+                    capture=actor_pixels(pg)
+                    path=Path(state("document.querySelector('#actorFrame').dataset.shown"))
+                    if state('d.rehearsal'):
+                        from urllib.parse import urlparse,unquote
+                        path=Path(unquote(urlparse(state("document.querySelector('#actorFrame').dataset.shown")).path).lstrip('/'))
+                    else:path=DST/path
+                    mae=arc_difference(capture,path)
+                    assert mae<7,(role,style,mae)
+                    if not state('d.rehearsal'):
+                        centre=angles.index(-42 if role==7 else 42)
+                        assert path.stem==f'{centre:02d}'
+                        neighbours=[arc_difference(capture,path.with_name(f'{centre+k:02d}.webp')) for k in [-1,1]]
+                        assert min(neighbours)>mae,(role,style,mae,neighbours)
+                        counters.setdefault('arc_neighbour_mae',[]).append(neighbours)
+                    counters.setdefault('arc_display_mae',[]).append(mae)
                 click('#inFilm')
                 pg.wait_for_function('()=>location.hash==="#room" && !document.querySelector("#room").hidden')
                 measure(835 if role==7 else 3980)

@@ -100,7 +100,8 @@ def scheme(base=0,count=TOTAL):
                   'flags=lanczos+accurate_rnd+full_chroma_int,setsar=1,'
                   f'format=yuv420p[{stream}]')
     fx+=[f'color=c=0x071010:s={GUTTER}x1080:r=24,trim=end_frame={count}[sep]',
-         '[L][A][sep][B][R]hstack=inputs=5:shortest=1,setsar=1,format=yuv420p[out]']
+         '[L][A][sep][B][R]hstack=inputs=5:shortest=1,setsar=1,format=yuv420p,'
+         'setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709[out]']
     return ';'.join(fx)
 
 def sample(n,index,version):
@@ -156,6 +157,9 @@ def comparison(version=None,first=13,last=14):
     info=inspect(tmp)
     v=info['streams'][0]
     assert (v['width'],v['height'],v['start_pts'],int(v['nb_frames']),v['duration_ts'],v['avg_frame_rate'])==(1920,1080,0,count,512*count,'24/1'),v
+    # Some FFmpeg builds inherit the untagged opening sidebar on hstack.
+    assert all(v.get(k)=='bt709' for k in ('color_space','color_transfer','color_primaries')),v
+    assert v.get('color_range')=='tv' and v['pix_fmt']=='yuv420p'
     if version:assert len(info['streams'])==1
     else:
         assert info['streams'][1]['duration_ts']==8592000 and audio_sha(tmp)==TRACK
