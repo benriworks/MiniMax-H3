@@ -132,6 +132,8 @@ figure a:hover img{opacity:.84}
 figcaption{color:#91a7a9;font-size:13px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 0 0}
 figcaption strong{font-size:16px;color:#eef2ef}
 .col-studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(min-width:1100px){.col-studies:has(figure:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:730px) and (max-width:1099px){.col-studies:has(figure:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
 .col-studies .keyphoto img{height:clamp(278px,32vw,520px)}
 .miniature .keyphoto img{max-height:300px;object-fit:contain}
 .eyebrow{font:600 12px var(--mono);color:var(--amber);letter-spacing:.16em}
@@ -191,7 +193,91 @@ main{padding:0 8px}nav{gap:1px}nav a{font-size:13px;padding-inline:8px}
 .feet{gap:14px}.keys{display:none}
 }
 @media(max-width:359px){.logo{font-size:21px}nav a{font-size:12px;padding-inline:6px}.toggle button{padding:5px 7px}.bar button{min-width:28px;padding:5px 4px}.bar .rate{min-width:48px}.deckt .hint{font-size:10px}}
+/* One decoded frame supplies both sides of the moving split. */
+.stage.split video{opacity:0;pointer-events:none}
+#align{position:absolute;width:min(100cqw,56.2963cqh);aspect-ratio:608/1080;max-height:100%;isolation:isolate;overflow:hidden;background:#050808;--edge:50%}
+#align canvas,#wipeRange{position:absolute;inset:0;width:100%;height:100%}
+#wipeRange{cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#wipeRange:focus-visible{outline-offset:-3px}
+#wipeRule{display:block;position:absolute;inset:0 auto 0 var(--edge);width:1px;background:#ffffffdc;box-shadow:0 0 4px #000a;pointer-events:none}
+#wipeRule svg{position:absolute;top:72%;left:50%;transform:translate(-50%,-50%);background:#0a171ae0;color:white;border:1px solid #dbedeaab;border-radius:50%;width:33px;height:33px;padding:4px;box-shadow:0 2px 6px #0005}
+#wipeWords{position:absolute;bottom:5%;left:4%;width:92%;pointer-events:none;text-align:center;white-space:pre-line;line-height:1.42;font-family:'Yu Gothic UI',sans-serif;color:#fff;font-size:clamp(13px,min(3.2cqh,5.1cqw),29px)}
+#wipeWords span{background:#030809c9;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 4px}
+#wipeWords span:empty{display:none}
+#align .pick{position:absolute;top:12px;padding:5px 12px;color:#fff;background:#0b1215cf;font-size:13px;font-weight:600;border:1px solid #ffffff4d;box-shadow:0 2px 6px #0002}
+#align #originalOnly{left:12px;color:var(--amber)}
+#align #cgOnly{right:12px;color:var(--teal)}
+#align .pick:hover,#align .pick[aria-pressed=true]{border-color:currentColor;background:#071113e6}
+#deck.cinema #align .pick,#deck.cinema #wipeRule svg{display:none}
+.stage.split #start{top:86%;left:50%;width:42px;height:42px;padding:7px}
+@media(max-width:720px){.deckt .hint{display:none}.deckt .toggle{display:flex;width:100%}.deckt .toggle button{flex:1;justify-content:center;padding-inline:6px}}
+@media(max-width:570px){.deckt .toggle button{font-size:13px;gap:5px}.trial{display:none}}
+@media(max-width:359px){.deckt .toggle button{font-size:12px;padding-inline:4px;gap:4px}.deckt .toggle svg{width:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#arc{display:grid;grid-template-columns:minmax(0,1fr) minmax(425px,1fr);grid-template-rows:auto 1fr;padding:0;margin-bottom:28px}
+#arcPhoto{position:relative;grid-row:1 / span 2;background:#070c0e;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none}
+#arcPhoto:active{cursor:grabbing}
+#actorFrame{display:block;width:min(100%,clamp(433px,61dvh,780px));height:auto;aspect-ratio:50/61}
+#openAngle{position:absolute;right:14px;top:14px;display:grid;place-items:center;border-radius:5px;color:#efeee9;padding:9px;background:#111a1cb0;border:1px solid #ccd4cb55;cursor:zoom-in}
+#openAngle:hover{background:#223436}
+#openAngle svg{width:17px;height:17px}
+#arcWarn{position:absolute;inset:auto 8% 10%;background:#071113f2;color:var(--amber);padding:12px}
+.arcSelect,.arcControls{margin-inline:clamp(22px,3vw,52px)}
+.arcSelect{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:clamp(18px,3dvh,46px) 0 15px;border-bottom:1px solid var(--border)}
+.arcSelect .eyebrow{font-size:11px;letter-spacing:.07em}
+.arcSelect button{padding:6px 20px}
+.arcControls{padding:clamp(16px,2dvh,28px) 0;align-self:center}
+.arcTitle,.arcCaption,.arcLinks{display:flex;align-items:center;justify-content:space-between;gap:9px}
+#arcTitle{font:600 clamp(21px,1.85vw,27px)/1.4 var(--mincho);letter-spacing:.08em}
+#arcStamp,#angleText{font:600 14px var(--mono);color:var(--amber);letter-spacing:.05em}
+#arcInfo{font-size:14px;line-height:1.8;min-height:3.6em;color:#c2d1ce;margin:7px 0 14px}
+.arcLooks{display:flex;gap:8px;margin-bottom:clamp(16px,2.8dvh,32px)}
+.arcLooks button{flex:1;padding:8px 6px;gap:9px;font-weight:600;font-size:14px;color:#d2dcdb;border:1px solid #304044;background:#152125}
+.arcLooks button:hover,.arcLooks button[aria-pressed=true]{background:#1c3438;color:var(--teal);border-color:#6ca59f}
+.orb{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 40% 27%,#efd0b2,#bb7652 34%,#533534 72%,#926b54);box-shadow:1px 2px 3px #0007;flex-shrink:0}
+[data-look=clay] .orb{background:radial-gradient(circle at 35% 28%,#fff7ea,#c5b7a4 44%,#776d63 77%,#cec8ba)}
+[data-look=wire] .orb{background:repeating-linear-gradient(60deg,transparent 0 4px,#d0c294a6 4px 5px),repeating-linear-gradient(120deg,transparent 0 4px,#d0c294a6 4px 5px),radial-gradient(circle at 35% 27%,#3d6874,#122633 75%);border:1px solid #d0c294aa}
+.arcCaption{font-size:13px;color:#b8c8cb}
+#angleText{color:var(--teal);font-family:inherit}
+#arcRange{display:block;height:32px;flex:none}
+#arcPicks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:2px 0 clamp(18px,2.8dvh,34px)}
+#arcPicks button{display:block;font-size:12px;padding:0;background:#0c1417;color:#bac5c4;border:1px solid var(--border);overflow:hidden;line-height:2.05}
+#arcPicks img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 36%}
+#arcPicks button:hover,#arcPicks button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);background:#163737}
+.arcLinks{padding-top:15px;border-top:1px solid var(--border);flex-wrap:wrap}
+#inFilm{color:#091112;background:var(--teal);font-size:14px;font-weight:600;padding:9px 13px}
+#inFilm:hover{background:#b7f0e9}
+#inFilm svg{width:16px;height:16px}
+#getActor{font-size:14px}
+#arcSource{color:#a7b5b9;font-size:12px;line-height:1.8;margin:12px 0 0}
+.arcSub{font-size:18px;margin:17px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.arcSub span{font-size:13px;color:var(--faint)}
+@media(min-width:1180px) and (min-height:900px){.arcControls{max-width:600px;width:calc(100% - 96px);justify-self:center}}
+@media(max-width:1040px){.arcSelect .eyebrow{display:none}.arcSelect .toggle{width:100%}.arcSelect .toggle button{flex:1}.arcSelect,.arcControls{margin-inline:19px}}
+@media(max-width:800px){
+  #arc{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+  #arcPhoto{grid-row:2}
+  #actorFrame{width:min(100%,max(230px,48dvh));max-width:500px}
+  .arcSelect,.arcControls{margin-inline:13px}
+  .arcSelect{padding-block:9px;border:none}
+  .arcControls{padding:14px 0 12px;display:flex;flex-direction:column;align-items:stretch}
+  .arcLooks{order:-4;margin:0 0 14px;gap:5px}
+  .arcLooks button{font-size:13px;gap:5px}
+  .orb{width:18px;height:18px}
+  .arcCaption{order:-3;font-size:12px}
+  #arcRange{order:-2;height:34px}
+  #arcPicks{order:-1;gap:4px;margin:0 0 18px}
+  #arcPicks button{font-size:11px}
+  #arcTitle{font-size:19px}
+  #arcStamp{font-size:12px}
+  #inFilm,#getActor{font-size:13px}
+  #inFilm{padding:9px 8px}
+  #arcInfo{min-height:0;font-size:13px}
+  .arcSub{gap:5px}
+}
+@media(max-width:359px){.arcLooks button{padding:8px 2px}.arcLinks{justify-content:center}#arcTitle{font-size:17px}}
+
 </style>
 </head>
 <body>
@@ -206,6 +292,7 @@ main{padding:0 8px}nav{gap:1px}nav a{font-size:13px;padding-inline:8px}
 <symbol viewBox="0 0 24 24" id="sound"><path d="M3 9h4l5-4v14l-5-4H3Z M16 8a6 6 0 0 1 0 8 M19 5a10 10 0 0 1 0 14"/></symbol>
 <symbol viewBox="0 0 24 24" id="muted"><path d="M3 9h4l5-4v14l-5-4H3Z M16 9l6 6 M22 9l-6 6"/></symbol>
 <symbol viewBox="0 0 24 24" id="one"><rect x="6" y="2" width="12" height="20" rx="2"/></symbol>
+<symbol viewBox="0 0 24 24" id="splitIcon"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 2v20M8 10l-2 2 2 2M16 10l2 2-2 2"/></symbol>
 <symbol viewBox="0 0 24 24" id="two"><rect x="2" y="5" width="20" height="14" rx="1.5"/><path d="M12 5v14"/></symbol>
 <symbol viewBox="0 0 24 24" id="open"><path d="M8 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3 M13 4h7v7 M20 4 10 14"/></symbol>
 <symbol viewBox="0 0 24 24" id="cross"><path d="M5 5l14 14M19 5 5 19"/></symbol>
@@ -222,11 +309,21 @@ main{padding:0 8px}nav{gap:1px}nav a{font-size:13px;padding-inline:8px}
 <div class="toggle" aria-label="再生する映像">
 <button id="solo" aria-pressed="true" title="3DCG本編"><svg><use href="#one"/></svg>本編</button>
 <button id="duo" aria-pressed="false" title="同じ時刻の原作と3DCGを比較"><svg><use href="#two"/></svg>原作と比較</button>
+<button id="wipe" aria-pressed="false" title="原作と3DCGを同じ位置に重ねて比較"><svg><use href="#splitIcon"/></svg>重ねる</button>
 </div>
 <span id="format" class="hint"></span>
 </div>
 <div class="stage">
 <video id="film" playsinline preload="metadata" aria-label="灰の街" controls></video>
+<div id="align" hidden>
+<canvas id="alignedFrame" width="608" height="1080" aria-hidden="true"></canvas>
+<div id="wipeRange" role="slider" tabindex="0" aria-label="左に原作、右に3DCGを表示する境界" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" title="左右に動かすと同じ位置で比較できます。ダブルクリックで中央に戻ります。">
+<span id="wipeRule" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7 3 12 8 17 M16 7 21 12 16 17"/></svg></span>
+</div>
+<button type="button" class="pick" id="originalOnly" aria-pressed="false" title="原作だけを表示。もう一度押すと中央に戻ります">原作</button>
+<button type="button" class="pick" id="cgOnly" aria-pressed="false" title="3DCGだけを表示。もう一度押すと中央に戻ります">3DCG</button>
+<div id="wipeWords"><span></span></div>
+</div>
 <button type="button" id="start" title="再生" aria-label="再生する"><svg><use href="#play"/></svg></button>
 <span id="issue" role="alert" hidden>動画を読み込めませんでした。フォルダーの位置を確認するか、下の「動画ファイル」で開いてください。</span>
 </div>
@@ -254,7 +351,41 @@ main{padding:0 8px}nav{gap:1px}nav a{font-size:13px;padding-inline:8px}
 </aside>
 </section>
 <section id="models" hidden>
-<div class="heading"><h1>人物造形</h1><p>画像を開くと原寸で確認できます。</p></div>
+<div class="heading"><h1>人物造形</h1><p>同じ表情を、角度と質感を変えて見比べる。</p></div>
+<div id="arc" class="panel" hidden>
+  <div id="arcPhoto">
+    <canvas id="actorFrame" width="900" height="1098" role="img" aria-label="人物の別角度"></canvas>
+    <a id="openAngle" target="_blank" rel="noopener" aria-label="この角度を原寸で開く" title="原寸で開く">
+      <svg viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7M3 14v7h7m4 0h7v-7M3 3l6 6m6 6l6 6M3 21l6-6m6-6l6-6"/></svg>
+    </a>
+    <div id="arcWarn" hidden>画像を開けません。03_GUIDE 内の Views を確認してください。</div>
+  </div>
+  <div class="arcSelect">
+    <div id="chooseActor" class="toggle" role="group" aria-label="人物を選ぶ">
+      <button data-role="7" aria-pressed="true">灰原 凪</button>
+      <button data-role="34" aria-pressed="false">科学者</button>
+    </div>
+    <div class="eyebrow">BLENDER 5.1.2　/　CYCLES</div>
+  </div>
+  <div class="arcControls">
+    <div class="arcTitle"><h2 id="arcTitle"></h2><span id="arcStamp"></span></div>
+    <p id="arcInfo"></p>
+    <div class="arcLooks" role="group" aria-label="質感と形状">
+      <button data-look="color" aria-pressed="true"><span class="orb"></span>質感</button>
+      <button data-look="clay" aria-pressed="false"><span class="orb"></span>形状</button>
+      <button data-look="wire" aria-pressed="false"><span class="orb"></span>メッシュ</button>
+    </div>
+    <div class="arcCaption"><label for="arcRange">顔を左右にドラッグして回転</label><output id="angleText" for="arcRange">正面</output></div>
+    <input type="range" id="arcRange" min="-84" max="84" step="3" value="0" aria-label="カメラの角度">
+    <div id="arcPicks" role="group" aria-label="５台のカメラから選ぶ"></div>
+    <div class="arcLinks">
+      <button id="inFilm"><svg viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z" fill="currentColor"/></svg>本編のこのコマを見る</button>
+      <a id="getActor">人物の .blend ↗</a>
+    </div>
+    <p class="footnote" id="arcSource"></p>
+  </div>
+</div>
+<div class="arcSub">原作との比較と制作過程<span>画像を開くと原寸で確認できます。</span></div>
 <div class="models">
 <figure id="mesh" class="panel"></figure>
 <div class="panel">
@@ -301,6 +432,7 @@ main{padding:0 8px}nav{gap:1px}nav a{font-size:13px;padding-inline:8px}
 <div class="shortcut"><span>１コマずつ戻る・進む</span><span><kbd>←</kbd> <kbd>→</kbd></span></div>
 <div class="shortcut"><span>前・次のカットへ</span><span><kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd></span></div>
 <div class="shortcut"><span>本編・比較版の切り替え</span><kbd>V</kbd></div>
+<div class="shortcut"><span>重ねて比較する・左右表示に戻す</span><kbd>B</kbd></div>
 <div class="shortcut"><span>字幕の表示</span><kbd>C</kbd></div>
 <div class="shortcut"><span>カット反復</span><kbd>R</kbd></div>
 <div class="shortcut"><span>ミュート</span><kbd>M</kbd></div>
@@ -428,7 +560,7 @@ function scrub(){
 let ticker=0;
 function clock(){
   cancelAnimationFrame(ticker);
-  if(!video.paused){scrub();ticker=requestAnimationFrame(clock)}
+  if(!video.paused){scrub();if(split&&!hasFrameCallback)paintSplit();ticker=requestAnimationFrame(clock)}
 }
 video.addEventListener('playing',()=>{started=true;ui();reveal();clock()});
 video.addEventListener('pause',()=>{if(!swapping)scrub();ui()});
@@ -454,7 +586,7 @@ function captions(){
     }
   }
   for(const cue of track.cues)cue.size=sz;
-  track.mode=cc?'showing':'disabled';ctrl($('#sub'),cc);
+  track.mode=cc?'showing':'disabled';ctrl($('#sub'),cc);updateWords();
 }
 video.addEventListener('loadedmetadata',()=>{
   if(video.duration&&Math.abs(video.duration-d.runtime/d.rate)>.1)tell('読み込んだ動画の長さがカット表と異なります。');
@@ -465,20 +597,94 @@ video.addEventListener('loadedmetadata',()=>{
   if(resume&&!$('#room').hidden)play();
   ui();
 });
-function switchMovie(next){
-  if(mode===next)return;
+// Both portraits come from the same comparison frame. Keep one timeline,
+// one decoder and one audio stream, even while the divider is moving.
+const align=$('#align'), wipeRange=$('#wipeRange'), plate=$('#alignedFrame');
+const ctx=plate.getContext('2d',{alpha:false}), regions=d.split;
+let split=false,divider=50,callback=null,grab=null;
+const hasFrameCallback=typeof video.requestVideoFrameCallback==='function';
+function paintSplit(){
+  if(!split||swapping||video.seeking||video.readyState<2)return;
+  const {left,right,width,height}=regions;
+  if(video.videoWidth<right+width||video.videoHeight!==height)return;
+  const p=Math.round(divider*width/100);
+  if(p>0)ctx.drawImage(video,left,0,p,height,0,0,p,height);
+  if(p<width)ctx.drawImage(video,right+p,0,width-p,height,p,0,width-p,height);
+}
+function nextPicture(){
+  if(!split||callback!==null||!hasFrameCallback)return;
+  callback=video.requestVideoFrameCallback(()=>{
+    callback=null;
+    if(split){paintSplit();nextPicture()}
+  });
+}
+function updateWords(){
+  const cues=track.activeCues;
+  $('#wipeWords span').textContent=cc&&split&&cues?Array.from(cues,c=>c.text).join('\n'):'';
+}
+function divide(value){
+  divider=Math.max(0,Math.min(100,Math.round(value)));
+  align.style.setProperty('--edge',divider+'%');
+  wipeRange.setAttribute('aria-valuenow',String(divider));
+  wipeRange.setAttribute('aria-valuetext','原作 '+divider+'%、3DCG '+(100-divider)+'%');
+  $('#wipeRule').hidden=divider===0||divider===100;
+  ctrl($('#originalOnly'),divider===100);ctrl($('#cgOnly'),divider===0);
+  paintSplit();
+}
+function dragPoint(e){
+  const r=wipeRange.getBoundingClientRect();
+  const v=100*(e.clientX-r.left)/r.width;
+  divide(v<2?0:v>98?100:v);
+}
+wipeRange.onpointerdown=e=>{
+  if(e.button!==0||!e.isPrimary)return;
+  grab=e.pointerId;wipeRange.setPointerCapture(grab);dragPoint(e);
+};
+wipeRange.onpointermove=e=>{if(grab===e.pointerId)dragPoint(e)};
+wipeRange.onlostpointercapture=()=>{grab=null};
+wipeRange.ondblclick=()=>divide(50);
+wipeRange.onkeydown=e=>{
+  const amount=e.shiftKey?10:1;
+  const levels={Home:0,End:100,ArrowLeft:divider-amount,ArrowDown:divider-amount,
+    ArrowRight:divider+amount,ArrowUp:divider+amount,Enter:50};
+  if(!(e.key in levels))return;
+  e.stopPropagation();e.preventDefault();divide(levels[e.key]);
+};
+$('#originalOnly').onclick=()=>divide(divider===100?50:100);
+$('#cgOnly').onclick=()=>divide(divider===0?50:0);
+track.addEventListener('cuechange',updateWords);
+video.addEventListener('loadeddata',paintSplit);
+video.addEventListener('seeked',paintSplit);
+video.addEventListener('pause',paintSplit);
+function layout(kind){
+  split=kind;
+  if(callback!==null){video.cancelVideoFrameCallback(callback);callback=null}
+  stage.classList.toggle('wide',!!mode&&!split);
+  stage.classList.toggle('split',split);
+  ctrl($('#solo'),!mode);ctrl($('#duo'),!!mode&&!split);ctrl($('#wipe'),split);
+  $('#format').textContent=split?'境界を左右に動かす':d.rehearsal?'確認テスト':mode?'1920 × 1080　/　16:9':'1080 × 1920　/　9:16';
+  align.hidden=!split;
+  if(split){
+    plate.width=regions.width;plate.height=regions.height;
+    divide(divider);nextPicture();
+  }
+  updateWords();
+}
+function switchMovie(next,compare=false){
+  if(mode===next){
+    if(split!==compare){layout(compare);ui();reveal()}
+    return;
+  }
   const resume=!video.paused||swapping&&autoplay;
   if(!swapping&&!video.paused)scrub();
   swapping=true;autoplay=resume;video.pause();
   mode=next;
   const x=d.films[mode];
-  stage.classList.toggle('wide',!!mode);
-  ctrl($('#solo'),!mode);ctrl($('#duo'),!!mode);
+  layout(compare);
   $('#issue').hidden=true;
-  $('#format').textContent=d.rehearsal?'確認テスト':mode?'1920 × 1080　/　16:9':'1080 × 1920　/　9:16';
   $('#openfilm').href=x.movie;
   document.documentElement.style.setProperty('--poster','url("'+x.art+'")');
-  requested=started||frame?frame:null;
+  requested=started||frame||mode?frame:null;
   video.poster=x.art;video.src=x.movie;video.load();ui();
 }
 function step(delta){jump(frame+delta)}
@@ -497,6 +703,7 @@ $('#start').onclick=toggle;
 $('#toggle').onclick=toggle;
 $('#solo').onclick=()=>switchMovie(0);
 $('#duo').onclick=()=>switchMovie(1);
+$('#wipe').onclick=()=>switchMovie(1,true);
 $('#volume').onclick=()=>{video.muted=!video.muted};
 video.onvolumechange=()=>{
   const m=video.muted;symbol($('#volume'),m?'muted':'sound');ctrl($('#volume'),m);
@@ -528,6 +735,7 @@ document.addEventListener('keydown',e=>{
     else step(i);
   }
   else if(key==='v')switchMovie(1-mode);
+  else if(key==='b')switchMovie(1,!split);
   else if(key==='f')fullscreen();
   else if(key==='r')$('#loop').click();
   else if(key==='m')$('#volume').click();
@@ -581,6 +789,111 @@ function materials(){
     $('#assets').append(box);
   }
 }
+// Use the stills rendered from the arc. Never approximate a new view with a
+// 2D transform. Keep only the current angle and its two neighbours in memory.
+let loadPortraits=()=>{};
+if(d.arc){
+  const source=d.arc, angles=source.angles, screen=$('#actorFrame'), slider=$('#arcRange');
+  const count=angles.length,step=angles[1]-angles[0],ctx=screen.getContext('2d',{alpha:false});
+  screen.width=source.width;screen.height=source.height;
+  slider.step=step;
+  const actors={7:['灰原 凪','屋上で振り向く','nagi'],34:['科学者','最期の言葉','scientist']};
+  const notes={
+    color:{7:'頬の傷と、振り返る瞬間の視線。風を受けた前髪とフードを横からも確認できます。',
+      34:'薄い眉、目尻のしわ、頬の陰影。額に押し上げたゴーグルの位置も見比べられます。'},
+    clay:{7:'肌の色を外した状態です。鼻筋から小鼻への曲面や、唇とあごの間に落ちる影に注目してください。',
+      34:'まぶたや頬のしわに光を当てました。笑った口元と、頬からあごにかけての起伏が見えます。'},
+    wire:{7:'金色の線が顔のメッシュです。まぶたや唇が動く部分には、細かい面を集めています。',
+      34:'金色の線は顔のメッシュです。笑ったときの口の開きや、頬のしわに沿う面の形が見えます。'}
+  };
+  const modes={color:'質感',clay:'形状',wire:'メッシュ'};
+  const formatAngle=a=>a===0?'正面':(a<0?'右 ':'左 ')+Math.abs(a)+'°';
+  const side=$('#arcPicks'),front=$('#arcPhoto'),warn=$('#arcWarn'),link=$('#openAngle');
+  let actor=7, look='color', position=-42, pending='',shown='',loading=false;
+  let drag=null,built=false,neighbours=[];
+  function layer(){return source.groups.find(g=>g.shot===actor&&g.kind===look)}
+  function primed(i){
+    return [i-1,i+1].map(j=>layer().urls[j]).filter(Boolean).map(url=>{
+      const im=new Image();im.decoding='async';im.src=url;return im;
+    });
+  }
+  async function paint(){
+    if(loading)return;
+    loading=true;
+    try{
+      while(shown!==pending){
+        const url=pending;
+        const im=neighbours.find(el=>el.getAttribute('src')===url)||new Image();
+        if(!im.hasAttribute('src'))im.src=url;
+        try{await im.decode()}catch(error){
+          if(pending!==url)continue;
+          warn.hidden=false;ctx.clearRect(0,0,screen.width,screen.height);
+          shown='';screen.dataset.shown='';link.removeAttribute('href');break;
+        }
+        if(pending!==url)continue;
+        ctx.drawImage(im,0,0);shown=url;
+        link.href=url;screen.dataset.shown=url;
+        screen.setAttribute('aria-label',[actors[actor][0],modes[look],formatAngle(position)].join('　'));
+        warn.hidden=true;
+        neighbours=primed(angles.indexOf(position));
+      }
+    }finally{loading=false}
+  }
+  function angleTo(a){
+    position=angles.reduce((y,x)=>Math.abs(x-a)<Math.abs(y-a)?x:y);
+    const index=angles.indexOf(position);
+    slider.value=position;
+    slider.style.setProperty('--done',100*index/(count-1)+'%');
+    slider.setAttribute('aria-valuetext',formatAngle(position));
+    $('#angleText').textContent=formatAngle(position);
+    for(const b of all('#arcPicks button'))ctrl(b,Number(b.dataset.angle)===position);
+    pending=layer().urls[index];
+    screen.dataset.requested=pending;
+    paint();
+  }
+  function choose(){
+    const entry=layer(),who=actors[actor];
+    for(const b of all('[data-role]'))ctrl(b,Number(b.dataset.role)===actor);
+    for(const b of all('[data-look]'))ctrl(b,b.dataset.look===look);
+    $('#arcTitle').textContent=who[1];
+    $('#arcStamp').textContent=time(entry.frame);
+    $('#arcInfo').textContent=notes[look][actor];
+    $('#getActor').href=d.files[who[2]];
+    $('#arcSource').textContent='本編の表情を固定し、確認用の照明で'+count+'方向から撮影しました。左右は人物から見た向きです。';
+    for(const b of all('#arcPicks button')){
+      b.querySelector('img').src=entry.urls[angles.indexOf(Number(b.dataset.angle))];
+    }
+    angleTo(position);
+  }
+  loadPortraits=()=>{
+    if(built)return;
+    built=true;
+    for(const a of [-84,-42,0,42,84]){
+      const b=el('button'),t=el('img');t.alt='';t.draggable=false;b.dataset.angle=String(a);
+      b.append(t,el('span','',formatAngle(a)));b.onclick=()=>angleTo(a);side.append(b);
+    }
+    for(const b of all('[data-role]'))b.onclick=()=>{actor=Number(b.dataset.role);choose()};
+    for(const b of all('[data-look]'))b.onclick=()=>{look=b.dataset.look;choose()};
+    slider.oninput=()=>angleTo(Number(slider.value));
+    slider.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();angleTo(0)}};
+    front.onpointerdown=e=>{
+      if(e.target.closest('a')||!e.isPrimary||e.button!==0)return;
+      drag={x:e.clientX,a:position,id:e.pointerId};
+      front.setPointerCapture(e.pointerId);
+    };
+    front.onpointermove=e=>{
+      if(!drag||drag.id!==e.pointerId)return;
+      angleTo(drag.a+168*(e.clientX-drag.x)/screen.clientWidth);
+    };
+    front.onlostpointercapture=()=>drag=null;
+    front.ondblclick=e=>{if(!e.target.closest('a'))angleTo(0)};
+    $('#inFilm').onclick=()=>{
+      location.hash='#room';switchMovie(0);jump(layer().frame);
+    };
+    $('#arc').hidden=false;choose();
+  };
+}
+
 function route(){
   const next=['#models','#publish'].includes(location.hash)?location.hash:'#room';
   if(next===prevPage)return;
@@ -590,7 +903,7 @@ function route(){
     else a.removeAttribute('aria-current');
   }
   for(const zone of all('main > section'))zone.hidden='#'+zone.id!==next;
-  if(next==='#models')gallery();
+  if(next==='#models'){loadPortraits();gallery()}
   if(next==='#room')follow(true);
   window.scrollTo(0,0);prevPage=next;
 }

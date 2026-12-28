@@ -12,7 +12,7 @@ from mathutils import Vector as V
 from renderlib import configure,still
 import numpy as np
 
-def studio(s,n,wire):
+def studio(s,n,wire,keep_lights=False):
     m=s.objects['Performance • skin']
     name='nagi' if n==7 else 'doctor'
     root=s.objects['Motion • '+name]
@@ -42,6 +42,7 @@ def studio(s,n,wire):
     protect=('Wraparound lens','Lens glint','White strip','Lower glint','Tear lake')
     for o in list(s.objects):
         if o==c or o.type in ('CAMERA','EMPTY','ARMATURE'):continue
+        if keep_lights and o.type=='LIGHT':continue
         if o not in actors or o.name.startswith(protect):
             o.hide_render=True
             continue
@@ -90,6 +91,7 @@ def studio(s,n,wire):
         s.collection.objects.link(ob)
         ob.matrix_world=m.matrix_world.copy()
         ob.visible_shadow=False
+    if keep_lights:return
     def area(title,local,size,intensity,color):
         lamp=bpy.data.lights.new(title,'AREA')
         lamp.energy=intensity

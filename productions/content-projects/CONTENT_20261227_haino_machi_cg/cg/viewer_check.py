@@ -7,6 +7,8 @@ presented frame. The test never writes to any files inside the delivery.
 from reel import *
 from playwright.sync_api import sync_playwright
 import argparse, re
+import cv2
+import numpy as np
 
 DEST=QC/'output'/'playwright'
 READY='()=>!swapping&&!video.seeking&&video.readyState>=2&&requested===null'
@@ -36,7 +38,7 @@ def case(view,extended):
         result['version']=browser.version
         context=browser.new_context(viewport={'width':1440,'height':900},locale='ja-JP',offline=True)
         pg=context.new_page()
-        pg.set_default_timeout(9500)
+        pg.set_default_timeout(25000)
         def error(e):errors.append(str(e)[:500])
         pg.on('pageerror',error)
         pg.on('request',lambda r:external.add(r.url[:35]) if not r.url.startswith(('file:///','data:','blob:')) else None)
@@ -95,6 +97,67 @@ def case(view,extended):
         assert state("video.muted && track.activeCues.length===1 && video.playbackRate===.5")
         if not state('d.rehearsal'):assert state('video.videoWidth===1920 && video.videoHeight===1080')
         save('03-comparison')
+        # Compare actual Edge pixels. Native canvases loaded via file:// can be
+        # opaque to script. Screenshots also detect a plate hidden behind a poster.
+        click('#wipe')
+        measure(3860)
+        assert state("split && mode===1 && divider===50 && !align.hidden && track.activeCues.length===1")
+        assert state("document.querySelector('#wipeWords span').textContent===track.activeCues[0].text")
+        def plate_pixels():
+            buf=pg.locator('#alignedFrame').screenshot(animations='disabled')
+            return cv2.imdecode(np.frombuffer(buf,np.uint8),cv2.IMREAD_COLOR)
+        def pair(f,tag):
+            measure(f)
+            save(tag)
+            both=plate_pixels()
+            click('#originalOnly')
+            assert state('divider===100')
+            before=plate_pixels()
+            click('#cgOnly')
+            assert state('divider===0')
+            after=plate_pixels()
+            click('#cgOnly')
+            assert state('divider===50')
+            h,w=both.shape[:2]
+            assert h>240 and abs(w/h-608/1080)<.01
+            left=np.s_[int(.16*h):int(.65*h),int(.09*w):int(.43*w)]
+            right=np.s_[int(.16*h):int(.65*h),int(.57*w):int(.91*w)]
+            def diff(a,b,r):return round(float(cv2.absdiff(a[r],b[r]).mean()),4)
+            same=[diff(both,before,left),diff(both,after,right)]
+            opposite=[diff(both,after,left),diff(both,before,right)]
+            src=view.parent/'in-progress-parallel.mp4' if state('d.rehearsal') else AB
+            v=cv2.VideoCapture(str(src))
+            try:
+                v.set(cv2.CAP_PROP_POS_FRAMES,f)
+                ok,decoded=v.read()
+                assert ok and round(v.get(cv2.CAP_PROP_POS_FRAMES))==f+1
+            finally:v.release()
+            xy=state('d.split')
+            raw=[cv2.resize(decoded[:,xy[side]:xy[side]+xy['width']],(w,h),interpolation=cv2.INTER_LINEAR) for side in ('left','right')]
+            centre=np.s_[int(.16*h):int(.65*h),int(.09*w):int(.91*w)]
+            source=[diff(a,b,centre) for a,b in zip((before,after),raw)]
+            print('Wipe',f,w,h,same,opposite,source,flush=True)
+            assert max(same)<.5 and min(opposite)>1.5 and max(source)<9
+            counters.setdefault('divider_pixels',[]).append(dict(frame=f,dimensions=[w,h],same=same,opposite=opposite,decoded=source))
+        pair(3860,'03a-wipe')
+        pg.locator('#wipeRange').focus()
+        for key,value in [('Home',0),('End',100),('Enter',50),('Shift+ArrowRight',60),('ArrowLeft',59),('Enter',50)]:
+            pg.keyboard.press(key)
+            assert state('[divider,frame]')==[value,3860]
+        box=pg.locator('#wipeRange').bounding_box()
+        def move_to(f):pg.mouse.move(box['x']+f*box['width'],box['y']+.36*box['height'])
+        move_to(.50)
+        pg.mouse.down()
+        move_to(.24)
+        pg.mouse.up()
+        assert state('divider===24')
+        pg.mouse.dblclick(box['x']+.32*box['width'],box['y']+.35*box['height'])
+        assert state('divider===50')
+        pg.keyboard.press('b')
+        measure(3860)
+        assert state('!split && mode===1 && align.hidden')
+        counters['divider_keys']=6
+        counters['divider_drag']=True
         click('#forward')
         measure(3861)
         pg.keyboard.press('v')
@@ -108,6 +171,20 @@ def case(view,extended):
         pg.keyboard.press('Shift+ArrowLeft')
         measure(CUTS[33].start)
         pg.select_option('#rate','1')
+        jump_to(835)
+        pg.keyboard.press('b')
+        pair(835,'03b-wipe-nagi')
+        click('#sub')
+        assert state("!cc && !document.querySelector('#wipeWords span').textContent")
+        click('#sub')
+        click('#toggle')
+        pg.wait_for_function('()=>frame>=846 && presented>=844 && !video.paused')
+        click('#toggle')
+        ready()
+        assert state("split && video.paused && video.muted && frame>835")
+        click('#solo')
+        ready()
+        counters['divider_playback']=True
         # Every boundary is sought from the same timecode in both MP4 files.
         checkpoints=list(CUTS.values()) if extended else [CUTS[n] for n in (1,13,19,25,33,36)]
         for c in checkpoints:
@@ -176,7 +253,80 @@ def case(view,extended):
         pg.wait_for_function('()=>!document.fullscreenElement')
         nav('models')
         pg.wait_for_function("()=>document.querySelector('#mesh img').naturalWidth>0")
+        if state('!!d.arc'):
+            pg.wait_for_function("()=>document.querySelector('#actorFrame').dataset.shown?.length>0")
         save('05-models')
+        def shown(n,style,degrees):
+            i=0 if n==7 else 3
+            i+=['color','clay','wire'].index(style)
+            pg.wait_for_function("""([i,deg])=>{
+                const p=document.querySelector('#actorFrame'),k=d.arc.angles.indexOf(deg);
+                return k>=0 && p.dataset.shown===d.arc.groups[i].urls[k] && p.dataset.shown===p.dataset.requested &&
+                       document.querySelector('#openAngle').getAttribute('href')===p.dataset.shown &&
+                       Number(document.querySelector('#arcRange').value)===deg;
+            }""",arg=[i,degrees])
+            assert state("document.querySelector('#arcWarn').hidden")
+            assert state("document.querySelector('#getActor').getAttribute('href')===d.files."+('nagi' if n==7 else 'scientist'))
+        if state('!!d.arc'):
+            angles=state('d.arc.angles')
+            assert angles==list(range(-84,85,42 if state('d.rehearsal') else 3))
+            assert state("d.arc.groups.length===6 && document.querySelectorAll('#arcPicks img').length===5")
+            shown(7,'color',-42)
+            box=pg.locator('#actorFrame').bounding_box()
+            pg.mouse.move(box['x']+.26*box['width'],box['y']+.5*box['height'])
+            pg.mouse.down()
+            pg.mouse.move(box['x']+.76*box['width'],box['y']+.5*box['height'],steps=9)
+            pg.mouse.up()
+            shown(7,'color',42)
+            pg.locator('#arcRange').focus()
+            for key,deg in [('Home',-84),('ArrowRight',angles[1]),('End',84),('Enter',0)]:
+                pg.keyboard.press(key)
+                shown(7,'color',deg)
+            counters['arc_drag']=True
+            samples=angles if extended else angles[::len(angles)//2]
+            for role in [7,34]:
+                click('[data-role="'+str(role)+'"]')
+                for style in ('color','clay','wire'):
+                    click('[data-look="'+style+'"]')
+                    for deg in samples:
+                        pg.eval_on_selector('#arcRange',"""(e,a)=>{e.value=a;e.dispatchEvent(new Event('input'))}""",deg)
+                        shown(role,style,deg)
+                    counters['arc_views']=counters.get('arc_views',0)+len(samples)
+                    pg.locator('#arcPicks button').nth(1 if role==7 else 3).click()
+                    shown(role,style,-42 if role==7 else 42)
+                    pg.evaluate("()=>Promise.all(Array.from(document.querySelectorAll('#arcPicks img'), im=>im.decode()))")
+                    if (role,style) in [(7,'clay'),(34,'wire')]:save('05-'+str(role)+'-'+style)
+                    if style=='color' or (style=='wire' and role==34):
+                        buf=pg.locator('#actorFrame').screenshot(animations='disabled')
+                        capture=cv2.imdecode(np.frombuffer(buf,np.uint8),cv2.IMREAD_COLOR)
+                        h,w=capture.shape[:2]
+                        path=Path(state("document.querySelector('#actorFrame').dataset.shown"))
+                        if state('d.rehearsal'):
+                            from urllib.parse import urlparse,unquote
+                            path=Path(unquote(urlparse(state("document.querySelector('#actorFrame').dataset.shown")).path).lstrip('/'))
+                        else:path=DST/path
+                        match=cv2.resize(cv2.imread(str(path)),(w,h))
+                        err=cv2.absdiff(match,capture)[h//6:h*5//6,w//6:w*5//6]
+                        mae=round(float(err.mean()),4)
+                        assert mae<7,(role,style,mae)
+                        counters.setdefault('arc_display_mae',[]).append(mae)
+                click('#inFilm')
+                pg.wait_for_function('()=>location.hash==="#room" && !document.querySelector("#room").hidden')
+                measure(835 if role==7 else 3980)
+                assert state('mode===0 && !split && video.paused')
+                counters['arc_links']=counters.get('arc_links',0)+1
+                nav('models')
+            click('[data-role="7"]')
+            click('[data-look="color"]')
+            click('#arcPicks [data-angle="-42"]')
+            shown(7,'color',-42)
+        else:assert state('d.rehearsal')
+        if not state('d.rehearsal'):
+            assert state('d.studies.length===6 && d.studies[5].path.endsWith("Action_Comparison.jpg")')
+            assert pg.locator('#studies figure').count()==4
+            pg.locator('#studies figure').last.scroll_into_view_if_needed()
+            pg.locator('#studies img').last.evaluate('im=>im.decode()')
+            save('05b-actions')
         nav('publish')
         pg.wait_for_function("()=>document.querySelector('.poster img').naturalWidth>0")
         save('06-publish')
@@ -188,7 +338,7 @@ def case(view,extended):
         jump_to(2199)
         for w,h in [(1280,720),(1024,768),(872,652),(820,1180),(390,844),(360,800),(320,568)]:
             pg.set_viewport_size(dict(width=w,height=h))
-            for k in ('solo','duo'):
+            for k in ('solo','duo','wipe'):
                 click('#'+k)
                 measure(2199)
                 diff=state("""[document.documentElement.scrollWidth-window.innerWidth,
@@ -196,12 +346,22 @@ def case(view,extended):
                     ...Array.from(document.querySelectorAll('.bar,.deckt,.playhead,header')).map(e=>e.scrollWidth-e.clientWidth)]""")
                 assert max(diff)<=1,(w,k,diff)
                 if w in (390,1280):save('news-'+k+'-'+str(w))
-            counters['player_layouts']=counters.get('player_layouts',0)+2
+            counters['player_layouts']=counters.get('player_layouts',0)+3
         for tab in ('publish','models'):
             nav(tab)
             assert state('document.documentElement.scrollWidth-window.innerWidth')<=1
             pg.set_viewport_size(dict(width=390,height=844))
             save('mobile-'+tab)
+        if state('!!d.arc'):
+            nav('models')
+            for width,height in [(320,568),(360,800),(390,844),(768,1024),(801,623),(1024,768),(1280,720)]:
+                pg.set_viewport_size(dict(width=width,height=height))
+                diff=state("""[document.documentElement.scrollWidth-window.innerWidth,
+                    ...Array.from(document.querySelectorAll('#arc,.arcSelect,.arcLooks,.arcTitle,.arcLinks,#arcPicks,#arcPicks button')).map(e=>e.scrollWidth-e.clientWidth)]""")
+                assert max(diff)<=1,(width,diff)
+                assert pg.locator('#arcRange').bounding_box()['height']>=31
+                if width in (390,801,1280):save('models-'+str(width))
+            counters['arc_layouts']=7
         for p in ('models','publish'):
             nav(p)
             for im in pg.locator('#'+p+' img').all():

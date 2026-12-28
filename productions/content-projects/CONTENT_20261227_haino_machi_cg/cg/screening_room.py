@@ -4,6 +4,7 @@ Use --rehearsal DIR only with local test encodes. That mode cannot write inside 
 The client reads its two local files and embedded captions, with no server or external requests.
 """
 from parallel_edit import *
+from arc_gallery import gallery
 import re,html,csv,io
 from urllib.parse import quote
 from html.parser import HTMLParser
@@ -96,10 +97,21 @@ def metadata(test=None):
       ('科学者','操作盤から最期の言葉まで','Scientist_Expression_Comparison.jpg')]
     if rehearsal and not (RECORDS/studies[-1][2]).exists():
         studies[-1]=(*studies[-1][:2],'Scientist_Model_Comparison.jpg')
+    if not rehearsal or (RECORDS/'Action_Comparison.jpg').exists():
+        studies.append(('手と衣服','原作と手直し前後の５つの動作','Action_Comparison.jpg'))
     refs={k:r(p) for k,p in extra.items() if p.exists()}
     if not rehearsal:assert refs.keys()==extra.keys(),set(extra)-set(refs)
     art=[dict(title=a,description=b,path=r(RECORDS/c)) for a,b,c in studies]
-    return dict(rehearsal=rehearsal,films=movies,cuts=shots,chapter=FROM,titles=SECTIONS,runtime=TOTAL,
+    # Use the same panel coordinates as parallel_edit.py. Rehearsals have
+    # smaller panels centred on a plain background. The second video keeps
+    # the native timing of both views through a frame-by-frame split.
+    if rehearsal:
+        assert (v['width'],v['height'])==(688,384)
+        split=dict(left=128,right=344,width=216,height=384)
+    else:
+        split=dict(left=W,right=W+ACTIVE+GUTTER,width=ACTIVE,height=1080)
+    arcs=gallery(test,r) if not rehearsal or (test/'arc.json').exists() else None
+    return dict(rehearsal=rehearsal,split=split,arc=arcs,films=movies,cuts=shots,chapter=FROM,titles=SECTIONS,runtime=TOTAL,
                 rate=FPS,poster=sheet.name if rehearsal else r(sheet),cues=words(srt),files=refs,studies=art)
 def strings(payload):
     for k in payload['files'].values():yield k
@@ -108,6 +120,8 @@ def strings(payload):
     yield payload['poster']
     for row in payload['cuts']:yield row['shot']
     for q in payload['studies']:yield q['path']
+    if payload['arc']:
+        for g in payload['arc']['groups']:yield from g['urls']
 def create(test=None,name=INDEX):
     page=SRC/'screening_room.html'
     base=test or DST

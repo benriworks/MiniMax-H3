@@ -74,6 +74,19 @@ def validate(found,partial):
         path=RECORDS/(name+'.jpg')
         if partial and not path.exists():continue
         check(path)
+    if not partial or (RECORDS/'Action_Comparison.jpg').is_file():
+        from portrait_board import ACTION
+        action=jget(QC/'action-guide.json')
+        assert action['image']=='Action_Comparison.jpg' and action['source']==SOURCE_SHA
+        check(RECORDS/action['image'],action['sha256'])
+        for (n,f,old,rect,heading),row in zip(ACTION,action['rows'],strict=True):
+            assert (n,f,old,list(rect),heading)==(row['cut'],row['frame'],row['old'],row['crop'],row['description'])
+            assert row['now']==CUTS[n].tag
+            assert row['hashes']==[sha(FRAMES[t]/f'{n:02d}'/f'{f:04d}.png') for t in (old,CUTS[n].tag)]
+    from arc_gallery import LOG,BASE,verify,files
+    if not partial or LOG.is_file():
+        arc=verify()
+        for src,row in files(arc,BASE):check(src,row['sha256'],row['size'])
     a=jget(BLOG/'asset-manifest.json')
     check(BLOG/'asset-manifest.json')
     # The portable image register is generated. The repository edition has other links.
@@ -102,6 +115,9 @@ def validate(found,partial):
         ui=jget(QC/'output/playwright'/('START_HERE-'+m['sha256'][:12])/'status.json')
         assert ui['page']==m['sha256'] and ui['passed'] and ui['extended'] and ui['offline']
         assert ui['script_errors']==ui['external_requests']==0
+        assert ui['checks']['arc_views']==len(arc['angles'])*len(arc['items'])
+        assert ui['checks']['arc_links']==2 and ui['checks']['divider_drag']
+        assert ui['checks']['player_layouts']==21 and ui['checks']['cut_boundaries']==36
         edit=PROJ/'Edit'
         b=jget(QC/'edit-all/structure.json')
         check(edit/'Edit.json',b['metadata'])
