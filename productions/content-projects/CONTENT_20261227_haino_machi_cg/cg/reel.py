@@ -10,7 +10,7 @@ PLAN='''1:r45e:34 2:spring4:39 3:spring4:36 4:grip14:50 5:ebb3:44 6:r50b:42
 13:bag9:48 14:r56i:38 15:r57e:39 16:step5:40 17:r59d:39 18:runman10:46
 19:desk4:46 20:r62e:40 21:r63h:44 22:stay7:54 23:rain6:48 24:sideI:44
 25:sideJ:44 26:sideH:44 27:tilt6:46 28:chemG:54 29:signal6:54 30:chemE:54
-31:joint6:54 32:joint6:54 33:sayD:54 34:sayC:54 35:griefL:54 36:ebb5:48'''
+31:joint6:54 32:joint6:54 33:carve5:54 34:carve5:54 35:griefL:54 36:ebb5:48'''
 JOB='v01'
 EDIT=CACHE/'edit'/JOB
 QC=ROOT/'qa'/JOB
