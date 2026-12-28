@@ -7,13 +7,16 @@ from trail_probe import Part
 from cvplayer import *
 
 def inspect(tag,step):
+    pair=tag.split('+')
+    test=step<0
+    step=abs(step)
     metrics=[]
     hits={}
     foot=[]
     history=[]
     tip=[]
     for n in [2,3]:
-        bpy.ops.wm.open_mainfile(filepath=str(BUILD/tag/f'{n:02d}.blend'),load_ui=False,use_scripts=False)
+        bpy.ops.wm.open_mainfile(filepath=str(BUILD/pair[min(len(pair)-1,n-2)]/f'{n:02d}.blend'),load_ui=False,use_scripts=False)
         s=bpy.context.scene;dg=bpy.context.evaluated_depsgraph_get()
         root=s.objects['POV rig']
         parts={}
@@ -30,9 +33,15 @@ def inspect(tag,step):
                 pairs.append(('hand'+name,'pants'+other))
                 pairs.append(('arm'+name,'shoe'+other))
                 pairs.append(('arm'+name,'pants'+other))
-        pairs.extend([('shoeR','shoeL'),('armR','armL')])
+        pairs.extend([('shoeR','shoeL'),('armR','armL'),('pantsR','pantsL'),('pantsR','shoeL'),('pantsL','shoeR')])
+        fastener=s.objects.get('Jacket • centre fold')
+        extra=[]
+        if fastener:
+            extra=[('placket',p) for p in parts]
+            parts['placket']=Part([fastener])
         cache={}
-        for f in sorted(set([*range(1,121,step),120])):
+        selected=range(1,56,step) if n==2 else range(55,90,step)
+        for f in sorted(set([*(selected if test else range(1,121,step)),1,120])):
             frame=f+(n-2)*120
             s.frame_set(f)
             data={};pose=[]
@@ -56,7 +65,7 @@ def inspect(tag,step):
                 if f in [1,52,120] and j==1:
                     print('Support (mm)',frame,np.round(row[2:11],2),flush=True)
             if frame in [120,121]:tip.append(np.vstack(full))
-            for k,v in pairs:
+            for k,v in pairs+(extra if fastener and not fastener.hide_render else []):
                 q=parts[k].overlap(parts[v],dg)
                 if q:
                     count,xyz=q
@@ -66,6 +75,9 @@ def inspect(tag,step):
                     hits.setdefault(k+'@'+v,[]).append((frame,count,*np.round(xy,1)))
     for k,q in hits.items():
         print(k,len(q),q[0],q[-1],max(q,key=lambda x:x[1]))
+    if test:
+        print('Partial',tag,len(pairs),'pairs',len(metrics)//2,'frames',len(hits),'flagged',flush=True)
+        return
     a=np.array(metrics,float)
     print('Pairs',len(pairs),'groups flagged',len(hits))
     print('Cut delta',np.max(norm(tip[0]-tip[1])).round(6))

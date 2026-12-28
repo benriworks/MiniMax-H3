@@ -5,7 +5,7 @@ import subprocess as sp
 import math
 FPS=24
 TOTAL=4296
-PLAN='''1:r45e:34 2:spring4:39 3:spring4:36 4:grip14:50 5:ebb3:44 6:r50b:42
+PLAN='''1:r45e:34 2:fold8:39 3:rise8:36 4:grip14:50 5:ebb3:44 6:r50b:42
 7:turn9:54 8:roofF:44 9:cinch15:48 10:view5:49 11:roofA:47 12:view10:46
 13:knit14:48 14:r56i:38 15:r57e:39 16:step5:40 17:r59d:39 18:runman10:46
 19:desk4:46 20:r62e:40 21:r63h:44 22:stay7:54 23:rain6:48 24:sideI:44
