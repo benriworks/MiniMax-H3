@@ -1,0 +1,525 @@
+{
+  "project": "CONTENT_20261230_year_turn",
+  "date": "2026-12-31",
+  "version": "v001",
+  "tool": "Sound",
+  "format": "48000 Hz · stereo · PCM 16-bit",
+  "base": "Audio/v001/fx",
+  "sources": {
+    "pour": {
+      "sha256": "ab1f3a7832f571fe3506c15a73aa66bdd46ad5befb8eb83cdd06a16cbf06be72",
+      "bytes": 883244,
+      "seconds": 4.6,
+      "settings": {
+        "seconds": 4.6,
+        "caption": {
+          "description": "Foley. A little stream of freshly brewed tea pours from the spout of a Japanese clay teapot into one small open porcelain cup. Close stereo studio recording. Starts at 0.25s with a soft bubbly glug, distinct splashing as the pitch rises with the cup filling for two seconds, then two individual drops, followed by a second of quiet. Bare intimate liquid sound, otherwise silent, no music, no voices."
+        }
+      },
+      "in_mix_library": true
+    },
+    "cup": {
+      "sha256": "83f549aa55b8b1301ea30e1d9a774c7aac6d02f69e3acadb171e5c30025c3f47",
+      "bytes": 960044,
+      "seconds": 5,
+      "settings": {
+        "seconds": 5,
+        "caption": {
+          "description": "Isolated foley from a small porcelain teacup on a smooth wooden tabletop. A hand gently slides the ceramic base across the polished wood, short soft textured scraping friction then a soft woody tok as the teacup comes to rest. After silence, a single isolated delicate ceramic clink as two porcelain cups touch. Dry, warm, clean intimate close recording with no voices, no music, no background."
+        },
+        "sections": [
+          {
+            "start": 0,
+            "end": 1.9,
+            "description": "Ceramic cup slides on a smooth wooden table, friction and a small low knock as the cup settles."
+          },
+          {
+            "start": 1.9,
+            "end": 3,
+            "description": "Quiet."
+          },
+          {
+            "start": 3,
+            "end": 5,
+            "description": "Single soft clear delicate porcelain teacup clink with a short subtle resonant tail."
+          }
+        ]
+      },
+      "in_mix_library": true
+    },
+    "winter": {
+      "sha256": "ce623d75961d6f5fbf5fce2129f80739c84bf9ea96b6516a7691cf2f45230ec9",
+      "bytes": 1920044,
+      "seconds": 10,
+      "settings": {
+        "seconds": 10,
+        "caption": {
+          "description": "Inside a silent warm Japanese room on a winter night. A single close, distinct but delicate slow wooden wall clock ticking at one tick per second over a constant soft gentle hiss of steam from a kettle simmering on a stove in the background. Stationary perspective. Only the steady ticking over quiet steam from start to end. No kettle whistle, no chimes, no voices or music, no other sounds."
+        }
+      },
+      "in_mix_library": true
+    },
+    "sparrows": {
+      "sha256": "55123ee3e5006f827f935956a91e6571cf6757e8d32e5be8ce19298de623f752",
+      "bytes": 1536044,
+      "seconds": 8,
+      "settings": {
+        "seconds": 8,
+        "caption": {
+          "description": "Early morning, a pair of Japanese tree sparrows chirruping to each other through a window from a nearby garden. Two clear, chirpy, natural little chirps then a long quiet pause then a second reply. Clear, calm, airy silence between the calls of birds. No talking, no other sounds, no music."
+        }
+      },
+      "in_mix_library": true
+    },
+    "spring": {
+      "sha256": "8b3f86dbbb0685f50c6f330b2051cd17d2b785bd571e65e2ca628af8b3bc800e",
+      "bytes": 960044,
+      "seconds": 5,
+      "settings": {
+        "seconds": 5,
+        "caption": {
+          "description": "A quiet spring morning in a small Japanese town. A light breeze stirs fresh leaves near the ear. Far away, soft dainty ding ding ding rhythm of a Japanese railway crossing bell floats in the distance. Delicate, natural field recording, moderate width, no train, music or voices."
+        }
+      },
+      "in_mix_library": true
+    },
+    "summer": {
+      "sha256": "95c57c1a9772f22394bb5905951908c3b408b61c51c509265f0cadc837ac2649",
+      "bytes": 960044,
+      "seconds": 5,
+      "settings": {
+        "seconds": 5,
+        "caption": {
+          "description": "Midsummer afternoon in rural Japan, bright airy chorus of summer cicadas in distant trees. At two seconds the clear sound of an ice cube knocking twice in a glass of iced tea, close to the ear. No other noises, no speech or music."
+        }
+      },
+      "in_mix_library": true
+    },
+    "autumn": {
+      "sha256": "5f4522918dba82402b3584c6cb1e515d487daef61c45633d53c0a7a9972b2b83",
+      "bytes": 960044,
+      "seconds": 5,
+      "settings": {
+        "seconds": 5,
+        "caption": {
+          "description": "A serene delicate autumn dusk, clear bell-like Japanese suzumushi crickets and tiny soft chirps answering, widely spaced. Breeze stirs rustling dry leaves in the background. A quiet natural stereo recording. No humans, no music, no traffic."
+        }
+      },
+      "in_mix_library": true
+    },
+    "mochi": {
+      "sha256": "b972bc86e8abfa084651d1163cb8e2e4b4035b902a66b5c78470af96569590cd",
+      "bytes": 1344044,
+      "seconds": 7,
+      "settings": {
+        "seconds": 7,
+        "caption": {
+          "description": "Isolated close-up foley of a rice cake slowly toasting on a small wire grill. Dry delicate charcoal crackling and thin tiny popping, crisp puff and soft crack as the rice cake inflates, then a pair of bamboo chopsticks lightly click on wire rack as the crusty cake is turned over. Crisp detailed realism in a quiet kitchen. No flames, no voices, no music."
+        },
+        "sections": [
+          {
+            "start": 0,
+            "end": 3.5,
+            "description": "Small dry crispy popping, light crackling of bread crust toasting on little wire grill"
+          },
+          {
+            "start": 3.5,
+            "end": 5,
+            "description": "Soft little puff of steam and crisp crack"
+          },
+          {
+            "start": 5,
+            "end": 7,
+            "description": "Light wood chopsticks tap and gently turn a dry crust on the wire rack, soft scrape."
+          }
+        ]
+      },
+      "in_mix_library": true
+    },
+    "laugh": {
+      "sha256": "7b5efd6a06683de89942a37e58dcb70a4f05dc191eff4dc60a4a6721bae2e837",
+      "bytes": 672044,
+      "seconds": 3.5,
+      "settings": {
+        "seconds": 3.5,
+        "caption": {
+          "description": "A tiny warm suppressed chuckle from a pair of adult friends. One light feminine breathy giggle, a quiet lower masculine chuckle in response. Natural involuntary smiling breaths through closed lips, as if trying to remain quiet. Close dry studio sound effect. No words, no conversation, no background sounds or music."
+        }
+      },
+      "in_mix_library": true
+    },
+    "piano": {
+      "sha256": "dab415822a91c4c08d9bb983bf63674e354fe666b2c3845127c337dfce05b317",
+      "bytes": 1152044,
+      "seconds": 6,
+      "settings": {
+        "seconds": 6,
+        "caption": {
+          "description": "Original isolated studio piano sound effect, unmetered. From silence, a single gentle warm E4 note struck exactly once on a felt upright acoustic piano pianissimo near the start, then let the one note resonate and slowly decay into silence. No second note, no melody or chord, no background sound. Intimate and soft."
+        }
+      },
+      "in_mix_library": false
+    },
+    "chord": {
+      "sha256": "4797b9e11366031f8d832ba1cf95c8d2cbc9daca3f8e2c5b1089df37100343df",
+      "bytes": 1152044,
+      "seconds": 6,
+      "settings": {
+        "seconds": 6,
+        "caption": {
+          "description": "An original one-shot resolving acoustic guitar chord sound effect. A single tender, bright warm open A major ninth chord brushed very softly once on a nylon string acoustic guitar at the beginning. No repeated notes, no rhythm, no melody, no other sounds. Long luminous natural resonance as the strings ring into silence. Clean studio warmth."
+        }
+      },
+      "in_mix_library": true
+    },
+    "ice": {
+      "sha256": "d229e69a9691490398abfb8b2b4f16b37e70b461d0230d2f4fb5caea60f5a04e",
+      "bytes": 614444,
+      "seconds": 3.2,
+      "settings": {
+        "seconds": 3.2,
+        "caption": {
+          "description": "Crisp close-microphone ice cubes clinking twice in a fine clear glass of cold iced tea, crystalline bright jingling as the cubes tap the inside of the glass, very short gentle slosh. Recorded in total silence; no ambient sounds, voices or music."
+        }
+      },
+      "in_mix_library": true
+    },
+    "crickets": {
+      "sha256": "ab129ed32c794285196edb58810ecfa8ccf5f4bd57c10bc12c56a8b449829551",
+      "bytes": 921644,
+      "seconds": 4.8,
+      "settings": {
+        "seconds": 4.8,
+        "caption": {
+          "description": "Natural field recording of two distinct Japanese bell crickets chirping in an otherwise completely silent garden. Repeated high pitched trilling calls and little separated cricket chirps answering one another are in the foreground. No wind, no voices, no music, no other sounds."
+        }
+      },
+      "in_mix_library": false
+    },
+    "smile": {
+      "sha256": "ff7d363257f77262e05d40a52951bcbaa8baa31c6335310d553b530dd52ee0d2",
+      "bytes": 460844,
+      "seconds": 2.4,
+      "settings": {
+        "seconds": 2.4,
+        "caption": {
+          "description": "A single very short suppressed soft amused chuckle from one adult man in a quiet room, closed mouth breathy low chuckle. A natural exhale and quick smile, then silence. Isolated studio foley, close dry recording. No words or music."
+        }
+      },
+      "in_mix_library": true
+    },
+    "felt": {
+      "sha256": "7fbae81f552e9718a2130c319d679fa791fbb2bd64c57eff3116d5fe1aa96a1d",
+      "bytes": 1056044,
+      "seconds": 5.5,
+      "settings": {
+        "seconds": 5.5,
+        "caption": {
+          "description": "One isolated acoustic grand piano note in the middle register, played once with medium velocity. Clear piano hammer attack at the start, a warm soundboard resonance, the pianist holds that single key still for four seconds then lets go. Original studio piano sample with excellent signal level, a clean pure decay over silence. No second note, no melody, no other sounds."
+        }
+      },
+      "in_mix_library": true
+    }
+  },
+  "processing": {
+    "peak_dbfs": -3,
+    "edge_fades": "sin²(0..π/2), fade lengths in seconds, before peak normalization",
+    "pour": "Apply −9 dB after 2.3 s",
+    "slide": "Apply −6 dB after 0.94 s",
+    "autumn": "Fourth order zero-phase Butterworth bandpass (250, 8200) plus 6.5 times the same filter type at (3690, 4230) Hz applied in parallel to source",
+    "piano": "scipy.signal.resample_poly up 140, down 99; trim to 4 s; fourth order zero-phase Butterworth lowpass 4800 Hz",
+    "smile": "Fourth order zero-phase Butterworth lowpass 3450 Hz",
+    "blow": "Fourth order zero-phase Butterworth lowpass 5700 Hz"
+  },
+  "stems": {
+    "pour.wav": {
+      "source": "pour",
+      "source_range_s": [
+        0,
+        3.3
+      ],
+      "edge_fades_s": [
+        0.006,
+        0.15
+      ],
+      "sha256": "0540c3a94a470a80887a2f26f5017a69b2c2d65a35c5a5182cd1805d97bd22e0",
+      "size": 633644,
+      "duration": 3.3,
+      "rms_dbfs": -29.37,
+      "peak_s": 0.73323,
+      "note": "急須から湯のみへ。最初の注ぎは0.2〜1.5秒、最後の雫が2.765秒。雫のみ−9 dB。"
+    },
+    "slide.wav": {
+      "source": "cup",
+      "source_range_s": [
+        0,
+        1.7
+      ],
+      "edge_fades_s": [
+        0.01,
+        0.2
+      ],
+      "sha256": "5e112b6eaa2f137fbf4fd258701076ea587e2d7d395ef0823bfdc45f1ca8f30e",
+      "size": 326444,
+      "duration": 1.7,
+      "rms_dbfs": -32.9,
+      "peak_s": 1.03448,
+      "note": "卓上のすべりが0.32秒ごろ始まり、1.03秒で止まる。止まる音を−6 dB。"
+    },
+    "clink.wav": {
+      "source": "cup",
+      "source_range_s": [
+        3,
+        4
+      ],
+      "edge_fades_s": [
+        0.01,
+        0.12
+      ],
+      "sha256": "82f66b46dfe82b46041d914ba45401bd2fb2f9d24a66b69ac48be38ac50e4f0b",
+      "size": 192044,
+      "duration": 1,
+      "rms_dbfs": -34.14,
+      "peak_s": 0.13273,
+      "note": "器を置く短い音。0.133秒に接触。"
+    },
+    "winter.wav": {
+      "source": "winter",
+      "source_range_s": [
+        0,
+        10
+      ],
+      "edge_fades_s": [
+        0.12,
+        0.08
+      ],
+      "sha256": "5230f2e3009e5fd4db1020dd32b33f4ff6f24b859f201246c58a4e39bee9a7c5",
+      "size": 1920044,
+      "duration": 10,
+      "rms_dbfs": -27.23,
+      "peak_s": 1.7784,
+      "note": "やかんと時計。0.72、1.78秒から約1秒おきに秒針が続く。"
+    },
+    "sparrows.wav": {
+      "source": "sparrows",
+      "source_range_s": [
+        0,
+        8
+      ],
+      "edge_fades_s": [
+        0.12,
+        0.3
+      ],
+      "sha256": "d8bd7bfd87a0c935f124e2c416de07279b904e8ea84c68ea4e8ea1e9738f63bb",
+      "size": 1536044,
+      "duration": 8,
+      "rms_dbfs": -26.57,
+      "peak_s": 7.30708,
+      "note": "朝の鳥。1.3、3.05、5.26、7.31秒付近に鳴き声。"
+    },
+    "spring.wav": {
+      "source": "spring",
+      "source_range_s": [
+        0,
+        5
+      ],
+      "edge_fades_s": [
+        0.08,
+        0.18
+      ],
+      "sha256": "55686cb78bd336e0d32358b47a111aea539ab20c448204c78a9892ac53d934f4",
+      "size": 960044,
+      "duration": 5,
+      "rms_dbfs": -20.89,
+      "peak_s": 4.78067,
+      "note": "春の風と遠い金属の響き。0.5〜2.5秒が穏やか。"
+    },
+    "summer.wav": {
+      "source": "summer",
+      "source_range_s": [
+        0,
+        5
+      ],
+      "edge_fades_s": [
+        0.1,
+        0.2
+      ],
+      "sha256": "abf5c19ea2a79ae16b1e49d04f9ba5e4744af791d427093195a27bba9950a883",
+      "size": 960044,
+      "duration": 5,
+      "rms_dbfs": -17.76,
+      "peak_s": 4.32304,
+      "note": "夏の蝉。1秒以降は音が濃いので控えめに。"
+    },
+    "mochi.wav": {
+      "source": "mochi",
+      "source_range_s": [
+        0,
+        7
+      ],
+      "edge_fades_s": [
+        0.02,
+        0.12
+      ],
+      "sha256": "1b5be2437ecb4c596e9883cdbafb474a50f40a92c9ce48690fed9ac174ba5420",
+      "size": 1344044,
+      "duration": 7,
+      "rms_dbfs": -40.15,
+      "peak_s": 5.67467,
+      "note": "焼ける軽い爆ぜ、3.7秒頃の空気音、4.93、5.12、5.67秒の箸。"
+    },
+    "grill.wav": {
+      "source": "mochi",
+      "source_range_s": [
+        0,
+        3.65
+      ],
+      "edge_fades_s": [
+        0.05,
+        0.08
+      ],
+      "sha256": "454df94b0aa858e3b56436dd50bc1ed625ebc422f828ce1c04f72ff1ece212f3",
+      "size": 700844,
+      "duration": 3.65,
+      "rms_dbfs": -35.9,
+      "peak_s": 1.16977,
+      "note": "餅が焼ける音だけを切り出したもの。"
+    },
+    "turn.wav": {
+      "source": "mochi",
+      "source_range_s": [
+        4.7,
+        7
+      ],
+      "edge_fades_s": [
+        0.025,
+        0.15
+      ],
+      "sha256": "71bca7d69a62543183cd2fe032e03b697d9c56658b970eb7c495ff627acac29e",
+      "size": 441644,
+      "duration": 2.3,
+      "rms_dbfs": -40.02,
+      "peak_s": 0.97467,
+      "note": "返すときの箸の乾いた音。0.23、0.42、0.97秒。"
+    },
+    "laugh.wav": {
+      "source": "laugh",
+      "source_range_s": [
+        0.15,
+        1.1
+      ],
+      "edge_fades_s": [
+        0.015,
+        0.12
+      ],
+      "sha256": "34b8addfb71ae550f4c551257a19bd5ba24b266df18e23c3f3e7beb83cdc6a24",
+      "size": 182444,
+      "duration": 0.95,
+      "rms_dbfs": -19.11,
+      "peak_s": 0.1984,
+      "note": "軽い含み笑い。0.2〜0.6秒に声。"
+    },
+    "chord.wav": {
+      "source": "chord",
+      "source_range_s": [
+        0,
+        6
+      ],
+      "edge_fades_s": [
+        0.008,
+        0.27
+      ],
+      "sha256": "83b07a5e47a3f5578bdf2ac4c8567136dfb6a9d0bee812f659299e9001e8ac74",
+      "size": 1152044,
+      "duration": 6,
+      "rms_dbfs": -23.25,
+      "peak_s": 0.28569,
+      "note": "ナイロン弦の和音。0.1〜0.3秒に一度鳴らし、余韻を残す。"
+    },
+    "autumn.wav": {
+      "source": "autumn",
+      "source_range_s": [
+        0,
+        3.35
+      ],
+      "edge_fades_s": [
+        0.1,
+        0.15
+      ],
+      "sha256": "2a7cbd7d3f0ab593e9dff9af4e3a960a3b39c1520a56e2ef703dc26974bf7dd5",
+      "size": 643244,
+      "duration": 3.35,
+      "rms_dbfs": -17.51,
+      "peak_s": 0.97348,
+      "note": "枯れ葉の風に約3.9kHzの虫の音。後半の強い鳥の声の前で切った。"
+    },
+    "ice.wav": {
+      "source": "ice",
+      "source_range_s": [
+        0,
+        1.36
+      ],
+      "edge_fades_s": [
+        0.01,
+        0.15
+      ],
+      "sha256": "19ef224a07e0b5b89d6528390bfccd83f30df1f5e9b7a96db68a5072ded71564",
+      "size": 261164,
+      "duration": 1.36,
+      "rms_dbfs": -35.3,
+      "peak_s": 0.21254,
+      "note": "氷の触れる音。0.21秒頃から数回。"
+    },
+    "smile.wav": {
+      "source": "smile",
+      "source_range_s": [
+        0,
+        0.88
+      ],
+      "edge_fades_s": [
+        0.03,
+        0.15
+      ],
+      "sha256": "31487010e4647c7c842dc60b078abec40db7ce41b09e8d8e0afcf11b7837b530",
+      "size": 169004,
+      "duration": 0.88,
+      "rms_dbfs": -22.04,
+      "peak_s": 0.0974,
+      "note": "息で笑う小さな応答。0.07秒と0.25秒。laughより低く控えめに。"
+    },
+    "piano.wav": {
+      "source": "felt",
+      "source_range_s": [
+        0.27,
+        3.1
+      ],
+      "edge_fades_s": [
+        0.005,
+        0.8
+      ],
+      "sha256": "553f8800608674bf2629b0663066b7b7373fc0c201899e4b8227a389e1de2da4",
+      "size": 768044,
+      "duration": 4,
+      "rms_dbfs": -23.98,
+      "peak_s": 0.21569,
+      "note": "ピアノの単音。2回目の収録から速度を99/140にして4秒にまとめた。"
+    },
+    "blow.wav": {
+      "source": "mochi",
+      "source_range_s": [
+        3.61,
+        4.56
+      ],
+      "edge_fades_s": [
+        0.04,
+        0.12
+      ],
+      "sha256": "a7247b23cffefad4f54efbb74b14e31895a9cddda04e046eae1af5df962a5069",
+      "size": 182444,
+      "duration": 0.95,
+      "rms_dbfs": -18.01,
+      "peak_s": 0.24429,
+      "note": "餅が膨らむときの息のような小さな音。湯気を吹くときにも使える。"
+    }
+  }
+}

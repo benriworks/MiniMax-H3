@@ -1,0 +1,5 @@
+{
+  "image": "question.png",
+  "seconds": 6,
+  "prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] A single continuous beautifully hand-drawn 2D theatrical anime shot in vertical composition. Intimate chest-up portrait of the woman with black bob in a cream cable knit cradling her warm pink teacup, snow falling outside the window. Her eyes are lowered. During the first two seconds she blows very lightly on the surface of her tea, turning the thin steam away in a delicate ripple. She pauses, then looks up directly into our eyes. She blinks once, her expression softens and a small tender, closed lip smile forms. The same hands wrap the same cup, she never drinks. Camera remains steady, amber rim light catches the tips of her hair. Keep the precise character designs and detailed painterly lighting, with natural motion, no titles, no cuts, no speech or lip sync.\n\noverall_soundscape: Single soft breath and room tone. No voices.\n\nnon_diegetic_music: None."
+}

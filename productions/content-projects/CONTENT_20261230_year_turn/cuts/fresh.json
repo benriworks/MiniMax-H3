@@ -1,0 +1,5 @@
+{
+  "image": "newtea.png",
+  "seconds": 6,
+  "prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] A single continuous beautifully hand-drawn 2D theatrical anime shot in vertical composition. A close view of a speckled porcelain cup sitting on a wooden table by the window in clear morning sunshine. The tiny red and white New Year decoration and tangerine remain on the left. For three seconds the golden tea pours into the cup from a brown teapot spout, the surface shimmers with concentric ripples. Then the narrow stream stops, one final drop falls into the tea. The teapot tilts back upright and leaves left. Thin curls of steam float in the light. No people in frame. Delicate steady dolly in towards the glistening tea. Keep the precise character designs and detailed painterly lighting, with natural motion, no titles, no cuts, no speech or lip sync.\n\noverall_soundscape: Gentle trickling of tea and the sound of a droplet. No voices.\n\nnon_diegetic_music: None."
+}

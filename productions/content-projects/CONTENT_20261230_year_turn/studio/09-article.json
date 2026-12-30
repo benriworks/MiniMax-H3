@@ -1,0 +1,41 @@
+{
+  "operation_id": "year_turn_20261231_v03_article",
+  "expected_revision": 8,
+  "data": {
+    "title": "手前に白い湯のみを置く。縦型アニメで大みそかと元日をつなぐまで",
+    "slug": "temae-no-yunomi",
+    "target": "blog",
+    "draft": true,
+    "sections": [
+      {
+        "section_id": "seat",
+        "title": "白い湯のみをどこに置くか",
+        "episode_ids": [
+          "year_end",
+          "new_year"
+        ]
+      },
+      {
+        "section_id": "pause",
+        "title": "問いのあとに4秒を残す",
+        "episode_ids": [
+          "year_end"
+        ]
+      },
+      {
+        "section_id": "match",
+        "title": "電球の光を初日の出に渡す",
+        "episode_ids": [
+          "year_turn_full"
+        ]
+      },
+      {
+        "section_id": "mochi",
+        "title": "新しい年に、まずお餅を返す",
+        "episode_ids": [
+          "new_year"
+        ]
+      }
+    ]
+  }
+}

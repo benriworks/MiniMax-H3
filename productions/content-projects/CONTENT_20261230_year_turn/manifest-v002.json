@@ -1,0 +1,1137 @@
+{
+  "project": "CONTENT_20261230_year_turn",
+  "date": "2026-12-31",
+  "version": "v002",
+  "approval": "review_pending",
+  "published": false,
+  "previewOnly": true,
+  "python": "3.12.2",
+  "ffmpeg": "ffmpeg version 8.1.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "yumin": {
+    "bytes": 13086996,
+    "sha256": "6d16c4f4f33f42f2d427857c207f732c5cd56bad43e31ad435b18758dc4758d7"
+  },
+  "images": {
+    "Source/v001/circle.png": {
+      "bytes": 1944976,
+      "sha256": "d6ed94873297d4e4a73886a2c300978040e0bfc23481664c4e6076d6a6b3a750"
+    },
+    "Source/v001/mochi.png": {
+      "bytes": 2263557,
+      "sha256": "377dcb5bb6def3ce6ad242cd83549fcfdadc0ede37a43c87a8a33a2c7be651d9"
+    },
+    "Source/v001/morning.png": {
+      "bytes": 2502485,
+      "sha256": "85f7fa605540ae7e7a0451f4d0e34b315d82e402ff3726a66d0fe4ae52f14953"
+    },
+    "Source/v001/newtea.png": {
+      "bytes": 2252068,
+      "sha256": "bff2bf08afbac0379fd43785b4fb8ecb6b64b46aa118fbbd6b22256efc712f96"
+    },
+    "Source/v001/night.png": {
+      "bytes": 2424953,
+      "sha256": "604182e8db95a7b905e0039a7f573d8e04f6e5f6e993f0cae42bfc2464706707"
+    },
+    "Source/v001/pour.png": {
+      "bytes": 2005637,
+      "sha256": "8bf7f39049c430b20948aa877767e12bc65f42e36b03d5ed62617db84b86ea1b"
+    },
+    "Source/v001/question.png": {
+      "bytes": 2260217,
+      "sha256": "aebbf2d0ad7691ba98f89be4c757595eb0e11d6f63670ac30ea9a08c582a62da"
+    },
+    "Source/v001/season.png": {
+      "bytes": 1810556,
+      "sha256": "621f53412a0cb676a88491d23a3535ef01ef398b71d20bfb85fa48c3ce064812"
+    }
+  },
+  "shots": {
+    "bake": {
+      "model": "MiniMax-H3",
+      "image": "mochi.png",
+      "image_sha256": "377dcb5bb6def3ce6ad242cd83549fcfdadc0ede37a43c87a8a33a2c7be651d9",
+      "seconds": 9,
+      "resolution": "2K",
+      "requested": "2026-12-30T15:37:41.972787+00:00",
+      "provider_seconds": 349,
+      "usage": {
+        "total_seconds": 9,
+        "input_seconds": 0,
+        "output_seconds": 9,
+        "input_image_count": 1,
+        "total_tokens": 481722,
+        "prompt_tokens": 13020,
+        "completion_tokens": 468702
+      },
+      "ratio": "adaptive",
+      "bytes": 6644872,
+      "sha256": "b58e8ce9090fa78237be1aabaaf9846498a8561f8b3c2af08cabbd73658ace32"
+    },
+    "fresh": {
+      "model": "MiniMax-H3",
+      "image": "newtea.png",
+      "image_sha256": "bff2bf08afbac0379fd43785b4fb8ecb6b64b46aa118fbbd6b22256efc712f96",
+      "seconds": 6,
+      "resolution": "2K",
+      "requested": "2026-12-30T15:39:36.309032+00:00",
+      "provider_seconds": 246,
+      "usage": {
+        "total_seconds": 6,
+        "input_seconds": 0,
+        "output_seconds": 6,
+        "input_image_count": 1,
+        "total_tokens": 325488,
+        "prompt_tokens": 13020,
+        "completion_tokens": 312468
+      },
+      "ratio": "adaptive",
+      "bytes": 4700833,
+      "sha256": "db565e90b4dcf26d8d14e8780de254bb0ae217fb019195b17986bb2d2e40bfe0"
+    },
+    "joy": {
+      "model": "MiniMax-H3",
+      "image": "morning.png",
+      "image_sha256": "85f7fa605540ae7e7a0451f4d0e34b315d82e402ff3726a66d0fe4ae52f14953",
+      "seconds": 5,
+      "resolution": "2K",
+      "requested": "2026-12-30T15:42:34.224158+00:00",
+      "provider_seconds": 206,
+      "usage": {
+        "total_seconds": 5,
+        "input_seconds": 0,
+        "output_seconds": 5,
+        "input_image_count": 1,
+        "total_tokens": 273410,
+        "prompt_tokens": 13020,
+        "completion_tokens": 260390
+      },
+      "ratio": "adaptive",
+      "bytes": 4744701,
+      "sha256": "3e587030389065cb06446cc85c29da8ad2301dca885ae761fca567881887f34f"
+    },
+    "offer": {
+      "model": "MiniMax-H3",
+      "image": "pour.png",
+      "image_sha256": "8bf7f39049c430b20948aa877767e12bc65f42e36b03d5ed62617db84b86ea1b",
+      "seconds": 6,
+      "resolution": "2K",
+      "requested": "2026-12-30T15:37:38.710329+00:00",
+      "provider_seconds": 240,
+      "usage": {
+        "total_seconds": 6,
+        "input_seconds": 0,
+        "output_seconds": 6,
+        "input_image_count": 1,
+        "total_tokens": 325488,
+        "prompt_tokens": 13020,
+        "completion_tokens": 312468
+      },
+      "ratio": "adaptive",
+      "bytes": 3336537,
+      "sha256": "29fb51f1f4752e9e1df5da35eaa31763879ebb1bdf24fe3a0103ee73f7d62b4d"
+    },
+    "reflection": {
+      "model": "MiniMax-H3",
+      "image": "circle.png",
+      "image_sha256": "d6ed94873297d4e4a73886a2c300978040e0bfc23481664c4e6076d6a6b3a750",
+      "seconds": 10,
+      "resolution": "2K",
+      "requested": "2026-12-30T15:41:44.395525+00:00",
+      "provider_seconds": 364,
+      "usage": {
+        "total_seconds": 10,
+        "input_seconds": 0,
+        "output_seconds": 10,
+        "input_image_count": 1,
+        "total_tokens": 533800,
+        "prompt_tokens": 13020,
+        "completion_tokens": 520780
+      },
+      "ratio": "adaptive",
+      "bytes": 2426352,
+      "sha256": "beda6a4fab6604daca3b151222387e25882d4678244d4a3fcaee929210fa9c56"
+    },
+    "seasons": {
+      "model": "MiniMax-H3",
+      "image": "season.png",
+      "image_sha256": "621f53412a0cb676a88491d23a3535ef01ef398b71d20bfb85fa48c3ce064812",
+      "seconds": 10,
+      "resolution": "2K",
+      "requested": "2026-12-30T15:39:29.821256+00:00",
+      "provider_seconds": 333,
+      "usage": {
+        "total_seconds": 10,
+        "input_seconds": 0,
+        "output_seconds": 10,
+        "input_image_count": 1,
+        "total_tokens": 533800,
+        "prompt_tokens": 13020,
+        "completion_tokens": 520780
+      },
+      "ratio": "adaptive",
+      "bytes": 4460120,
+      "sha256": "de333a451a7be18c88949aa8ae1ff0005a95478fbf9ce0635faac8b709766599"
+    },
+    "toast": {
+      "model": "MiniMax-H3",
+      "image": "night.png",
+      "image_sha256": "604182e8db95a7b905e0039a7f573d8e04f6e5f6e993f0cae42bfc2464706707",
+      "seconds": 9,
+      "resolution": "2K",
+      "requested": "2026-12-30T15:36:09.794330+00:00",
+      "provider_seconds": 323,
+      "usage": {
+        "total_seconds": 9,
+        "input_seconds": 0,
+        "output_seconds": 9,
+        "input_image_count": 1,
+        "total_tokens": 481722,
+        "prompt_tokens": 13020,
+        "completion_tokens": 468702
+      },
+      "ratio": "adaptive",
+      "bytes": 6702625,
+      "sha256": "475ac576376f17bb4fde8c2a7dd5ddad2d44784715427d9bffd889e0580e978d"
+    },
+    "wish": {
+      "model": "MiniMax-H3",
+      "image": "morning.png",
+      "image_sha256": "85f7fa605540ae7e7a0451f4d0e34b315d82e402ff3726a66d0fe4ae52f14953",
+      "seconds": 9,
+      "resolution": "2K",
+      "requested": "2026-12-30T15:42:20.897226+00:00",
+      "provider_seconds": 344,
+      "usage": {
+        "total_seconds": 9,
+        "input_seconds": 0,
+        "output_seconds": 9,
+        "input_image_count": 1,
+        "total_tokens": 481722,
+        "prompt_tokens": 13020,
+        "completion_tokens": 468702
+      },
+      "ratio": "adaptive",
+      "bytes": 8491547,
+      "sha256": "be4105bdcfca21195812ee3365c392d65c9bb573c323ae713248a6c5d79feb1a"
+    },
+    "wonder": {
+      "model": "MiniMax-H3",
+      "image": "question.png",
+      "image_sha256": "aebbf2d0ad7691ba98f89be4c757595eb0e11d6f63670ac30ea9a08c582a62da",
+      "seconds": 6,
+      "resolution": "2K",
+      "requested": "2026-12-30T15:42:07.359907+00:00",
+      "provider_seconds": 252,
+      "usage": {
+        "total_seconds": 6,
+        "input_seconds": 0,
+        "output_seconds": 6,
+        "input_image_count": 1,
+        "total_tokens": 325488,
+        "prompt_tokens": 13020,
+        "completion_tokens": 312468
+      },
+      "ratio": "adaptive",
+      "bytes": 4031476,
+      "sha256": "0be95de1078f8af9c5591796258f141f7fa8da2f78575b08facab96539493089"
+    }
+  },
+  "raw_seconds": 70,
+  "estimated_h3_usd": 9.1,
+  "charge_verified": false,
+  "reference_price": "https://platform.minimax.io/docs/pricing/overview",
+  "drafts": {
+    "Exports/v001/full.mp4": {
+      "bytes": 79757897,
+      "sha256": "6ff2c58501c5badbd6c34b74e29e65b724681d5558a675bf19014c952e7f6f9b"
+    },
+    "Exports/v001/morning.mp4": {
+      "bytes": 41301692,
+      "sha256": "37076750d6366c85bfaa3a2583d41191198427fad6673f146ce3f833ee4c2935"
+    },
+    "Exports/v001/night.mp4": {
+      "bytes": 38459510,
+      "sha256": "c90646282f5b02727789fd672528598f5553ce3e12427cefe4af09a026261a95"
+    }
+  },
+  "master": {
+    "night": {
+      "file": "night.mp4",
+      "bytes": 222182007,
+      "sha256": "9fd41d65839a4ba2f75d50f54835e1c62979fdb9049e4fe72e360f41e7ef1a51",
+      "dimensions": [
+        2160,
+        3840
+      ],
+      "fps": 24,
+      "seconds": 42,
+      "decodedFrames": 1008,
+      "meanLumaRange": [
+        69.06,
+        153.3
+      ],
+      "AACpad": 256,
+      "AACcorrelation": 0.999608,
+      "audio_packet_hash": "SHA256=b01238ec17e40075939892f305206c19f1e5a82ce5ec4da6ff29ada2547ba019",
+      "LUFS": -15.9,
+      "dBTP": -1.01,
+      "LRA": 7.4
+    },
+    "morning": {
+      "file": "morning.mp4",
+      "bytes": 254022562,
+      "sha256": "302b2c47e564da08221321463abcbeebd88570afd36d49bf69268d40b9fa4100",
+      "dimensions": [
+        2160,
+        3840
+      ],
+      "fps": 24,
+      "seconds": 36,
+      "decodedFrames": 864,
+      "meanLumaRange": [
+        87.03,
+        135.49
+      ],
+      "AACpad": 512,
+      "AACcorrelation": 0.999509,
+      "audio_packet_hash": "SHA256=6bcc945c1f8e0c59176a105b2409a0ff9851aad4852b96d2df109e240f9341dd",
+      "LUFS": -15.87,
+      "dBTP": -1.96,
+      "LRA": 7.1
+    },
+    "full": {
+      "file": "full.mp4",
+      "bytes": 476211921,
+      "sha256": "3493217cf07926f5a53452dda3163f4db7879c1f3e78197b4fbf9bdb7b29b939",
+      "dimensions": [
+        2160,
+        3840
+      ],
+      "fps": 24,
+      "seconds": 78,
+      "decodedFrames": 1872,
+      "meanLumaRange": [
+        69.06,
+        153.3
+      ],
+      "AACpad": 768,
+      "AACcorrelation": 0.999586,
+      "audio_packet_hash": "SHA256=ec389ba7f1cda81992d0540e645bd21a52aa796c6be15ac0159bd85223a9407b",
+      "LUFS": -15.88,
+      "dBTP": -1.01,
+      "LRA": 7.8
+    },
+    "comparison": {
+      "mean_differential": 0.0,
+      "worst_frame": 0.0
+    },
+    "pausePeak_voice": 0,
+    "pausePeak_music": 0,
+    "pausePeak_fx": 7507,
+    "lightCenterPx": [
+      [
+        1079.018,
+        2886.485
+      ],
+      [
+        1079.088,
+        2886.293
+      ]
+    ],
+    "lightDriftPx": 0.2044
+  },
+  "driveEdition": {
+    "night": {
+      "file": "night-4k.mp4",
+      "bytes": 91118905,
+      "sha256": "240680ef1ce032308304f6610e2a203486cb3ee47e9b9452a1b74f23367b4a65",
+      "dimensions": [
+        2160,
+        3840
+      ],
+      "fps": 24,
+      "seconds": 42,
+      "decodedFrames": 1008,
+      "meanLumaRange": [
+        69.16,
+        153.33
+      ],
+      "AACpad": 256,
+      "AACcorrelation": 0.999608,
+      "audio_packet_hash": "SHA256=b01238ec17e40075939892f305206c19f1e5a82ce5ec4da6ff29ada2547ba019",
+      "LUFS": -15.9,
+      "dBTP": -1.01,
+      "LRA": 7.4
+    },
+    "morning": {
+      "file": "morning-4k.mp4",
+      "bytes": 91876821,
+      "sha256": "37eb8b0f5cdb7775b88475c49d9e21c816ceec4e1d9bbaf473a7ddc9fd1af04f",
+      "dimensions": [
+        2160,
+        3840
+      ],
+      "fps": 24,
+      "seconds": 36,
+      "decodedFrames": 864,
+      "meanLumaRange": [
+        87.09,
+        135.62
+      ],
+      "AACpad": 512,
+      "AACcorrelation": 0.999509,
+      "audio_packet_hash": "SHA256=6bcc945c1f8e0c59176a105b2409a0ff9851aad4852b96d2df109e240f9341dd",
+      "LUFS": -15.87,
+      "dBTP": -1.96,
+      "LRA": 7.1
+    },
+    "full": {
+      "file": "full-4k.mp4",
+      "bytes": 90612947,
+      "sha256": "4618c90aa3fae7750e88f312a3adae6ae9ceb206be82cd0bbdb9386523337713",
+      "dimensions": [
+        2160,
+        3840
+      ],
+      "fps": 24,
+      "seconds": 78,
+      "decodedFrames": 1872,
+      "meanLumaRange": [
+        69.21,
+        153.3
+      ],
+      "AACpad": 768,
+      "AACcorrelation": 0.999586,
+      "audio_packet_hash": "SHA256=ec389ba7f1cda81992d0540e645bd21a52aa796c6be15ac0159bd85223a9407b",
+      "LUFS": -15.88,
+      "dBTP": -1.01,
+      "LRA": 7.8
+    },
+    "comparison": {
+      "mean_differential": 0.37101,
+      "worst_frame": 0.77633
+    },
+    "pausePeak_voice": 0,
+    "pausePeak_music": 0,
+    "pausePeak_fx": 7507,
+    "lightCenterPx": [
+      [
+        1079.123,
+        2886.378
+      ],
+      [
+        1079.208,
+        2886.354
+      ]
+    ],
+    "lightDriftPx": 0.0883
+  },
+  "package": {
+    "Exports/v002/full-description.txt": {
+      "bytes": 419,
+      "sha256": "72b0ae1b080744e34f40f9bd368153f9d34a424649d5286e559acb4e42eecc09"
+    },
+    "Exports/v002/full-title.txt": {
+      "bytes": 78,
+      "sha256": "9a0cd373d34888b3b3fe7a494c03b78442e1245933e234b82e0d4fb6267c4c65"
+    },
+    "Exports/v002/morning-description.txt": {
+      "bytes": 369,
+      "sha256": "75b6642b9d712d920a20edd14d3a2fa1370b0725b310766e92a78b154af13c92"
+    },
+    "Exports/v002/morning-title.txt": {
+      "bytes": 85,
+      "sha256": "25748ed3385899bb9f522226034b88b34f4ffe7eb11bd69380a0bb5d1d1ebd72"
+    },
+    "Exports/v002/night-description.txt": {
+      "bytes": 347,
+      "sha256": "2dae25fe9b244d5ace42bd6ab0d4b1cf79fc22ca89482f6f70f150e6cf29b1b8"
+    },
+    "Exports/v002/night-title.txt": {
+      "bytes": 88,
+      "sha256": "a8d9b3478b31d5432813de39b36d6a25616c74e75ec75ab5d5c68d2c31f86816"
+    },
+    "Exports/v002/full-thumbnail.jpg": {
+      "bytes": 626007,
+      "sha256": "77ee0e2fcb759d106e679b411505d285206c8a196d5e63e69ca73e9d472172b7"
+    },
+    "Exports/v002/morning-thumbnail.jpg": {
+      "bytes": 670975,
+      "sha256": "0ae3faf52b5a89567cc60b06e1ade48fdb30c8d03a992515034a1b1d49690b21"
+    },
+    "Exports/v002/night-thumbnail.jpg": {
+      "bytes": 597131,
+      "sha256": "0bc2efffca95c148149106909322c0b315c9c7598efe1d395f8ea3b4e1632023"
+    },
+    "Exports/v002/article.zip": {
+      "bytes": 1945615,
+      "sha256": "5aeb2d480c0b6f66dc763364b785b60298d405a1fcb9e66a2d76eff4ebfaa4c6"
+    }
+  },
+  "programs": {
+    "animation.py": {
+      "bytes": 3020,
+      "sha256": "a6315d77ed13345e886c2e68765ba35ef411f700bd898849daa10452d5751626"
+    },
+    "assemble.py": {
+      "bytes": 2242,
+      "sha256": "4fca3e66cb171e3909bcd70ce06a182c94e66f163900e4cbf2e70b4cb60586a7"
+    },
+    "inspect_film.py": {
+      "bytes": 4259,
+      "sha256": "e0c94cef17b83dbde513481edf46cf5c13d0cb0b661b7a020289851ec45f0f56"
+    },
+    "manifest.py": {
+      "bytes": 2307,
+      "sha256": "e218df834e2e5e0fe1f8e05b579690c2f100a5a069d3ee9573cb9b14b3125fa9"
+    },
+    "picture.py": {
+      "bytes": 5380,
+      "sha256": "cb249e9a547210d99a81cb43b9dd208309dc648abbda2498746173ec331aeac3"
+    },
+    "rushes.py": {
+      "bytes": 1524,
+      "sha256": "182a1be457c926e915b99a6c88b17a07f8b51cb34cd4d132d57828c0e5045b5a"
+    },
+    "screening.py": {
+      "bytes": 1238,
+      "sha256": "8e971cbe198af36bbfbbb67cf06d87ac055db5bb10de9ec6b209f91c14f2ba38"
+    },
+    "soundtrack.py": {
+      "bytes": 4502,
+      "sha256": "f2791c2f1d93c5ce4d39a6c83b105ce0e09c2cce7105e0645304c5c66a995959"
+    },
+    "titles.py": {
+      "bytes": 4150,
+      "sha256": "e26953d7b966bb50067f2c34a0318c660ee78a2390dd14bc52d5f0e42dd47fab"
+    }
+  },
+  "edit": [
+    {
+      "video": {
+        "edition": "v002",
+        "part": "night",
+        "width": 2160,
+        "height": 3840,
+        "frames": 1008,
+        "fps": 24,
+        "cuts": [
+          {
+            "start": 0,
+            "end": 5.25,
+            "clip": "offer",
+            "srcStart": 0.04,
+            "srcEnd": 6.54,
+            "frames": 126
+          },
+          {
+            "start": 5.25,
+            "end": 12.5,
+            "clip": "seasons",
+            "srcStart": 1.53,
+            "srcEnd": 9.12,
+            "frames": 174
+          },
+          {
+            "start": 12.5,
+            "end": 18.5,
+            "clip": "wonder",
+            "srcStart": 0.21,
+            "srcEnd": 6.21,
+            "frames": 144
+          },
+          {
+            "start": 18.5,
+            "end": 22.5,
+            "clip": "seasons",
+            "srcStart": 0,
+            "srcEnd": 1.56,
+            "frames": 96
+          },
+          {
+            "start": 22.5,
+            "end": 31.916666666666668,
+            "clip": "toast",
+            "srcStart": 0,
+            "srcEnd": 9.4,
+            "frames": 226
+          },
+          {
+            "start": 31.916666666666668,
+            "end": 42,
+            "clip": "reflection",
+            "srcStart": 0,
+            "srcEnd": 8.125,
+            "frames": 242
+          }
+        ],
+        "titles": [
+          {
+            "begin": 0.16,
+            "end": 4.67,
+            "display": "もうひとつ、\n淹れておきました。",
+            "box4k": [
+              485,
+              289,
+              1638,
+              592
+            ]
+          },
+          {
+            "begin": 12.55,
+            "end": 18.43,
+            "display": "今年、ほっとしたのって、\nいつだったっけ。",
+            "box4k": [
+              277,
+              341,
+              1846,
+              650
+            ]
+          },
+          {
+            "begin": 26.15,
+            "end": 31.48,
+            "display": "ここまで来たね。\nお茶にしようか。",
+            "box4k": [
+              564,
+              341,
+              1569,
+              651
+            ]
+          },
+          {
+            "begin": 32.9,
+            "end": 36.63,
+            "display": "冷めないうちに、どうぞ。",
+            "box4k": [
+              280,
+              420,
+              1847,
+              543
+            ]
+          },
+          {
+            "begin": 36.94,
+            "end": 41.34,
+            "display": "一年、\nおつかれさまでした。",
+            "box4k": [
+              425,
+              341,
+              1708,
+              650
+            ]
+          }
+        ]
+      },
+      "audio": [
+        {
+          "sound": "N1",
+          "track": "voice",
+          "start": 0.78,
+          "end": 3.68,
+          "offset": 0,
+          "gainDb": -3.454,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "N2",
+          "track": "voice",
+          "start": 6.25,
+          "end": 10.35,
+          "offset": 0,
+          "gainDb": 0.413,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "N3",
+          "track": "voice",
+          "start": 12.7,
+          "end": 18.5,
+          "offset": 0,
+          "gainDb": 0.546,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "N4",
+          "track": "voice",
+          "start": 22.5,
+          "end": 29.84,
+          "offset": 0,
+          "gainDb": 0.371,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "N5",
+          "track": "voice",
+          "start": 33.35,
+          "end": 40.21398,
+          "offset": 0,
+          "gainDb": 0.845,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "pour",
+          "track": "fx",
+          "start": 0,
+          "end": 1.77,
+          "offset": 0.14,
+          "gainDb": -5,
+          "pan": 0.08,
+          "rate": 1
+        },
+        {
+          "sound": "slide",
+          "track": "fx",
+          "start": 2.85,
+          "end": 4.55,
+          "offset": 0,
+          "gainDb": -4,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "spring",
+          "track": "fx",
+          "start": 4.76,
+          "end": 8.31,
+          "offset": 0.1,
+          "gainDb": -17,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "summer",
+          "track": "fx",
+          "start": 7.57,
+          "end": 10.46,
+          "offset": 0.4,
+          "gainDb": -20,
+          "pan": -0.14,
+          "rate": 1
+        },
+        {
+          "sound": "ice",
+          "track": "fx",
+          "start": 8.47,
+          "end": 9.83,
+          "offset": 0,
+          "gainDb": -2,
+          "pan": 0.09,
+          "rate": 1
+        },
+        {
+          "sound": "autumn",
+          "track": "fx",
+          "start": 9.43,
+          "end": 12.32,
+          "offset": 0,
+          "gainDb": -20,
+          "pan": 0.12,
+          "rate": 1
+        },
+        {
+          "sound": "winter",
+          "track": "fx",
+          "start": 11.8,
+          "end": 15.25,
+          "offset": 0,
+          "gainDb": -16,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "blow",
+          "track": "fx",
+          "start": 13.63,
+          "end": 14.58,
+          "offset": 0,
+          "gainDb": -19,
+          "pan": 0.08,
+          "rate": 1
+        },
+        {
+          "sound": "winter",
+          "track": "fx",
+          "start": 14.8,
+          "end": 24.8,
+          "offset": 0,
+          "gainDb": -8,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "winter",
+          "track": "fx",
+          "start": 23.8,
+          "end": 33.56,
+          "offset": 0,
+          "gainDb": -17,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "clink",
+          "track": "fx",
+          "start": 26.34,
+          "end": 27.34,
+          "offset": 0,
+          "gainDb": -4,
+          "pan": -0.12,
+          "rate": 1
+        },
+        {
+          "sound": "slide",
+          "track": "fx",
+          "start": 31.01,
+          "end": 32.58,
+          "offset": 0.13,
+          "gainDb": -9,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "winter",
+          "track": "fx",
+          "start": 32.8,
+          "end": 42.0,
+          "offset": 0,
+          "gainDb": -22,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "piano",
+          "track": "music",
+          "start": 38,
+          "end": 42.0,
+          "offset": 0,
+          "gainDb": -13,
+          "pan": 0,
+          "rate": 1
+        }
+      ]
+    },
+    {
+      "video": {
+        "edition": "v002",
+        "part": "morning",
+        "width": 2160,
+        "height": 3840,
+        "frames": 864,
+        "fps": 24,
+        "cuts": [
+          {
+            "start": 0,
+            "end": 2.75,
+            "clip": "reflection",
+            "srcStart": 8.11,
+            "srcEnd": 10.12,
+            "frames": 66
+          },
+          {
+            "start": 2.75,
+            "end": 5.5,
+            "clip": "wish",
+            "srcStart": 0,
+            "srcEnd": 1.95,
+            "frames": 66
+          },
+          {
+            "start": 5.5,
+            "end": 12.5,
+            "clip": "fresh",
+            "srcStart": 0.02,
+            "srcEnd": 6.55,
+            "frames": 168
+          },
+          {
+            "start": 12.5,
+            "end": 15.75,
+            "clip": "bake",
+            "srcStart": 0,
+            "srcEnd": 3.25,
+            "frames": 78
+          },
+          {
+            "start": 15.75,
+            "end": 19.75,
+            "clip": "joy",
+            "srcStart": 0.71,
+            "srcEnd": 4.96,
+            "frames": 96
+          },
+          {
+            "start": 19.75,
+            "end": 25.75,
+            "clip": "bake",
+            "srcStart": 3.32,
+            "srcEnd": 9.32,
+            "frames": 144
+          },
+          {
+            "start": 25.75,
+            "end": 36,
+            "clip": "wish",
+            "srcStart": 1.96,
+            "srcEnd": 9.4,
+            "frames": 246
+          }
+        ],
+        "titles": [
+          {
+            "begin": 0.14,
+            "end": 4.52,
+            "display": "あけまして\nおめでとうございます",
+            "box4k": [
+              400,
+              288,
+              1765,
+              589
+            ]
+          },
+          {
+            "begin": 5.59,
+            "end": 12.02,
+            "display": "今年も、湯気の向こうに\nあなたの席。",
+            "box4k": [
+              321,
+              283,
+              1825,
+              594
+            ]
+          },
+          {
+            "begin": 19.36,
+            "end": 24.93,
+            "display": "まずは、お餅を\nひっくり返すところから。",
+            "box4k": [
+              292,
+              281,
+              1847,
+              592
+            ]
+          },
+          {
+            "begin": 26.31,
+            "end": 29.03,
+            "display": "2027",
+            "box4k": [
+              475,
+              377,
+              1686,
+              501
+            ]
+          },
+          {
+            "begin": 29.06,
+            "end": 35.85,
+            "display": "湯気の立つ日が、\nたくさんありますように。",
+            "box4k": [
+              288,
+              283,
+              1847,
+              592
+            ]
+          }
+        ]
+      },
+      "audio": [
+        {
+          "sound": "M1",
+          "track": "voice",
+          "start": 0.62,
+          "end": 3.68,
+          "offset": 0,
+          "gainDb": -1.212,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "M2",
+          "track": "voice",
+          "start": 5.57,
+          "end": 11.32,
+          "offset": 0,
+          "gainDb": 0.581,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "M3",
+          "track": "voice",
+          "start": 13.63,
+          "end": 17.58,
+          "offset": 0,
+          "gainDb": 0.162,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "M3",
+          "track": "voice",
+          "start": 19.17,
+          "end": 23.04,
+          "offset": 4.12,
+          "gainDb": 0.162,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "M4",
+          "track": "voice",
+          "start": 26.52,
+          "end": 33.42,
+          "offset": 0,
+          "gainDb": 0.507,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "sparrows",
+          "track": "fx",
+          "start": 0,
+          "end": 7.6,
+          "offset": 0.4,
+          "gainDb": -12,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "pour",
+          "track": "fx",
+          "start": 5.44,
+          "end": 7.06,
+          "offset": 0.05,
+          "gainDb": -10,
+          "pan": -0.14,
+          "rate": 1
+        },
+        {
+          "sound": "pour",
+          "track": "fx",
+          "start": 6.82,
+          "end": 9.97,
+          "offset": 0.15,
+          "gainDb": -11,
+          "pan": -0.06,
+          "rate": 1
+        },
+        {
+          "sound": "sparrows",
+          "track": "fx",
+          "start": 8.67,
+          "end": 15.47,
+          "offset": 0.1,
+          "gainDb": -16,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "grill",
+          "track": "fx",
+          "start": 12.3,
+          "end": 15.95,
+          "offset": 0,
+          "gainDb": -5,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "sparrows",
+          "track": "fx",
+          "start": 14.35,
+          "end": 20.83,
+          "offset": 0.15,
+          "gainDb": -23,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "blow",
+          "track": "fx",
+          "start": 14.67,
+          "end": 15.62,
+          "offset": 0,
+          "gainDb": -15,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "laugh",
+          "track": "fx",
+          "start": 18.67,
+          "end": 19.62,
+          "offset": 0,
+          "gainDb": -11,
+          "pan": 0.19,
+          "rate": 1
+        },
+        {
+          "sound": "smile",
+          "track": "fx",
+          "start": 18.83,
+          "end": 19.71,
+          "offset": 0,
+          "gainDb": -23,
+          "pan": -0.19,
+          "rate": 1
+        },
+        {
+          "sound": "grill",
+          "track": "fx",
+          "start": 19.41,
+          "end": 23.06,
+          "offset": 0,
+          "gainDb": -7,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "turn",
+          "track": "fx",
+          "start": 23.12,
+          "end": 25.42,
+          "offset": 0,
+          "gainDb": -1,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "sparrows",
+          "track": "fx",
+          "start": 24.25,
+          "end": 31.9,
+          "offset": 0.33,
+          "gainDb": -14,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "clink",
+          "track": "fx",
+          "start": 28.84,
+          "end": 29.84,
+          "offset": 0,
+          "gainDb": -5,
+          "pan": 0,
+          "rate": 1
+        },
+        {
+          "sound": "chord",
+          "track": "music",
+          "start": 30.06,
+          "end": 36.0,
+          "offset": 0,
+          "gainDb": -14,
+          "pan": 0,
+          "rate": 1
+        }
+      ]
+    }
+  ]
+}

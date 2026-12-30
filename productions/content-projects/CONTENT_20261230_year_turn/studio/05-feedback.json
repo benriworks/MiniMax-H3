@@ -1,0 +1,11 @@
+{
+  "operation_id": "year_turn_20261231_v02_choices",
+  "expected_revision": 4,
+  "data": {
+    "proposal_id": "year_turn_v02",
+    "feedback_id": "year_turn_v02_choices",
+    "kind": "revision_request",
+    "text": "制作計画を詰める (Recommended)\n原稿と余韻を守る\nいつもの冬服の二人を、更に高精細にして作り直す\n2本と連結版を用意 (Recommended)\n劇場アニメ風 (Recommended)",
+    "interpretation": "添付v02の全9発話と間を保ち、尺を延ばす。二人の顔立ちと冬服を引き継ぎ、劇場アニメ風に描き直す。連結版も制作する。人物基準画の確認、完成品の採用、投稿の判断は別。"
+  }
+}

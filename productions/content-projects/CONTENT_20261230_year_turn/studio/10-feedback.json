@@ -1,0 +1,11 @@
+{
+  "operation_id": "year_turn_20261231_v03_duo",
+  "expected_revision": 9,
+  "data": {
+    "feedback_id": "year_turn_v03_duo",
+    "proposal_id": "year_turn_v03",
+    "kind": "comment",
+    "text": "この二人で進める",
+    "interpretation": "今回の3本で、左の濃紺リブニットの男性と右のアイボリーのケーブルニットの女性を劇場アニメ風に描き直した二人で制作を進める。人物の外見と衣装を対象とする確認。個々の演技、完成品の採用、投稿、他の企画への常設採用を含まない。制作参照はYearTurn2026_2027のSource/v001/night.pngとmorning.png。画像の照合値はstudio/duo-v001.json。"
+  }
+}

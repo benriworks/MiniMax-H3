@@ -1,0 +1,47 @@
+{
+  "proposal_id": "year_turn_v03",
+  "feedback_id": "year_turn_v03_duo",
+  "checked_at": "2026-12-31",
+  "user_response": "この二人で進める",
+  "scope": "本企画の3本に登場する二人の外見と衣装。基準画を人物の参照として扱う。映像の最終採用や公開権限を含まない。",
+  "episode_ids": [
+    "year_end",
+    "new_year",
+    "year_turn_full"
+  ],
+  "media_project": "YearTurn2026_2027",
+  "visual_references": [
+    {
+      "path": "Source/v001/night.png",
+      "sha256": "604182e8db95a7b905e0039a7f573d8e04f6e5f6e993f0cae42bfc2464706707",
+      "bytes": 2424953,
+      "width": 941,
+      "height": 1672
+    },
+    {
+      "path": "Source/v001/morning.png",
+      "sha256": "85f7fa605540ae7e7a0451f4d0e34b315d82e402ff3726a66d0fe4ae52f14953",
+      "bytes": 2502485,
+      "width": 941,
+      "height": 1672
+    }
+  ],
+  "characters": [
+    {
+      "id": "winter_man",
+      "fictional_adult": true,
+      "place": "左",
+      "face": "黒い重なった前髪と青灰色の瞳",
+      "clothing": "濃紺のリブニット",
+      "action": "視線を上げて頷き、湯のみを掲げる。発話しない。"
+    },
+    {
+      "id": "winter_woman",
+      "fictional_adult": true,
+      "place": "右",
+      "face": "黒髪のボブと茶色い瞳",
+      "clothing": "アイボリーのケーブルニット",
+      "action": "白い湯のみを差し出し、こちらを向く。発話しない。"
+    }
+  ]
+}

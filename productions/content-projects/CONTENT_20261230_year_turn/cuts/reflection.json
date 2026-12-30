@@ -1,0 +1,5 @@
+{
+  "image": "circle.png",
+  "seconds": 10,
+  "prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] A single continuous beautifully hand-drawn 2D theatrical anime shot in vertical composition. A perfectly locked overhead view of a round ivory cup of golden tea on a wooden table. Maintain the identical composition and position of the luminous small round reflection in the center throughout. A whisper of curling natural steam continually rises above the hot tea, beautifully backlit, and a single gentle concentric ripple changes how the reflection glimmers then gradually subsides. The cup stays perfectly stationary. Tiny natural light scintillation while the rest of the room is still. Finish with the tiny sunlike circular amber point of light intact at the very same center of the cup. Keep the precise character designs and detailed painterly lighting, with natural motion, no titles, no cuts, no speech or lip sync.\n\noverall_soundscape: Soft wintry room tone. No voices.\n\nnon_diegetic_music: None."
+}

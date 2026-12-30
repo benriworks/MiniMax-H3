@@ -1,0 +1,11 @@
+{
+  "operation_id": "year_turn_20261231_v03_confirmation",
+  "expected_revision": 6,
+  "data": {
+    "proposal_id": "year_turn_v03",
+    "feedback_id": "year_turn_v03_implementation",
+    "kind": "acceptance",
+    "text": "Implement the proposed plan.",
+    "interpretation": "v03の制作に着手。冬服の二人を新しい絵で確認し、音声の実測に合わせて3本を制作する。承認の範囲は企画と制作。新しい人物基準画や完成品の採用、記事・動画の公開や予約を含まない。"
+  }
+}

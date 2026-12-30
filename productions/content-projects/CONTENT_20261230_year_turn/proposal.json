@@ -1,0 +1,28 @@
+{
+  "data": {
+    "proposal_id": "year_turn_v01",
+    "count_reason": "大みそかに一年を振り返る時間、元日に初笑いを迎える時間を別々に贈る。二つの朝晩を同じ器でつなぐ。",
+    "episodes": [
+      {
+        "episode_id": "year_end",
+        "title": "今年を過ごしたあなたに、乾杯。",
+        "overview": "二人なのに湯のみは三つ。食卓で四季を振り返り、視聴者も交えて乾杯する。",
+        "intended_message": "今年をここまで過ごせたことを一緒に祝う。",
+        "duration_seconds": 35,
+        "demo_idea": "同じ食卓で季節が変わり、湯のみに灯りが映る。",
+        "article_role": "季節の移り変わりを生活音と小物で描く方法。"
+      },
+      {
+        "episode_id": "new_year",
+        "title": "今年最初の一杯も、あなたと。",
+        "overview": "初日の出がお茶の中に揺れ、三人分のお正月の食卓が現れる。",
+        "intended_message": "新しい年を一緒に祝い、ひと笑いする。",
+        "duration_seconds": 28,
+        "demo_idea": "前夜の丸い光と初日の出を同じ位置に置き、焼き餅のふくらみで笑いを誘う。",
+        "article_role": "前編とつながりつつ単独でも楽しめる冒頭の作り方。"
+      }
+    ]
+  },
+  "operation_id": "year_turn_20261230_proposal",
+  "expected_revision": 2
+}

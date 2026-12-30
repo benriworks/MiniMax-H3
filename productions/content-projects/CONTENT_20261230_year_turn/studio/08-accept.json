@@ -1,0 +1,9 @@
+{
+  "operation_id": "year_turn_20261231_v03_accept",
+  "expected_revision": 7,
+  "data": {
+    "proposal_id": "year_turn_v03",
+    "feedback_id": "year_turn_v03_implementation",
+    "confirm_acceptance": true
+  }
+}

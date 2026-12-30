@@ -1,0 +1,28 @@
+{
+  "operation_id": "year_turn_20261231_v02_import",
+  "expected_revision": 3,
+  "data": {
+    "proposal_id": "year_turn_v02",
+    "count_reason": "添付「手前の湯のみ」v02の履歴。大みそかと元日に1本ずつ。52秒の連結版はこの時点では二次展開案。",
+    "episodes": [
+      {
+        "episode_id": "year_end",
+        "title": "ここまで来たね。お茶にしようか。",
+        "overview": "大みそかの夜。白い湯のみを差し出し、茶の間で四季の光と音をたどる。",
+        "intended_message": "今年ほっとした時を一緒に思い出してみる。思い出せなくても、ここまで来たことをねぎらう。",
+        "duration_seconds": 28.5,
+        "demo_idea": "こたつの手前にひとつ、白い湯のみ。問いの後にやかんと時計の音を残す。",
+        "article_role": "三人目の視点を作る湯のみの位置と、問いに答える時間を見せる。"
+      },
+      {
+        "episode_id": "new_year",
+        "title": "今年も、湯気の向こうにあなたの席。",
+        "overview": "元日の朝。茶面の光から引くと同じ二人が見え、ふくらんだ餅に笑みがこぼれる。",
+        "intended_message": "新しい年の最初に、手の届く小さなことを一緒に楽しむ。",
+        "duration_seconds": 23.5,
+        "demo_idea": "茶面に初日の出が映る。朝茶を注ぎ、餅を箸で返す。",
+        "article_role": "同じ食卓に戻ったことを朝の光で伝え、餅をきっかけに表情を変える。"
+      }
+    ]
+  }
+}

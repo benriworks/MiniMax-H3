@@ -1,0 +1,25 @@
+{
+  "data": {
+    "research_id": "local_examples",
+    "summary": "既存の冬服の男女と光の演出の二つの自作企画を参照。映像素材の流用・生成は未実施。",
+    "checked_at": "2026-12-30",
+    "sources": [
+      {
+        "source_id": "winter_duo",
+        "kind": "first_hand",
+        "title": "冬服の二人の掛け合いの制作記録",
+        "url": "https://github.com/benriworks/MiniMax-H3/blob/348b6fafdf2928d98082e190b6a5a0e1f490147f/productions/content-projects/CONTENT_20261219_skydive_windows/RESUME_AND_KNOWHOW_JA.md",
+        "checked_at": "2026-12-30"
+      },
+      {
+        "source_id": "prism",
+        "kind": "first_hand",
+        "title": "光と音の演出の制作記録",
+        "url": "https://github.com/benriworks/MiniMax-H3/blob/903267ee6f8158e6ca134bab7261666d6934df38/productions/content-projects/CONTENT_20261224_prism_theater/RESUME_AND_KNOWHOW_JA.md",
+        "checked_at": "2026-12-30"
+      }
+    ]
+  },
+  "operation_id": "year_turn_20261230_research",
+  "expected_revision": 1
+}
