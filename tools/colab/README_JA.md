@@ -64,6 +64,7 @@ Colab の L4 は実測で約 1.9 CU/時（16分で 0.51 CU）。Pay As You Go �
   - 締め切りの 12分前を過ぎたら、次のショットを始めない。
   - 動画化は GPU 上だけで行い（fp32 → bf16）、だめなら `latents.pt` を残してすぐ失敗にする。12/6 の長時間化の原因と見られる、CPU での遅いやり直しはやめた。
   - 撮れた take は `takes/takes_log.jsonl` にすぐ記録される。PC 側は1本ごとにすぐダウンロードする。
+- 2026-12-31 07:06 JST（ジョブ haino-s01-l4-20261222-175453）: L4 を確保したが、生成は始まらなかった。投入する `run.py` が cp932 で保存されていて、Colab CLI が UTF-8 として読めずに停止した。約 0.16 CU、返却済み。対策として、`build_drama_payload.py` の出力を ASCII だけにし、どの環境でリダイレクトしても同じ内容になるようにした（`test/payload_encoding.py` で確認）。Windows PowerShell 5.1 の `>` は UTF-16 で保存するので使わず、WSL か cmd で作る。
 
 ## 再現キットについて
 

@@ -20,6 +20,7 @@ import argparse
 import base64
 import json
 import re
+import sys
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
@@ -96,6 +97,11 @@ print("finished", json.dumps([(r["shot_id"], r["status"], r.get("inference_secon
 sys.exit(0 if all(r.get("status") == "done" for r in out) else 1)
 '''
 
+# Everything below is printed as pure ASCII (!a), so the payload is valid UTF-8 whatever the console
+# encoding is. On 2026-12-31 a payload redirected through a cp932 console could not be read by the
+# Colab CLI, and the L4 that had been allocated was wasted.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="ascii", errors="strict", newline="\n")
 print("import base64, json, os, subprocess, sys, importlib.metadata as md\nfrom pathlib import Path")
 print(f"job = {a.job!r}")
 print("d = Path('/content') / job")
@@ -120,9 +126,9 @@ def _self_release():
         runtime.unassign()
 threading.Thread(target=_self_release, daemon=True, name='self-release').start()
 print('self-release armed: GPU is given back', MAX_SECONDS // 60, 'minutes after submission', flush=True)""")
-print(f"(d / 'drama_colab.py').write_text({lib!r}, encoding='utf-8')")
-print(f"(d / 'worker.py').write_text({worker!r}, encoding='utf-8')")
-print(f"(d / 'shots.json').write_text({json.dumps(shots, ensure_ascii=False)!r}, encoding='utf-8')")
+print(f"(d / 'drama_colab.py').write_text({lib!a}, encoding='utf-8')")
+print(f"(d / 'worker.py').write_text({worker!a}, encoding='utf-8')")
+print(f"(d / 'shots.json').write_text({json.dumps(shots, ensure_ascii=False)!a}, encoding='utf-8')")
 print("(d / 'inputs').mkdir(exist_ok=True)")
 for name, data in images.items():
     print(f"(d / 'inputs' / {name!r}).write_bytes(base64.b64decode({data!r}))")
