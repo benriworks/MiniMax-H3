@@ -1,0 +1,276 @@
+{
+  "source": {
+    "camera": {
+      "seconds": 1.8,
+      "onset_sample": 30082,
+      "onset": 0.6267083333333333,
+      "peak_time": 1.0271458333333334
+    },
+    "game": {
+      "seconds": 1.6,
+      "onset_sample": 2,
+      "onset": 0.000041666666666666665,
+      "peak_time": 0.027
+    },
+    "launch": {
+      "seconds": 5.5,
+      "onset_sample": 2582,
+      "onset": 0.05379166666666667,
+      "peak_time": 0.479
+    },
+    "lock": {
+      "seconds": 2,
+      "onset_sample": 47036,
+      "onset": 0.9799166666666667,
+      "peak_time": 0.9913541666666666
+    },
+    "charge": {
+      "seconds": 3,
+      "onset_sample": 11632,
+      "onset": 0.24233333333333335,
+      "peak_time": 1.568
+    },
+    "cat": {
+      "seconds": 1.8,
+      "onset_sample": 6760,
+      "onset": 0.14083333333333334,
+      "peak_time": 0.4058541666666667
+    }
+  },
+  "review": {
+    "camera": {
+      "seconds": 2.4,
+      "onset_sample": 28800,
+      "onset": 0.6,
+      "peak_time": 1.0004375
+    },
+    "game": {
+      "seconds": 2.4,
+      "onset_sample": 28800,
+      "onset": 0.6,
+      "peak_time": 0.6269583333333333
+    },
+    "launch": {
+      "seconds": 2.4,
+      "onset_sample": 28800,
+      "onset": 0.6,
+      "peak_time": 1.0252083333333333
+    },
+    "lock": {
+      "seconds": 2,
+      "onset_sample": 8640,
+      "onset": 0.18,
+      "peak_time": 0.1914375
+    },
+    "charge": {
+      "seconds": 3,
+      "onset_sample": 11632,
+      "onset": 0.24233333333333335,
+      "peak_time": 1.568
+    },
+    "cat": {
+      "seconds": 1.8,
+      "onset_sample": 6760,
+      "onset": 0.14083333333333334,
+      "peak_time": 0.4058541666666667
+    }
+  },
+  "layers": {
+    "lock": {
+      "seconds": 9,
+      "onset_sample": 71958,
+      "onset": 1.499125,
+      "peak_time": 1.5114375,
+      "sha256": "7d4a7b46c1606b22690f149da3501d3383d40832c9b2253d46096da782ae62b6"
+    },
+    "charge": {
+      "seconds": 9,
+      "onset_sample": 117232,
+      "onset": 2.4423333333333335,
+      "peak_time": 3.768,
+      "sha256": "6107983c960a2e560ac14dba3ba7943858dff41b9e66bbb4b52ed61cd900ab62"
+    },
+    "launch": {
+      "seconds": 9,
+      "onset_sample": 192000,
+      "onset": 4,
+      "peak_time": 4.425208333333333,
+      "sha256": "afc04a8cd9340e54fb29fa9e45451086be31482b396f708c9ed394627300dd4c"
+    }
+  },
+  "events_sha256": "a18821806463411815856ed572cd7185b9d6545ca3940fcbb079f1a7ab40340e",
+  "max_stem_error_lsb": 1,
+  "stem_gain": 1,
+  "frames": {
+    "Frames/v001/button/same/0018.jpg": {
+      "bytes": 856297,
+      "sha256": "1880a613c171fd7ba18161f44e950666a07c61d0d8e5a488bb016a4504e10a97"
+    },
+    "Frames/v001/launch/0000.jpg": {
+      "bytes": 843829,
+      "sha256": "2c9c9e9cc1a6f7684b828b94a44786bffd18de30f9c0eb8842126b1e578e3c77"
+    },
+    "Frames/v001/launch/0075.jpg": {
+      "bytes": 876855,
+      "sha256": "1efa0a15225a4be9a71105e33b18c30b7dbce0d0b2d9664fe17c6727c6b7d6a7"
+    }
+  },
+  "files": {
+    "article/review.html": {
+      "bytes": 12199858,
+      "sha256": "3abc746f075d082801f71c4d31dc8ac93ab9d2f67ade31b58ac359950b015ff2"
+    },
+    "content/articles/codex-sound-button.mdx": {
+      "bytes": 10456,
+      "sha256": "8f193286009a0178d25ada86335f22f9259bd45894cd183dabae3010e77164a3"
+    },
+    "public/images/articles/codex-sound-button/three-starts.svg": {
+      "bytes": 47847,
+      "sha256": "fd79511b15d54064377ffe49c576b29b6377970ae2a9e1800cd25379e477a067"
+    },
+    "public/images/articles/codex-sound-button/departure.svg": {
+      "bytes": 48353,
+      "sha256": "e32e98f92c49ae0d157b360aeca1d6482935e636612cbbe809c73f2193605a04"
+    },
+    "public/images/articles/codex-sound-button/keyframes.jpg": {
+      "bytes": 307998,
+      "sha256": "43149fcf95f4ffd76560ca5d73058452856d09bd05fab270aa471f586f7cb0e1"
+    },
+    "article/listen/camera.wav": {
+      "bytes": 460844,
+      "sha256": "734693545dd02b7d5b1d6afb34dea3d19948fa879f48ca077ce34894ba012920"
+    },
+    "article/listen/game.wav": {
+      "bytes": 460844,
+      "sha256": "f4d9b621f764f5bae8f9f94b810c22369f95ea87fde183854465f711c7212241"
+    },
+    "article/listen/launch.wav": {
+      "bytes": 460844,
+      "sha256": "3e843c19928aceb951a774a9e0cc6d7c93bedb0516ea2922b19ab5c93459f506"
+    },
+    "article/listen/lock.wav": {
+      "bytes": 384044,
+      "sha256": "63ef1d636b5de2911e95a37e3cd1e5c04f5409246fcd6ff33eb0ec4b54db6970"
+    },
+    "article/listen/charge.wav": {
+      "bytes": 576044,
+      "sha256": "d0bf93955848ca2d84dd57d755736f21a02320d00d89fb60823209cf67b10dbd"
+    },
+    "article/listen/cat.wav": {
+      "bytes": 345644,
+      "sha256": "507c86fd81012da2f140001bab8082092cee34d788579c112a663542b71fc9f8"
+    },
+    "article/listen/departure.wav": {
+      "bytes": 1728044,
+      "sha256": "1debe89145bc09a5b316b49e0ecaaaaa8480fffd0f29af6e7a7c98cbd0d43254"
+    },
+    "article.zip": {
+      "bytes": 6084868,
+      "sha256": "9a7fd9727d289f467453383d0d13915b1f91e1c455485bf66ed19c5908372b5f"
+    }
+  },
+  "browser_check": {
+    "page": "review.html",
+    "layout": {
+      "360": {
+        "scrollWidth": 360,
+        "images": [
+          [
+            1200,
+            660
+          ],
+          [
+            1440,
+            854
+          ],
+          [
+            1200,
+            660
+          ]
+        ],
+        "buttons": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "height": 9074
+      },
+      "820": {
+        "scrollWidth": 820,
+        "images": [
+          [
+            1200,
+            660
+          ],
+          [
+            1440,
+            854
+          ],
+          [
+            1200,
+            660
+          ]
+        ],
+        "buttons": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "height": 7625
+      }
+    },
+    "listeners": [
+      {
+        "name": "camera",
+        "seconds": 2.4,
+        "channels": 2
+      },
+      {
+        "name": "game",
+        "seconds": 2.4,
+        "channels": 2
+      },
+      {
+        "name": "launch",
+        "seconds": 2.4,
+        "channels": 2
+      },
+      {
+        "name": "lock",
+        "seconds": 2,
+        "channels": 2
+      },
+      {
+        "name": "charge",
+        "seconds": 3,
+        "channels": 2
+      },
+      {
+        "name": "launch",
+        "seconds": 2.4,
+        "channels": 2
+      },
+      {
+        "name": "cat",
+        "seconds": 1.8,
+        "channels": 2
+      }
+    ],
+    "browser": "159.0.4402.78",
+    "live_mutes": true,
+    "complete_mix": "9.0 / 9.0秒",
+    "errors": []
+  }
+}

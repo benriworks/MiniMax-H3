@@ -1,0 +1,141 @@
+{
+  "project": "CONTENT_20261231_codex_sound_next",
+  "version": "v001",
+  "date": "2026-12-31",
+  "tool": "Sound",
+  "source_settings": "sound-prompts.json",
+  "audio_root": "Audio/v001",
+  "format": "PCM16 WAV",
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "cutoff": "First sample where either channel's absolute amplitude reaches 5% of the stereo clip peak. Times in seconds from file start. Zero-based sample indices.",
+  "source_policy": "The six WAVs are exact copies of the original Sound files. No trimming, pitch changes, fades, mixing or normalization applied. Final film choices are separate.",
+  "files": {
+    "camera.wav": {
+      "file_size": 345644,
+      "sha256": "170c063d519cdbb3c16c8518dd031ccdc13c38cf9e1e335eac7a579b9523b7f1",
+      "seconds": 1.8,
+      "stereo_5pct_first": 0.626708,
+      "stereo_10pct_first": 0.627417,
+      "stereo_5pct_last": 1.035104,
+      "mono_5pct_first": 0.626708,
+      "mono_5pct_last": 1.035104,
+      "peak_time": 1.027146,
+      "peak_dbfs": -5.878,
+      "max10ms_rms_time": 1.02,
+      "rms_dbfs": -41.257,
+      "source_range_s": [
+        0,
+        1.8
+      ],
+      "onset_sample": 30082,
+      "peak_sample": 49303,
+      "listen_ja": "最初のカシャが0.627秒、後ろのカッが約1.03秒。二つの山をひとまとまりのシャッターとして使う。"
+    },
+    "game.wav": {
+      "file_size": 307244,
+      "sha256": "baab537e28f259770fe8382f29b076205e4a92b2f2d79a80d51c3260b05c5638",
+      "seconds": 1.6,
+      "stereo_5pct_first": 0.000042,
+      "stereo_10pct_first": 0.001187,
+      "stereo_5pct_last": 0.086979,
+      "mono_5pct_first": 0.000063,
+      "mono_5pct_last": 0.086979,
+      "peak_time": 0.027,
+      "peak_dbfs": -9.742,
+      "max10ms_rms_time": 0.06,
+      "rms_dbfs": -31.002,
+      "source_range_s": [
+        0,
+        1.6
+      ],
+      "onset_sample": 2,
+      "peak_sample": 1296,
+      "listen_ja": "ほぼ先頭から鳴る短い電子音。0.09秒ほどで消える一音だけで、曲や旋律を使っていない。"
+    },
+    "lock.wav": {
+      "file_size": 384044,
+      "sha256": "a1ba91969c9e383269203af717a8d63fc508c3d5b40a27912795c1f7721fc53c",
+      "seconds": 2,
+      "stereo_5pct_first": 0.979917,
+      "stereo_10pct_first": 0.984229,
+      "stereo_5pct_last": 1.005333,
+      "mono_5pct_first": 0.979917,
+      "mono_5pct_last": 1.005333,
+      "peak_time": 0.991354,
+      "peak_dbfs": -4.42,
+      "max10ms_rms_time": 0.99,
+      "rms_dbfs": -39.878,
+      "source_range_s": [
+        0,
+        2
+      ],
+      "onset_sample": 47036,
+      "peak_sample": 47585,
+      "listen_ja": "金属の留め金が0.98秒で素早く入る。クリック音は鋭く、ボタンが一番下に達したコマに合う。"
+    },
+    "charge.wav": {
+      "file_size": 576044,
+      "sha256": "9e3e0ca1138741667cca247bc3ca2f0398d5d7c4db2b91e7db9d002838452111",
+      "seconds": 3,
+      "stereo_5pct_first": 0.242333,
+      "stereo_10pct_first": 0.291167,
+      "stereo_5pct_last": 1.824771,
+      "mono_5pct_first": 0.242333,
+      "mono_5pct_last": 1.824771,
+      "peak_time": 1.568,
+      "peak_dbfs": -7.498,
+      "max10ms_rms_time": 1.54,
+      "rms_dbfs": -24.972,
+      "source_range_s": [
+        0,
+        3
+      ],
+      "onset_sample": 11632,
+      "peak_sample": 75264,
+      "listen_ja": "0.24秒より前に小さな始動音がある。約1.57秒で最大振幅。1.8秒付近まで上昇音を聞かせてから、噴射へ受け渡せる。"
+    },
+    "launch.wav": {
+      "file_size": 1056044,
+      "sha256": "519b9fa853dc34463c82fa2e5a9a5151d608d3666a97f0a8ae459b418faeaf18",
+      "seconds": 5.5,
+      "stereo_5pct_first": 0.053792,
+      "stereo_10pct_first": 0.054562,
+      "stereo_5pct_last": 4.749167,
+      "mono_5pct_first": 0.053812,
+      "mono_5pct_last": 4.739562,
+      "peak_time": 0.479,
+      "peak_dbfs": -6.281,
+      "max10ms_rms_time": 0.12,
+      "rms_dbfs": -21.482,
+      "source_range_s": [
+        0,
+        5.5
+      ],
+      "onset_sample": 2582,
+      "peak_sample": 22992,
+      "listen_ja": "0.054秒で点火。低く太い音の山が0.479秒に来る。先に聞こえる点火を合わせる。"
+    },
+    "cat.wav": {
+      "file_size": 345644,
+      "sha256": "ca9e3d1c67697c64f7226d24a0aa923598315c150c1332fcfec1543a251115a4",
+      "seconds": 1.8,
+      "stereo_5pct_first": 0.140833,
+      "stereo_10pct_first": 0.142437,
+      "stereo_5pct_last": 1.216104,
+      "mono_5pct_first": 0.140813,
+      "mono_5pct_last": 1.192854,
+      "peak_time": 0.405854,
+      "peak_dbfs": -19.915,
+      "max10ms_rms_time": 0.29,
+      "rms_dbfs": -34.247,
+      "source_range_s": [
+        0,
+        1.8
+      ],
+      "onset_sample": 6760,
+      "peak_sample": 19481,
+      "listen_ja": "0.141秒から自然な猫の一声。音量が他より小さいので、音を重ねず余韻のあとに置き、必要なら編集時に音量を上げる。"
+    }
+  }
+}

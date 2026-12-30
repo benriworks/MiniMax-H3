@@ -1,0 +1,62 @@
+{
+  "camera": {
+    "request": {
+      "seconds": 1.8,
+      "caption": {
+        "description": "Isolated mechanical camera shutter, a single photograph taken. At 0.18 s, one instantly recognizable close-up camera ka-CHAK: a crisp metal mirror flips up, the tightly sprung shutter curtain zips and closes with a second short dry click in rapid succession. Detailed, bright and tactile, contained within a quarter of a second, followed by clean quiet. Dry studio foley with silent lead-in, no flash whine, no voices, no music."
+      }
+    },
+    "ja_example": "機械式カメラのシャッターを一度だけ切る。すぐ近くで、二つの小さな金属音が素早く重なる「カシャッ」。前後は静かに。",
+    "ja_caption": "カメラのシャッターを一度、カシャッ。"
+  },
+  "game": {
+    "request": {
+      "seconds": 1.6,
+      "caption": {
+        "description": "One completely original retro video game interface confirmation beep, an isolated playful electronic blip. After 0.15 s of silence, one single bright rounded square-wave chirp, almost instant attack with a very brief smooth upward pitch bend and a crisp quick cutoff. A satisfying little digital peep lasting about 0.18 seconds, then absolute silence. Just one sound effect, no tune or sequence, no music, no voices, no ambience."
+      }
+    },
+    "ja_example": "レトロゲームの決定ボタン。丸みのある電子音が一度だけ短く「ピコッ」と上がり、すぐ止まる。メロディーなし。",
+    "ja_caption": "決定音を、短くピコッ。旋律なし。"
+  },
+  "lock": {
+    "request": {
+      "seconds": 2,
+      "caption": {
+        "description": "One heavy mechanical latching switch on a spacecraft control panel. After a short silent lead-in at about 0.15 s a firm metallic clack locks into place with a low chunky clunk, then a very short spring shudder. One decisive solid tactile ka-CHUNK. The bright latch snap and rich low midrange thunk are simultaneous and easy to hear on a small phone speaker. Intimate, dry and very crisp. No motor or power-up, no electronics, no surrounding noise, no music or speech."
+      }
+    },
+    "ja_example": "宇宙船の重い金属スイッチが一度「ガチャン」と入る。鋭い爪の音と太い低中音を同時に。短いばねの振動を残す。",
+    "ja_caption": "重い金属スイッチをガチャン。"
+  },
+  "charge": {
+    "request": {
+      "seconds": 3,
+      "caption": {
+        "description": "An original science-fiction spaceship energy capacitor charging, one continuous upward sweep. A small low electric turbine whir starts immediately, swirling air and a focused plasma whine steadily accelerate and rise higher and louder, reach their absolute peak at two seconds and suddenly cut to silence. Precise stereo detail, tactile and urgent, concentrated midrange, little flecks of electrical crackle. No impact, no engine ignition, no beat or music, no voices."
+      }
+    },
+    "ja_example": "宇宙船の動力をためる音。低い回転音が途切れず加速し、2秒で頂点に達してスッと消える。衝撃や噴射は入れない。",
+    "ja_caption": "動力をためる。2秒で音を頂点へ。"
+  },
+  "launch": {
+    "request": {
+      "seconds": 5.5,
+      "caption": {
+        "description": "Cinematic spaceship thrusters firing at close range. From stillness an immediate sharply defined heavy ignition at 0.12 s that opens into one massive sustained roaring rocket jet, hot turbulent air tearing past with crisp crackle riding a thunderous deep low-mid rumble. Enormous thrust is clear even on small speakers. The engine accelerates away into the distance, broad stereo air rush and a smooth fading tail vanishing by 5.5 s. No countdown or lead-up, no extra impacts, no music, no speech."
+      }
+    },
+    "ja_example": "宇宙船のエンジンがすぐ点火。鋭い立ち上がりから、低く分厚い噴射音へ。ごうっと遠ざかり、5.5秒で消える。",
+    "ja_caption": "点火。噴射の轟音が遠ざかる。"
+  },
+  "cat": {
+    "request": {
+      "seconds": 1.8,
+      "caption": {
+        "description": "One real tiny kitten gives a single short, adorable, questioning mew. A little pause of 0.2 seconds, then one natural high soft cat meow curving gently up at the end, and a quiet tail. Close, clean dry animal sound effect, affectionate and curious, no second call, no purring, no humans, no music or room noise."
+      }
+    },
+    "ja_example": "子猫が不思議そうに一声だけ、語尾を少し上げて「ニャ？」。近くで録った自然な声。前後は静かに。",
+    "ja_caption": "子猫が一声だけ「ニャ？」。"
+  }
+}

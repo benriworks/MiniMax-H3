@@ -1,0 +1,25 @@
+{
+  "operation_id": "button_20261231_research",
+  "expected_revision": 1,
+  "data": {
+    "research_id": "button_research",
+    "summary": "前作は球の重さの聞き比べと音を同期する手順。視聴の伸びはユーザーの申告で、規模や原因は未調査。今回の題材は一つの動きに違う音を当てる比較と、発進音を別々に作って順番に重ねる実演。公式資料で文章から音を作り、音量や再生位置を指定できることを確認。",
+    "checked_at": "2026-12-31",
+    "sources": [
+      {
+        "source_id": "sound_help",
+        "kind": "official",
+        "title": "Generating sound in ChatGPT and Codex",
+        "url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex",
+        "checked_at": "2026-12-31"
+      },
+      {
+        "source_id": "sound_card",
+        "kind": "official",
+        "title": "Sound System Card",
+        "url": "https://deploymentsafety.openai.com/sound",
+        "checked_at": "2026-12-31"
+      }
+    ]
+  }
+}

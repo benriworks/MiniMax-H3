@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src data:">
+<title>このボタン、何が起きる？｜Codexで作る効果音</title>
+<style>
+:root{--red:#f34b36;--muted:#bbc5cd;--amber:#ffc566;--border:#35404a;--mono:ui-monospace,Consolas,monospace;color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;color:#fbf8ef;font:16px/1.8 "Yu Gothic",Meiryo,sans-serif;background:#111820;overflow-wrap:anywhere}
+header,section,article{width:min(780px,90vw);margin:auto}
+header{padding:32px 0 24px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:19px;border-bottom:1px solid var(--border);font-size:13px;font-weight:700;letter-spacing:.03em}
+.top span{color:var(--muted);font-size:12px}h1,h2,p{margin:0}h1{font-size:clamp(20px,6.6vw,48px);line-height:1.4;letter-spacing:-.025em;margin:12px 0;text-wrap:balance}
+h2{margin:12px 0;font-size:clamp(21px,4vw,28px);line-height:1.5}
+section p,header p{color:var(--muted);font-size:15px}
+section{padding:10px 0 36px}section+section{border-top:1px solid var(--border);padding-top:34px}
+.index{color:var(--amber);font:700 13px var(--mono);letter-spacing:.16em;margin-top:22px}
+button{cursor:pointer;border:0;font:inherit;color:inherit;touch-action:manipulation}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+.abc{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(7px,2vw,16px);margin-bottom:16px}
+.pad{display:flex;align-items:center;flex-direction:column;gap:19px;padding:25px 0 16px;background:linear-gradient(#27333d,#19242d);border:1px solid #40515f;border-radius:15px;position:relative;box-shadow:0 8px 16px #0003;overflow:hidden}
+.pad b{font:700 22px var(--mono);letter-spacing:.05em}.pad{padding-top:0;gap:0;background:#0b121a}
+.pad:before{content:'';width:100%;aspect-ratio:1.25;background:linear-gradient(transparent 70%,#0b121a),url('{{PHOTO}}') center 51%/cover;transition:.1s}
+.pad:hover{border-color:#e4d6ac}.pad.on:before,.pad:active:before{transform:translateY(3px);filter:brightness(1.3)}
+.pad.on{border-color:var(--amber);color:var(--amber)}
+.bar{height:4px;background:#495560;border-radius:5px;margin:21px 0 8px}
+#progress{height:100%;background:var(--amber);width:0;border-radius:5px}
+.controls{display:flex;align-items:center;gap:12px;justify-content:space-between}.stop,.mini{background:#354553;font-size:14px;font-weight:700;border-radius:7px;padding:7px 13px;white-space:nowrap}
+.stop:disabled{opacity:.5;cursor:default}
+#status{color:#d6e0e7;font-size:14px}
+details{margin-top:16px;font-size:15px}summary{cursor:pointer;color:var(--amber);font-weight:700}
+details p{padding:12px 0 0}
+.player{background:#19232d;border:1px solid var(--border);border-radius:15px;padding:12px 22px 20px;margin:20px 0 12px}
+.row{display:flex;gap:9px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #34404a}
+.row label{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;flex:1}
+.row small{color:var(--muted);font:14px var(--mono)}input{width:21px;height:21px;margin:0;accent-color:var(--amber);cursor:pointer}
+.row:has(input:not(:checked)) label span{color:#a0abb2}
+#mix{background:var(--amber);color:#171f27;border-radius:10px;width:100%;font-weight:700;margin:18px 0 6px;padding:12px}
+#mix:disabled{opacity:.45;cursor:default}.mini.on{box-shadow:0 0 0 2px var(--amber)}.mixbar{width:100%;background:#465460;border-radius:3px;height:5px;margin:7px 0 11px}
+#position{height:100%;width:0;background:var(--amber)}.status{display:flex;justify-content:space-between;color:#e1e6e9;font-size:13px}
+.hidden{border:1px solid #50606c;background:transparent;border-radius:9px;margin:22px 0 0;padding:10px 18px;font-weight:700}.hidden.on{color:var(--amber)}
+.note{font-size:13px;line-height:1.7}
+.story{background:#fbfaf6;color:#202b32;margin-top:13px;padding:44px 0 72px;color-scheme:light}
+article{width:min(720px,88vw);font-size:17px;line-height:1.96}article h2{font-size:24px;margin-top:2.2em;padding-top:1em;border-top:1px solid #d6d7d9}
+article p{margin:1.05em 0}article a{color:#8f3622;text-underline-offset:4px}figure{margin:1.7em 0}figure img{border:1px solid #d8dee4;width:100%;height:auto;display:block}figcaption{font-size:14px;line-height:1.6;color:#515c65;margin-top:8px}
+blockquote{border-left:3px solid #b3543a;margin:0;padding:.5em 1.1em;background:#f1eee9}blockquote p{margin:0}
+article table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}td,th{padding:10px 6px;border-bottom:1px solid #d4d7da}th{background:#eeeae4}
+.story .index{color:#98462e}.story h1{font-size:clamp(24px,4.3vw,36px);line-height:1.55}
+@media(max-width:540px){header{padding-top:17px}section p,header p{font-size:14px}.player{padding:8px 12px 15px}.row small{font-size:12px}.row label{font-size:14px;gap:6px}.row .mini{font-size:12px;padding:10px}.top{font-size:12px}.top span{font-size:11px}article{font-size:16px}article h2{font-size:21px}article table{font-size:13px}td,th{padding:8px 4px}.story{padding-top:25px}}
+</style>
+<header>
+<div class="top">BenriWorks Lab<span>Codex  /  効果音の試聴版</span></div>
+<div class="index">01　LISTEN</div>
+<h1>このボタン、何が起きる？</h1>
+<p>まずは小さめの音量で、赤いボタンを一つずつ押してください。どんな場面が浮かびますか。</p>
+</header>
+<section aria-label="音の聞き比べ">
+<div class="abc"><button class="pad" data-play="camera" aria-label="Aを再生"><b>A</b></button><button class="pad" data-play="game" aria-label="Bを再生"><b>B</b></button><button class="pad" data-play="launch" aria-label="Cを再生"><b>C</b></button></div>
+<div class="bar"><div id="progress"></div></div>
+<div class="controls"><span id="status" role="status">3つとも押してから0.6秒で鳴ります。</span><button class="stop" disabled>停止</button></div>
+<details><summary>何の音だったか確かめる</summary><p>Aはカメラのシャッター、Bはゲームの決定音、Cは宇宙船の噴射音です。Aは後ろの小さな「カッ」まで、Bは一瞬で消えるところまで聞いてみてください。</p></details>
+</section>
+<section aria-label="発進の音のミキサー">
+<div class="index" style="margin-top:0">02　MIX</div>
+<h2>発進の音を組み立てる</h2>
+<p>最初は3音で再生します。次は「充電」だけチェックを外し、点火までの待ち時間を聴き比べます。再生中でも切り替えられます。</p>
+<div class="player">
+<div class="row"><label><input type="checkbox" data-layer="lock" checked><span>スイッチ</span></label><small>＋1.50秒</small><button class="mini" data-play="lock">単音を聴く</button></div>
+<div class="row"><label><input type="checkbox" data-layer="charge" checked><span>充電</span></label><small>＋2.44秒</small><button class="mini" data-play="charge">単音を聴く</button></div>
+<div class="row"><label><input type="checkbox" data-layer="launch" checked><span>噴射</span></label><small>＋4.00秒</small><button class="mini" data-play="launch">単音を聴く</button></div>
+<button id="mix">▶　3音で発進</button>
+<div class="mixbar"><div id="position"></div></div>
+<div class="status"><span id="mixStatus" role="status">動画の19.6〜28.6秒</span><span id="time">0.0 / 9.0秒</span></div>
+</div>
+<p class="note">各段の数字は、この9秒間のどこで主な音が鳴るかを示します。単音は聴き比べ用に頭出しと音量を調整し、噴射は冒頭を抜粋。ミックスでは本編の3つの音を元の位置と音量のバランスで重ねています。</p>
+<button class="hidden" data-play="cat">最後に、もう一度だけ押す。</button>
+<p id="tail" class="note" role="status"></p>
+</section>
+<div class="story"><article><div class="index">03　制作記  /  草稿</div><h1>Codexで効果音を作る。赤いボタンひとつで宇宙船を発進させるには</h1>{{BODY}}</article></div>
+<script>
+'use strict';
+const encoded={{AUDIO}};
+const get=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const names={camera:'A',game:'B',launch:'C',lock:'スイッチ',charge:'充電',cat:'最後の一音'};
+const buffers=new Map(), inputs=all('input[data-layer]'), mix=get('#mix');
+let ctx=null, state=null, token=0, animation=0;
+const clock=t=>t.toFixed(1)+' / 9.0秒';
+async function sample(key){
+ if(!buffers.has(key)){
+   const b=Uint8Array.from(atob(encoded[key].split(',')[1]), c=>c.charCodeAt(0));
+   buffers.set(key,ctx.decodeAudioData(b.buffer));
+ }
+ return buffers.get(key);
+}
+function stop(done=false){
+ ++token; cancelAnimationFrame(animation);
+ if(state){
+   for(const node of state.nodes){try{node.stop()}catch(e){}node.disconnect()}
+   if(state.mix){
+     get('#mixStatus').textContent=done?'再生が終わりました。':'停止しました。';
+     get('#position').style.width=done?'100%':'0%';
+     get('#time').textContent=clock(done?9:0);
+   }else{get('#mixStatus').textContent='動画の19.6〜28.6秒'}
+ }
+ get('.stop').disabled=true;
+ get('#status').textContent=done?'もう一度押すと聞き直せます。':'停止しました。';
+ all('[data-play]').forEach(b=>b.classList.remove('on'));
+ state=null;
+ update();
+}
+function update(){
+ const n=inputs.filter(i=>i.checked).length;
+ mix.disabled=n===0&&!state?.mix;
+ mix.textContent=state?.mix?'■　停止':n?'▶　'+n+'音で発進':'音を選んでください';
+ if(!state?.mix)return;
+ inputs.forEach(i=>{
+   const g=state.gains[i.dataset.layer];
+   g.gain.setTargetAtTime(i.checked?1:0,ctx.currentTime,.006);
+ });
+ get('#mixStatus').textContent=n?n+'音を再生中':'すべてオフ';
+}
+async function play(btn){
+ const multi=btn===mix, active=state?.mix;
+ stop();
+ if(multi&&active)return;
+ const t=token;
+ if(!ctx)ctx=new AudioContext();
+ await ctx.resume();
+ const keys=multi?inputs.map(i=>i.dataset.layer+'Stem'):[btn.dataset.play];
+ const list=await Promise.all(keys.map(sample));
+ if(t!==token)return;
+ const start=ctx.currentTime+.025;
+ state={mix:multi,nodes:[],gains:{},start};
+ list.forEach((buffer,i)=>{
+    const node=ctx.createBufferSource();node.buffer=buffer;
+    const g=ctx.createGain();node.connect(g);g.connect(ctx.destination);
+    if(multi){g.gain.value=inputs[i].checked?1:0;state.gains[inputs[i].dataset.layer]=g}
+    state.nodes.push(node);
+ });
+ state.nodes[0].onended=()=>{if(t===token)stop(true)};
+ state.nodes.forEach(n=>n.start(start));
+ get('.stop').disabled=false;
+ get('#status').textContent=multi?'発進場面を再生中':names[btn.dataset.play]+' を再生中';
+ if(!multi){btn.classList.add('on');get('#mixStatus').textContent=btn.classList.contains('mini')?'単音を再生中':'動画の19.6〜28.6秒'}
+ if(btn.dataset.play==='cat')get('#tail').textContent='子猫の声も、文章から作った効果音です。';
+ update();
+ function tick(){
+   if(t!==token)return;
+   const elapsed=Math.max(0,Math.min(list[0].duration,ctx.currentTime-start));
+   get(multi?'#position':'#progress').style.width=(elapsed/list[0].duration*100)+'%';
+   if(multi)get('#time').textContent=clock(elapsed);
+   animation=requestAnimationFrame(tick);
+ }
+ tick();
+}
+all('[data-play],#mix').forEach(btn=>btn.addEventListener('click',()=>play(btn).catch(()=>{stop();get('#status').textContent='試聴フォルダーのWAVを開いてください。'})));
+inputs.forEach(i=>i.addEventListener('change',update));
+get('.stop').addEventListener('click',()=>stop());
+</script>
+</html>

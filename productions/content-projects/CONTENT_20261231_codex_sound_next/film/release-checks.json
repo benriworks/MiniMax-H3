@@ -1,0 +1,176 @@
+[
+  {
+    "edition": "v001",
+    "file": "codex-button-v01.mp4",
+    "bytes": 53114051,
+    "sha256": "61f341dbe5040943d5875fa2a09e683facd02218ab3a376c24d2cd4c4c74f5d1",
+    "mix_sha256": "8d995804fd00da238f0b1f70bbc9d1d8b7f917bf21de16b5fd66e430ff94d092",
+    "font": "NotoSansJP-Variable.ttf",
+    "font_sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f",
+    "caption_variants": 37,
+    "video_seconds": 33.4,
+    "audio_seconds": 33.4,
+    "lufs": -16.42,
+    "true_peak_dbtp": -1.85,
+    "frames": 1002,
+    "button_mae_max": 0.6073,
+    "ignition_frame": 708,
+    "max_stem_sum_error_pcm16": 1,
+    "aac_vs_pcm": [
+      {
+        "event": "A",
+        "at": 0.6,
+        "lag_samples": 0,
+        "correlation": 0.99835
+      },
+      {
+        "event": "B",
+        "at": 3,
+        "lag_samples": 0,
+        "correlation": 0.99996
+      },
+      {
+        "event": "C",
+        "at": 5.4,
+        "lag_samples": 0,
+        "correlation": 0.99986
+      },
+      {
+        "event": "lock_solo",
+        "at": 11.1,
+        "lag_samples": 0,
+        "correlation": 0.9997
+      },
+      {
+        "event": "charge_solo",
+        "at": 13.5,
+        "lag_samples": 0,
+        "correlation": 0.99998
+      },
+      {
+        "event": "launch_solo",
+        "at": 16.5,
+        "lag_samples": 0,
+        "correlation": 0.99987
+      },
+      {
+        "event": "lock_mix",
+        "at": 21.1,
+        "lag_samples": 0,
+        "correlation": 0.99904
+      },
+      {
+        "event": "charge_mix",
+        "at": 22.042333333333332,
+        "lag_samples": 0,
+        "correlation": 0.99999
+      },
+      {
+        "event": "launch_mix",
+        "at": 23.6,
+        "lag_samples": 0,
+        "correlation": 0.99984
+      },
+      {
+        "event": "D",
+        "at": 30.2,
+        "lag_samples": 0,
+        "correlation": 1
+      }
+    ],
+    "max_gap_s_7_to_11": 3.7842
+  },
+  {
+    "edition": "v002",
+    "file": "codex-button-v02.mp4",
+    "bytes": 53149151,
+    "sha256": "99bb30a98f908c314a49bd55b953ffe640139ef467ccdda913768cb44d2f31aa",
+    "mix_sha256": "0cf560e168dee3ac750926291f7de4d77ba0ea2a19cdcc216d0d3041de62263a",
+    "font": "NotoSansJP-Variable.ttf",
+    "font_sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f",
+    "caption_variants": 37,
+    "video_seconds": 33.4,
+    "audio_seconds": 33.4,
+    "lufs": -16.61,
+    "true_peak_dbtp": -1.85,
+    "frames": 1002,
+    "button_mae_max": 0.6073,
+    "ignition_frame": 708,
+    "max_stem_sum_error_pcm16": 1,
+    "aac_vs_pcm": [
+      {
+        "event": "A",
+        "at": 0.6,
+        "lag_samples": 0,
+        "correlation": 0.99835
+      },
+      {
+        "event": "B",
+        "at": 3,
+        "lag_samples": 0,
+        "correlation": 0.99996
+      },
+      {
+        "event": "C",
+        "at": 5.4,
+        "lag_samples": 0,
+        "correlation": 0.99986
+      },
+      {
+        "event": "A_reprise",
+        "at": 7.9,
+        "lag_samples": 0,
+        "correlation": 0.99803
+      },
+      {
+        "event": "B_reprise",
+        "at": 9.5,
+        "lag_samples": 0,
+        "correlation": 0.99998
+      },
+      {
+        "event": "lock_solo",
+        "at": 11.1,
+        "lag_samples": 0,
+        "correlation": 0.9997
+      },
+      {
+        "event": "charge_solo",
+        "at": 13.5,
+        "lag_samples": 0,
+        "correlation": 0.99998
+      },
+      {
+        "event": "launch_solo",
+        "at": 16.5,
+        "lag_samples": 0,
+        "correlation": 0.99987
+      },
+      {
+        "event": "lock_mix",
+        "at": 21.1,
+        "lag_samples": 0,
+        "correlation": 0.99904
+      },
+      {
+        "event": "charge_mix",
+        "at": 22.042333333333332,
+        "lag_samples": 0,
+        "correlation": 0.99999
+      },
+      {
+        "event": "launch_mix",
+        "at": 23.6,
+        "lag_samples": 0,
+        "correlation": 0.99984
+      },
+      {
+        "event": "D",
+        "at": 30.2,
+        "lag_samples": 0,
+        "correlation": 1
+      }
+    ],
+    "max_gap_s_7_to_11": 1.4039
+  }
+]
