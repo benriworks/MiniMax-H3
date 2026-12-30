@@ -1,0 +1,842 @@
+{
+  "fps": 24,
+  "seconds": 213.33333333333334,
+  "music": {
+    "track": "日々是好日",
+    "credit": "甘茶の音楽工房",
+    "sha256": "c665e20b826b5a13a9ea26500cf8a68cd0dbd81b2a7126a38d1409a31c4b7abf",
+    "source_lufs": -14.66,
+    "input_gain_db": -14.34,
+    "clip_end_seconds": 80.0,
+    "crossfade_seconds": 1.6,
+    "repeat_count": 2,
+    "gain_profile": "explanation_v1",
+    "speech_blocks_joined_under_seconds": 5.1,
+    "speech_blocks": [
+      [
+        0.64,
+        211.592625
+      ]
+    ],
+    "voice_gain_db": [
+      -1.6999999999999995,
+      -0.8599999999999994,
+      0.48999999999999844,
+      -0.7800000000000014,
+      -1.899999999999999,
+      -1.1999999999999993,
+      -0.6499999999999982,
+      -2.4899999999999984,
+      3.8099999999999983,
+      -1.2899999999999998,
+      -0.37000000000000133,
+      -1.0100000000000016,
+      -0.019999999999999414,
+      -1.6099999999999994,
+      -2.7499999999999996,
+      -3.349999999999999,
+      1.719999999999998,
+      -3.499999999999999,
+      -0.030000000000000852,
+      -1.059999999999999,
+      0.9999999999999992,
+      -1.8599999999999992,
+      -2.8000000000000007,
+      -0.5300000000000012,
+      -0.30000000000000027,
+      -0.16000000000000036,
+      1.4299999999999988
+    ],
+    "peak_before_mix_normalization": 1.3029663562774658,
+    "premaster_scale": 0.7367803438476263,
+    "normalization": "loudnorm=I=-15.5:TP=-2.3:LRA=8",
+    "master_loudness": {
+      "input_i": "-15.53",
+      "input_tp": "-2.27",
+      "input_lra": "2.90",
+      "input_thresh": "-26.08",
+      "output_i": "-15.56",
+      "output_tp": "-2.31",
+      "output_lra": "2.90",
+      "output_thresh": "-26.10",
+      "normalization_type": "dynamic",
+      "target_offset": "0.06"
+    }
+  },
+  "turns": [
+    {
+      "idx": 0,
+      "speaker": "male",
+      "month": 0,
+      "first": 0,
+      "last": 159,
+      "start": 0.64,
+      "end": 6.410958333333333,
+      "voice_path": "Audio/v001/outputs/00/voice.wav",
+      "captions": [
+        {
+          "text": "勉強会を開くんだけど、",
+          "start": 0.64,
+          "end": 2.5,
+          "scene": -1
+        },
+        {
+          "text": "案内づくりも、申し込みサイトのテストも、AIに頼めるかな？",
+          "start": 2.5,
+          "end": 6.411,
+          "scene": -1
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "speaker": "female",
+      "month": 0,
+      "first": 159,
+      "last": 406,
+      "start": 6.715,
+      "end": 16.525958333333335,
+      "voice_path": "Audio/v001/outputs/01/voice.wav",
+      "captions": [
+        {
+          "text": "うん。ChatGPTは資料づくり、",
+          "start": 6.715,
+          "end": 9.785,
+          "scene": -1
+        },
+        {
+          "text": "Claude Codeは開発の分担が得意になったよ。",
+          "start": 9.785,
+          "end": 12.815,
+          "scene": -1
+        },
+        {
+          "text": "2026年の変化を、1月から追ってみよう。",
+          "start": 12.815,
+          "end": 16.526,
+          "scene": -1
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "speaker": "female",
+      "month": 1,
+      "first": 406,
+      "last": 554,
+      "start": 17.006666666666668,
+      "end": 22.697625000000002,
+      "voice_path": "Audio/v001/outputs/02/voice.wav",
+      "captions": [
+        {
+          "text": "1月。ChatGPTで前の会話を探すと、",
+          "start": 17.0067,
+          "end": 20.2467,
+          "scene": 0
+        },
+        {
+          "text": "答えから元のチャットに戻りやすくなったの。",
+          "start": 20.2467,
+          "end": 22.6976,
+          "scene": 0
+        }
+      ]
+    },
+    {
+      "idx": 3,
+      "speaker": "male",
+      "month": 1,
+      "first": 554,
+      "last": 741,
+      "start": 23.173333333333332,
+      "end": 30.464291666666664,
+      "voice_path": "Audio/v001/outputs/03/voice.wav",
+      "captions": [
+        {
+          "text": "去年決めた参加費を確かめられるね。",
+          "start": 23.1733,
+          "end": 25.5833,
+          "scene": 0
+        },
+        {
+          "text": "Claude Codeでは、作業手順を書いたスキルを直すと、",
+          "start": 25.5833,
+          "end": 28.7533,
+          "scene": 1
+        },
+        {
+          "text": "再起動せずに反映できる。",
+          "start": 28.7533,
+          "end": 30.4643,
+          "scene": 1
+        }
+      ]
+    },
+    {
+      "idx": 4,
+      "speaker": "female",
+      "month": 2,
+      "first": 741,
+      "last": 898,
+      "start": 30.965,
+      "end": 37.01595833333333,
+      "voice_path": "Audio/v001/outputs/04/voice.wav",
+      "captions": [
+        {
+          "text": "2月のDeep Researchなら、",
+          "start": 30.965,
+          "end": 32.865,
+          "scene": 2
+        },
+        {
+          "text": "会場の公式サイトに絞って、",
+          "start": 32.865,
+          "end": 34.865,
+          "scene": 2
+        },
+        {
+          "text": "調査の計画も先に直せるよ。",
+          "start": 34.865,
+          "end": 37.016,
+          "scene": 2
+        }
+      ]
+    },
+    {
+      "idx": 5,
+      "speaker": "male",
+      "month": 2,
+      "first": 898,
+      "last": 1107,
+      "start": 37.50666666666667,
+      "end": 45.717625,
+      "voice_path": "Audio/v001/outputs/05/voice.wav",
+      "captions": [
+        {
+          "text": "開発では、複数のエージェントが",
+          "start": 37.5067,
+          "end": 38.7767,
+          "scene": 3
+        },
+        {
+          "text": "チームを組む機能が試験的に登場。",
+          "start": 38.7767,
+          "end": 42.2267,
+          "scene": 3
+        },
+        {
+          "text": "フォームを作る係と、テストする係に分けられるんだ。",
+          "start": 42.2267,
+          "end": 45.7176,
+          "scene": 3
+        }
+      ]
+    },
+    {
+      "idx": 6,
+      "speaker": "female",
+      "month": 3,
+      "first": 1107,
+      "last": 1301,
+      "start": 46.215,
+      "end": 53.82595833333334,
+      "voice_path": "Audio/v001/outputs/06/voice.wav",
+      "captions": [
+        {
+          "text": "3月は資料の使い回しが楽になったね。",
+          "start": 46.215,
+          "end": 49.115,
+          "scene": 4
+        },
+        {
+          "text": "ChatGPTのライブラリから、",
+          "start": 49.115,
+          "end": 51.295,
+          "scene": 4
+        },
+        {
+          "text": "別の会話でも会場の資料を選べるの。",
+          "start": 51.295,
+          "end": 53.826,
+          "scene": 4
+        }
+      ]
+    },
+    {
+      "idx": 7,
+      "speaker": "male",
+      "month": 3,
+      "first": 1301,
+      "last": 1463,
+      "start": 54.29833333333334,
+      "end": 60.549291666666676,
+      "voice_path": "Audio/v001/outputs/07/voice.wav",
+      "captions": [
+        {
+          "text": "Claude Codeのループも便利だね。",
+          "start": 54.2983,
+          "end": 56.4283,
+          "scene": 5
+        },
+        {
+          "text": "作業中、5分おきにサイトの更新状況を",
+          "start": 56.4283,
+          "end": 58.8983,
+          "scene": 5
+        },
+        {
+          "text": "確認してって頼めるんだ。",
+          "start": 58.8983,
+          "end": 60.5493,
+          "scene": 5
+        }
+      ]
+    },
+    {
+      "idx": 8,
+      "speaker": "female",
+      "month": 4,
+      "first": 1463,
+      "last": 1752,
+      "start": 61.04833333333334,
+      "end": 72.61929166666667,
+      "voice_path": "Audio/v001/outputs/08/voice.wav",
+      "captions": [
+        {
+          "text": "4月はChatGPT Images 2.0が登場。",
+          "start": 61.0483,
+          "end": 65.4083,
+          "scene": 6
+        },
+        {
+          "text": "案内ポスターを作れるね。",
+          "start": 65.4083,
+          "end": 67.0683,
+          "scene": 6
+        },
+        {
+          "text": "開発に戻るときは、Claude Codeのリキャップで、",
+          "start": 67.0683,
+          "end": 70.2183,
+          "scene": 7
+        },
+        {
+          "text": "直前の作業をおさらいできるよ。",
+          "start": 70.2183,
+          "end": 72.6193,
+          "scene": 7
+        }
+      ]
+    },
+    {
+      "idx": 9,
+      "speaker": "male",
+      "month": 5,
+      "first": 1752,
+      "last": 1953,
+      "start": 73.09,
+      "end": 80.98095833333333,
+      "voice_path": "Audio/v001/outputs/09/voice.wav",
+      "captions": [
+        {
+          "text": "5月は予算だね。",
+          "start": 73.09,
+          "end": 74.7,
+          "scene": 8
+        },
+        {
+          "text": "Excelの中で、ChatGPTに、",
+          "start": 74.7,
+          "end": 77.2,
+          "scene": 8
+        },
+        {
+          "text": "何人集まれば黒字になるか、計算式を作ってもらおう。",
+          "start": 77.2,
+          "end": 80.981,
+          "scene": 8
+        }
+      ]
+    },
+    {
+      "idx": 10,
+      "speaker": "female",
+      "month": 5,
+      "first": 1953,
+      "last": 2147,
+      "start": 81.465,
+      "end": 89.07595833333333,
+      "voice_path": "Audio/v001/outputs/10/voice.wav",
+      "captions": [
+        {
+          "text": "Claude Codeでは、ゴールを決められるようになったの。",
+          "start": 81.465,
+          "end": 84.755,
+          "scene": 9
+        },
+        {
+          "text": "例えば、すべてのテストが通るまで、",
+          "start": 84.755,
+          "end": 86.945,
+          "scene": 9
+        },
+        {
+          "text": "修正と確認を続けて、ってね。",
+          "start": 86.945,
+          "end": 89.076,
+          "scene": 9
+        }
+      ]
+    },
+    {
+      "idx": 11,
+      "speaker": "male",
+      "month": 6,
+      "first": 2147,
+      "last": 2286,
+      "start": 89.54833333333333,
+      "end": 95.03929166666667,
+      "voice_path": "Audio/v001/outputs/11/voice.wav",
+      "captions": [
+        {
+          "text": "6月のChatGPTなら、",
+          "start": 89.5483,
+          "end": 91.6183,
+          "scene": 10
+        },
+        {
+          "text": "会場の空きに変化があったときだけ、知らせてもらえるの？",
+          "start": 91.6183,
+          "end": 95.0393,
+          "scene": 10
+        }
+      ]
+    },
+    {
+      "idx": 12,
+      "speaker": "female",
+      "month": 6,
+      "first": 2286,
+      "last": 2481,
+      "start": 95.34,
+      "end": 102.99095833333334,
+      "voice_path": "Audio/v001/outputs/12/voice.wav",
+      "captions": [
+        {
+          "text": "そう。通知の条件を決めておけるよ。",
+          "start": 95.34,
+          "end": 97.82,
+          "scene": 10
+        },
+        {
+          "text": "Claude Codeでは、会話をクリアする前に戻って、",
+          "start": 97.82,
+          "end": 100.82,
+          "scene": 11
+        },
+        {
+          "text": "作業を再開できるようになったんだ。",
+          "start": 100.82,
+          "end": 102.991,
+          "scene": 11
+        }
+      ]
+    },
+    {
+      "idx": 13,
+      "speaker": "female",
+      "month": 7,
+      "first": 2481,
+      "last": 2677,
+      "start": 103.465,
+      "end": 111.15595833333333,
+      "voice_path": "Audio/v001/outputs/13/voice.wav",
+      "captions": [
+        {
+          "text": "7月には、ChatGPTにワークが登場。",
+          "start": 103.465,
+          "end": 106.535,
+          "scene": 12
+        },
+        {
+          "text": "つないだアプリから情報を集めて、",
+          "start": 106.535,
+          "end": 108.715,
+          "scene": 12
+        },
+        {
+          "text": "当日のスライドを作るところまで頼めるよ。",
+          "start": 108.715,
+          "end": 111.156,
+          "scene": 12
+        }
+      ]
+    },
+    {
+      "idx": 14,
+      "speaker": "male",
+      "month": 7,
+      "first": 2677,
+      "last": 2842,
+      "start": 111.63166666666667,
+      "end": 118.00262500000001,
+      "voice_path": "Audio/v001/outputs/14/voice.wav",
+      "captions": [
+        {
+          "text": "Claude Codeでも、",
+          "start": 111.6317,
+          "end": 112.8317,
+          "scene": 13
+        },
+        {
+          "text": "調査を別のエージェントに任せて、",
+          "start": 112.8317,
+          "end": 114.8317,
+          "scene": 13
+        },
+        {
+          "text": "その間に本体が作業を進めるのが標準になったね。",
+          "start": 114.8317,
+          "end": 118.0026,
+          "scene": 13
+        }
+      ]
+    },
+    {
+      "idx": 15,
+      "speaker": "male",
+      "month": 8,
+      "first": 2842,
+      "last": 3053,
+      "start": 118.50666666666667,
+      "end": 126.99762500000001,
+      "voice_path": "Audio/v001/outputs/15/voice.wav",
+      "captions": [
+        {
+          "text": "8月は、ログインが必要な会場のサイトでも、",
+          "start": 118.5067,
+          "end": 121.6167,
+          "scene": 14
+        },
+        {
+          "text": "対応していればワークに入力を頼めるんだ。",
+          "start": 121.6167,
+          "end": 124.6867,
+          "scene": 14
+        },
+        {
+          "text": "予約の確定まで任せていいの？",
+          "start": 124.6867,
+          "end": 126.9976,
+          "scene": 14
+        }
+      ]
+    },
+    {
+      "idx": 16,
+      "speaker": "female",
+      "month": 8,
+      "first": 3053,
+      "last": 3293,
+      "start": 127.29833333333333,
+      "end": 136.78929166666666,
+      "voice_path": "Audio/v001/outputs/16/voice.wav",
+      "captions": [
+        {
+          "text": "ログインは自分で。予約の確定も人が確認するよ。",
+          "start": 127.2983,
+          "end": 131.0383,
+          "scene": 14
+        },
+        {
+          "text": "開発のほうでは、3月のループが何回動いて、",
+          "start": 131.0383,
+          "end": 134.6183,
+          "scene": 15
+        },
+        {
+          "text": "どれだけ使ったかを追えるようになったの。",
+          "start": 134.6183,
+          "end": 136.7893,
+          "scene": 15
+        }
+      ]
+    },
+    {
+      "idx": 17,
+      "speaker": "female",
+      "month": 9,
+      "first": 3293,
+      "last": 3466,
+      "start": 137.29833333333335,
+      "end": 144.02929166666667,
+      "voice_path": "Audio/v001/outputs/17/voice.wav",
+      "captions": [
+        {
+          "text": "9月に登場したのが、dots。",
+          "start": 137.2983,
+          "end": 139.5583,
+          "scene": 16
+        },
+        {
+          "text": "許可した範囲で、会話の合間も",
+          "start": 139.5583,
+          "end": 142.1283,
+          "scene": 16
+        },
+        {
+          "text": "クラウドで作業を続けてくれるよ。",
+          "start": 142.1283,
+          "end": 144.0293,
+          "scene": 16
+        }
+      ]
+    },
+    {
+      "idx": 18,
+      "speaker": "male",
+      "month": 9,
+      "first": 3466,
+      "last": 3637,
+      "start": 144.50666666666666,
+      "end": 151.157625,
+      "voice_path": "Audio/v001/outputs/18/voice.wav",
+      "captions": [
+        {
+          "text": "僕は、コードのどこが変わったかも見たいな。",
+          "start": 144.5067,
+          "end": 147.3867,
+          "scene": 17
+        },
+        {
+          "text": "全画面でディフを開くと、",
+          "start": 147.3867,
+          "end": 149.2367,
+          "scene": 17
+        },
+        {
+          "text": "会話の横で変更を追えるね。",
+          "start": 149.2367,
+          "end": 151.1576,
+          "scene": 17
+        }
+      ]
+    },
+    {
+      "idx": 19,
+      "speaker": "female",
+      "month": 10,
+      "first": 3637,
+      "last": 3855,
+      "start": 151.63166666666666,
+      "end": 160.242625,
+      "voice_path": "Audio/v001/outputs/19/voice.wav",
+      "captions": [
+        {
+          "text": "10月は、ChatGPTの答えを",
+          "start": 151.6317,
+          "end": 154.1817,
+          "scene": 18
+        },
+        {
+          "text": "その場で動かせるようになったの。",
+          "start": 154.1817,
+          "end": 156.2517,
+          "scene": 18
+        },
+        {
+          "text": "例えば参加人数を変えて、収支がどう動くか試せるよ。",
+          "start": 156.2517,
+          "end": 160.2426,
+          "scene": 18
+        }
+      ]
+    },
+    {
+      "idx": 20,
+      "speaker": "male",
+      "month": 10,
+      "first": 3855,
+      "last": 4027,
+      "start": 160.715,
+      "end": 167.40595833333333,
+      "voice_path": "Audio/v001/outputs/20/voice.wav",
+      "captions": [
+        {
+          "text": "Claude Codeでは、",
+          "start": 160.715,
+          "end": 161.945,
+          "scene": 19
+        },
+        {
+          "text": "別のエージェントが見落としを教えてくれるプラグインも登場。",
+          "start": 161.945,
+          "end": 165.345,
+          "scene": 19
+        },
+        {
+          "text": "定員のチェック、忘れてないかな。",
+          "start": 165.345,
+          "end": 167.406,
+          "scene": 19
+        }
+      ]
+    },
+    {
+      "idx": 21,
+      "speaker": "female",
+      "month": 11,
+      "first": 4027,
+      "last": 4215,
+      "start": 167.88166666666666,
+      "end": 175.212625,
+      "voice_path": "Audio/v001/outputs/21/voice.wav",
+      "captions": [
+        {
+          "text": "11月は、ChatGPT Spaceがプラスにも広がったね。",
+          "start": 167.8817,
+          "end": 172.6517,
+          "scene": 20
+        },
+        {
+          "text": "仲間と同じ資料を編集できるよ。",
+          "start": 172.6517,
+          "end": 175.2126,
+          "scene": 20
+        }
+      ]
+    },
+    {
+      "idx": 22,
+      "speaker": "male",
+      "month": 11,
+      "first": 4215,
+      "last": 4379,
+      "start": 175.715,
+      "end": 182.04595833333335,
+      "voice_path": "Audio/v001/outputs/22/voice.wav",
+      "captions": [
+        {
+          "text": "開発チームの確認ルールも、ファイルに書いておける。",
+          "start": 175.715,
+          "end": 178.805,
+          "scene": 21
+        },
+        {
+          "text": "コードレビューのたびに、同じ注意点を伝えずに済むね。",
+          "start": 178.805,
+          "end": 182.046,
+          "scene": 21
+        }
+      ]
+    },
+    {
+      "idx": 23,
+      "speaker": "female",
+      "month": 12,
+      "first": 4379,
+      "last": 4573,
+      "start": 182.54833333333335,
+      "end": 190.1592916666667,
+      "voice_path": "Audio/v001/outputs/23/voice.wav",
+      "captions": [
+        {
+          "text": "12月には、ChatとWorkの統合が始まったの。",
+          "start": 182.5483,
+          "end": 185.7883,
+          "scene": 22
+        },
+        {
+          "text": "会場について相談した会話から、",
+          "start": 185.7883,
+          "end": 187.8383,
+          "scene": 22
+        },
+        {
+          "text": "そのままクラウドの案内文を直せるよ。",
+          "start": 187.8383,
+          "end": 190.1593,
+          "scene": 22
+        }
+      ]
+    },
+    {
+      "idx": 24,
+      "speaker": "male",
+      "month": 12,
+      "first": 4573,
+      "last": 4722,
+      "start": 190.63166666666666,
+      "end": 196.36262499999998,
+      "voice_path": "Audio/v001/outputs/24/voice.wav",
+      "captions": [
+        {
+          "text": "Claude Codeのリモートコントロールでは、",
+          "start": 190.6317,
+          "end": 192.8217,
+          "scene": 23
+        },
+        {
+          "text": "テストが終わる前から、",
+          "start": 192.8217,
+          "end": 194.0917,
+          "scene": 23
+        },
+        {
+          "text": "出力を手元で追えるようになったんだ。",
+          "start": 194.0917,
+          "end": 196.3626,
+          "scene": 23
+        }
+      ]
+    },
+    {
+      "idx": 25,
+      "speaker": "male",
+      "month": 13,
+      "first": 4722,
+      "last": 4903,
+      "start": 196.84,
+      "end": 204.09095833333333,
+      "voice_path": "Audio/v001/outputs/25/voice.wav",
+      "captions": [
+        {
+          "text": "なるほど。案内を仕上げてもらって、サイトのテストも任せる。",
+          "start": 196.84,
+          "end": 201.5,
+          "scene": 24
+        },
+        {
+          "text": "じゃあ、最後に僕たちが見るのは？",
+          "start": 201.5,
+          "end": 204.091,
+          "scene": 24
+        }
+      ]
+    },
+    {
+      "idx": 26,
+      "speaker": "female",
+      "month": 13,
+      "first": 4903,
+      "last": 5120,
+      "start": 204.38166666666666,
+      "end": 211.592625,
+      "voice_path": "Audio/v001/outputs/26/voice.wav",
+      "captions": [
+        {
+          "text": "案内の定員と、サイトで受け付ける人数が同じかどうか。",
+          "start": 204.3817,
+          "end": 208.2717,
+          "scene": 24
+        },
+        {
+          "text": "二つの仕事をつなぐ、そこは私たちで確かめよう。",
+          "start": 208.2717,
+          "end": 211.5926,
+          "scene": 24
+        }
+      ]
+    }
+  ]
+}

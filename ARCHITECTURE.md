@@ -1,5 +1,9 @@
 # Architecture
 
+## ChatGPTとClaude Codeの2026年（2026-12-31）
+
+[案件内の再現手順](productions/content-projects/CONTENT_20261231_ai_year/ARCHITECTURE.md)に、月別の出典、既存の人物動画、27発話の録音、共通の字幕・BGM処理、横長の書き出しと検査の接続を記録した。案件のPythonから共通モジュールを利用する。Studio本体の操作や設定に変更はない。
+
 ## 30秒のオリジナルショートドラマ（2026-11-08）
 
 [案件](productions/content-projects/CONTENT_20261108_short_drama/RESUME_AND_KNOWHOW_JA.md)の `generate_h3_shot.py` は承認した画像とカット別プロンプトを既存 `H3Client` へ渡す。送信前の状態、受付ID、使用量、原本hashを保存し、受付IDが得られた場合は同じタスクを照会できる。`render_short_drama.py` は保存済みの映像、画像、Geminiの二言から7カットを720フレームに構成する。表示字幕は文節組版を使い、声、ピアノ、環境音は分離してから共通BGM設定で混合する。生成と再編集の境界、映像・音声の検査、レビュー用Drive、記事フレームの出所を案件の再現手順と台帳で追えるようにした。

@@ -1,0 +1,430 @@
+{
+  "media": {
+    "bytes": 68299483,
+    "sha256": "56b6c90d6408641261b0960f4d23bd52e3bd47219919bf1f390f2f251bf1b103"
+  },
+  "metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "start_time": "0.000000",
+        "duration": "213.333333",
+        "nb_frames": "5120"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "start_time": "0.000000",
+        "duration": "213.333000",
+        "nb_frames": "10001"
+      }
+    ],
+    "format": {
+      "duration": "213.333333",
+      "size": "68299483"
+    }
+  },
+  "loudness": {
+    "input_i": "-15.54",
+    "input_tp": "-2.12",
+    "input_lra": "3.00",
+    "input_thresh": "-26.10",
+    "output_i": "-15.57",
+    "output_tp": "-2.30",
+    "output_lra": "2.90",
+    "output_thresh": "-26.10",
+    "normalization_type": "dynamic",
+    "target_offset": "0.07"
+  },
+  "decoded_frames": 5120,
+  "subtitle_iou": [
+    {
+      "frame": 38,
+      "scene": -1,
+      "iou": 0.9986
+    },
+    {
+      "frame": 107,
+      "scene": -1,
+      "iou": 0.9981
+    },
+    {
+      "frame": 198,
+      "scene": -1,
+      "iou": 0.998
+    },
+    {
+      "frame": 271,
+      "scene": -1,
+      "iou": 0.9983
+    },
+    {
+      "frame": 352,
+      "scene": -1,
+      "iou": 0.9975
+    },
+    {
+      "frame": 447,
+      "scene": 0,
+      "iou": 0.998
+    },
+    {
+      "frame": 515,
+      "scene": 0,
+      "iou": 0.9977
+    },
+    {
+      "frame": 585,
+      "scene": 0,
+      "iou": 0.9986
+    },
+    {
+      "frame": 652,
+      "scene": 1,
+      "iou": 0.9973
+    },
+    {
+      "frame": 711,
+      "scene": 1,
+      "iou": 0.9986
+    },
+    {
+      "frame": 766,
+      "scene": 2,
+      "iou": 0.9987
+    },
+    {
+      "frame": 813,
+      "scene": 2,
+      "iou": 0.9989
+    },
+    {
+      "frame": 863,
+      "scene": 2,
+      "iou": 0.9952
+    },
+    {
+      "frame": 915,
+      "scene": 3,
+      "iou": 0.9986
+    },
+    {
+      "frame": 972,
+      "scene": 3,
+      "iou": 0.997
+    },
+    {
+      "frame": 1055,
+      "scene": 3,
+      "iou": 0.9963
+    },
+    {
+      "frame": 1144,
+      "scene": 4,
+      "iou": 0.9981
+    },
+    {
+      "frame": 1205,
+      "scene": 4,
+      "iou": 0.999
+    },
+    {
+      "frame": 1261,
+      "scene": 4,
+      "iou": 0.9975
+    },
+    {
+      "frame": 1329,
+      "scene": 5,
+      "iou": 0.9964
+    },
+    {
+      "frame": 1384,
+      "scene": 5,
+      "iou": 0.996
+    },
+    {
+      "frame": 1433,
+      "scene": 5,
+      "iou": 0.9988
+    },
+    {
+      "frame": 1517,
+      "scene": 6,
+      "iou": 0.9983
+    },
+    {
+      "frame": 1590,
+      "scene": 6,
+      "iou": 0.9976
+    },
+    {
+      "frame": 1647,
+      "scene": 7,
+      "iou": 0.9987
+    },
+    {
+      "frame": 1714,
+      "scene": 7,
+      "iou": 0.9981
+    },
+    {
+      "frame": 1773,
+      "scene": 8,
+      "iou": 0.9992
+    },
+    {
+      "frame": 1823,
+      "scene": 8,
+      "iou": 0.9987
+    },
+    {
+      "frame": 1898,
+      "scene": 8,
+      "iou": 0.9985
+    },
+    {
+      "frame": 1995,
+      "scene": 9,
+      "iou": 0.9987
+    },
+    {
+      "frame": 2060,
+      "scene": 9,
+      "iou": 0.9989
+    },
+    {
+      "frame": 2112,
+      "scene": 9,
+      "iou": 0.9982
+    },
+    {
+      "frame": 2174,
+      "scene": 10,
+      "iou": 0.999
+    },
+    {
+      "frame": 2240,
+      "scene": 10,
+      "iou": 0.9981
+    },
+    {
+      "frame": 2318,
+      "scene": 10,
+      "iou": 0.9988
+    },
+    {
+      "frame": 2384,
+      "scene": 11,
+      "iou": 0.9985
+    },
+    {
+      "frame": 2446,
+      "scene": 11,
+      "iou": 0.9983
+    },
+    {
+      "frame": 2520,
+      "scene": 12,
+      "iou": 0.9987
+    },
+    {
+      "frame": 2583,
+      "scene": 12,
+      "iou": 0.9993
+    },
+    {
+      "frame": 2638,
+      "scene": 12,
+      "iou": 0.9962
+    },
+    {
+      "frame": 2694,
+      "scene": 13,
+      "iou": 0.9988
+    },
+    {
+      "frame": 2732,
+      "scene": 13,
+      "iou": 0.9974
+    },
+    {
+      "frame": 2794,
+      "scene": 13,
+      "iou": 0.9983
+    },
+    {
+      "frame": 2881,
+      "scene": 14,
+      "iou": 0.9983
+    },
+    {
+      "frame": 2956,
+      "scene": 14,
+      "iou": 0.9984
+    },
+    {
+      "frame": 3020,
+      "scene": 14,
+      "iou": 0.9963
+    },
+    {
+      "frame": 3100,
+      "scene": 14,
+      "iou": 0.9979
+    },
+    {
+      "frame": 3188,
+      "scene": 15,
+      "iou": 0.9989
+    },
+    {
+      "frame": 3257,
+      "scene": 15,
+      "iou": 0.9955
+    },
+    {
+      "frame": 3322,
+      "scene": 16,
+      "iou": 0.9975
+    },
+    {
+      "frame": 3380,
+      "scene": 16,
+      "iou": 0.9947
+    },
+    {
+      "frame": 3434,
+      "scene": 16,
+      "iou": 0.9977
+    },
+    {
+      "frame": 3503,
+      "scene": 17,
+      "iou": 0.9979
+    },
+    {
+      "frame": 3559,
+      "scene": 17,
+      "iou": 0.992
+    },
+    {
+      "frame": 3605,
+      "scene": 17,
+      "iou": 0.9936
+    },
+    {
+      "frame": 3670,
+      "scene": 18,
+      "iou": 0.9987
+    },
+    {
+      "frame": 3725,
+      "scene": 18,
+      "iou": 0.9979
+    },
+    {
+      "frame": 3798,
+      "scene": 18,
+      "iou": 0.9982
+    },
+    {
+      "frame": 3872,
+      "scene": 19,
+      "iou": 0.9987
+    },
+    {
+      "frame": 3927,
+      "scene": 19,
+      "iou": 0.9982
+    },
+    {
+      "frame": 3993,
+      "scene": 19,
+      "iou": 0.9979
+    },
+    {
+      "frame": 4086,
+      "scene": 20,
+      "iou": 0.999
+    },
+    {
+      "frame": 4174,
+      "scene": 20,
+      "iou": 0.9963
+    },
+    {
+      "frame": 4254,
+      "scene": 21,
+      "iou": 0.9983
+    },
+    {
+      "frame": 4330,
+      "scene": 21,
+      "iou": 0.9958
+    },
+    {
+      "frame": 4420,
+      "scene": 22,
+      "iou": 0.9972
+    },
+    {
+      "frame": 4484,
+      "scene": 22,
+      "iou": 0.9982
+    },
+    {
+      "frame": 4536,
+      "scene": 22,
+      "iou": 0.9986
+    },
+    {
+      "frame": 4601,
+      "scene": 23,
+      "iou": 0.9992
+    },
+    {
+      "frame": 4643,
+      "scene": 23,
+      "iou": 0.9987
+    },
+    {
+      "frame": 4685,
+      "scene": 23,
+      "iou": 0.9969
+    },
+    {
+      "frame": 4780,
+      "scene": 24,
+      "iou": 0.9969
+    },
+    {
+      "frame": 4867,
+      "scene": 24,
+      "iou": 0.9986
+    },
+    {
+      "frame": 4952,
+      "scene": 24,
+      "iou": 0.9979
+    },
+    {
+      "frame": 5038,
+      "scene": 24,
+      "iou": 0.9957
+    }
+  ],
+  "all_subtitles": 75,
+  "user_approved": false,
+  "published": false
+}

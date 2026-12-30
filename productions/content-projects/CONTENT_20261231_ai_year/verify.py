@@ -1,0 +1,49 @@
+"""Check the encoded deliverable and compare each subtitle state against its layout."""
+from render import *
+from mix import loudness
+def digest(path):
+    return dict(bytes=path.stat().st_size,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+def check_movie(path):
+    meta=load(HERE/'timeline.json')
+    plan=meta['turns']
+    count=plan[-1]['last']
+    data=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','stream=codec_name,width,height,pix_fmt,r_frame_rate,avg_frame_rate,sample_rate,channels,nb_frames,start_time,duration:format=duration,size','-of','json',str(path)]))
+    v,a=data['streams']
+    assert int(v['nb_frames'])==count and (v['width'],v['height'],v['pix_fmt'])==(1920,1080,'yuv420p')
+    assert v['codec_name']=='h264' and a['codec_name']=='aac' and int(a['sample_rate'])==48000 and a['channels']==2
+    assert all(abs(float(x['duration'])-meta['seconds'])<.025 for x in (v,a))
+    subprocess.run(['ffmpeg','-v','error','-xerror','-nostdin','-i',str(path),'-map','0:v','-map','0:a','-f','null','-'],check=True)
+    lvl=loudness(path)
+    assert -18<=float(lvl['input_i'])<=-14 and float(lvl['input_tp'])<=-1
+    print(v,a,lvl,flush=True)
+    checks={}
+    for row in plan:
+        assert ''.join(c['text'].replace('\n','') for c in row['captions'])==rows[row['idx']]['display']
+        for c in row['captions']:
+            frame=round((c['start']+c['end'])*FPS/2)
+            checks[frame]=(row,c)
+    m=Image.new('RGB',(4*416,math.ceil(len(checks)/4)*236))
+    cap=cv2.VideoCapture(str(path));ix=0;results=[]
+    while cap.grab():
+        if ix in checks:
+            ok,bgr=cap.retrieve();assert ok
+            row,c=checks[ix]
+            ref=Image.new('RGB',(1920,1080))
+            subtitle(ref,row,c)
+            observed=cv2.cvtColor(bgr,cv2.COLOR_BGR2RGB)
+            gray=lambda a:cv2.cvtColor(a[914:1028,80:1840],cv2.COLOR_RGB2GRAY)>145
+            g0=gray(np.asarray(ref));g1=gray(observed)
+            iou=float((g0&g1).sum()/(g0|g1).sum())
+            if iou<.88:raise ValueError((ix,iou))
+            j=len(results);m.paste(Image.fromarray(observed).resize((413,233),Image.Resampling.LANCZOS),(416*(j%4),236*(j//4)))
+            results.append(dict(frame=ix,scene=c['scene'],iou=round(iou,4)))
+        ix+=1
+    cap.release()
+    assert len(results)==len(checks) and ix==count
+    frames=FR if path.parent.name=='a' else path.parent
+    m.save(frames/'encoded.jpg',quality=95)
+    m.resize((m.width//2,m.height//2)).save(frames/'encoded-small.jpg',quality=92)
+    qc=dict(media=digest(path),metadata=data,loudness=lvl,decoded_frames=ix,subtitle_iou=results,all_subtitles=len(checks),user_approved=False,published=False)
+    save((HERE if path.parent.name=='a' else path.parent)/'qc.json',qc)
+    print('decoded',ix,'captions',len(results),min(x['iou'] for x in results))
+if __name__=='__main__':check_movie(Path(sys.argv[1]))

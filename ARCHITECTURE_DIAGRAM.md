@@ -1,5 +1,18 @@
 # Architecture diagram
 
+## 2026年の機能解説（2026-12-31）
+
+```mermaid
+flowchart LR
+  History["公式の月別履歴"] --> Examples["24件の具体例"]
+  Speech["男女の27発話"] --> Timing["字幕・話者・音楽の時刻"]
+  Timing --> Movie["横長の試写動画"]
+  Examples --> Movie
+  Movie --> QC["復号・音量・75字幕の照合"]
+```
+
+[案件別の独立した処理図](productions/content-projects/CONTENT_20261231_ai_year/ARCHITECTURE_DIAGRAM.md)
+
 ## 30秒のオリジナルショートドラマ（2026-11-08）
 
 ```mermaid
