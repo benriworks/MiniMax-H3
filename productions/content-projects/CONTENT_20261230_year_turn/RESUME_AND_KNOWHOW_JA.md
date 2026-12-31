@@ -4,13 +4,13 @@
 
 ## 現在地と次の作業
 
-[添付 v02](PLAN_JA_v02.md) を受けて [制作計画 v03](PLAN_JA_v03.md) を採用。3本の試写候補 v002 を作成し、全編を技術検査した。次は本人の試写。作品の採用、配信予約と公開は別の確認を要する。[企画への返答](studio/README.md)・[演出レビュー](EDITING_REVIEW_JA.md)・[再編集](REPRODUCE_JA.md)・[構成図](ARCHITECTURE_DIAGRAM.md)・[検査台帳](manifest-v002.json) から再開できる。
+[添付 v02](PLAN_JA_v02.md) を受けて [制作計画 v03](PLAN_JA_v03.md) を採用。3本の試写候補 v002 を作成し、全編を技術検査した。大みそか編の42秒マスターだけをYouTubeにアップロードした。非公開での保存後にStudioで公開を確認。元日編と78秒の完全版は未投稿。再開時は下記の投稿履歴から現状を確認し、同じ作品を再送しない。[企画への返答](studio/README.md)・[演出レビュー](EDITING_REVIEW_JA.md)・[再編集](REPRODUCE_JA.md)・[構成図](ARCHITECTURE_DIAGRAM.md)・[検査台帳](manifest-v002.json) から再開できる。
 
 制作実体は E:\CodexMedia\Projects\YearTurn2026_2027。原素材は Source と Audio の v001。初稿と改訂版は Renders、Frames、Exports の v001、v002。下表の起点は Exports/v002。動画は各行の識別子に .mp4、試写用は screening/ 内の識別子に -4k.mp4、投稿用はそれぞれ -title.txt、-description.txt、-thumbnail.jpg を付ける。
 
 | 台帳IDとファイル識別子 | 作品と狙い | 制作・検査 |
 | --- | --- | --- |
-| year_end / night | ここまで来たね。お茶にしようか。　一年を過ごした人と一息つく | v002 縦4K 42秒、1,008コマ。差し出す器と問いの後の4秒を点検。語り5節、季節と時計、最後にピアノ。試写待ち |
+| year_end / night | ここまで来たね。お茶にしようか。　一年を過ごした人と一息つく | v002 縦4K 42秒、1,008コマ。差し出す器と問いの後の4秒を点検。語り5節、季節と時計、最後にピアノ。非公開保存後に公開表示を確認。4Kまで処理完了 |
 | new_year / morning | 今年も、湯気の向こうにあなたの席。　新年の挨拶と初笑い | v002 縦4K 36秒、864コマ。餅を返す瞬間、笑顔と年号を点検。語り4節、雀、焼き網と結びの和音。試写待ち |
 | year_turn_full / full | 手前の湯のみ ― 大みそかから、元日へ。　茶面の円で年を越す | v002 縦4K 78秒、1,872コマ。2本の映像とPCMを使用。追加生成なし。42秒の接続と音声を点検。試写待ち |
 
@@ -32,6 +32,14 @@
 > それとセットで新年にも正月を祝う動画を投稿したいので、考えて欲しい。
 
 [冬服の二人](https://github.com/benriworks/MiniMax-H3/blob/348b6fafdf2928d98082e190b6a5a0e1f490147f/productions/content-projects/CONTENT_20261219_skydive_windows/RESUME_AND_KNOWHOW_JA.md)の会話と[劇場ティザー](https://github.com/benriworks/MiniMax-H3/blob/903267ee6f8158e6ca134bab7261666d6934df38/productions/content-projects/CONTENT_20261224_prism_theater/RESUME_AND_KNOWHOW_JA.md)の光と音の使い方を参照した。当時は前作の採用範囲を継承・拡張する判断は保留。ねぎらいと祝福を分けつつ各編だけで完結させる。代案、台詞、暫定のカットと記事の役割は企画書にまとめた。
+
+## YouTubeの投稿履歴　2026-12-31
+
+大みそか編「ここまで来たね。お茶にしようか。」42秒を明示した表と「の完成版の方をYoutubeにアップして欲しい」「サムネイル画像、概要欄などの設定もお願い。」を受けた。対象は Exports/v002/night.mp4（222,182,007 bytes）。試写用の再圧縮版や、2本をつないだ full.mp4 は使っていない。元ファイル、night-title.txt、night-description.txt、night-thumbnail.jpg のハッシュが制作台帳と一致。新規生成・再編集なし。
+
+日本語、映画とアニメ、子ども向けではない、AI使用あり、有料プロモーションなし。アップロード時に非公開を選び、ショート一覧でも非公開を確認。その後、詳細画面と更新した一覧では「公開」「2026/12/31 公開日」に変わっていた。この作業では一般公開・予約の操作をしていない。変更元は不明。後からの変更を上書きしなかった。
+
+保存後に詳細のタイトル・改行を含む説明文、冬服の二人と湯のみの縦表紙、元のファイル名を照合。SD・HD・4K処理完了。申し立て画面は確認時点で検出なし。Studio表示は0:43、原本は42.000秒。URL・識別子・設定の記録はメディア領域の Renders/v002/night-youtube-upload-01.json のみ。人の最終試聴と実機での配信再生は未確認。今回の確認ではアプリ・共通規約・総覧の変更なし。
 
 ## 再開・更新履歴
 
