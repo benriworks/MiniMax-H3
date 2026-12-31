@@ -2,7 +2,9 @@
 
 ## ChatGPTとClaude Codeの2026年（2026-12-31）
 
-[案件内の再現手順](productions/content-projects/CONTENT_20261231_ai_year/ARCHITECTURE.md)に、月別の出典、既存の人物動画、27発話の録音、共通の字幕・BGM処理、横長の書き出しと検査の接続を記録した。案件のPythonから共通モジュールを利用する。Studio本体の操作や設定に変更はない。
+[初版の再現手順](productions/content-projects/CONTENT_20261231_ai_year/ARCHITECTURE.md)に、月別の出典、既存の人物動画、27発話の録音、共通の字幕・BGM処理、横長の書き出しと検査の接続を記録した。案件のPythonから共通モジュールを利用する。Studio本体の操作や設定に変更はない。
+
+[技術解説 v002](productions/content-projects/CONTENT_20261231_ai_year/v002/ARCHITECTURE.md)は、初版の出典・冬服の人物・音楽処理を再利用し、差し替え対象の表示と読みをテイク単位で管理する。26発話の音声実尺から91字幕と月別チャプターを計算し、画面の強調位置と投稿用の時刻に反映する。
 
 ## 30秒のオリジナルショートドラマ（2026-11-08）
 

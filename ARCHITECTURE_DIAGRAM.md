@@ -11,7 +11,18 @@ flowchart LR
   Movie --> QC["復号・音量・75字幕の照合"]
 ```
 
-[案件別の独立した処理図](productions/content-projects/CONTENT_20261231_ai_year/ARCHITECTURE_DIAGRAM.md)
+[初版の処理図](productions/content-projects/CONTENT_20261231_ai_year/ARCHITECTURE_DIAGRAM.md)
+
+[技術解説 v002 の処理図](productions/content-projects/CONTENT_20261231_ai_year/v002/ARCHITECTURE_DIAGRAM.md)
+
+```mermaid
+flowchart LR
+  Script["表示原稿と読み"] --> Voices["26発話・3件を別テイクに差し替え"]
+  Voices --> Time["実尺と字幕境界"]
+  Time --> Export["図・人物・音声を合成"]
+  Time --> Post["月別チャプターとSRT"]
+  Export --> Review["復号・音量・91字幕の照合"]
+```
 
 ## 30秒のオリジナルショートドラマ（2026-11-08）
 

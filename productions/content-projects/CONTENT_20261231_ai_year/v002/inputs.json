@@ -1,0 +1,890 @@
+{
+  "python": "3.12.2",
+  "Pillow": "12.3.0",
+  "OpenCV": "4.11.0",
+  "numpy": "1.26.4",
+  "ffmpeg": "ffmpeg version 8.1.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "base": "037c141b6c3ebb7527f811a72b8043ca0a055aad",
+  "records": [
+    {
+      "path": "Source/v001/quotes/original/02-teams.png",
+      "bytes": 917316,
+      "sha256": "32612977c84ac4fe92c1d72ab5a065d567ec9dda162b7d038f6f839041f30ade"
+    },
+    {
+      "path": "Source/v001/quotes/public/02-teams.png",
+      "bytes": 315847,
+      "sha256": "6d343573344e1be10ca3f7e989de57ad58e887e521909949ba2d8d919b3062c6"
+    },
+    {
+      "path": "Source/v001/quotes/original/05-excel.png",
+      "bytes": 427932,
+      "sha256": "7142a590e53a52a0d29870d99d7d6ee9658ac8ee83377b39c00b76382caebb49"
+    },
+    {
+      "path": "Source/v001/quotes/public/05-excel.png",
+      "bytes": 354078,
+      "sha256": "0889954db164e255aa2c1c86e6ef1a4cc1978ab9da3944e4f57ac9b49061a5a9"
+    },
+    {
+      "path": "Source/v001/quotes/original/09-dots.png",
+      "bytes": 1036483,
+      "sha256": "6e6783fcf658699a9227678698536e18423ca4edba36af36d23ac88edbb81ce4"
+    },
+    {
+      "path": "Source/v001/quotes/public/09-dots.png",
+      "bytes": 727149,
+      "sha256": "bd8bac23255623e9aff4033f3b98e32115ad7ce5afa9ecd2e7d665dd0afb42ee"
+    },
+    {
+      "path": "Source/v001/quotes/original/11-space.png",
+      "bytes": 1395131,
+      "sha256": "7d3e0d1f6d39985dc6c29666c714da928b4c35bb96d8e2fe94208d05edc514c2"
+    },
+    {
+      "path": "Source/v001/quotes/public/11-space.png",
+      "bytes": 1038276,
+      "sha256": "fc91a81df1bb9b28ee42aa9ad942efdaf2a43310918960bfd4ec86adf587e48b"
+    },
+    {
+      "path": "Source/v001/menu.png",
+      "bytes": 70705,
+      "sha256": "31edc81ea9d489560b35706d7d76ee67affb1f497b3f4313bcb2d7e54ca33b9a"
+    },
+    {
+      "path": "MUSIC_LIBRARY/nichinichikorekoujitsu.mp3",
+      "bytes": 1302823,
+      "sha256": "c665e20b826b5a13a9ea26500cf8a68cd0dbd81b2a7126a38d1409a31c4b7abf"
+    },
+    {
+      "path": "WINTER_LIBRARY/outputs/characters/CHARACTERS_20261117_winter_duo/v01/review-v02/clips/female-guide-v01.mp4",
+      "bytes": 504450,
+      "sha256": "2f8f0d1d2930e412411100b550e01a88c36fac4b31171649ffd529ebb44972f2"
+    },
+    {
+      "path": "WINTER_LIBRARY/outputs/characters/CHARACTERS_20261117_winter_duo/v01/review-v02/clips/male-question-v02.mp4",
+      "bytes": 702252,
+      "sha256": "b7b7c885b56d8355314d8a04a590f5a3074dcc25874dcb42c7f2b9e9ad4b7691"
+    },
+    {
+      "path": "WINTER_LIBRARY/outputs/characters/CHARACTERS_20261117_winter_duo/v01/review-v02/clips/female-concern-v01.mp4",
+      "bytes": 432825,
+      "sha256": "982286cab12fa195a6ae3db26b710b0b64c1c594e7b59f3bbcd2e333d14f81e0"
+    },
+    {
+      "path": "WINTER_LIBRARY/outputs/characters/CHARACTERS_20261117_winter_duo/v01/review-v02/clips/male-nod-v01.mp4",
+      "bytes": 377453,
+      "sha256": "0ea09f2bf7c663251e7a20acf47cebc0c7aa68d28f48500569a2a04d7b728ae6"
+    },
+    {
+      "path": "duo-motion-r1/positions.json",
+      "bytes": 28406,
+      "sha256": "7b56ebc0e44858a6a77360363acea324bc08588f6e7c9affb06ddfc6b797c498"
+    },
+    {
+      "path": "repo/tools/studio/music_mix.py",
+      "bytes": 3125,
+      "sha256": "5ff6e119173402dffe441baa4d54df5677e9f3023d54135fccc6b3e9976a94b8"
+    },
+    {
+      "path": "repo/tools/studio/editorial_captions.py",
+      "bytes": 4328,
+      "sha256": "98c252099c2fbe456104616c8293f68a9dd72f03e80bb2d686bafb64ad1f48b3"
+    },
+    {
+      "path": "repo/tools/studio/explainer_canvas.py",
+      "bytes": 2991,
+      "sha256": "2e622d6386ca15bc964a8c0859010180741df61687cd71da3bf725a9decad085"
+    },
+    {
+      "path": "repo/tools/studio/dialogue_narration.py",
+      "bytes": 6496,
+      "sha256": "34f7e9e0c3002479bf27349498a551db18a8e8ef7979f2cd2cc6bbe82880c140"
+    },
+    {
+      "path": "repo/tools/studio/longform_audio.py",
+      "bytes": 8888,
+      "sha256": "26fb145f1d9829a39305c8147f430bc8c6fbee603b3e0f384eda8dd3c60840db"
+    },
+    {
+      "path": "repo/productions/SHORT_20261021_dots_cloud_benefits/gemini_voice_trial.py",
+      "bytes": 10632,
+      "sha256": "4665d0c9cdfcf75532bcb4adeceaef9060bdf508001917b44725d354bad27bec"
+    },
+    {
+      "path": "repo/studio/public/template-assets/NotoSansJP-Variable.ttf",
+      "bytes": 9589900,
+      "sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f"
+    },
+    {
+      "path": "project/diagrams.py",
+      "bytes": 19859,
+      "sha256": "bd377cca3f026306859000073772904ce9487fe7280e3834b727c53a15bb61d5"
+    },
+    {
+      "path": "project/narrate.py",
+      "bytes": 1195,
+      "sha256": "2862efa1438c387a22ab4955f36e748b52119e08c41be4f76b434218b1eb2437"
+    },
+    {
+      "path": "project/posting.py",
+      "bytes": 4092,
+      "sha256": "f637349ca47902905bd5a96d899b23403603f0c84d052cc7beed5cf4a9a07182"
+    },
+    {
+      "path": "project/records.py",
+      "bytes": 2851,
+      "sha256": "1310d77799562e960b54cbb1122a3168d90a2192f2c0da30d51918f54ca84808"
+    },
+    {
+      "path": "project/render.py",
+      "bytes": 13617,
+      "sha256": "239600c18acd232ca2c5a4083851e60ffd505014b079e339f21c1656d4681cc3"
+    },
+    {
+      "path": "project/retake.py",
+      "bytes": 547,
+      "sha256": "b0b31373b8ab9ea5cdc3d7fae393644119ad1c2d3aad7f03adc9d43ff888e7ec"
+    },
+    {
+      "path": "project/revision.py",
+      "bytes": 2189,
+      "sha256": "719da3f195bf35e9f8129e77f4d1639523f16f45c0bfb39be21b7a331318c348"
+    },
+    {
+      "path": "project/timeline.py",
+      "bytes": 5740,
+      "sha256": "b7ebe5510d4fe1edb5aebbae147580f139ed2045f141921604bf63397f4802f2"
+    },
+    {
+      "path": "project/verify.py",
+      "bytes": 2907,
+      "sha256": "0eb7b3209e9246524c9d4df267b4a5a4138ad28b011d4b5e80f800e0c8eff52e"
+    },
+    {
+      "path": "year/sources.json",
+      "bytes": 18003,
+      "sha256": "6aabbe87e34892db5f265903fb5a67212c61be9022c43529cca5d5e269d7bede"
+    },
+    {
+      "path": "year/captures.json",
+      "bytes": 8640,
+      "sha256": "4e585ae58aa30a3289fca165d00bb678db0417e00d89619b10bfb8f10df32398"
+    },
+    {
+      "path": "year/actors.py",
+      "bytes": 7093,
+      "sha256": "c8ccb91fe2fdd836cb8a1500a516bb0ded9e5d8c46520aba9e229bb46017322f"
+    },
+    {
+      "path": "year/mix.py",
+      "bytes": 5784,
+      "sha256": "d918d5e0733246507fede0f200fd13948f02c14efc302a26956680181cd00ac9"
+    },
+    {
+      "path": "year/characters.json",
+      "bytes": 1003,
+      "sha256": "5254bc5d1bfe8e45702b0c8a7f72f6e2a046b4d5702f1a44cbc487879548a558"
+    },
+    {
+      "path": "project/retakes.json",
+      "bytes": 4218,
+      "sha256": "9f96496c08987f8cc778847f0929c8a4b85f076e7cd5c48a671b9ffed5b920cd"
+    },
+    {
+      "path": "project/lines.json",
+      "bytes": 32081,
+      "sha256": "c38222a4e76bcf9489ffaa470feb6ff17b1c84d03462801a70f356997125c843"
+    },
+    {
+      "path": "project/timeline.json",
+      "bytes": 25219,
+      "sha256": "71be6de28628cc2c73367d53032b0b9d2376f2a939be4c89ba73e08ebae8b40f"
+    },
+    {
+      "path": "Audio/v002/outputs/00/request.json",
+      "bytes": 957,
+      "sha256": "648a17362485b52cd109c24302bd4585a511c3c9946f4b3ff05454274a451e82"
+    },
+    {
+      "path": "Audio/v002/outputs/00/voice.wav",
+      "bytes": 351930,
+      "sha256": "311b17a6fe431f37c093c74ebef2da727ca7b271861c599fc6db765f9814ea85"
+    },
+    {
+      "path": "Audio/v002/outputs/01/request.json",
+      "bytes": 1166,
+      "sha256": "3a073867eca24df16da00140d614aa1e9c9ba5624c7eeb19cf8da616db461dc6"
+    },
+    {
+      "path": "Audio/v002/outputs/01/voice.wav",
+      "bytes": 849210,
+      "sha256": "9e0ec704275def99155dc78037273f36302f21ecdeee6cf2cb291af476aa6331"
+    },
+    {
+      "path": "Audio/v002/outputs/02/request.json",
+      "bytes": 948,
+      "sha256": "7043def5b2fc28ddce8965033634e391a71d2f06c935b3d6436683988ad7eee7"
+    },
+    {
+      "path": "Audio/v002/outputs/02/voice.wav",
+      "bytes": 323130,
+      "sha256": "c9589bc660b0b4dd0b583d41dbe3493bfb6032f644448eb02eb6bc46f3f9ec0d"
+    },
+    {
+      "path": "Audio/v002/outputs/03/request.json",
+      "bytes": 1055,
+      "sha256": "b9a5dc59a090aa19d492ac623300c55400a2b870ab68aa84a9c364b3ca2120b4"
+    },
+    {
+      "path": "Audio/v002/outputs/03/voice.wav",
+      "bytes": 576570,
+      "sha256": "f3ad05d26d9fa470b54d49510292b478b30c85fe14eb927960aa583d024fc3c7"
+    },
+    {
+      "path": "Audio/v002/outputs/04/request.json",
+      "bytes": 990,
+      "sha256": "041275bcf9f3cd2d99b80e7a1aa9d614ad2c78a26b2acb04f724304acf374d44"
+    },
+    {
+      "path": "Audio/v002/outputs/04/voice.wav",
+      "bytes": 430650,
+      "sha256": "63629d211c1a09b499770111e78aa5a474db5c61c6279b9b33462937153418b0"
+    },
+    {
+      "path": "Audio/v002/outputs/05/request.json",
+      "bytes": 1016,
+      "sha256": "730fca280108007fe5d6a405b4bacc47b3d6f0d5fd5e24c97383f1ef7238d4e2"
+    },
+    {
+      "path": "Audio/v002/outputs/05/voice.wav",
+      "bytes": 457530,
+      "sha256": "5137277aa477e32f85e9df0b440e8a3c156f1024384d7466cc78bfa23ea5c10c"
+    },
+    {
+      "path": "Audio/v002/outputs/06/request.json",
+      "bytes": 1002,
+      "sha256": "ce4384bff18e14460e921ac9b40dbedc8558c18f96aa8b512930b6d848dae2f5"
+    },
+    {
+      "path": "Audio/v002/outputs/06/voice.wav",
+      "bytes": 399930,
+      "sha256": "d7f674500f4fedd487bf8c41ae5d35e5bee31a25b5ff566226f818b88ca9bb22"
+    },
+    {
+      "path": "Audio/v002/outputs/07/request.json",
+      "bytes": 1076,
+      "sha256": "d9da4c8a27f88cc25208051a4110016b7331c4615bafa6eb2e9015d8419fcd7f"
+    },
+    {
+      "path": "Audio/v002/outputs/07/voice.wav",
+      "bytes": 680250,
+      "sha256": "76c7f895b23a0553db52326deba3bb83cea3992340324584f0a13b866f80e062"
+    },
+    {
+      "path": "Audio/v002/outputs/08/request.json",
+      "bytes": 1101,
+      "sha256": "8ba6fc5b38071beaed2812ad948ab2da6ea816460866559a18af54433ec81944"
+    },
+    {
+      "path": "Audio/v002/outputs/08/voice.wav",
+      "bytes": 668730,
+      "sha256": "3d7628edb0323b8a41698fd223b6a5ae85e3a29b9e4aad44d190662fe503eaf3"
+    },
+    {
+      "path": "Audio/v002/outputs/09/request.json",
+      "bytes": 938,
+      "sha256": "df162b6c5df1fcd9b5511f0f9340d380583f046dd994a55170095bf6cefa3f95"
+    },
+    {
+      "path": "Audio/v002/outputs/09/voice.wav",
+      "bytes": 336570,
+      "sha256": "0f9476ff5b133156cd418a81967f752201bf80fd4cc2cd32297c31e632d371f9"
+    },
+    {
+      "path": "Audio/v002/outputs/10/request.json",
+      "bytes": 1011,
+      "sha256": "eefc279a3e5102f2632f20cb515e001e468ae355ebe2bff83344e40a996bb4cc"
+    },
+    {
+      "path": "Audio/v002/outputs/10/voice.wav",
+      "bytes": 507450,
+      "sha256": "1524e7a8158a26719252bb31feaa97fc080c49d933137ba63419d273645efe6b"
+    },
+    {
+      "path": "Audio/v002/outputs/10-r2/request.json",
+      "bytes": 1020,
+      "sha256": "8b46c21c1958920a21b9c90e7722bd5736d01d10281b0bb487029ed4755fe8e6"
+    },
+    {
+      "path": "Audio/v002/outputs/10-r2/voice.wav",
+      "bytes": 555450,
+      "sha256": "4f1bd78cee4329f667da61d896cbdcd738267ab5511369f0b681897c7deb0657"
+    },
+    {
+      "path": "Audio/v002/outputs/11/request.json",
+      "bytes": 1004,
+      "sha256": "ade0736ab1f6530a2d80c8c5ec1a4ae509b9ce00223de9e723cdb22318f7abb2"
+    },
+    {
+      "path": "Audio/v002/outputs/11/voice.wav",
+      "bytes": 469050,
+      "sha256": "fd6eefe4fcc5715021acc49f684af31cb320d0aea23aee4dffb230664ee8dd7e"
+    },
+    {
+      "path": "Audio/v002/outputs/12/request.json",
+      "bytes": 999,
+      "sha256": "411ae41afb8abf9349e06a323faa52afa349a3ae3f1963c551a3371e6f88db5c"
+    },
+    {
+      "path": "Audio/v002/outputs/12/voice.wav",
+      "bytes": 426810,
+      "sha256": "8134988abb31563e271f1e61be4af1a0380306ca7a1cadab5be5fd424dffb677"
+    },
+    {
+      "path": "Audio/v002/outputs/13/request.json",
+      "bytes": 1028,
+      "sha256": "e87b933088560f57139e2eea6daba00821b8e441de9d3f4d31b73bacc1a4af3e"
+    },
+    {
+      "path": "Audio/v002/outputs/13/voice.wav",
+      "bytes": 465210,
+      "sha256": "02e219e55e6f988b79e066cd661f82ce0cb451425baf481335b320b5e4b056e8"
+    },
+    {
+      "path": "Audio/v002/outputs/14/request.json",
+      "bytes": 978,
+      "sha256": "b333fbf16da465bd996d3bf9089d2e582fcb0f5bf31521800de3516b8b9aca35"
+    },
+    {
+      "path": "Audio/v002/outputs/14/voice.wav",
+      "bytes": 365370,
+      "sha256": "e20b227eabd2b2e41196ed028648560cf14d0c327947b2a6378251e5d2ed90ac"
+    },
+    {
+      "path": "Audio/v002/outputs/15/request.json",
+      "bytes": 1022,
+      "sha256": "0d4cb8339a6bd0febdea0c8686e3559307cd55cb4909d8a2bc23d3f180c951c6"
+    },
+    {
+      "path": "Audio/v002/outputs/15/voice.wav",
+      "bytes": 549690,
+      "sha256": "5f471f6484d704e6f7f84a8879ee87c83e7b8b33f4c489b1c111793ccf1a4c8a"
+    },
+    {
+      "path": "Audio/v002/outputs/16/request.json",
+      "bytes": 1041,
+      "sha256": "5f726dab9ef5726dd59b4844d6b368e69735e27acabe4ca74f9370e8c39636c0"
+    },
+    {
+      "path": "Audio/v002/outputs/16/voice.wav",
+      "bytes": 601530,
+      "sha256": "81285f32efe8860e763af6f04e8c249048e0f0ff881af3f226347e825f6dbe46"
+    },
+    {
+      "path": "Audio/v002/outputs/17/request.json",
+      "bytes": 968,
+      "sha256": "79383e0f1c6e0ca3c7ba7e76c4e77de13b2f00094efe9227e6ed26a2022f77cb"
+    },
+    {
+      "path": "Audio/v002/outputs/17/voice.wav",
+      "bytes": 365370,
+      "sha256": "588f90de445147fd91d2adf6c32e852d5f6b01850e3b35a8a464b353c7575dbe"
+    },
+    {
+      "path": "Audio/v002/outputs/18/request.json",
+      "bytes": 996,
+      "sha256": "bf0bf6321d21f38674119e43ac0a25636352e45009d80e2917d075e6fdf325ef"
+    },
+    {
+      "path": "Audio/v002/outputs/18/voice.wav",
+      "bytes": 461370,
+      "sha256": "97d667661136ea6372426340072bf3a828317ff3f9b97e0e833aa34550ef08b8"
+    },
+    {
+      "path": "Audio/v002/outputs/19/request.json",
+      "bytes": 1085,
+      "sha256": "d4fbe1f1daceab7f376dbaf98a04f164eee12bec72b6b352c437d59c13275c73"
+    },
+    {
+      "path": "Audio/v002/outputs/19/voice.wav",
+      "bytes": 572730,
+      "sha256": "f0164c11650975558248ed52ad5dbda88e2ff5c0d1027038f896cf8121e0f713"
+    },
+    {
+      "path": "Audio/v002/outputs/20/request.json",
+      "bytes": 993,
+      "sha256": "4df7feca71d6c9a33ff8f97dd6e91b11e250a6fb9fb6d89cbc50e4b6477e0c78"
+    },
+    {
+      "path": "Audio/v002/outputs/20/voice.wav",
+      "bytes": 388410,
+      "sha256": "e16d639ff835a8aa90e3c3448d43e81b0a1a8071e2c83b5bf50c6a5a52052eae"
+    },
+    {
+      "path": "Audio/v002/outputs/21/request.json",
+      "bytes": 1082,
+      "sha256": "63f05fae6575d69e82fe16fb23a81ffc3a1dce0909d293b35b14c1ad3b471168"
+    },
+    {
+      "path": "Audio/v002/outputs/21/voice.wav",
+      "bytes": 563130,
+      "sha256": "56db927c544a94323ef10571badf9173d259fab9c9ff814d5d467b9455d43c18"
+    },
+    {
+      "path": "Audio/v002/outputs/21-r2/request.json",
+      "bytes": 1130,
+      "sha256": "46041e5121c7950e1c93c27968aca185aec4283c62438bbed0e42f8c2a64a816"
+    },
+    {
+      "path": "Audio/v002/outputs/21-r2/voice.wav",
+      "bytes": 639930,
+      "sha256": "f5e3d6b101daa1a5ad7aabbdff765185cef1d3cd73f374824f8c5c7fe0f304a6"
+    },
+    {
+      "path": "Audio/v002/outputs/22/request.json",
+      "bytes": 1026,
+      "sha256": "2b5f4ba08e251042193a8001e2726e63a564e6dfdc422380ceb00837a6be446f"
+    },
+    {
+      "path": "Audio/v002/outputs/22/voice.wav",
+      "bytes": 415290,
+      "sha256": "8c16482e39ec1c3878df2bb96b781da8f82198d5543bc131cec4f2f460e294b4"
+    },
+    {
+      "path": "Audio/v002/outputs/23/request.json",
+      "bytes": 1034,
+      "sha256": "007bfb5f917a690a04bb07a479deb3f24aadb100088007052d032b7fed66a813"
+    },
+    {
+      "path": "Audio/v002/outputs/23/voice.wav",
+      "bytes": 474810,
+      "sha256": "4190432a6f0e1845bfe8053b8de12a81ae920ea8a89aa8d6749a02bb868cd7ab"
+    },
+    {
+      "path": "Audio/v002/outputs/24/request.json",
+      "bytes": 1023,
+      "sha256": "f067eb06067f8cd391804a4d05af75de866b544bb4c3b0c94849ab1a2d75ec07"
+    },
+    {
+      "path": "Audio/v002/outputs/24/voice.wav",
+      "bytes": 449850,
+      "sha256": "0cd479c26eca91d7b692610da98194db993139b85292aea2ac6bcba5d8b84741"
+    },
+    {
+      "path": "Audio/v002/outputs/25/request.json",
+      "bytes": 1025,
+      "sha256": "0f3a4e6521ea4627874138b90b21846bfd51b209f2f8f3ab9cb1e4cc4c35a4ea"
+    },
+    {
+      "path": "Audio/v002/outputs/25/voice.wav",
+      "bytes": 555450,
+      "sha256": "0f4ef80afa0a80ae5384c5729c4e9a0ab3468914323ac0a466b6024a9f31bded"
+    },
+    {
+      "path": "Audio/v002/outputs/25-r2/request.json",
+      "bytes": 1061,
+      "sha256": "f52d40bf121adeda92b587c64919a29df6ece7cd661badb7f34458041534968b"
+    },
+    {
+      "path": "Audio/v002/outputs/25-r2/voice.wav",
+      "bytes": 588090,
+      "sha256": "c4e8cc1848b00a508374c6057b99c4c5e5077c2e397f38c18332765ec631bdb9"
+    },
+    {
+      "path": "Audio/v002/master/bed.wav",
+      "bytes": 26880044,
+      "sha256": "4c3da5f145b78175b49e4510b9968321dc2c86df8f050be1d0203abeb27e4c97"
+    },
+    {
+      "path": "Audio/v002/master/mix-premaster.wav",
+      "bytes": 26880044,
+      "sha256": "abdf9fcabca3fcd79732f89751e57f00bbd408fb442f0de7d55ef0380f090e3c"
+    },
+    {
+      "path": "Audio/v002/master/mix.wav",
+      "bytes": 53760078,
+      "sha256": "51b85db5b363f66efa548c599c9de140de6416f5da5b528c014b9a457576e501"
+    },
+    {
+      "path": "Audio/v002/master/speech.wav",
+      "bytes": 13440044,
+      "sha256": "9c06a7d2600f434ded30e49e046e2e4b121f26b925e3202f6801c9fd4dea685e"
+    },
+    {
+      "path": "Exports/v002/AI-2026-tech-v002-description.txt",
+      "bytes": 2685,
+      "sha256": "5f5a4a484c238d818c18bd91dadb8d142ce9d2e7338a97a4297071197ad56729"
+    },
+    {
+      "path": "Exports/v002/AI-2026-tech-v002-ja.srt",
+      "bytes": 8715,
+      "sha256": "fa3034dc04f67ea1d6a799c678cb3f75bcfaa3867c321ff473fb57963e47623e"
+    },
+    {
+      "path": "Exports/v002/AI-2026-tech-v002-thumbnail.jpg",
+      "bytes": 295894,
+      "sha256": "7be6e9429ff6751e038e8f375deb8b475d320d543148ac3a4e9cb0e68dccd11c"
+    },
+    {
+      "path": "Exports/v002/AI-2026-tech-v002-title.txt",
+      "bytes": 135,
+      "sha256": "1bb5cbbd89eb302306b71f458b0bc7711c4c5a8ba4f2c967f75b96b87dae1198"
+    },
+    {
+      "path": "Exports/v002/AI-2026-tech-v002.mp4",
+      "bytes": 94982800,
+      "sha256": "f392b3e8caaec049d6610c0c5c1e313a33cadf39867d684420a6227f79deb22e"
+    }
+  ],
+  "requests": [
+    {
+      "id": "00",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Charon",
+      "seconds": 7.330958333333333,
+      "usage": {
+        "promptTokenCount": 124,
+        "candidatesTokenCount": 183,
+        "totalTokenCount": 307
+      }
+    },
+    {
+      "id": "01",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Aoede",
+      "seconds": 17.690958333333334,
+      "usage": {
+        "promptTokenCount": 157,
+        "candidatesTokenCount": 442,
+        "totalTokenCount": 599
+      }
+    },
+    {
+      "id": "02",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Charon",
+      "seconds": 6.730958333333334,
+      "usage": {
+        "promptTokenCount": 114,
+        "candidatesTokenCount": 168,
+        "totalTokenCount": 282
+      }
+    },
+    {
+      "id": "03",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Aoede",
+      "seconds": 12.010958333333333,
+      "usage": {
+        "promptTokenCount": 135,
+        "candidatesTokenCount": 300,
+        "totalTokenCount": 435
+      }
+    },
+    {
+      "id": "04",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Charon",
+      "seconds": 8.970958333333334,
+      "usage": {
+        "promptTokenCount": 127,
+        "candidatesTokenCount": 224,
+        "totalTokenCount": 351
+      }
+    },
+    {
+      "id": "05",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Aoede",
+      "seconds": 9.530958333333333,
+      "usage": {
+        "promptTokenCount": 125,
+        "candidatesTokenCount": 238,
+        "totalTokenCount": 363
+      }
+    },
+    {
+      "id": "06",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Charon",
+      "seconds": 8.330958333333333,
+      "usage": {
+        "promptTokenCount": 128,
+        "candidatesTokenCount": 208,
+        "totalTokenCount": 336
+      }
+    },
+    {
+      "id": "07",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Aoede",
+      "seconds": 14.170958333333333,
+      "usage": {
+        "promptTokenCount": 141,
+        "candidatesTokenCount": 354,
+        "totalTokenCount": 495
+      }
+    },
+    {
+      "id": "08",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Charon",
+      "seconds": 13.930958333333333,
+      "usage": {
+        "promptTokenCount": 149,
+        "candidatesTokenCount": 348,
+        "totalTokenCount": 497
+      }
+    },
+    {
+      "id": "09",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Aoede",
+      "seconds": 7.010958333333333,
+      "usage": {
+        "promptTokenCount": 116,
+        "candidatesTokenCount": 175,
+        "totalTokenCount": 291
+      }
+    },
+    {
+      "id": "10",
+      "selected": false,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Charon",
+      "seconds": 10.570958333333333,
+      "usage": {
+        "promptTokenCount": 130,
+        "candidatesTokenCount": 264,
+        "totalTokenCount": 394
+      }
+    },
+    {
+      "id": "10-r2",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Charon",
+      "seconds": 11.570958333333333,
+      "usage": {
+        "promptTokenCount": 134,
+        "candidatesTokenCount": 289,
+        "totalTokenCount": 423
+      }
+    },
+    {
+      "id": "11",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Aoede",
+      "seconds": 9.770958333333333,
+      "usage": {
+        "promptTokenCount": 128,
+        "candidatesTokenCount": 244,
+        "totalTokenCount": 372
+      }
+    },
+    {
+      "id": "12",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Charon",
+      "seconds": 8.890958333333334,
+      "usage": {
+        "promptTokenCount": 125,
+        "candidatesTokenCount": 222,
+        "totalTokenCount": 347
+      }
+    },
+    {
+      "id": "13",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Aoede",
+      "seconds": 9.690958333333333,
+      "usage": {
+        "promptTokenCount": 133,
+        "candidatesTokenCount": 242,
+        "totalTokenCount": 375
+      }
+    },
+    {
+      "id": "14",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Charon",
+      "seconds": 7.6109583333333335,
+      "usage": {
+        "promptTokenCount": 122,
+        "candidatesTokenCount": 190,
+        "totalTokenCount": 312
+      }
+    },
+    {
+      "id": "15",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Aoede",
+      "seconds": 11.450958333333332,
+      "usage": {
+        "promptTokenCount": 133,
+        "candidatesTokenCount": 286,
+        "totalTokenCount": 419
+      }
+    },
+    {
+      "id": "16",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Charon",
+      "seconds": 12.530958333333333,
+      "usage": {
+        "promptTokenCount": 142,
+        "candidatesTokenCount": 313,
+        "totalTokenCount": 455
+      }
+    },
+    {
+      "id": "17",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Aoede",
+      "seconds": 7.6109583333333335,
+      "usage": {
+        "promptTokenCount": 122,
+        "candidatesTokenCount": 190,
+        "totalTokenCount": 312
+      }
+    },
+    {
+      "id": "18",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Charon",
+      "seconds": 9.610958333333333,
+      "usage": {
+        "promptTokenCount": 128,
+        "candidatesTokenCount": 240,
+        "totalTokenCount": 368
+      }
+    },
+    {
+      "id": "19",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Aoede",
+      "seconds": 11.930958333333333,
+      "usage": {
+        "promptTokenCount": 143,
+        "candidatesTokenCount": 298,
+        "totalTokenCount": 441
+      }
+    },
+    {
+      "id": "20",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Charon",
+      "seconds": 8.090958333333333,
+      "usage": {
+        "promptTokenCount": 128,
+        "candidatesTokenCount": 202,
+        "totalTokenCount": 330
+      }
+    },
+    {
+      "id": "21",
+      "selected": false,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Aoede",
+      "seconds": 11.730958333333334,
+      "usage": {
+        "promptTokenCount": 138,
+        "candidatesTokenCount": 293,
+        "totalTokenCount": 431
+      }
+    },
+    {
+      "id": "21-r2",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Aoede",
+      "seconds": 13.330958333333333,
+      "usage": {
+        "promptTokenCount": 145,
+        "candidatesTokenCount": 333,
+        "totalTokenCount": 478
+      }
+    },
+    {
+      "id": "22",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Charon",
+      "seconds": 8.650958333333334,
+      "usage": {
+        "promptTokenCount": 126,
+        "candidatesTokenCount": 216,
+        "totalTokenCount": 342
+      }
+    },
+    {
+      "id": "23",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Aoede",
+      "seconds": 9.890958333333334,
+      "usage": {
+        "promptTokenCount": 131,
+        "candidatesTokenCount": 247,
+        "totalTokenCount": 378
+      }
+    },
+    {
+      "id": "24",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Charon",
+      "seconds": 9.370958333333334,
+      "usage": {
+        "promptTokenCount": 129,
+        "candidatesTokenCount": 234,
+        "totalTokenCount": 363
+      }
+    },
+    {
+      "id": "25",
+      "selected": false,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Aoede",
+      "seconds": 11.570958333333333,
+      "usage": {
+        "promptTokenCount": 136,
+        "candidatesTokenCount": 289,
+        "totalTokenCount": 425
+      }
+    },
+    {
+      "id": "25-r2",
+      "selected": true,
+      "model": "gemini-2.5-flash-preview-tts",
+      "voice": "Aoede",
+      "seconds": 12.250958333333333,
+      "usage": {
+        "promptTokenCount": 140,
+        "candidatesTokenCount": 306,
+        "totalTokenCount": 446
+      }
+    }
+  ]
+}
