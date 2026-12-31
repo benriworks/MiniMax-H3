@@ -1,0 +1,87 @@
+{
+  "checked": "2026-12-31",
+  "prior": "../sources.json",
+  "status": "構成案。Xは公式oEmbedの本文・日付・アカウントを照合。添付映像・音源の引用なし。9月・10月の転機という評価は編集部の解釈。",
+  "sources": [
+    {
+      "key": "sound",
+      "title": "音の生成・提供条件",
+      "speaker": "OpenAI Help",
+      "date": "2026-12-31 確認",
+      "url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex",
+      "evidence": "Web・デスクトップの有料プラン。ChatGPTは高い推論設定のWork。音の内容とタイミングをテキストで指定する。"
+    },
+    {
+      "key": "card",
+      "title": "Sound System Card",
+      "speaker": "OpenAI",
+      "date": "2026-12-23",
+      "url": "https://deploymentsafety.openai.com/sound",
+      "evidence": "テキストからの新規音声生成。既存音声の編集や同期調整は今回の制作側で実施。"
+    },
+    {
+      "key": "soundX",
+      "title": "Sound の告知",
+      "speaker": "@OpenAIDevs",
+      "date": "2026-12-24",
+      "url": "https://x.com/OpenAIDevs/status/2135893530501685493",
+      "evidence": "We’ve improved sound generation in ChatGPT and Codex."
+    },
+    {
+      "key": "dev",
+      "title": "3D と音響設計",
+      "speaker": "OpenAI Developers",
+      "date": "2026-12-29",
+      "url": "https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better",
+      "evidence": "3D空間の音を個別に生成して配置する手順。"
+    },
+    {
+      "key": "dots",
+      "title": "Introducing dots",
+      "speaker": "OpenAI",
+      "date": "2026-09-29",
+      "url": "https://openai.com/index/introducing-dots/",
+      "evidence": "請求漏れを検出し、承認を受けて請求書を送信したテスターの事例。権限、読み取り専用の先回り調査。12月14日に提供範囲を更新。"
+    },
+    {
+      "key": "dotsX",
+      "title": "dots の発表",
+      "speaker": "@OpenAI",
+      "date": "2026-09-29",
+      "url": "https://x.com/OpenAI/status/2104984504133918973",
+      "evidence": "always-on agents"
+    },
+    {
+      "key": "duet",
+      "title": "Introducing Claude Duet",
+      "speaker": "Anthropic",
+      "date": "2026-10-21",
+      "url": "https://claude.com/resources/articles/claude-duet",
+      "evidence": "搭乗前の通話予定を検出して日程変更を提案したテスターの事例。予定タスクは承認を省く場合あり。12月10日研究プレビュー終了。"
+    },
+    {
+      "key": "duetX",
+      "title": "Claude Duet の発表",
+      "speaker": "@claudeai",
+      "date": "2026-10-21",
+      "url": "https://x.com/claudeai/status/2112984664256241837",
+      "evidence": "a proactive agent"
+    },
+    {
+      "key": "gpt",
+      "title": "ChatGPT release notes",
+      "speaker": "OpenAI",
+      "date": "2026-12-23",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "evidence": "各月12件と12月23日の音響生成発表。更新とユーザー個別の利用開始日は区別する。"
+    },
+    {
+      "key": "code",
+      "title": "Claude Code changelog",
+      "speaker": "Anthropic",
+      "date": "2026-12-31 確認",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "evidence": "各月12件の提供日・版・条件は ../sources.json に記載。"
+    }
+  ]
+}

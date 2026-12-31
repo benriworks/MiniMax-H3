@@ -1,5 +1,9 @@
 # Architecture
 
+## 年間解説の縦型と長尺構成案（2026-12-31）
+
+[縦型ショート](productions/content-projects/CONTENT_20261231_ai_year/short-v001/ARCHITECTURE.md)は既存の人物・音響処理と公式素材を読み、個別音声のテンポ調整、縦型図解、11本の月替わり、字幕とMP4検査を案件内で行う。[新しい長尺の構成資料](productions/content-projects/CONTENT_20261231_ai_year/v003-plan/ARCHITECTURE.md)は別工程で既存の効果音・連番と公式資料からPDFを作る。共通アプリの利用方法に変更はない。
+
 ## ChatGPTとClaude Codeの2026年（2026-12-31）
 
 [初版の再現手順](productions/content-projects/CONTENT_20261231_ai_year/ARCHITECTURE.md)に、月別の出典、既存の人物動画、27発話の録音、共通の字幕・BGM処理、横長の書き出しと検査の接続を記録した。案件のPythonから共通モジュールを利用する。Studio本体の操作や設定に変更はない。

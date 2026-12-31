@@ -1,0 +1,353 @@
+{
+  "fps": 24,
+  "seconds": 59.208333333333336,
+  "tempo": 1.2,
+  "turns": [
+    {
+      "idx": 0,
+      "scene": -1,
+      "speaker": "male",
+      "first": 0,
+      "cut": 0,
+      "last": 72,
+      "start": 0.18,
+      "end": 2.852125,
+      "voice_path": "Audio/short-v001/clean/00-r6.wav",
+      "captions": [
+        {
+          "text": "チャットを閉じても、\n処理が続くって本当？",
+          "start": 0.18,
+          "end": 2.85213
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "scene": 0,
+      "speaker": "female",
+      "first": 72,
+      "cut": 72,
+      "last": 186,
+      "start": 3.024,
+      "end": 7.674375,
+      "voice_path": "Audio/short-v001/clean/01.wav",
+      "captions": [
+        {
+          "text": "うん。まず1月、\nChatGPTは参照した",
+          "start": 3.024,
+          "end": 5.564
+        },
+        {
+          "text": "過去の会話を出典に表示。",
+          "start": 5.564,
+          "end": 7.67438
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "scene": 3,
+      "speaker": "male",
+      "first": 186,
+      "cut": 194,
+      "last": 290,
+      "start": 8.107333333333333,
+      "end": 11.983041666666667,
+      "voice_path": "Audio/short-v001/clean/02.wav",
+      "captions": [
+        {
+          "text": "2月、Claude Codeの\nagent teamsで、",
+          "start": 8.10733,
+          "end": 10.29733
+        },
+        {
+          "text": "チームメイト同士が\n直接通信。",
+          "start": 10.29733,
+          "end": 11.98304
+        }
+      ]
+    },
+    {
+      "idx": 3,
+      "scene": 5,
+      "speaker": "male",
+      "first": 290,
+      "cut": 298,
+      "last": 376,
+      "start": 12.440666666666665,
+      "end": 15.588874999999998,
+      "voice_path": "Audio/short-v001/clean/03.wav",
+      "captions": [
+        {
+          "text": "3月の /loop は、\nプロンプトを定期実行。",
+          "start": 12.44067,
+          "end": 15.58887
+        }
+      ]
+    },
+    {
+      "idx": 4,
+      "scene": 6,
+      "speaker": "female",
+      "first": 376,
+      "cut": 384,
+      "last": 467,
+      "start": 16.024,
+      "end": 19.374750000000002,
+      "voice_path": "Audio/short-v001/clean/04-r2.wav",
+      "captions": [
+        {
+          "text": "4月、画像を生成する前に\n構図を検討できるように。",
+          "start": 16.024,
+          "end": 19.37475
+        }
+      ]
+    },
+    {
+      "idx": 5,
+      "scene": 9,
+      "speaker": "male",
+      "first": 467,
+      "cut": 475,
+      "last": 573,
+      "start": 19.81566666666667,
+      "end": 23.80529166666667,
+      "voice_path": "Audio/short-v001/clean/05-r2.wav",
+      "captions": [
+        {
+          "text": "5月の /goal は、",
+          "start": 19.81567,
+          "end": 21.60567
+        },
+        {
+          "text": "タスクの完了条件を\n指定するコマンドだ。",
+          "start": 21.60567,
+          "end": 23.80529
+        }
+      ]
+    },
+    {
+      "idx": 6,
+      "scene": 10,
+      "speaker": "female",
+      "first": 573,
+      "cut": 581,
+      "last": 648,
+      "start": 24.232333333333333,
+      "end": 26.92475,
+      "voice_path": "Audio/short-v001/clean/06.wav",
+      "captions": [
+        {
+          "text": "6月、スケジュールタスクで\n変更時だけ通知。",
+          "start": 24.23233,
+          "end": 26.92475
+        }
+      ]
+    },
+    {
+      "idx": 7,
+      "scene": 13,
+      "speaker": "male",
+      "first": 648,
+      "cut": 656,
+      "last": 725,
+      "start": 27.357333333333333,
+      "end": 30.142208333333333,
+      "voice_path": "Audio/short-v001/clean/07.wav",
+      "captions": [
+        {
+          "text": "7月、サブエージェントの",
+          "start": 27.35733,
+          "end": 28.74733
+        },
+        {
+          "text": "バックグラウンド実行が\n標準になった。",
+          "start": 28.74733,
+          "end": 30.14221
+        }
+      ]
+    },
+    {
+      "idx": 8,
+      "scene": 15,
+      "speaker": "male",
+      "first": 725,
+      "cut": 733,
+      "last": 817,
+      "start": 30.56566666666667,
+      "end": 33.94258333333334,
+      "voice_path": "Audio/short-v001/clean/08.wav",
+      "captions": [
+        {
+          "text": "8月は /usage で、",
+          "start": 30.56567,
+          "end": 32.00567
+        },
+        {
+          "text": "ループ別のトークン数を\n確認できる。",
+          "start": 32.00567,
+          "end": 33.94258
+        }
+      ]
+    },
+    {
+      "idx": 9,
+      "scene": 16,
+      "speaker": "female",
+      "first": 817,
+      "cut": 825,
+      "last": 966,
+      "start": 34.399,
+      "end": 40.17604166666667,
+      "voice_path": "Audio/short-v001/clean/09.wav",
+      "captions": [
+        {
+          "text": "そして9月、dotsが登場。\n専用のクラウド環境で、",
+          "start": 34.399,
+          "end": 38.099
+        },
+        {
+          "text": "チャットを閉じても\nタスクを継続するよ。",
+          "start": 38.099,
+          "end": 40.17604
+        }
+      ]
+    },
+    {
+      "idx": 10,
+      "scene": 18,
+      "speaker": "female",
+      "first": 966,
+      "cut": 974,
+      "last": 1091,
+      "start": 40.60733333333334,
+      "end": 45.38691666666667,
+      "voice_path": "Audio/short-v001/clean/10.wav",
+      "captions": [
+        {
+          "text": "10月はGPT-6。",
+          "start": 40.60733,
+          "end": 42.37733
+        },
+        {
+          "text": "Intelligent UIで、\n回答のグラフを操作できる。",
+          "start": 42.37733,
+          "end": 45.38692
+        }
+      ]
+    },
+    {
+      "idx": 11,
+      "scene": 21,
+      "speaker": "male",
+      "first": 1091,
+      "cut": 1099,
+      "last": 1192,
+      "start": 45.815666666666665,
+      "end": 49.58741666666666,
+      "voice_path": "Audio/short-v001/clean/11.wav",
+      "captions": [
+        {
+          "text": "11月、コードレビューの\n規約をREVIEW.mdで共有。",
+          "start": 45.81567,
+          "end": 49.58742
+        }
+      ]
+    },
+    {
+      "idx": 12,
+      "scene": 22,
+      "speaker": "female",
+      "first": 1192,
+      "cut": 1200,
+      "last": 1313,
+      "start": 50.024,
+      "end": 54.54258333333333,
+      "voice_path": "Audio/short-v001/clean/12.wav",
+      "captions": [
+        {
+          "text": "12月、ChatとWorkの\nタブ統合がスタート。",
+          "start": 50.024,
+          "end": 52.334
+        },
+        {
+          "text": "同じ会話でファイルも\n編集できるようになった。",
+          "start": 52.334,
+          "end": 54.54258
+        }
+      ]
+    },
+    {
+      "idx": 13,
+      "scene": 24,
+      "speaker": "male",
+      "first": 1313,
+      "cut": 1313,
+      "last": 1421,
+      "start": 54.73233333333334,
+      "end": 58.239000000000004,
+      "voice_path": "Audio/short-v001/clean/13.wav",
+      "captions": [
+        {
+          "text": "今年の転機は、",
+          "start": 54.73233,
+          "end": 55.97233
+        },
+        {
+          "text": "会話の外でも続く\nタスク実行だね。",
+          "start": 55.97233,
+          "end": 58.239
+        }
+      ]
+    }
+  ],
+  "music": {
+    "track": "日々是好日",
+    "credit": "甘茶の音楽工房",
+    "sha256": "c665e20b826b5a13a9ea26500cf8a68cd0dbd81b2a7126a38d1409a31c4b7abf",
+    "source_lufs": -14.66,
+    "input_gain_db": -14.34,
+    "clip_end_seconds": 80.0,
+    "crossfade_seconds": 1.6,
+    "repeat_count": 0,
+    "gain_profile": "explanation_v1",
+    "speech_blocks_joined_under_seconds": 5.1,
+    "speech_blocks": [
+      [
+        0.18,
+        58.239000000000004
+      ]
+    ],
+    "voice_gain_db": [
+      -2.58,
+      -3.2799999999999994,
+      -2.0799999999999987,
+      -3.97,
+      -2.2800000000000016,
+      -5.59,
+      -2.9299999999999993,
+      -3.25,
+      -4.1899999999999995,
+      2.129999999999999,
+      -0.5900000000000001,
+      -0.050000000000000766,
+      -1.25,
+      -0.1799999999999996
+    ],
+    "peak_before_mix_normalization": 0.9936793446540833,
+    "premaster_scale": 0.9661064257446071,
+    "normalization": "loudnorm=I=-15.5:TP=-2.3:LRA=8",
+    "master_loudness": {
+      "input_i": "-15.50",
+      "input_tp": "-2.30",
+      "input_lra": "2.00",
+      "input_thresh": "-26.02",
+      "output_i": "-15.57",
+      "output_tp": "-2.31",
+      "output_lra": "2.00",
+      "output_thresh": "-26.05",
+      "normalization_type": "dynamic",
+      "target_offset": "0.07"
+    }
+  }
+}

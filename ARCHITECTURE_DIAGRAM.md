@@ -1,5 +1,19 @@
 # Architecture diagram
 
+## 年末ショートと長尺の構成案（2026-12-31）
+
+```mermaid
+flowchart LR
+  Annual["横長v002 24項目"] --> Short["月1件・14発話・縦型の図解"]
+  Short --> Mix["1.2倍の声と等速BGM"]
+  Mix --> QA["縦型MP4・字幕・月間アニメーション検査"]
+  Annual --> Plan["同じ月順と新規の冒頭案"]
+  Sounds["5音の波形・公式事例"] --> Plan
+  Plan --> PDF["構成案PDF"]
+```
+
+[縦型の処理図](productions/content-projects/CONTENT_20261231_ai_year/short-v001/ARCHITECTURE_DIAGRAM.md) ／ [長尺の企画資料の処理図](productions/content-projects/CONTENT_20261231_ai_year/v003-plan/ARCHITECTURE_DIAGRAM.md)
+
 ## 2026年の機能解説（2026-12-31）
 
 ```mermaid

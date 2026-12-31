@@ -1,0 +1,54 @@
+{
+  "inputs": {
+    "repo/studio/public/template-assets/NotoSansJP-Variable.ttf": {
+      "bytes": 9589900,
+      "sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f"
+    },
+    "media/CodexSoundNext20261231/Frames/v001/button/same/0020.jpg": {
+      "bytes": 856143,
+      "sha256": "8f689d599336bb028b333bf8f948a95063811be3aeff14cc50565dd97a05a5f6"
+    },
+    "media/CodexSoundNext20261231/Frames/v001/launch/0073.jpg": {
+      "bytes": 872429,
+      "sha256": "7d9f935416282c6f893be19ef9ba7117faa87f3b2f9608e9dac98381a3e98655"
+    },
+    "media/CodexSoundNext20261231/Audio/v001/camera.wav": {
+      "bytes": 345644,
+      "sha256": "170c063d519cdbb3c16c8518dd031ccdc13c38cf9e1e335eac7a579b9523b7f1"
+    },
+    "media/CodexSoundNext20261231/Audio/v001/game.wav": {
+      "bytes": 307244,
+      "sha256": "baab537e28f259770fe8382f29b076205e4a92b2f2d79a80d51c3260b05c5638"
+    },
+    "media/CodexSoundNext20261231/Audio/v001/lock.wav": {
+      "bytes": 384044,
+      "sha256": "a1ba91969c9e383269203af717a8d63fc508c3d5b40a27912795c1f7721fc53c"
+    },
+    "media/CodexSoundNext20261231/Audio/v001/charge.wav": {
+      "bytes": 576044,
+      "sha256": "9e3e0ca1138741667cca247bc3ca2f0398d5d7c4db2b91e7db9d002838452111"
+    },
+    "media/CodexSoundNext20261231/Audio/v001/launch.wav": {
+      "bytes": 1056044,
+      "sha256": "519b9fa853dc34463c82fa2e5a9a5151d608d3666a97f0a8ae459b418faeaf18"
+    },
+    "repo/outputs/content-projects/CONTENT_20261219_skydive_windows/_private/duo-motion-r1/male-question/041.png": {
+      "bytes": 585584,
+      "sha256": "714297b7981fa654d79de4f942923b367f6d262114cc600b34d317847e9fde9d"
+    },
+    "repo/outputs/content-projects/CONTENT_20261219_skydive_windows/_private/duo-motion-r1/female-guide/064.png": {
+      "bytes": 501319,
+      "sha256": "bb60b0bb06f282fcbebb0ccbd801db22b97a7c7f4ae372a7ada96ed68ca891d7"
+    },
+    "media/CodexSoundNext20261231/Frames/v001/button/same/0016.jpg": {
+      "bytes": 844464,
+      "sha256": "0cb465078f0983dbbd359c257e98bd3a6b65db7d32b6971245c504e7d6f9ddfe"
+    }
+  },
+  "sha256": "c414e0c2c0561d1e4911c2d867479ce189e93a55efc1dc7cb6be7b55a5ce70b5",
+  "bytes": 890482,
+  "pages": 5,
+  "links": 39,
+  "reportlab": "5.2.0",
+  "fontTools": "4.51.0"
+}
