@@ -1,5 +1,21 @@
 # Architecture diagram
 
+## 2026年の更新を解説する動画（2026-12-31）
+
+```mermaid
+flowchart LR
+  P["月別24項目と長尺構成の承認"] --> V["横長 v003 40発話・声1.2倍"]
+  S["保有する5音と3D素材"] --> V
+  X["公式サイトとXの引用"] --> V
+  O["縦型 v001の14テイク原音"] --> U["縦型 v002 等倍・同じ23字幕"]
+  V --> A["270秒の全復号・試写一式"]
+  U --> B["69.958秒の全復号・旧版比較"]
+  A --> C["版別に非公開保存・本人試聴待ち"]
+  B --> C
+```
+
+[横長の処理図](productions/content-projects/CONTENT_20261231_ai_year/v003/ARCHITECTURE_DIAGRAM.md) ／ [縦型の処理図](productions/content-projects/CONTENT_20261231_ai_year/short-v002/ARCHITECTURE_DIAGRAM.md)
+
 ## 年末ショートと長尺の構成案（2026-12-31）
 
 ```mermaid

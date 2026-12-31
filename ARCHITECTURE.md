@@ -1,5 +1,9 @@
 # Architecture
 
+## ChatGPTとClaude Codeの年末特集・等倍ショート（2026-12-31）
+
+[横長 v003](productions/content-projects/CONTENT_20261231_ai_year/v003/ARCHITECTURE.md) は自作3Dの冒頭9秒と声40区間を連結し、月別の解説、公式発表、二つのテスター事例、結びを270秒に収める。採用区間と音量を時刻表で共有し、月替わりだけは各12フレーム固定。[縦型 v002](productions/content-projects/CONTENT_20261231_ai_year/short-v002/ARCHITECTURE.md) は旧縦型14発話の原音から等倍で組み直し、字幕本文と改行、月替わりの固定尺と投稿素材を照合する。版ごとに検査と保存を分ける。Studio本体への変更なし。
+
 ## 年間解説の縦型と長尺構成案（2026-12-31）
 
 [縦型ショート](productions/content-projects/CONTENT_20261231_ai_year/short-v001/ARCHITECTURE.md)は既存の人物・音響処理と公式素材を読み、個別音声のテンポ調整、縦型図解、11本の月替わり、字幕とMP4検査を案件内で行う。[新しい長尺の構成資料](productions/content-projects/CONTENT_20261231_ai_year/v003-plan/ARCHITECTURE.md)は別工程で既存の効果音・連番と公式資料からPDFを作る。共通アプリの利用方法に変更はない。

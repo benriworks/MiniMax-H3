@@ -1,0 +1,220 @@
+{
+  "version": "year-full v003",
+  "captured_date": "2026-12-31",
+  "path_root": "AIYear2026/Source/v003/quotes",
+  "capture_tool": "Playwright CLI 0.1.27 / Google Chrome 159.0.8154.113",
+  "source_crop": "xywh in original PNG pixels. Left and top are zero-based.",
+  "verified": "Decoded RGB24 hashes matched for each crop. Reviewed all five at 780 px width.",
+  "access": "The public announcement article openai.com/index/introducing-dots/ and its localized page returned 403 during capture. The official ChatGPT Learn DevDay 2026 page dated September 29 is shown instead. Sound uses the December 23 System Card, the developer account posted on December 24.",
+  "usage": "Source attribution in the scene and description. No standalone logo use or reuse of attached X media. No blanket permissions inferred.",
+  "items": [
+    {
+      "source": {
+        "id": "dots",
+        "capture": "event980",
+        "url": "https://learn.chatgpt.com/ja-JP/docs/whats-new/devday-2026",
+        "title": "DevDay 2026 | ChatGPT Learn",
+        "date": "2026-09-29",
+        "credit": "OpenAI / ChatGPT Learn",
+        "viewport": [
+          980,
+          1020
+        ],
+        "locale": "ja-JP",
+        "dpr": 3,
+        "crop": [
+          225,
+          588,
+          2460,
+          1212
+        ],
+        "use": "9月。OpenAI DevDay、年月日、ChatGPT と「あなたの dot」の見出しを提示。個別の Introducing dots 記事とは別の同日公式資料。"
+      },
+      "original": "original/dots.png",
+      "original_size": "2940x3060",
+      "original_bytes": 461665,
+      "original_sha256": "f52a9474b3e527ecceccdc94b230ffdc7ed95bfc6f2957371db6821f9278f7bd",
+      "captured_jst": "2026-12-31T14:23:03+09:00",
+      "public": "dots.png",
+      "public_size": "2460x1212",
+      "public_bytes": 74930,
+      "public_sha256": "abc399423fd7d8920dff2cb5440590340e383730645c9ee3d5f4d9f18efdcfa6",
+      "decoded_crop_sha256": "ecd41467bf630468430fc8efa8d8173af0410a7b0fdb9a0947bec1a1fe32a1b1",
+      "pixel_match": true
+    },
+    {
+      "source": {
+        "id": "duet",
+        "capture": "duet",
+        "url": "https://claude.com/ja/resources/articles/claude-duet",
+        "title": "Claude Duet の紹介 | Claude by Anthropic",
+        "date": "2026-10-21",
+        "credit": "Anthropic / Claude",
+        "viewport": [
+          1014,
+          930
+        ],
+        "locale": "ja-JP",
+        "dpr": 2,
+        "crop": [
+          0,
+          0,
+          2028,
+          1018
+        ],
+        "use": "10月。Claude のヘッダー、Duet のアイコン、発表名と日付。後日拡大された現行利用プランは切り出しに含めていない。"
+      },
+      "original": "original/duet.png",
+      "original_size": "2028x1860",
+      "original_bytes": 148276,
+      "original_sha256": "e4dea7731228f301db4069dc368193ae55002cba3d7f2ae955a46ea6e3588a14",
+      "captured_jst": "2026-12-31T14:22:18+09:00",
+      "public": "duet.png",
+      "public_size": "2028x1018",
+      "public_bytes": 78455,
+      "public_sha256": "95761619ee258aae32f840c9530c02cec6fbd8355651293b84dfa04f640ebb89",
+      "decoded_crop_sha256": "be8396f56d8aed2fec75ff023b1ad4a91ef734b67965ff3cbb3f2d4e998b4fe6",
+      "pixel_match": true
+    },
+    {
+      "source": {
+        "id": "sound",
+        "capture": "sound",
+        "url": "https://deploymentsafety.openai.com/sound",
+        "title": "Sound System Card - OpenAI Deployment Safety Hub",
+        "date": "2026-12-23",
+        "credit": "OpenAI / Deployment Safety Hub",
+        "viewport": [
+          620,
+          820
+        ],
+        "locale": "en-US",
+        "dpr": 3,
+        "crop": [
+          0,
+          0,
+          1860,
+          990
+        ],
+        "use": "冒頭。OpenAI のヘッダー、12月23日の公開日、Sound System Card の見出し。効果音の生成例は制作者のデモ。"
+      },
+      "original": "original/sound.png",
+      "original_size": "1860x2460",
+      "original_bytes": 259662,
+      "original_sha256": "4d2b7a2de7e5fb06883e27a0998f44791569dd60a3e2927301ce9b115001ae40",
+      "captured_jst": "2026-12-31T14:22:18+09:00",
+      "public": "sound.png",
+      "public_size": "1860x990",
+      "public_bytes": 66794,
+      "public_sha256": "263fb5a49c8215db7efcd34063cb8388b967e9a3fc444a1b4fdce3fbf68c03fa",
+      "decoded_crop_sha256": "d799f2821730434f907e9fa3add3278d4d3d328f61bdfff234368171e3a20b36",
+      "pixel_match": true
+    },
+    {
+      "source": {
+        "id": "dots-learn",
+        "capture": "dots",
+        "url": "https://learn.chatgpt.com/docs/dots",
+        "title": "Meet dots | ChatGPT Learn",
+        "date": null,
+        "credit": "OpenAI / ChatGPT Learn",
+        "viewport": [
+          768,
+          850
+        ],
+        "locale": "en-US",
+        "dpr": 3,
+        "crop": [
+          0,
+          0,
+          2304,
+          1236
+        ],
+        "use": "記事・代替候補。OpenAIマーク、Meet dots、always-on agent の説明。年末撮影、初出の日付は掲載されていない。"
+      },
+      "original": "original/dots-learn.png",
+      "original_size": "2304x2550",
+      "original_bytes": 425641,
+      "original_sha256": "09f5350f7fa782f4949fec6d186215e714082f329fd4d4074248ddca86a269ab",
+      "captured_jst": "2026-12-31T14:22:18+09:00",
+      "public": "dots-learn.png",
+      "public_size": "2304x1236",
+      "public_bytes": 184500,
+      "public_sha256": "71c913f793bb854f96a992d48db31e0056f8b0d505c56d33c823cd30f8bffc10",
+      "decoded_crop_sha256": "83d5c6926d21adcc3731837a9639e5e8b53dd8310a0bdd95f10a7405cc1e2836",
+      "pixel_match": true
+    },
+    {
+      "source": {
+        "id": "dots-ja",
+        "capture": "dot-ja",
+        "url": "https://learn.chatgpt.com/ja-JP/docs/dots",
+        "title": "dot の紹介 | ChatGPT Learn",
+        "date": null,
+        "credit": "OpenAI / ChatGPT Learn",
+        "viewport": [
+          830,
+          860
+        ],
+        "locale": "ja-JP",
+        "dpr": 3,
+        "crop": [
+          0,
+          0,
+          2490,
+          1302
+        ],
+        "use": "記事・代替候補。年末時点の紹介。撮影時にAI翻訳の注記あり。発表日や収録内容の検証は英語の公式資料と併用。"
+      },
+      "original": "original/dots-ja.png",
+      "original_size": "2490x2580",
+      "original_bytes": 580222,
+      "original_sha256": "72ffd3d2dd54bb2b387d52d8702d18cba6652cc814a35755768461aa74157191",
+      "captured_jst": "2026-12-31T14:22:23+09:00",
+      "public": "dots-ja.png",
+      "public_size": "2490x1302",
+      "public_bytes": 262481,
+      "public_sha256": "92b2440f81ff4192351ae6d2005323ce2dcf06ca0ef5f2fed56e2eb180fd06d7",
+      "decoded_crop_sha256": "63812ec8f4ec9c7bb7058edbfc2dbbbd8a78916cdc86081693e2f5f254b9f9fc",
+      "pixel_match": true
+    }
+  ],
+  "posts": [
+    {
+      "key": "dots",
+      "handle": "@OpenAI",
+      "name": "OpenAI",
+      "url": "https://x.com/OpenAI/status/2104984504133918973",
+      "published": "2026-09-29",
+      "quote": "always-on agents",
+      "verified": "2026-12-31T14:24:19+09:00",
+      "status": 200,
+      "method": "X official oEmbed",
+      "response_sha256": "d9f187920671bebe8e910a62eea44892bf8688201b97abc4d0352c96c4430b70"
+    },
+    {
+      "key": "duet",
+      "handle": "@claudeai",
+      "name": "Claude",
+      "url": "https://x.com/claudeai/status/2112984664256241837",
+      "published": "2026-10-21",
+      "quote": "a proactive agent",
+      "verified": "2026-12-31T14:24:19+09:00",
+      "status": 200,
+      "method": "X official oEmbed",
+      "response_sha256": "bc4a3c718876e542f037ab394fe441caa3be1c2222d46bad35f4b008599cc0f2"
+    },
+    {
+      "key": "sound",
+      "handle": "@OpenAIDevs",
+      "name": "OpenAI Developers",
+      "url": "https://x.com/OpenAIDevs/status/2135893530501685493",
+      "published": "2026-12-24",
+      "quote": "We’ve improved sound generation in ChatGPT and Codex.",
+      "verified": "2026-12-31T14:24:20+09:00",
+      "status": 200,
+      "method": "X official oEmbed",
+      "response_sha256": "b58583912175f7dbdf57453432ef3bcd0c0a42d41ac5061e34bf317eef1f373e"
+    }
+  ]
+}

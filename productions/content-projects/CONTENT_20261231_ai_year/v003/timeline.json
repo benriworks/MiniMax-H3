@@ -1,0 +1,1504 @@
+{
+  "fps": 24,
+  "seconds": 270,
+  "chapters": [
+    0,
+    27,
+    41.75,
+    60.75,
+    73.25,
+    85,
+    107.75,
+    119.25,
+    135.75,
+    148,
+    179,
+    218.5,
+    232,
+    252.5
+  ],
+  "turns": [
+    {
+      "key": "N0",
+      "event": "reveal",
+      "speaker": "male",
+      "original": "Audio/v003/outputs/00-r2/voice.wav",
+      "source_span": [
+        0,
+        4.330958333333333
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/N0-00-r2.wav",
+      "duration": 3.6167083333333334,
+      "captions": [
+        {
+          "text": "今の5つの効果音、",
+          "scene": -1,
+          "start": 9.0,
+          "end": 10.22
+        },
+        {
+          "text": "Codexに文章で指示して作ったんだ。",
+          "scene": -1,
+          "start": 10.22,
+          "end": 12.61671
+        }
+      ],
+      "idx": 0,
+      "month": 0,
+      "first": 216,
+      "last": 316,
+      "start": 9.0,
+      "end": 12.616708333333333,
+      "bridge": 0,
+      "gain_db": 1.38
+    },
+    {
+      "key": "N1",
+      "event": "thanks",
+      "speaker": "female",
+      "original": "Audio/v003/outputs/01/voice.wav",
+      "source_span": [
+        0,
+        3.0109583333333334
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/N1-01.wav",
+      "duration": 2.5260833333333332,
+      "captions": [
+        {
+          "text": "今年のAIの進化には、感謝したいね。",
+          "scene": -1,
+          "start": 13.25,
+          "end": 15.77608
+        }
+      ],
+      "idx": 1,
+      "month": 0,
+      "first": 316,
+      "last": 391,
+      "start": 13.25,
+      "end": 15.776083333333332,
+      "bridge": 0,
+      "gain_db": -3.96
+    },
+    {
+      "key": "N2",
+      "event": "thanks",
+      "speaker": "male",
+      "original": "Audio/v003/outputs/02/voice.wav",
+      "source_span": [
+        0,
+        4.050958333333333
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/N2-02.wav",
+      "duration": 3.388708333333333,
+      "captions": [
+        {
+          "text": "開発を支えた各社のエンジニアの皆さん、",
+          "scene": -1,
+          "start": 16.375,
+          "end": 18.445
+        },
+        {
+          "text": "本当にありがとうございます。",
+          "scene": -1,
+          "start": 18.445,
+          "end": 19.76371
+        }
+      ],
+      "idx": 2,
+      "month": 0,
+      "first": 391,
+      "last": 505,
+      "start": 16.375,
+      "end": 19.763708333333334,
+      "bridge": 0,
+      "gain_db": -3.31
+    },
+    {
+      "key": "N3",
+      "event": "us",
+      "speaker": "female",
+      "original": "Audio/v003/outputs/03-r2/voice.wav",
+      "source_span": [
+        0,
+        4.290958333333333
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/N3-03-r2.wav",
+      "duration": 3.566375,
+      "captions": [
+        {
+          "text": "今私たちがここにいるのも、",
+          "scene": -1,
+          "start": 21.125,
+          "end": 23.005
+        },
+        {
+          "text": "AIのおかげかもしれないね",
+          "scene": -1,
+          "start": 23.005,
+          "end": 24.69138
+        }
+      ],
+      "idx": 3,
+      "month": 0,
+      "first": 505,
+      "last": 648,
+      "start": 21.125,
+      "end": 24.691375,
+      "bridge": 0,
+      "gain_db": -0.9
+    },
+    {
+      "key": "H1:3",
+      "event": "chapter",
+      "speaker": "female",
+      "original": "Audio/v002/outputs/01/voice.wav",
+      "source_span": [
+        8.4,
+        17.690958333333334
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/H1_3-01.wav",
+      "duration": 7.7512083333333335,
+      "captions": [
+        {
+          "text": "1月、ChatGPTはメモリ機能で\n過去の会話の参照精度を改善。",
+          "scene": 0,
+          "start": 27.08333,
+          "end": 31.38333
+        },
+        {
+          "text": "回答の出典から、\n参照した会話を直接開けるようになった。",
+          "scene": 0,
+          "start": 31.38333,
+          "end": 34.83454
+        }
+      ],
+      "idx": 4,
+      "month": 1,
+      "first": 648,
+      "last": 845,
+      "start": 27.083333333333332,
+      "end": 34.83454166666667,
+      "bridge": 0,
+      "gain_db": -1.32
+    },
+    {
+      "key": "H2",
+      "event": "chapter",
+      "speaker": "male",
+      "original": "Audio/v002/outputs/02/voice.wav",
+      "source_span": [
+        0.0,
+        6.730958333333334
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/H2-02.wav",
+      "duration": 5.62125,
+      "captions": [
+        {
+          "text": "Claude Codeはスキルのホットリロードに対応したね。",
+          "scene": 1,
+          "start": 35.29167,
+          "end": 37.84967
+        },
+        {
+          "text": "スキルを変更しても、",
+          "scene": 1,
+          "start": 37.84967,
+          "end": 39.04167
+        },
+        {
+          "text": "セッションを再起動する必要がなくなった。",
+          "scene": 1,
+          "start": 39.04167,
+          "end": 40.91292
+        }
+      ],
+      "idx": 5,
+      "month": 1,
+      "first": 845,
+      "last": 990,
+      "start": 35.291666666666664,
+      "end": 40.91291666666666,
+      "bridge": 12,
+      "gain_db": -0.34
+    },
+    {
+      "key": "H3",
+      "event": "chapter",
+      "speaker": "female",
+      "original": "Audio/v002/outputs/03/voice.wav",
+      "source_span": [
+        -0.0,
+        12.010958333333333
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/H3-03.wav",
+      "duration": 10.025,
+      "captions": [
+        {
+          "text": "2月のDeep Researchでは、",
+          "scene": 2,
+          "start": 41.83333,
+          "end": 43.31633
+        },
+        {
+          "text": "調査対象のサイトを指定して、",
+          "scene": 2,
+          "start": 43.31633,
+          "end": 45.04133
+        },
+        {
+          "text": "実行前にリサーチプランを編集できるようになったよ。",
+          "scene": 2,
+          "start": 45.04133,
+          "end": 47.97533
+        },
+        {
+          "text": "Claude Codeのagent teamsは、",
+          "scene": 3,
+          "start": 47.97533,
+          "end": 49.89133
+        },
+        {
+          "text": "従来のサブエージェントとどう違うの？",
+          "scene": 3,
+          "start": 49.89133,
+          "end": 51.85833
+        }
+      ],
+      "idx": 6,
+      "month": 2,
+      "first": 1002,
+      "last": 1255,
+      "start": 41.833333333333336,
+      "end": 51.858333333333334,
+      "bridge": 0,
+      "gain_db": -1.49
+    },
+    {
+      "key": "H4",
+      "event": "chapter",
+      "speaker": "male",
+      "original": "Audio/v002/outputs/04/voice.wav",
+      "source_span": [
+        0.0,
+        8.970958333333334
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/H4-04.wav",
+      "duration": 7.482833333333334,
+      "captions": [
+        {
+          "text": "サブエージェントは親エージェントに結果を返す。",
+          "scene": 3,
+          "start": 52.375,
+          "end": 54.875
+        },
+        {
+          "text": "agent teamsでは、\nチームメイトがタスクリストを共有して、",
+          "scene": 3,
+          "start": 54.875,
+          "end": 58.258
+        },
+        {
+          "text": "相互にメッセージを送れるんだ。",
+          "scene": 3,
+          "start": 58.258,
+          "end": 59.85783
+        }
+      ],
+      "idx": 7,
+      "month": 2,
+      "first": 1255,
+      "last": 1446,
+      "start": 52.375,
+      "end": 59.85783333333333,
+      "bridge": 12,
+      "gain_db": -4.82
+    },
+    {
+      "key": "H5",
+      "event": "chapter",
+      "speaker": "female",
+      "original": "Audio/v002/outputs/05/voice.wav",
+      "source_span": [
+        0.0,
+        9.530958333333333
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/H5-05.wav",
+      "duration": 7.9455,
+      "captions": [
+        {
+          "text": "3月には、ChatGPTのFile Libraryが登場。",
+          "scene": 4,
+          "start": 60.83333,
+          "end": 63.90033
+        },
+        {
+          "text": "アップロードしたファイルや\n生成したファイルを自動保存して、",
+          "scene": 4,
+          "start": 63.90033,
+          "end": 66.85833
+        },
+        {
+          "text": "別のチャットからも再利用できるよ。",
+          "scene": 4,
+          "start": 66.85833,
+          "end": 68.77883
+        }
+      ],
+      "idx": 8,
+      "month": 3,
+      "first": 1458,
+      "last": 1657,
+      "start": 60.833333333333336,
+      "end": 68.77883333333334,
+      "bridge": 0,
+      "gain_db": 0.18
+    },
+    {
+      "key": "J3",
+      "event": "chapter",
+      "speaker": "male",
+      "original": "Audio/short-v001/outputs/03/voice.wav",
+      "source_span": [
+        0,
+        4.050958333333333
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/J3-03.wav",
+      "duration": 3.34375,
+      "captions": [
+        {
+          "text": "3月の /loop は、プロンプトを定期実行。",
+          "scene": 5,
+          "start": 69.125,
+          "end": 72.46875
+        }
+      ],
+      "idx": 9,
+      "month": 3,
+      "first": 1657,
+      "last": 1746,
+      "start": 69.125,
+      "end": 72.46875,
+      "bridge": 12,
+      "gain_db": -3.89
+    },
+    {
+      "key": "J4",
+      "event": "chapter",
+      "speaker": "female",
+      "original": "Audio/short-v001/outputs/04-r2/voice.wav",
+      "source_span": [
+        0,
+        4.170958333333333
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/J4-04-r2.wav",
+      "duration": 3.4932083333333335,
+      "captions": [
+        {
+          "text": "4月、画像を生成する前に構図を検討できるように。",
+          "scene": 6,
+          "start": 73.33333,
+          "end": 76.82654
+        }
+      ],
+      "idx": 10,
+      "month": 4,
+      "first": 1758,
+      "last": 1849,
+      "start": 73.33333333333333,
+      "end": 76.82654166666666,
+      "bridge": 0,
+      "gain_db": -2.22
+    },
+    {
+      "key": "H7:3",
+      "event": "question",
+      "speaker": "female",
+      "original": "Audio/v002/outputs/07/voice.wav",
+      "source_span": [
+        10.3,
+        14.170958333333333
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/H7_3-07.wav",
+      "duration": 3.2315833333333335,
+      "captions": [
+        {
+          "text": "Claude Codeで\nセッションの経緯を確認するコマンドは？",
+          "scene": 7,
+          "start": 77.125,
+          "end": 80.35658
+        }
+      ],
+      "idx": 11,
+      "month": 4,
+      "first": 1849,
+      "last": 1934,
+      "start": 77.125,
+      "end": 80.35658333333333,
+      "bridge": 0,
+      "gain_db": 0.27
+    },
+    {
+      "key": "H8:0:2",
+      "event": "chapter",
+      "speaker": "male",
+      "original": "Audio/v002/outputs/08/voice.wav",
+      "source_span": [
+        0.0,
+        4.31
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/H8_0_2-08.wav",
+      "duration": 3.5889583333333333,
+      "captions": [
+        {
+          "text": "/recapだね。",
+          "scene": 7,
+          "start": 80.66667,
+          "end": 81.94167
+        },
+        {
+          "text": "直前の作業内容を要約して表示する。",
+          "scene": 7,
+          "start": 81.94167,
+          "end": 84.25563
+        }
+      ],
+      "idx": 12,
+      "month": 4,
+      "first": 1934,
+      "last": 2028,
+      "start": 80.66666666666667,
+      "end": 84.25562500000001,
+      "bridge": 12,
+      "gain_db": -2.07
+    },
+    {
+      "key": "H8:2",
+      "event": "chapter",
+      "speaker": "male",
+      "original": "Audio/v002/outputs/08/voice.wav",
+      "source_span": [
+        4.31,
+        13.930958333333333
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/H8_2-08.wav",
+      "duration": 8.035,
+      "captions": [
+        {
+          "text": "5月、ChatGPT for Excelと",
+          "scene": 8,
+          "start": 85.08333,
+          "end": 87.05833
+        },
+        {
+          "text": "Google スプレッドシート向けの\n連携機能が世界展開された。",
+          "scene": 8,
+          "start": 87.05833,
+          "end": 90.36633
+        },
+        {
+          "text": "サイドバーから数式の生成や編集を依頼できるよ。",
+          "scene": 8,
+          "start": 90.36633,
+          "end": 93.11833
+        }
+      ],
+      "idx": 13,
+      "month": 5,
+      "first": 2040,
+      "last": 2245,
+      "start": 85.08333333333333,
+      "end": 93.11833333333333,
+      "bridge": 0,
+      "gain_db": -1.78
+    },
+    {
+      "key": "H9:1",
+      "event": "question",
+      "speaker": "female",
+      "original": "Audio/v002/outputs/09/voice.wav",
+      "source_span": [
+        3.47,
+        7.010958333333333
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/H9_1-09.wav",
+      "duration": 2.9659166666666668,
+      "captions": [
+        {
+          "text": "3月の/loopとは、実行条件が違うの？",
+          "scene": 9,
+          "start": 93.625,
+          "end": 96.59092
+        }
+      ],
+      "idx": 14,
+      "month": 5,
+      "first": 2245,
+      "last": 2330,
+      "start": 93.625,
+      "end": 96.59091666666667,
+      "bridge": 0,
+      "gain_db": -1.19
+    },
+    {
+      "key": "H10",
+      "event": "chapter",
+      "speaker": "male",
+      "original": "Audio/v002/outputs/10-r2/voice.wav",
+      "source_span": [
+        0.0,
+        11.570958333333333
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/H10-10-r2.wav",
+      "duration": 9.657541666666667,
+      "captions": [
+        {
+          "text": "うん。/loopは指定した間隔で実行する。",
+          "scene": 9,
+          "start": 97.16667,
+          "end": 100.32467
+        },
+        {
+          "text": "/goalは、全テストの通過といった完了条件を指定して、",
+          "scene": 9,
+          "start": 100.32467,
+          "end": 103.81667
+        },
+        {
+          "text": "複数のターンにわたって処理を継続するんだ。",
+          "scene": 9,
+          "start": 103.81667,
+          "end": 106.82421
+        }
+      ],
+      "idx": 15,
+      "month": 5,
+      "first": 2330,
+      "last": 2574,
+      "start": 97.16666666666667,
+      "end": 106.82420833333333,
+      "bridge": 12,
+      "gain_db": -2.04
+    },
+    {
+      "key": "J6",
+      "event": "chapter",
+      "speaker": "female",
+      "original": "Audio/short-v001/outputs/06/voice.wav",
+      "source_span": [
+        0,
+        3.4909583333333334
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/J6-06.wav",
+      "duration": 2.9124166666666667,
+      "captions": [
+        {
+          "text": "6月、スケジュールタスクで変更時だけ通知。",
+          "scene": 10,
+          "start": 107.83333,
+          "end": 110.74575
+        }
+      ],
+      "idx": 16,
+      "month": 6,
+      "first": 2586,
+      "last": 2664,
+      "start": 107.83333333333333,
+      "end": 110.74575,
+      "bridge": 0,
+      "gain_db": -2.65
+    },
+    {
+      "key": "H12",
+      "event": "chapter",
+      "speaker": "male",
+      "original": "Audio/v002/outputs/12/voice.wav",
+      "source_span": [
+        0.0,
+        8.890958333333334
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/H12-12.wav",
+      "duration": 7.412458333333333,
+      "captions": [
+        {
+          "text": "Claude Codeでは、\n/rewindの対象が広がった。",
+          "scene": 11,
+          "start": 111.08333,
+          "end": 114.07533
+        },
+        {
+          "text": "/clearを実行する前の会話に戻って、",
+          "scene": 11,
+          "start": 114.07533,
+          "end": 116.55033
+        },
+        {
+          "text": "セッションを再開できるようになったんだ。",
+          "scene": 11,
+          "start": 116.55033,
+          "end": 118.49579
+        }
+      ],
+      "idx": 17,
+      "month": 6,
+      "first": 2664,
+      "last": 2850,
+      "start": 111.08333333333333,
+      "end": 118.49579166666666,
+      "bridge": 12,
+      "gain_db": -1.95
+    },
+    {
+      "key": "H13",
+      "event": "chapter",
+      "speaker": "female",
+      "original": "Audio/v002/outputs/13/voice.wav",
+      "source_span": [
+        -0.0,
+        9.690958333333333
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/H13-13.wav",
+      "duration": 8.08975,
+      "captions": [
+        {
+          "text": "7月に登場したChatGPT Workは、",
+          "scene": 12,
+          "start": 119.33333,
+          "end": 121.60833
+        },
+        {
+          "text": "連携アプリやファイルを横断してリサーチし、",
+          "scene": 12,
+          "start": 121.60833,
+          "end": 123.65033
+        },
+        {
+          "text": "レポートやスライドを生成できる。",
+          "scene": 12,
+          "start": 123.65033,
+          "end": 125.22533
+        },
+        {
+          "text": "Claude Codeの並行処理はどう変わった？",
+          "scene": 13,
+          "start": 125.22533,
+          "end": 127.42308
+        }
+      ],
+      "idx": 18,
+      "month": 7,
+      "first": 2862,
+      "last": 3075,
+      "start": 119.33333333333333,
+      "end": 127.42308333333332,
+      "bridge": 0,
+      "gain_db": 0.92
+    },
+    {
+      "key": "H14",
+      "event": "chapter",
+      "speaker": "male",
+      "original": "Audio/v002/outputs/14/voice.wav",
+      "source_span": [
+        -0.0,
+        7.6109583333333335
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/H14-14.wav",
+      "duration": 6.358041666666667,
+      "captions": [
+        {
+          "text": "サブエージェントの\nバックグラウンド実行が標準になった。",
+          "scene": 13,
+          "start": 128.20833,
+          "end": 130.76633
+        },
+        {
+          "text": "メインエージェントは処理を継続して、",
+          "scene": 13,
+          "start": 130.76633,
+          "end": 132.50833
+        },
+        {
+          "text": "サブエージェントの完了通知を受け取るんだ。",
+          "scene": 13,
+          "start": 132.50833,
+          "end": 134.56638
+        }
+      ],
+      "idx": 19,
+      "month": 7,
+      "first": 3075,
+      "last": 3246,
+      "start": 128.20833333333334,
+      "end": 134.56637500000002,
+      "bridge": 12,
+      "gain_db": -2.23
+    },
+    {
+      "key": "N16",
+      "event": "browsing",
+      "speaker": "female",
+      "original": "Audio/v003/outputs/16/voice.wav",
+      "source_span": [
+        0,
+        7.770958333333334
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/N16-16.wav",
+      "duration": 6.481375,
+      "captions": [
+        {
+          "text": "8月、Workが一部のサイトでログイン後の操作に対応。",
+          "scene": 14,
+          "start": 135.83333,
+          "end": 139.20333
+        },
+        {
+          "text": "認証はユーザーが行い、決済などは承認が必要だよ。",
+          "scene": 14,
+          "start": 139.20333,
+          "end": 142.31471
+        }
+      ],
+      "idx": 20,
+      "month": 8,
+      "first": 3258,
+      "last": 3434,
+      "start": 135.83333333333334,
+      "end": 142.31470833333333,
+      "bridge": 0,
+      "gain_db": 3.38
+    },
+    {
+      "key": "J8",
+      "event": "chapter",
+      "speaker": "male",
+      "original": "Audio/short-v001/outputs/08/voice.wav",
+      "source_span": [
+        0,
+        4.330958333333333
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/J8-08.wav",
+      "duration": 3.5969166666666665,
+      "captions": [
+        {
+          "text": "8月は /usage で、\nループ別のトークン数を確認できる。",
+          "scene": 15,
+          "start": 143.16667,
+          "end": 146.76358
+        }
+      ],
+      "idx": 21,
+      "month": 8,
+      "first": 3434,
+      "last": 3540,
+      "start": 143.16666666666666,
+      "end": 146.76358333333332,
+      "bridge": 12,
+      "gain_db": -3.98
+    },
+    {
+      "key": "N4",
+      "event": "close",
+      "speaker": "female",
+      "original": "Audio/v003/outputs/04-r2/voice.wav",
+      "source_span": [
+        0,
+        2.730958333333333
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/N4-04-r2.wav",
+      "duration": 2.2815,
+      "captions": [
+        {
+          "text": "じゃあ、ここでチャットを閉じたら？",
+          "scene": -1,
+          "start": 148.08333,
+          "end": 150.36483
+        }
+      ],
+      "idx": 22,
+      "month": 9,
+      "first": 3552,
+      "last": 3663,
+      "start": 148.08333333333334,
+      "end": 150.36483333333334,
+      "bridge": 0,
+      "gain_db": -0.31
+    },
+    {
+      "key": "N5",
+      "event": "dot",
+      "speaker": "male",
+      "original": "Audio/v003/outputs/05/voice.wav",
+      "source_span": [
+        0,
+        7.970958333333333
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/N5-05.wav",
+      "duration": 6.659708333333334,
+      "captions": [
+        {
+          "text": "9月、OpenAIが発表したdotsなら、",
+          "scene": 16,
+          "start": 152.70833,
+          "end": 154.78833
+        },
+        {
+          "text": "チャットを閉じても処理は続くよ。",
+          "scene": 16,
+          "start": 154.78833,
+          "end": 156.75833
+        },
+        {
+          "text": "dotごとに専用のクラウドコンピューターがあるんだ。",
+          "scene": 16,
+          "start": 156.75833,
+          "end": 159.36804
+        }
+      ],
+      "idx": 23,
+      "month": 9,
+      "first": 3663,
+      "last": 3857,
+      "start": 152.70833333333334,
+      "end": 159.36804166666667,
+      "bridge": 0,
+      "gain_db": -2.8
+    },
+    {
+      "key": "N6",
+      "event": "invoice",
+      "speaker": "female",
+      "original": "Audio/v003/outputs/06/voice.wav",
+      "source_span": [
+        0,
+        8.970958333333334
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/N6-06.wav",
+      "duration": 7.469041666666667,
+      "captions": [
+        {
+          "text": "OpenAIが紹介した事例では、",
+          "scene": -1,
+          "start": 160.79167,
+          "end": 162.61167
+        },
+        {
+          "text": "dotが出版社への請求漏れを発見。",
+          "scene": -1,
+          "start": 162.61167,
+          "end": 164.94167
+        },
+        {
+          "text": "請求書を作成し、本人の承認を得てから送信したの。",
+          "scene": -1,
+          "start": 164.94167,
+          "end": 168.26071
+        }
+      ],
+      "idx": 24,
+      "month": 9,
+      "first": 3857,
+      "last": 4068,
+      "start": 160.79166666666666,
+      "end": 168.26070833333333,
+      "bridge": 0,
+      "gain_db": -1.53
+    },
+    {
+      "key": "H18",
+      "event": "chapter",
+      "speaker": "male",
+      "original": "Audio/v002/outputs/18/voice.wav",
+      "source_span": [
+        0.0,
+        9.610958333333333
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/H18-18.wav",
+      "duration": 8.000458333333333,
+      "captions": [
+        {
+          "text": "Claude Codeは全画面モードの/diffで、",
+          "scene": 17,
+          "start": 169.58333,
+          "end": 172.04133
+        },
+        {
+          "text": "未コミットの差分を会話の横に表示できるようになった。",
+          "scene": 17,
+          "start": 172.04133,
+          "end": 175.14133
+        },
+        {
+          "text": "編集中の変更もリアルタイムで反映される。",
+          "scene": 17,
+          "start": 175.14133,
+          "end": 177.58379
+        }
+      ],
+      "idx": 25,
+      "month": 9,
+      "first": 4068,
+      "last": 4284,
+      "start": 169.58333333333334,
+      "end": 177.58379166666668,
+      "bridge": 12,
+      "gain_db": 0.66
+    },
+    {
+      "key": "H19:0:2",
+      "event": "chapter",
+      "speaker": "female",
+      "original": "Audio/v002/outputs/19/voice.wav",
+      "source_span": [
+        0.0,
+        6.2
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/H19_0_2-19.wav",
+      "duration": 5.1715,
+      "captions": [
+        {
+          "text": "10月はChatGPTのChatに、",
+          "scene": 18,
+          "start": 179.08333,
+          "end": 181.01633
+        },
+        {
+          "text": "GPT-6とIntelligent UIが導入されたよ。",
+          "scene": 18,
+          "start": 181.01633,
+          "end": 184.25483
+        }
+      ],
+      "idx": 26,
+      "month": 10,
+      "first": 4296,
+      "last": 4431,
+      "start": 179.08333333333334,
+      "end": 184.25483333333335,
+      "bridge": 0,
+      "gain_db": 2.5
+    },
+    {
+      "key": "H20",
+      "event": "chapter",
+      "speaker": "male",
+      "original": "Audio/v002/outputs/20/voice.wav",
+      "source_span": [
+        0.0,
+        8.090958333333333
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/H20-20.wav",
+      "duration": 6.755458333333333,
+      "captions": [
+        {
+          "text": "Claude CodeにはClaude Modsが登場。",
+          "scene": 19,
+          "start": 184.70833,
+          "end": 186.63333
+        },
+        {
+          "text": "組み込みのYou should knowを有効にすると、",
+          "scene": 19,
+          "start": 186.63333,
+          "end": 188.75833
+        },
+        {
+          "text": "別のエージェントが、\nユーザーやClaudeの見落としを指摘する。",
+          "scene": 19,
+          "start": 188.75833,
+          "end": 191.46379
+        }
+      ],
+      "idx": 27,
+      "month": 10,
+      "first": 4431,
+      "last": 4605,
+      "start": 184.70833333333334,
+      "end": 191.46379166666668,
+      "bridge": 0,
+      "gain_db": -2.37
+    },
+    {
+      "key": "N7",
+      "event": "duet",
+      "speaker": "male",
+      "original": "Audio/v003/outputs/07/voice.wav",
+      "source_span": [
+        0,
+        10.370958333333334
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/N7-07.wav",
+      "duration": 8.649375,
+      "captions": [
+        {
+          "text": "10月21日、Anthropicが発表したのがClaude Duet。",
+          "scene": -1,
+          "start": 191.95833,
+          "end": 195.58833
+        },
+        {
+          "text": "Claude Codeとは別のアプリで、",
+          "scene": -1,
+          "start": 195.58833,
+          "end": 197.50833
+        },
+        {
+          "text": "次の指示を待たずに、\n対応が必要な予定を知らせてくれる。",
+          "scene": -1,
+          "start": 197.50833,
+          "end": 200.60771
+        }
+      ],
+      "idx": 28,
+      "month": 10,
+      "first": 4605,
+      "last": 4823,
+      "start": 191.95833333333334,
+      "end": 200.60770833333333,
+      "bridge": 0,
+      "gain_db": -1.84
+    },
+    {
+      "key": "N8",
+      "event": "calendar",
+      "speaker": "female",
+      "original": "Audio/v003/outputs/08/voice.wav",
+      "source_span": [
+        0,
+        8.610958333333333
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/N8-08.wav",
+      "duration": 7.1887083333333335,
+      "captions": [
+        {
+          "text": "実際に、通話の資料を準備していたDuetが、",
+          "scene": -1,
+          "start": 201.04167,
+          "end": 203.63167
+        },
+        {
+          "text": "通話の直後にフライトの予定があることに気づいて、",
+          "scene": -1,
+          "start": 203.63167,
+          "end": 206.34167
+        },
+        {
+          "text": "日程の変更を提案したんだって。",
+          "scene": -1,
+          "start": 206.34167,
+          "end": 208.23037
+        }
+      ],
+      "idx": 29,
+      "month": 10,
+      "first": 4823,
+      "last": 5006,
+      "start": 201.04166666666666,
+      "end": 208.23037499999998,
+      "bridge": 0,
+      "gain_db": -0.78
+    },
+    {
+      "key": "N9",
+      "event": "change",
+      "speaker": "male",
+      "original": "Audio/v003/outputs/09/voice.wav",
+      "source_span": [
+        0,
+        4.6109583333333335
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/N9-09.wav",
+      "duration": 3.8606666666666665,
+      "captions": [
+        {
+          "text": "どちらも、人が次の指示を出す前に、",
+          "scene": -1,
+          "start": 208.66667,
+          "end": 211.07667
+        },
+        {
+          "text": "必要なことを見つけている。",
+          "scene": -1,
+          "start": 211.07667,
+          "end": 212.52733
+        }
+      ],
+      "idx": 30,
+      "month": 10,
+      "first": 5006,
+      "last": 5110,
+      "start": 208.66666666666666,
+      "end": 212.52733333333333,
+      "bridge": 0,
+      "gain_db": 0.49
+    },
+    {
+      "key": "N10",
+      "event": "change",
+      "speaker": "female",
+      "original": "Audio/v003/outputs/10/voice.wav",
+      "source_span": [
+        0,
+        5.5709583333333335
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/N10-10.wav",
+      "duration": 4.653375,
+      "captions": [
+        {
+          "text": "どのアプリを接続するか。",
+          "scene": -1,
+          "start": 213.0,
+          "end": 214.7
+        },
+        {
+          "text": "どの操作で承認を求めるか。そこも重要だね。",
+          "scene": -1,
+          "start": 214.7,
+          "end": 217.65338
+        }
+      ],
+      "idx": 31,
+      "month": 10,
+      "first": 5110,
+      "last": 5232,
+      "start": 213.0,
+      "end": 217.653375,
+      "bridge": 12,
+      "gain_db": 1.61
+    },
+    {
+      "key": "H21:0:1",
+      "event": "chapter",
+      "speaker": "female",
+      "original": "Audio/v002/outputs/21-r2/voice.wav",
+      "source_span": [
+        -0.0,
+        5.98
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/H21_0_1-21-r2.wav",
+      "duration": 4.985333333333333,
+      "captions": [
+        {
+          "text": "11月、18歳以上のPlusユーザーも、\nChatGPT Spaceを利用できるようになった。",
+          "scene": 20,
+          "start": 218.58333,
+          "end": 223.56867
+        }
+      ],
+      "idx": 32,
+      "month": 11,
+      "first": 5244,
+      "last": 5388,
+      "start": 218.58333333333334,
+      "end": 223.56866666666667,
+      "bridge": 0,
+      "gain_db": 1.42
+    },
+    {
+      "key": "N15",
+      "event": "review",
+      "speaker": "male",
+      "original": "Audio/v003/outputs/15/voice.wav",
+      "source_span": [
+        0,
+        7.250958333333333
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/N15-15.wav",
+      "duration": 6.014125,
+      "captions": [
+        {
+          "text": "Claude Codeは、\nローカルの /code-review で、",
+          "scene": 21,
+          "start": 224.58333,
+          "end": 227.28333
+        },
+        {
+          "text": "デフォルトブランチ直下のREVIEW.mdを\n参照するようになった。",
+          "scene": 21,
+          "start": 227.28333,
+          "end": 230.59746
+        }
+      ],
+      "idx": 33,
+      "month": 11,
+      "first": 5388,
+      "last": 5556,
+      "start": 224.58333333333334,
+      "end": 230.59745833333335,
+      "bridge": 12,
+      "gain_db": 0.32
+    },
+    {
+      "key": "H23",
+      "event": "chapter",
+      "speaker": "female",
+      "original": "Audio/v002/outputs/23/voice.wav",
+      "source_span": [
+        0.0,
+        9.890958333333334
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/H23-23.wav",
+      "duration": 8.252666666666666,
+      "captions": [
+        {
+          "text": "12月、ChatGPTではChatとWorkのタブ統合が始まった。",
+          "scene": 22,
+          "start": 232.08333,
+          "end": 235.50833
+        },
+        {
+          "text": "推論レベルをMedium以上に設定すれば、",
+          "scene": 22,
+          "start": 235.50833,
+          "end": 237.70033
+        },
+        {
+          "text": "同じ会話の中で、\nクラウド上のファイルを編集できるよ。",
+          "scene": 22,
+          "start": 237.70033,
+          "end": 240.336
+        }
+      ],
+      "idx": 34,
+      "month": 12,
+      "first": 5568,
+      "last": 5780,
+      "start": 232.08333333333334,
+      "end": 240.336,
+      "bridge": 0,
+      "gain_db": -1.17
+    },
+    {
+      "key": "H24:0:3",
+      "event": "chapter",
+      "speaker": "male",
+      "original": "Audio/v002/outputs/24/voice.wav",
+      "source_span": [
+        0.0,
+        5.8
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/H24_0_3-24.wav",
+      "duration": 4.834958333333334,
+      "captions": [
+        {
+          "text": "Claude CodeのRemote Controlでは、",
+          "scene": 23,
+          "start": 240.91667,
+          "end": 242.60867
+        },
+        {
+          "text": "実行中のコマンドの出力を、",
+          "scene": 23,
+          "start": 242.60867,
+          "end": 243.97467
+        },
+        {
+          "text": "リアルタイムで確認できるようになった。",
+          "scene": 23,
+          "start": 243.97467,
+          "end": 245.75162
+        }
+      ],
+      "idx": 35,
+      "month": 12,
+      "first": 5780,
+      "last": 5910,
+      "start": 240.91666666666666,
+      "end": 245.751625,
+      "bridge": 0,
+      "gain_db": -0.91
+    },
+    {
+      "key": "N11",
+      "event": "rollout",
+      "speaker": "female",
+      "original": "Audio/v003/outputs/11/voice.wav",
+      "source_span": [
+        0,
+        6.810958333333334
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/N11-11.wav",
+      "duration": 5.674708333333333,
+      "captions": [
+        {
+          "text": "12月10日にClaude Duetのリサーチプレビューが終了。",
+          "scene": -1,
+          "start": 246.33333,
+          "end": 249.31333
+        },
+        {
+          "text": "14日には、dotsの提供範囲が世界に広がったよ。",
+          "scene": -1,
+          "start": 249.31333,
+          "end": 252.00804
+        }
+      ],
+      "idx": 36,
+      "month": 12,
+      "first": 5910,
+      "last": 6060,
+      "start": 246.33333333333334,
+      "end": 252.00804166666668,
+      "bridge": 0,
+      "gain_db": -0.57
+    },
+    {
+      "key": "N14",
+      "event": "control",
+      "speaker": "male",
+      "original": "Audio/v003/outputs/14/voice.wav",
+      "source_span": [
+        0,
+        6.450958333333333
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/N14-14.wav",
+      "duration": 5.386875,
+      "captions": [
+        {
+          "text": "ここが、AIアシスタントの転機だと思う。",
+          "scene": -1,
+          "start": 252.58333,
+          "end": 254.95333
+        },
+        {
+          "text": "会話の外で処理を続け、必要なときに提案する。",
+          "scene": -1,
+          "start": 254.95333,
+          "end": 257.97021
+        }
+      ],
+      "idx": 37,
+      "month": 13,
+      "first": 6060,
+      "last": 6215,
+      "start": 252.58333333333334,
+      "end": 257.97020833333335,
+      "bridge": 0,
+      "gain_db": 1.02
+    },
+    {
+      "key": "N12",
+      "event": "ending",
+      "speaker": "male",
+      "original": "Audio/v003/outputs/12-r2/voice.wav",
+      "source_span": [
+        0,
+        3.1709583333333335
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/N12-12-r2.wav",
+      "duration": 2.6152083333333334,
+      "captions": [
+        {
+          "text": "最初は、押すたびに音が変わった。",
+          "scene": -1,
+          "start": 259.04167,
+          "end": 261.65688
+        }
+      ],
+      "idx": 38,
+      "month": 13,
+      "first": 6215,
+      "last": 6295,
+      "start": 259.0416666666667,
+      "end": 261.656875,
+      "bridge": 0,
+      "gain_db": -3.43
+    },
+    {
+      "key": "N13",
+      "event": "ending",
+      "speaker": "female",
+      "original": "Audio/v003/outputs/13/voice.wav",
+      "source_span": [
+        0,
+        4.6109583333333335
+      ],
+      "tempo": 1.2,
+      "voice_path": "Audio/v003/tempo/N13-13.wav",
+      "duration": 3.809625,
+      "captions": [
+        {
+          "text": "今は私たちが押す前に、",
+          "scene": -1,
+          "start": 262.375,
+          "end": 264.065
+        },
+        {
+          "text": "AIのほうから知らせてくれるようになったね。",
+          "scene": -1,
+          "start": 264.065,
+          "end": 266.18462
+        }
+      ],
+      "idx": 39,
+      "month": 13,
+      "first": 6295,
+      "last": 6480,
+      "start": 262.375,
+      "end": 266.184625,
+      "bridge": 0,
+      "gain_db": -2.92
+    }
+  ],
+  "audio": {
+    "credit": "甘茶の音楽工房「日々是好日」",
+    "sha256": "c665e20b826b5a13a9ea26500cf8a68cd0dbd81b2a7126a38d1409a31c4b7abf",
+    "profile": "explanation_v1",
+    "onset": 13.25,
+    "loops": 3,
+    "notify": 263.875,
+    "click": 269.375,
+    "scale": 0.9226146160532112,
+    "loudness": {
+      "input_i": "-15.58",
+      "input_tp": "-2.29",
+      "input_lra": "3.60",
+      "input_thresh": "-26.34",
+      "output_i": "-15.59",
+      "output_tp": "-2.30",
+      "output_lra": "3.50",
+      "output_thresh": "-26.34",
+      "normalization_type": "dynamic",
+      "target_offset": "0.09"
+    }
+  }
+}

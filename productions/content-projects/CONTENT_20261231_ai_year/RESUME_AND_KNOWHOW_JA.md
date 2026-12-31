@@ -3,7 +3,24 @@
 
 ## 現在地と次の作業
 
-横長の最新動画は year-full v002。新パターン year-full v003 は[5ページの構成案](v003-plan/PLAN_JA.md)まで。別途、v002を基にした [year-short v001](short-v001/EDITING_REVIEW_JA.md) が技術確認済み。次は長尺構成の確認とショートの本人試聴。新長尺の生成、公開とmainへの統合は行っていない。
+2026年12月31日。最新は [year-full v003 横長特集](v003/EDITING_REVIEW_JA.md) と [year-short v002 縦型等倍](short-v002/EDITING_REVIEW_JA.md)。両方とも検査済みの非公開試写候補。長尺の構成は承認済み。次は本人による長尺の試聴と[従来の1.2倍版](short-v001/EDITING_REVIEW_JA.md)とのショートの比較。スマホでの再生、完成品の採用、投稿は未確認。記事は未公開。
+
+### 2026年12月31日の追加依頼と反映範囲
+
+> ショート版は以前と同じ構成で、ナレーションも等倍でお願いしたい。比較に使いたいので
+
+> 先ほどの構成を承認しますので、動画にしてください。
+
+Studio CLIのrevision 11に等倍ショートの変更依頼を保存。12で旧提案の長尺部分だけを year-v003-full に複製し、13に長尺承認の原文、14にこの構成の採用を記録。再読で対象が year-full のみと確認。ショートの採用と動画の公開許可は対象外。
+
+- 横長 v003「この音も、AIが作った。」は270.000秒。1.2倍、男女の会話40区間、5音のデモ、感謝、24件の月別更新、11本のアイキャッチ、dotsとClaude Duetのテスター事例、赤いボタンの承認。冬服の二人と保有音源を継承。17発話を新規収録し、うち4件を録り直し。声と発音、月別の引用、全6,480フレームの復号、字幕90枚、ラウドネスと縮小サムネイルを確認。[台本](v003/timeline.json) ／ [投稿案](v003/YOUTUBE_JA.md) ／ [草稿](v003/article-v003.md) ／ [公式引用](v003/quotes/README_JA.md) ／ [検査](v003/qc.json) ／ [再現](v003/ARCHITECTURE.md) ／ [処理図](v003/ARCHITECTURE_DIAGRAM.md) ／ [入力](v003/inputs.json)
+- 縦型 v002「チャットを閉じても処理が続く？ 2026年の進化12選」は69.958秒。比較元の59.208秒から10.750秒増。14本の同じ収録原音を等倍使用。台詞と改行、構成、11本の月替わり、BGM、タイトル、概要、サムネイルを維持。口の動き、字幕、発話中の減音を調整。新規生成API利用なし。1,679フレーム全復号、34画面と縮小サムネイル、全編音声を確認。[比較結果](short-v002/comparison.json) ／ [投稿案](short-v002/YOUTUBE_JA.md) ／ [記事継承](short-v001/ARTICLE_JA.md) ／ [再現](short-v002/ARCHITECTURE.md) ／ [処理図](short-v002/ARCHITECTURE_DIAGRAM.md)
+- E:/CodexMedia/Projects/AIYear2026/Exports 以下の v003/AI-2026-v003.mp4 と short-v002/AI-2026-Short-v002.mp4 が試写本体。各動画と同じ接頭辞の -thumbnail.jpg、-title.txt、-description.txt、-ja.srt を同梱。Drive「動画・ブログ制作レビュー」の「2026-12-31　ChatGPTとClaude Codeの一年｜長尺 v003｜Sound・dots・Claude Duet」と「2026-12-31　ChatGPTとClaude Codeの一年｜ショート v002｜等倍比較用」へ各5点を非公開保存し、名称・親・容量・MD5・ダウンロード可否を照合。証跡は Source/{v003,short-v002}/drive-delivery.json。旧2版10ファイルのハッシュ一致。Content ID登録なし。
+- 共通規約を見直し、速度設定を案件別に扱う現行規則を維持。比較時の録音・固定尺・改行の扱いをノウハウ総覧に追記。アプリ本体と共通CLIの利用方法は変更なし。
+
+## 以前の版と構成段階の経緯
+
+以下は構成案提出時点の履歴。[5ページの構成案](v003-plan/PLAN_JA.md)の未着手項目は上記v003で映像化した。
 
 ### 2026年12月31日の依頼
 

@@ -1,0 +1,287 @@
+{
+  "movie": {
+    "bytes": 18618761,
+    "sha256": "32fd2645ed187dd36119af1c70d1d0f9b70adee99125ea4f1c38cf97872fd8f8"
+  },
+  "stream": {
+    "codec_name": "h264",
+    "profile": "Main",
+    "width": 1920,
+    "height": 1080,
+    "pix_fmt": "yuv420p",
+    "color_range": "tv",
+    "color_space": "bt709",
+    "r_frame_rate": "24/1",
+    "time_base": "1/24000",
+    "start_time": "0.000000",
+    "duration": "9.000000",
+    "nb_frames": "216",
+    "color_transfer": "unknown",
+    "color_primaries": "unknown"
+  },
+  "frames": 216,
+  "inspection": [
+    0,
+    9,
+    10,
+    33,
+    34,
+    44,
+    58,
+    82,
+    89,
+    90,
+    96,
+    112,
+    133,
+    134,
+    135,
+    147,
+    181,
+    203,
+    204,
+    215
+  ],
+  "warm_pixels": {
+    "9": 14538,
+    "10": 49290,
+    "11": 40361,
+    "33": 14513,
+    "34": 49935,
+    "35": 40954,
+    "57": 14582,
+    "58": 49888,
+    "59": 41173,
+    "81": 14598,
+    "82": 49810,
+    "83": 40897
+  },
+  "brightness": {
+    "133": 101.36,
+    "134": 217.269,
+    "135": 185.793,
+    "203": 149.69,
+    "204": 182.57,
+    "205": 149.608
+  },
+  "samples_per_frame": 1000,
+  "repeat_mae_max": 0.749,
+  "first_second_silent": true,
+  "shot_timing": "0-89 switch; 90-215 orbital camera; 134 ignition; 204 departure",
+  "isolated_onsets": {
+    "camera": {
+      "measured_sample_24k": 33990,
+      "delta_ms": -0.417
+    },
+    "game": {
+      "measured_sample_24k": 58000,
+      "delta_ms": 0.0
+    },
+    "lock": {
+      "measured_sample_24k": 82054,
+      "delta_ms": 2.25
+    },
+    "charge": {
+      "measured_sample_24k": 96001,
+      "delta_ms": 0.042
+    },
+    "launch": {
+      "measured_sample_24k": 134000,
+      "delta_ms": 0.0
+    }
+  },
+  "audio": {
+    "sr": 24000,
+    "stereo": true,
+    "intro_trim_db": -1.8,
+    "inputs": [
+      {
+        "name": "camera",
+        "frame": 34,
+        "time": 1.4166666666666667,
+        "attack_24k": 34000,
+        "file_sha256": "170c063d519cdbb3c16c8518dd031ccdc13c38cf9e1e335eac7a579b9523b7f1",
+        "slice_48k": [
+          27682,
+          55042
+        ],
+        "gain_db": 10.0,
+        "start_sample_48k": 65600,
+        "attack_sample_48k": 30082,
+        "fade_out_s": 0.035
+      },
+      {
+        "name": "game",
+        "frame": 58,
+        "time": 2.4166666666666665,
+        "attack_24k": 58000,
+        "file_sha256": "baab537e28f259770fe8382f29b076205e4a92b2f2d79a80d51c3260b05c5638",
+        "slice_48k": [
+          0,
+          11522
+        ],
+        "gain_db": 3.5,
+        "start_sample_48k": 115998,
+        "attack_sample_48k": 2,
+        "fade_out_s": 0.05
+      },
+      {
+        "name": "lock",
+        "frame": 82,
+        "time": 3.4166666666666665,
+        "attack_24k": 82000,
+        "file_sha256": "a1ba91969c9e383269203af717a8d63fc508c3d5b40a27912795c1f7721fc53c",
+        "slice_48k": [
+          44636,
+          66716
+        ],
+        "gain_db": 6.0,
+        "start_sample_48k": 161600,
+        "attack_sample_48k": 47036,
+        "fade_out_s": 0.065
+      },
+      {
+        "name": "charge",
+        "frame": 96,
+        "time": 4.0,
+        "attack_24k": 96000,
+        "file_sha256": "9e3e0ca1138741667cca247bc3ca2f0398d5d7c4db2b91e7db9d002838452111",
+        "slice_48k": [
+          0,
+          93232
+        ],
+        "gain_db": 1.8,
+        "start_sample_48k": 180368,
+        "attack_sample_48k": 11632,
+        "fade_out_s": 0.095
+      },
+      {
+        "name": "launch",
+        "frame": 134,
+        "time": 5.583333333333333,
+        "attack_24k": 134000,
+        "file_sha256": "519b9fa853dc34463c82fa2e5a9a5151d608d3666a97f0a8ae459b418faeaf18",
+        "slice_48k": [
+          182,
+          166582
+        ],
+        "gain_db": 2.25,
+        "start_sample_48k": 265600,
+        "attack_sample_48k": 2582,
+        "fade_out_s": 0.56
+      },
+      {
+        "name": "click",
+        "source": "lock",
+        "source_sample_48k": 46316,
+        "source_count_48k": 13536,
+        "gain_db": 4.0
+      },
+      {
+        "name": "notify",
+        "source": "game",
+        "source_sample_48k": 0,
+        "source_count_48k": 11232,
+        "gain_db": 2.0
+      },
+      {
+        "name": "tick",
+        "source": "game",
+        "source_sample_48k": 866,
+        "source_count_48k": 3648,
+        "gain_db": -3.0
+      }
+    ],
+    "outputs": {
+      "intro": {
+        "sha256": "0e554a407c3e224c7a5e91517007cf5e3c284bfb7d0ef65b301593364ac3fb79",
+        "bytes": 864044,
+        "peak_dbfs": -2.786,
+        "duration": 9.0,
+        "samples": 216000,
+        "onset_5pct": 33990
+      },
+      "click": {
+        "sha256": "68fc262f017e83914870fdec4d18da8e7f45127a76102a201dbaabac90bd9568",
+        "bytes": 27116,
+        "peak_dbfs": -2.525,
+        "duration": 0.282,
+        "samples": 6768,
+        "onset_5pct": 434
+      },
+      "notify": {
+        "sha256": "e1f86f30e3eceda07202004c92e086e4294cf39ac73956674265d1cde913b1c7",
+        "bytes": 22508,
+        "peak_dbfs": -8.626,
+        "duration": 0.234,
+        "samples": 5616,
+        "onset_5pct": 1
+      },
+      "tick": {
+        "sha256": "92239a1fb8e499862f955a68b5f0a55d12f9417c01ce8ef75c776c73bb051794",
+        "bytes": 7340,
+        "peak_dbfs": -13.626,
+        "duration": 0.076,
+        "samples": 1824,
+        "onset_5pct": 29
+      }
+    }
+  },
+  "render": {
+    "moderngl": "5.13.0",
+    "gpu": "NVIDIA GeForce RTX 3070 Ti/PCIe/SSE2",
+    "source": [
+      {
+        "path": "productions/content-projects/CONTENT_20261231_codex_sound_next/film/switch.glsl",
+        "bytes": 9101,
+        "sha256": "0ee5653fecb5124f39b3d590ca3a411c4b2fbe7058084da3227c12375743358f"
+      },
+      {
+        "path": "productions/content-projects/CONTENT_20261231_codex_sound_next/film/buttons.py",
+        "bytes": 2911,
+        "sha256": "ac578bc37879a8ae8d106465908c58d731c915c3921b32942a114206f82413d5"
+      },
+      {
+        "path": "productions/content-projects/CONTENT_20261231_codex_sound_next/film/launch/body.vert",
+        "bytes": 229,
+        "sha256": "78285302500a9914c2f571d1ac706b20dd86a15456c9dc91672f69a274f4e190"
+      },
+      {
+        "path": "productions/content-projects/CONTENT_20261231_codex_sound_next/film/launch/common.glsl",
+        "bytes": 659,
+        "sha256": "15289b148c16f160bf7efb6690de8623f7b01aceed061de90c5e120a28604181"
+      },
+      {
+        "path": "productions/content-projects/CONTENT_20261231_codex_sound_next/film/launch/grade.frag",
+        "bytes": 1941,
+        "sha256": "7d6720df891c25ec76ff903c149c803afed8c757c25e44aa1a5167abd175bb8b"
+      },
+      {
+        "path": "productions/content-projects/CONTENT_20261231_codex_sound_next/film/launch/render.py",
+        "bytes": 3443,
+        "sha256": "32a6d4c034f1e650e363613a6875e79cdf5aebdac0d674454da45fb4b9d927fe"
+      },
+      {
+        "path": "productions/content-projects/CONTENT_20261231_codex_sound_next/film/launch/sky.frag",
+        "bytes": 2653,
+        "sha256": "6fb235e8a6dcb2a74d7c5ea5447010af0188c38dff6ca52c5d75d37f54dd2cce"
+      },
+      {
+        "path": "productions/content-projects/CONTENT_20261231_codex_sound_next/film/launch/vehicle.frag",
+        "bytes": 1263,
+        "sha256": "4f012d5053d5993e6588f55868bc25367d8f292fd06ba0412fc62bdd27bbbeac"
+      },
+      {
+        "path": "productions/content-projects/CONTENT_20261231_codex_sound_next/film/launch/vehicle.py",
+        "bytes": 4695,
+        "sha256": "260940027dd83d0e2ef08db467c4524813279ed3c75d525714f29c56b58a078d"
+      }
+    ]
+  },
+  "font": {
+    "bytes": 9589900,
+    "sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f"
+  },
+  "button_poses": 26,
+  "user_approved_movie": false
+}
