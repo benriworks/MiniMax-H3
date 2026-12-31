@@ -202,44 +202,96 @@ def validate_shots(shots, engine, project_dir):
     return problems
 
 
-def decode_latents(pipe, latents):
-    """Denormalize and decode like WanPipeline does, on the GPU only.
+def free_gpu(pipe=None):
+    """Drop everything a finished or failed step may still hold on the GPU.
 
-    2026-12-06 Colab L4: a slow fallback let a 121-frame 704x1280 shot run ~21 h without
-    finishing. Now: fp32 on GPU, then bf16 on GPU, then fail fast. latents.pt is already
-    saved, so a failed decode can be redone later with decode_saved() on a bigger GPU.
+    A decode that fails half way leaves its per-layer frame cache on the VAE (gigabytes at 704x1280),
+    because diffusers only clears it after a successful decode.
     """
     import gc
     import torch
-    vae = pipe.vae
-    if hasattr(pipe, "maybe_free_model_hooks"):
-        pipe.maybe_free_model_hooks()  # push the transformer/text encoder off the GPU first
+    if pipe is not None:
+        if hasattr(pipe.vae, "clear_cache"):
+            pipe.vae.clear_cache()
+        if hasattr(pipe, "maybe_free_model_hooks"):
+            pipe.maybe_free_model_hooks()  # push the transformer/text encoder off the GPU
     gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+
+
+def decode_in_two_tiles(vae, z, overlap=16):
+    """Decode two overlapping halves along the longer side and blend them. Needs ~60% of the memory.
+
+    Uses the VAE's normal decode for each half; its own tiled_decode is broken for Wan 2.2.
+    """
+    import torch
+    axis = 3 if z.shape[3] >= z.shape[4] else 4
+    length = z.shape[axis]
+    overlap = min(overlap, length // 2)
+    size = (length + overlap + 1) // 2
+    first = vae.decode(z.narrow(axis, 0, size), return_dict=False)[0].float().cpu()
+    second = vae.decode(z.narrow(axis, length - size, size), return_dict=False)[0].float().cpu()
+    scale = first.shape[axis] // size
+    start, shared = (length - size) * scale, (2 * size - length) * scale
+    shape = [1] * first.ndim
+    shape[axis] = shared
+    ramp = ((torch.arange(shared) + 0.5) / shared).view(shape)
+    seam = first.narrow(axis, start, shared) * (1 - ramp) + second.narrow(axis, 0, shared) * ramp
+    rest = second.narrow(axis, shared, second.shape[axis] - shared)
+    return torch.cat([first.narrow(axis, 0, start), seam, rest], dim=axis)
+
+
+def decode_plan(pixels, free_gib):
+    """Which decodes to try, best first. free_gib=None means CPU."""
+    if free_gib is None:
+        return [("fp32", False)]
+    # Live tensors + weights at 704x1280: fp32 20.8 GiB, bf16 10.4 GiB. An L4 has 22 GiB, and fp32
+    # ran out there on 2027-01-01, so only try fp32 with clear headroom.
+    need_fp32 = 26 * pixels / (704 * 1280)
+    return ([("fp32", False)] if free_gib >= need_fp32 else []) + [("bf16", False), ("bf16", True)]
+
+
+def decode_latents(pipe, latents):
+    """Denormalize and decode like WanPipeline does, on the GPU only (CPU only without a GPU).
+
+    Fails fast instead of falling back to the CPU: on 2026-12-06 a 121-frame shot hung ~21 h.
+    latents.pt is already saved, so a failed decode can be redone with decode_saved().
+    """
+    import torch
+    vae = pipe.vae
+    dtypes = {"fp32": torch.float32, "bf16": torch.bfloat16}
     device = "cuda" if torch.cuda.is_available() else "cpu"
     home = next(vae.parameters()).device
-    last = None
+    latents = latents.detach().to("cpu")
+    free_gpu(pipe)
+    free_gib = torch.cuda.mem_get_info()[0] / 2**30 if device == "cuda" else None
+    scale = vae.config.scale_factor_spatial
+    errors = []
+
+    def attempt(dtype, tiled):  # its own frame, so a failed attempt keeps no tensors alive
+        vae.to(device=device, dtype=dtype)
+        z = latents.to(device=device, dtype=dtype)
+        shape = (1, vae.config.z_dim, 1, 1, 1)
+        mean = torch.tensor(vae.config.latents_mean).view(shape).to(device, dtype)
+        std = torch.tensor(vae.config.latents_std).view(shape).to(device, dtype)
+        with torch.inference_mode():
+            z = z * std + mean
+            video = decode_in_two_tiles(vae, z) if tiled else vae.decode(z, return_dict=False)[0]
+        return pipe.video_processor.postprocess_video(video.float().cpu(), output_type="pil")[0]
+
     try:
-        for label, dtype in (("fp32", torch.float32), ("bf16", torch.bfloat16)):
+        for name, tiled in decode_plan(latents.shape[3] * latents.shape[4] * scale**2, free_gib):
+            label = f"{device}_{name}" + ("_2tiles" if tiled else "")
             try:
-                if device == "cuda":
-                    torch.cuda.empty_cache()
-                vae.to(device=device, dtype=dtype)
-                z = latents.to(device=device, dtype=dtype)
-                mean = torch.tensor(vae.config.latents_mean).view(1, vae.config.z_dim, 1, 1, 1).to(device, dtype)
-                inv_std = 1.0 / torch.tensor(vae.config.latents_std).view(1, vae.config.z_dim, 1, 1, 1).to(device, dtype)
-                with torch.inference_mode():
-                    video = vae.decode(z / inv_std + mean, return_dict=False)[0]
-                frames = pipe.video_processor.postprocess_video(video.float(), output_type="pil")[0]
-                return frames, f"{device}_{label}"
+                return attempt(dtypes[name], tiled), label
             except torch.cuda.OutOfMemoryError as exc:
-                last = exc
-                z = video = None
-                gc.collect()
-        raise RuntimeError("decode out of GPU memory; latents.pt kept for decode_saved()") from last
+                errors.append(f"{label}: {str(exc)[:300]}")  # text only: exc would pin GPU tensors
+            free_gpu(pipe)  # after the except block, once the traceback is gone
+        raise RuntimeError("decode out of GPU memory; latents.pt kept for decode_saved(). " + " | ".join(errors))
     finally:
         vae.to(device=home, dtype=torch.float32)
-        if device == "cuda":
-            torch.cuda.empty_cache()
+        free_gpu(pipe)
 
 
 def decode_saved(take_dir, engine, want_i2v=False):
@@ -248,9 +300,8 @@ def decode_saved(take_dir, engine, want_i2v=False):
     take = Path(take_dir)
     rec = json.loads((take / "generation.json").read_text(encoding="utf-8"))
     pipe = engine.pipe(want_i2v)
-    latents = torch.load(take / "latents.pt")
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    frames, how = decode_latents(pipe, latents.to(device))
+    latents = torch.load(take / "latents.pt", map_location="cpu")
+    frames, how = decode_latents(pipe, latents)
     video = take / "output.mp4"
     if video.exists():
         raise FileExistsError(f"{video} already exists")
@@ -303,7 +354,8 @@ def render_shot(engine, shot, project_dir, takes_root):
             latents = pipe(**kwargs).frames
         record["inference_seconds"] = round(time.monotonic() - t0, 1)
         # Keep the expensive denoised latents so a decode failure never costs a re-render.
-        torch.save(latents.detach().to("cpu"), take / "latents.pt")
+        latents = latents.detach().to("cpu")
+        torch.save(latents, take / "latents.pt")
         t1 = time.monotonic()
         frames, record["decode"] = decode_latents(pipe, latents)
         record["decode_seconds"] = round(time.monotonic() - t1, 1)
@@ -321,6 +373,9 @@ def render_shot(engine, shot, project_dir, takes_root):
     except Exception as exc:
         record.update(status="failed", error=f"{type(exc).__name__}: {exc}",
                       traceback=traceback.format_exc(limit=6))
+    free_gpu(engine.active)  # a failed shot must not starve the next one
+    if torch.cuda.is_available():
+        record["gpu_free_gib_after"] = round(torch.cuda.mem_get_info()[0] / 2**30, 2)
     record["finished_at"] = now_jst()
     record["total_seconds"] = round(time.monotonic() - t0, 1)
     (take / "generation.json").write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
