@@ -1,0 +1,29 @@
+{
+  "job": "compare-l4-32f8677d8bff-wan22-a1",
+  "file": "output.mp4",
+  "bytes": 1050277,
+  "sha256": "5ecc175e26c5829ebab7450adfd99843e74921bbb56784e1811e1f47a58dda1f",
+  "model": "Wan2.2-I2V-A14B",
+  "gpu": "NVIDIA L4",
+  "width": 576,
+  "height": 768,
+  "frames": 81,
+  "fps": 16,
+  "duration_s": 5.0625,
+  "seconds": 456.572,
+  "source_sha256": "2f42cb2cb04dbb207a923935b388f34a1d6ed9c8e113ce24cc400a01fea3026a",
+  "weights_repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+  "weights_revision": "5df3a4a3ed0628002308022198249dbbbd045d09",
+  "weight_bytes": 38033162727,
+  "comfy_revision": "30c259cac8c08ff8d015f9aff3151cb525c9b702",
+  "workflow_url": "https://raw.githubusercontent.com/Comfy-Org/workflow_templates/e0f557447323530e50be99fc3b2208a275d9ae78/templates/video_wan2_2_14B_flf2v.json",
+  "branch": "official fp8_scaled + LightX2V 4-step LoRA",
+  "seeds": [
+    284957,
+    284958
+  ],
+  "generated_frames_per_segment": 41,
+  "steps_per_segment": 4,
+  "edit": "native 16fps, one shared boundary frame omitted",
+  "added_hold_frames": 0
+}

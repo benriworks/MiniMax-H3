@@ -1,0 +1,10 @@
+[
+ {"id": "haino_s01_hood_off", "preset": "draft", "aspect": "portrait", "seed": 31801,
+  "first_frame": "inputs/film-03-hood-off.jpg",
+  "prompt": "A young Japanese woman with short black hair and soot-smudged cheeks stands on a concrete rooftop at dusk, wearing a charcoal hoodie and black fingerless gloves. She finishes pushing the hood back with her right hand, lowers her arm, exhales slowly, then turns her head toward the left as if hearing footsteps behind a stairwell door. Tense, quiet moment. Static vertical medium shot, city lights glowing in the blue-orange twilight behind her, light wind moving her hair. Realistic cinematic film look, natural motion.",
+  "note": "灰の街 本編0:18 フードを取る凪 の続き。Colab L4 初回テスト (draft)"},
+ {"id": "haino_s01_hood_off", "preset": "final", "aspect": "portrait", "seed": 31801,
+  "first_frame": "inputs/film-03-hood-off.jpg",
+  "prompt": "A young Japanese woman with short black hair and soot-smudged cheeks stands on a concrete rooftop at dusk, wearing a charcoal hoodie and black fingerless gloves. She finishes pushing the hood back with her right hand, lowers her arm, exhales slowly, then turns her head toward the left as if hearing footsteps behind a stairwell door. Tense, quiet moment. Static vertical medium shot, city lights glowing in the blue-orange twilight behind her, light wind moving her hair. Realistic cinematic film look, natural motion.",
+  "note": "灰の街 本編0:18 フードを取る凪 の続き。Colab L4 初回テスト (final 5秒)"}
+]
