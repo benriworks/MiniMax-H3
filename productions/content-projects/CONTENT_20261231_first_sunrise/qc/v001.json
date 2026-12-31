@@ -1,0 +1,446 @@
+{
+  "version": "v001",
+  "file": "sunrise-v01.mp4",
+  "bytes": 26469555,
+  "sha256": "77e0c68cdd3e54cb7e8837e4ab1c4ef2427ce8d91dd8eb8dac61f634abdf2f5b",
+  "failures": [],
+  "streams": {
+    "video_s": 29,
+    "audio_s": 29,
+    "decoded_pts": 870,
+    "max_pts_error_ms": 0.00033,
+    "dimensions": [
+      1080,
+      1920
+    ],
+    "fps": "30/1",
+    "color": "bt709",
+    "video": "h264",
+    "audio": "aac",
+    "sr": 48000
+  },
+  "skill": {
+    "status": "completed",
+    "lufs": -15.13,
+    "dbtp": -2.33,
+    "review": {
+      "dropouts": "WARN 11: 4.97s (467 ms), 6.90s (270 ms), 8.85s (381 ms), 10.19s (272 ms), 12.19s (829 ms) ..."
+    }
+  },
+  "video": {
+    "frames": 870,
+    "black_candidates": [],
+    "static_ranges_0_5s": [],
+    "sampled": 36,
+    "min_mean_luma": 33.227,
+    "max_mean_luma": 75.995,
+    "delta_p0_p50_p100": [
+      0.0402,
+      0.546,
+      13.3452
+    ]
+  },
+  "text": {
+    "count": 34,
+    "bounds": [
+      90,
+      174,
+      870,
+      1589
+    ],
+    "smallest_size": 33,
+    "potential_overlap": [
+      [
+        "太陽が高い昼",
+        "光の通り道を",
+        161,
+        164
+      ],
+      [
+        "太陽が高い昼",
+        "比べてみよう",
+        161,
+        164
+      ],
+      [
+        "青い光ほど",
+        "太陽が低い日の出",
+        386,
+        389
+      ],
+      [
+        "空気の分子に当たって",
+        "大気を斜めに",
+        386,
+        389
+      ],
+      [
+        "いろいろな方向へ散乱",
+        "長く通る",
+        386,
+        389
+      ],
+      [
+        "まっすぐ届く光は",
+        "波長の短い",
+        554,
+        555
+      ],
+      [
+        "赤みが目立つ",
+        "青い光ほど",
+        554,
+        555
+      ],
+      [
+        "青い光も一部は届く",
+        "空気の分子に当たって",
+        554,
+        555
+      ],
+      [
+        "青い光も一部は届く",
+        "いろいろな方向へ散乱",
+        554,
+        555
+      ]
+    ]
+  },
+  "audio": {
+    "stem_error_lsb": 1,
+    "voice": [
+      {
+        "id": "line-1",
+        "start": 0.201479,
+        "end": 2.323917,
+        "frames": [
+          6,
+          70
+        ],
+        "master_lag_samples": 0,
+        "master_corr": 0.999884,
+        "voice_lag_samples": 0,
+        "voice_corr": 0.953977,
+        "voice_over_fx_db": 9.43
+      },
+      {
+        "id": "line-2",
+        "start": 2.8395,
+        "end": 4.901708,
+        "frames": [
+          85,
+          147
+        ],
+        "master_lag_samples": 0,
+        "master_corr": 0.999999,
+        "voice_lag_samples": 0,
+        "voice_corr": 0.999955,
+        "voice_over_fx_db": 40.36
+      },
+      {
+        "id": "line-3",
+        "start": 5.519979,
+        "end": 8.796188,
+        "frames": [
+          166,
+          264
+        ],
+        "master_lag_samples": 0,
+        "master_corr": 0.999999,
+        "voice_lag_samples": 0,
+        "voice_corr": 0.998945,
+        "voice_over_fx_db": 26.74
+      },
+      {
+        "id": "line-4",
+        "start": 9.362812,
+        "end": 12.149146,
+        "frames": [
+          281,
+          364
+        ],
+        "master_lag_samples": 0,
+        "master_corr": 0.999999,
+        "voice_lag_samples": 0,
+        "voice_corr": 0.99731,
+        "voice_over_fx_db": 22.65
+      },
+      {
+        "id": "line-5",
+        "start": 13.053708,
+        "end": 17.995812,
+        "frames": [
+          392,
+          540
+        ],
+        "master_lag_samples": 0,
+        "master_corr": 0.999997,
+        "voice_lag_samples": 0,
+        "voice_corr": 0.998746,
+        "voice_over_fx_db": 25.68
+      },
+      {
+        "id": "line-6",
+        "start": 18.604417,
+        "end": 22.690208,
+        "frames": [
+          558,
+          681
+        ],
+        "master_lag_samples": 0,
+        "master_corr": 0.999999,
+        "voice_lag_samples": 0,
+        "voice_corr": 0.998582,
+        "voice_over_fx_db": 25.46
+      },
+      {
+        "id": "line-7",
+        "start": 23.454812,
+        "end": 27.513167,
+        "frames": [
+          704,
+          825
+        ],
+        "master_lag_samples": 0,
+        "master_corr": 0.999932,
+        "voice_lag_samples": 0,
+        "voice_corr": 0.966456,
+        "voice_over_fx_db": 10.92
+      }
+    ],
+    "effects_cues": 12,
+    "min_effects_corr": 0.99727,
+    "max_effects_lag_samples": 0,
+    "mix_sha256": "23a52f4155effd4f6741783632b7ee1a2ce4bc7e56ad6b99fa9ee94d9400fc93"
+  },
+  "pauses": {
+    "count": 11,
+    "master_count": 11,
+    "max_edge_error_samples": 0,
+    "runs_seconds": [
+      [
+        4.96717,
+        5.43452
+      ],
+      [
+        6.89856,
+        7.16833
+      ],
+      [
+        8.84908,
+        9.23002
+      ],
+      [
+        10.19029,
+        10.46204
+      ],
+      [
+        12.1945,
+        13.0236
+      ],
+      [
+        13.91517,
+        14.17467
+      ],
+      [
+        16.13694,
+        16.40548
+      ],
+      [
+        18.04679,
+        18.43456
+      ],
+      [
+        19.32862,
+        19.36667
+      ],
+      [
+        20.9584,
+        21.21706
+      ],
+      [
+        22.72623,
+        22.81248
+      ]
+    ],
+    "decoded_sha256": "39eaa8280a3ef11846d0505ce1875a39c7c8af0e6efcfc610690bcdde2c7574b"
+  },
+  "light_rgb": {
+    "208": {
+      "site": [
+        250,
+        226,
+        146
+      ],
+      "noon": [
+        251,
+        231,
+        157
+      ],
+      "morning_entry": [
+        32,
+        81,
+        158
+      ],
+      "morning_exit": [
+        101,
+        241,
+        250
+      ]
+    },
+    "246": {
+      "site": [
+        250,
+        226,
+        146
+      ],
+      "noon": [
+        251,
+        231,
+        156
+      ],
+      "morning_entry": [
+        32,
+        81,
+        157
+      ],
+      "morning_exit": [
+        103,
+        241,
+        250
+      ]
+    },
+    "327": {
+      "site": [
+        249,
+        185,
+        125
+      ],
+      "noon": [
+        244,
+        249,
+        252
+      ],
+      "morning_entry": [
+        254,
+        249,
+        219
+      ],
+      "morning_exit": [
+        244,
+        119,
+        67
+      ]
+    },
+    "379": {
+      "site": [
+        241,
+        80,
+        74
+      ],
+      "noon": [
+        244,
+        249,
+        253
+      ],
+      "morning_entry": [
+        254,
+        249,
+        219
+      ],
+      "morning_exit": [
+        242,
+        120,
+        67
+      ]
+    },
+    "468": {
+      "site": [
+        241,
+        79,
+        75
+      ],
+      "noon": [
+        40,
+        76,
+        148
+      ],
+      "morning_entry": [
+        60,
+        88,
+        101
+      ],
+      "morning_exit": [
+        242,
+        121,
+        66
+      ]
+    },
+    "532": {
+      "site": [
+        241,
+        80,
+        75
+      ],
+      "noon": [
+        40,
+        76,
+        148
+      ],
+      "morning_entry": [
+        229,
+        249,
+        229
+      ],
+      "morning_exit": [
+        240,
+        125,
+        68
+      ]
+    },
+    "615": {
+      "site": [
+        242,
+        80,
+        75
+      ],
+      "noon": [
+        57,
+        78,
+        150
+      ],
+      "morning_entry": [
+        235,
+        250,
+        227
+      ],
+      "morning_exit": [
+        238,
+        58,
+        39
+      ]
+    },
+    "651": {
+      "site": [
+        241,
+        80,
+        75
+      ],
+      "noon": [
+        57,
+        78,
+        151
+      ],
+      "morning_entry": [
+        236,
+        251,
+        227
+      ],
+      "morning_exit": [
+        239,
+        60,
+        42
+      ]
+    }
+  }
+}

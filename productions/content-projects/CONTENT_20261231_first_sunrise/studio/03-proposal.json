@@ -1,0 +1,19 @@
+{
+  "operation_id": "sunrise_proposal_20261231",
+  "expected_revision": 2,
+  "data": {
+    "proposal_id": "sunrise_v01",
+    "count_reason": "1本で初日の出の問いに答え、同じ理由で夕日も赤く見えるところまで伝える。",
+    "episodes": [
+      {
+        "episode_id": "sunrise_short",
+        "title": "なぜ、初日の出は赤いのか？",
+        "overview": "海の日の出から地球へ引き、太陽の高い昼と日の出で光の通り道を対比した後、海に戻る。",
+        "intended_message": "大気を長く進む間に波長の短い青い光がさまざまな方向へ散らばり、まっすぐ届く光では赤い成分が目立つ。",
+        "demo_idea": "観測点は動かさず、昼と朝に大気の中を通る長さの違いと光の進む方向をCGで描く。縮尺どおりでない旨も記載。",
+        "duration_seconds": 29,
+        "article_role": "昼と朝の図を並べて光路をたどり、別の方向に散った光と青空の関係を説明する。"
+      }
+    ]
+  }
+}

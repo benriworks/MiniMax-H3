@@ -1,0 +1,9 @@
+{
+  "operation_id": "sunrise_accept_20261231",
+  "expected_revision": 4,
+  "data": {
+    "proposal_id": "sunrise_v01",
+    "feedback_id": "sunrise_brief",
+    "confirm_acceptance": true
+  }
+}

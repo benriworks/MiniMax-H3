@@ -1,0 +1,576 @@
+{
+  "v001": {
+    "edition": "v001",
+    "source": "take-03",
+    "channels": 2,
+    "rate": 48000,
+    "samples": 1392000,
+    "lines": [
+      {
+        "id": "line-1",
+        "voice": "Haruka",
+        "rate": 0.96,
+        "pitch": 1.07,
+        "start": 0.2,
+        "end": 2.65,
+        "display": "初日の出、どうして赤いの？",
+        "text": "はつひので、どうして赤いの？",
+        "sample_rate": 16000,
+        "source_sha256": "84f851f2b6d21f6fe1c29719aca0a456f99c43664ae7a5f86aeffff898813e87",
+        "source_bytes": 97080,
+        "raw_seconds": 3.0323125,
+        "source_range": [
+          1618,
+          36725
+        ],
+        "placed_sample": 8640,
+        "onset_s": 0.201479,
+        "offset_s": 2.323917,
+        "actual_pcm_s": [
+          0.200688,
+          2.323938
+        ],
+        "speech_minus_fx_rms_db": 9.42
+      },
+      {
+        "id": "line-2",
+        "voice": "Haruka",
+        "rate": 0.93,
+        "pitch": 1.035,
+        "start": 2.83,
+        "end": 5.36,
+        "display": "光の通り道を比べてみよう。",
+        "text": "光の通り道を比べてみよう。",
+        "sample_rate": 16000,
+        "source_sha256": "515e1bc2cff65840e1999b671d1e712f9b67b6d478bf9ecb4beee72b5bbb44ab",
+        "source_bytes": 97302,
+        "raw_seconds": 3.03925,
+        "source_range": [
+          1657,
+          36314
+        ],
+        "placed_sample": 134880,
+        "onset_s": 2.8395,
+        "offset_s": 4.901708,
+        "actual_pcm_s": [
+          2.8395,
+          4.901708
+        ],
+        "speech_minus_fx_rms_db": 40.36
+      },
+      {
+        "id": "line-3",
+        "voice": "Haruka",
+        "rate": 1,
+        "pitch": 1.01,
+        "start": 5.52,
+        "end": 9.13,
+        "display": "太陽が高い昼は、大気を通る距離が短い。",
+        "text": "太陽が高い昼は、大気を通る距離が短い。",
+        "sample_rate": 16000,
+        "source_sha256": "818f5a17a8be648fb38b8aa72c5a7a7f71be2867a58e687f8cb636076f8c4f60",
+        "source_bytes": 134926,
+        "raw_seconds": 4.215,
+        "source_range": [
+          1863,
+          55553
+        ],
+        "placed_sample": 264000,
+        "onset_s": 5.519979,
+        "offset_s": 8.796188,
+        "actual_pcm_s": [
+          5.519979,
+          8.796188
+        ],
+        "speech_minus_fx_rms_db": 26.74
+      },
+      {
+        "id": "line-4",
+        "voice": "Haruka",
+        "rate": 0.94,
+        "pitch": 1.015,
+        "start": 9.36,
+        "end": 12.82,
+        "display": "日の出には、斜めに長く通ります。",
+        "text": "日の出には、斜めに長く通ります。",
+        "sample_rate": 16000,
+        "source_sha256": "f2d5f42dc1327f724e76857d2a243b342d5923d5570a4a157519357d4390f6a4",
+        "source_bytes": 120506,
+        "raw_seconds": 3.764375,
+        "source_range": [
+          1657,
+          47400
+        ],
+        "placed_sample": 448320,
+        "onset_s": 9.362812,
+        "offset_s": 12.149146,
+        "actual_pcm_s": [
+          9.362812,
+          12.149146
+        ],
+        "speech_minus_fx_rms_db": 22.65
+      },
+      {
+        "id": "line-5",
+        "voice": "Haruka",
+        "rate": 1.02,
+        "pitch": 1.015,
+        "start": 13.04,
+        "end": 18.34,
+        "display": "その間に、波長の短い青い光ほど、あちこちに散らばります。",
+        "text": "そのあいだに、波長の短い青い光ほど、あちこちに散らばります。",
+        "sample_rate": 16000,
+        "source_sha256": "3fa92dc98165a06ce7f2b01c07433597cad56c6d28b560f6248a698d9ac7aebf",
+        "source_bytes": 187268,
+        "raw_seconds": 5.8506875,
+        "source_range": [
+          1354,
+          81836
+        ],
+        "placed_sample": 624960,
+        "onset_s": 13.053708,
+        "offset_s": 17.995812,
+        "actual_pcm_s": [
+          13.053708,
+          17.995812
+        ],
+        "speech_minus_fx_rms_db": 25.68
+      },
+      {
+        "id": "line-6",
+        "voice": "Haruka",
+        "rate": 1.02,
+        "pitch": 1.03,
+        "start": 18.6,
+        "end": 23.03,
+        "display": "だから、まっすぐ届く光では、赤みが目立つんです。",
+        "text": "だから、まっすぐ届く光では、赤みが目立つんです。",
+        "sample_rate": 16000,
+        "source_sha256": "148b3f0eb53aea6a59c3feba2346cf594b4adfa8ea8f062ce1fb28cbee29c743",
+        "source_bytes": 158214,
+        "raw_seconds": 4.94275,
+        "source_range": [
+          1349,
+          67754
+        ],
+        "placed_sample": 891840,
+        "onset_s": 18.604417,
+        "offset_s": 22.690208,
+        "actual_pcm_s": [
+          18.604417,
+          22.690208
+        ],
+        "speech_minus_fx_rms_db": 25.46
+      },
+      {
+        "id": "line-7",
+        "voice": "Haruka",
+        "rate": 0.91,
+        "pitch": 1,
+        "start": 23.45,
+        "end": 28.56,
+        "display": "元日だけじゃない。夕日が赤いのも同じ理由。",
+        "text": "がんじつだけじゃない。夕日が赤いのも同じ理由。",
+        "sample_rate": 16000,
+        "source_sha256": "a9eee56243cac2d397f8103ce1ee4f775e22f87fcf47e8832455f551b7ea394e",
+        "source_bytes": 161206,
+        "raw_seconds": 5.03625,
+        "source_range": [
+          1382,
+          67360
+        ],
+        "placed_sample": 1124640,
+        "onset_s": 23.454812,
+        "offset_s": 27.513167,
+        "actual_pcm_s": [
+          23.454812,
+          27.513167
+        ],
+        "speech_minus_fx_rms_db": 10.92
+      }
+    ],
+    "cues": [
+      {
+        "source": "sea",
+        "on": 0,
+        "end": 3.03
+      },
+      {
+        "source": "air",
+        "on": 1.99,
+        "end": 3.06
+      },
+      {
+        "source": "air",
+        "on": 5.43,
+        "end": 5.9
+      },
+      {
+        "source": "air",
+        "on": 9.22,
+        "end": 10
+      },
+      {
+        "source": "scatter",
+        "on": 13.23,
+        "end": 13.814
+      },
+      {
+        "source": "scatter",
+        "on": 14.35,
+        "end": 14.88325
+      },
+      {
+        "source": "scatter",
+        "on": 15.56,
+        "end": 15.99585
+      },
+      {
+        "source": "scatter",
+        "on": 16.65,
+        "end": 17.32577
+      },
+      {
+        "source": "scatter",
+        "on": 17.4,
+        "end": 17.88269
+      },
+      {
+        "source": "air",
+        "on": 18.42,
+        "end": 19.34
+      },
+      {
+        "source": "air",
+        "on": 22.8,
+        "end": 23.83
+      },
+      {
+        "source": "sea",
+        "on": 22.89,
+        "end": 29
+      }
+    ],
+    "measurements": {
+      "voice": {
+        "lufs": -14.91,
+        "dbtp": -2.76,
+        "lra": 2.5
+      },
+      "effects": {
+        "lufs": -26.05,
+        "dbtp": -11.73,
+        "lra": 17.7
+      },
+      "mix": {
+        "lufs": -15.15,
+        "dbtp": -2.3,
+        "lra": 2.3
+      }
+    },
+    "artifacts": {
+      "voice": {
+        "bytes": 5568044,
+        "sha256": "1f38c77aba28acb0b872d56d88a728a3a705a3c7150b0c9dc77b869de6ed3d24"
+      },
+      "effects": {
+        "bytes": 5568044,
+        "sha256": "ca7524497b75ec7ee55a8a23657fd3e30f8c0c034abfe95256d12c0d700215f2"
+      },
+      "mix": {
+        "bytes": 5568044,
+        "sha256": "23a52f4155effd4f6741783632b7ee1a2ce4bc7e56ad6b99fa9ee94d9400fc93"
+      }
+    },
+    "max_stem_sum_error_lsb": 1,
+    "stereo_correlation": 0.99199,
+    "timeline_sha256": "42368f8a9e0c5f244fea584d7bafec39493274573b757f44c8a7b99df9cc1088"
+  },
+  "v002": {
+    "edition": "v002",
+    "source": "take-03",
+    "channels": 2,
+    "rate": 48000,
+    "samples": 1392000,
+    "lines": [
+      {
+        "id": "line-1",
+        "voice": "Haruka",
+        "rate": 0.96,
+        "pitch": 1.07,
+        "start": 0.2,
+        "end": 2.65,
+        "display": "初日の出、どうして赤いの？",
+        "text": "はつひので、どうして赤いの？",
+        "sample_rate": 16000,
+        "source_sha256": "84f851f2b6d21f6fe1c29719aca0a456f99c43664ae7a5f86aeffff898813e87",
+        "source_bytes": 97080,
+        "raw_seconds": 3.0323125,
+        "source_range": [
+          1618,
+          36725
+        ],
+        "placed_sample": 8640,
+        "onset_s": 0.201479,
+        "offset_s": 2.323917,
+        "actual_pcm_s": [
+          0.200688,
+          2.323938
+        ],
+        "speech_minus_fx_rms_db": 13.67
+      },
+      {
+        "id": "line-2",
+        "voice": "Haruka",
+        "rate": 0.93,
+        "pitch": 1.035,
+        "start": 2.83,
+        "end": 5.36,
+        "display": "光の通り道を比べてみよう。",
+        "text": "光の通り道を比べてみよう。",
+        "sample_rate": 16000,
+        "source_sha256": "515e1bc2cff65840e1999b671d1e712f9b67b6d478bf9ecb4beee72b5bbb44ab",
+        "source_bytes": 97302,
+        "raw_seconds": 3.03925,
+        "source_range": [
+          1657,
+          36314
+        ],
+        "placed_sample": 134880,
+        "onset_s": 2.8395,
+        "offset_s": 4.901708,
+        "actual_pcm_s": [
+          2.8395,
+          4.901708
+        ],
+        "speech_minus_fx_rms_db": 40.36
+      },
+      {
+        "id": "line-3",
+        "voice": "Haruka",
+        "rate": 1,
+        "pitch": 1.01,
+        "start": 5.52,
+        "end": 9.13,
+        "display": "太陽が高い昼は、大気を通る距離が短い。",
+        "text": "太陽が高い昼は、大気を通る距離が短い。",
+        "sample_rate": 16000,
+        "source_sha256": "818f5a17a8be648fb38b8aa72c5a7a7f71be2867a58e687f8cb636076f8c4f60",
+        "source_bytes": 134926,
+        "raw_seconds": 4.215,
+        "source_range": [
+          1863,
+          55553
+        ],
+        "placed_sample": 264000,
+        "onset_s": 5.519979,
+        "offset_s": 8.796188,
+        "actual_pcm_s": [
+          5.519979,
+          8.796188
+        ],
+        "speech_minus_fx_rms_db": 26.74
+      },
+      {
+        "id": "line-4",
+        "voice": "Haruka",
+        "rate": 0.94,
+        "pitch": 1.015,
+        "start": 9.36,
+        "end": 12.82,
+        "display": "日の出には、斜めに長く通ります。",
+        "text": "日の出には、斜めに長く通ります。",
+        "sample_rate": 16000,
+        "source_sha256": "f2d5f42dc1327f724e76857d2a243b342d5923d5570a4a157519357d4390f6a4",
+        "source_bytes": 120506,
+        "raw_seconds": 3.764375,
+        "source_range": [
+          1657,
+          47400
+        ],
+        "placed_sample": 448320,
+        "onset_s": 9.362812,
+        "offset_s": 12.149146,
+        "actual_pcm_s": [
+          9.362812,
+          12.149146
+        ],
+        "speech_minus_fx_rms_db": 22.65
+      },
+      {
+        "id": "line-5",
+        "voice": "Haruka",
+        "rate": 1.02,
+        "pitch": 1.015,
+        "start": 13.04,
+        "end": 18.34,
+        "display": "その間に、波長の短い青い光ほど、あちこちに散らばります。",
+        "text": "そのあいだに、波長の短い青い光ほど、あちこちに散らばります。",
+        "sample_rate": 16000,
+        "source_sha256": "3fa92dc98165a06ce7f2b01c07433597cad56c6d28b560f6248a698d9ac7aebf",
+        "source_bytes": 187268,
+        "raw_seconds": 5.8506875,
+        "source_range": [
+          1354,
+          81836
+        ],
+        "placed_sample": 624960,
+        "onset_s": 13.053708,
+        "offset_s": 17.995812,
+        "actual_pcm_s": [
+          13.053708,
+          17.995812
+        ],
+        "speech_minus_fx_rms_db": 25.68
+      },
+      {
+        "id": "line-6",
+        "voice": "Haruka",
+        "rate": 1.02,
+        "pitch": 1.03,
+        "start": 18.6,
+        "end": 23.03,
+        "display": "だから、まっすぐ届く光では、赤みが目立つんです。",
+        "text": "だから、まっすぐ届く光では、赤みが目立つんです。",
+        "sample_rate": 16000,
+        "source_sha256": "148b3f0eb53aea6a59c3feba2346cf594b4adfa8ea8f062ce1fb28cbee29c743",
+        "source_bytes": 158214,
+        "raw_seconds": 4.94275,
+        "source_range": [
+          1349,
+          67754
+        ],
+        "placed_sample": 891840,
+        "onset_s": 18.604417,
+        "offset_s": 22.690208,
+        "actual_pcm_s": [
+          18.604417,
+          22.690208
+        ],
+        "speech_minus_fx_rms_db": 25.46
+      },
+      {
+        "id": "line-7",
+        "voice": "Haruka",
+        "rate": 0.91,
+        "pitch": 1,
+        "start": 23.45,
+        "end": 28.56,
+        "display": "元日だけじゃない。夕日が赤いのも同じ理由。",
+        "text": "がんじつだけじゃない。夕日が赤いのも同じ理由。",
+        "sample_rate": 16000,
+        "source_sha256": "a9eee56243cac2d397f8103ce1ee4f775e22f87fcf47e8832455f551b7ea394e",
+        "source_bytes": 161206,
+        "raw_seconds": 5.03625,
+        "source_range": [
+          1382,
+          67360
+        ],
+        "placed_sample": 1124640,
+        "onset_s": 23.454812,
+        "offset_s": 27.513167,
+        "actual_pcm_s": [
+          23.454812,
+          27.513167
+        ],
+        "speech_minus_fx_rms_db": 15.17
+      }
+    ],
+    "cues": [
+      {
+        "source": "sea",
+        "on": 0,
+        "end": 3.03
+      },
+      {
+        "source": "air",
+        "on": 1.99,
+        "end": 3.06
+      },
+      {
+        "source": "air",
+        "on": 5.43,
+        "end": 5.9
+      },
+      {
+        "source": "air",
+        "on": 9.22,
+        "end": 10
+      },
+      {
+        "source": "scatter",
+        "on": 13.23,
+        "end": 13.814
+      },
+      {
+        "source": "scatter",
+        "on": 14.35,
+        "end": 14.88325
+      },
+      {
+        "source": "scatter",
+        "on": 15.56,
+        "end": 15.99585
+      },
+      {
+        "source": "scatter",
+        "on": 16.65,
+        "end": 17.32577
+      },
+      {
+        "source": "scatter",
+        "on": 17.4,
+        "end": 17.88269
+      },
+      {
+        "source": "air",
+        "on": 18.42,
+        "end": 19.34
+      },
+      {
+        "source": "air",
+        "on": 22.8,
+        "end": 23.83
+      },
+      {
+        "source": "sea",
+        "on": 22.89,
+        "end": 29
+      }
+    ],
+    "measurements": {
+      "voice": {
+        "lufs": -14.88,
+        "dbtp": -2.57,
+        "lra": 2.4
+      },
+      "effects": {
+        "lufs": -28.75,
+        "dbtp": -12.31,
+        "lra": 15.7
+      },
+      "mix": {
+        "lufs": -15.1,
+        "dbtp": -2.3,
+        "lra": 2.4
+      }
+    },
+    "artifacts": {
+      "voice": {
+        "bytes": 5568044,
+        "sha256": "52358bdcd64c2b3f7ac7ecde85604e122762e3801fd7c6b8424c8c809fc3567d"
+      },
+      "effects": {
+        "bytes": 5568044,
+        "sha256": "0e7f198f2173f3f8a007319250f84cca0268522838a3d6ab36f98df1f46b2ac9"
+      },
+      "mix": {
+        "bytes": 5568044,
+        "sha256": "4065740f4415701ec054b4fb28c1732ba7731d99d68b25c7689220c5e5b410b6"
+      }
+    },
+    "max_stem_sum_error_lsb": 1,
+    "stereo_correlation": 0.995825,
+    "timeline_sha256": "b413af03f76e6d08e147177eca32e910693bf4b7573d85a9dfcde8ad4b0c5754"
+  }
+}

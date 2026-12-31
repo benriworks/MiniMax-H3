@@ -1,0 +1,391 @@
+{
+  "version": "v002",
+  "file": "sunrise-v02.mp4",
+  "bytes": 26410293,
+  "sha256": "6e8b8287b894cf3efec2d75b8168d7d376b37a729c303132d9eaa539ad04f965",
+  "failures": [],
+  "streams": {
+    "video_s": 29,
+    "audio_s": 29,
+    "decoded_pts": 870,
+    "max_pts_error_ms": 0.00033,
+    "dimensions": [
+      1080,
+      1920
+    ],
+    "fps": "30/1",
+    "color": "bt709",
+    "video": "h264",
+    "audio": "aac",
+    "sr": 48000
+  },
+  "skill": {
+    "status": "completed",
+    "lufs": -15.11,
+    "dbtp": -2.28,
+    "review": {
+      "dropouts": "WARN 11: 4.97s (467 ms), 6.90s (270 ms), 8.85s (381 ms), 10.19s (272 ms), 12.19s (829 ms) ..."
+    }
+  },
+  "video": {
+    "frames": 870,
+    "black_candidates": [],
+    "static_ranges_0_5s": [],
+    "sampled": 36,
+    "min_mean_luma": 32.211,
+    "max_mean_luma": 75.995,
+    "delta_p0_p50_p100": [
+      0.0275,
+      0.5468,
+      13.3471
+    ]
+  },
+  "text": {
+    "count": 34,
+    "bounds": [
+      90,
+      188,
+      888,
+      1579
+    ],
+    "smallest_size": 38,
+    "potential_overlap": []
+  },
+  "audio": {
+    "stem_error_lsb": 1,
+    "voice": [
+      {
+        "id": "line-1",
+        "start": 0.201479,
+        "end": 2.323917,
+        "frames": [
+          6,
+          70
+        ],
+        "master_lag_samples": 0,
+        "master_corr": 0.99993,
+        "voice_lag_samples": 0,
+        "voice_corr": 0.981944,
+        "voice_over_fx_db": 13.67
+      },
+      {
+        "id": "line-2",
+        "start": 2.8395,
+        "end": 4.901708,
+        "frames": [
+          85,
+          147
+        ],
+        "master_lag_samples": 0,
+        "master_corr": 0.999999,
+        "voice_lag_samples": 0,
+        "voice_corr": 0.999955,
+        "voice_over_fx_db": 40.36
+      },
+      {
+        "id": "line-3",
+        "start": 5.519979,
+        "end": 8.796188,
+        "frames": [
+          166,
+          264
+        ],
+        "master_lag_samples": 0,
+        "master_corr": 0.999999,
+        "voice_lag_samples": 0,
+        "voice_corr": 0.998944,
+        "voice_over_fx_db": 26.74
+      },
+      {
+        "id": "line-4",
+        "start": 9.362812,
+        "end": 12.149146,
+        "frames": [
+          281,
+          364
+        ],
+        "master_lag_samples": 0,
+        "master_corr": 0.999999,
+        "voice_lag_samples": 0,
+        "voice_corr": 0.997309,
+        "voice_over_fx_db": 22.65
+      },
+      {
+        "id": "line-5",
+        "start": 13.053708,
+        "end": 17.995812,
+        "frames": [
+          392,
+          540
+        ],
+        "master_lag_samples": 0,
+        "master_corr": 0.999998,
+        "voice_lag_samples": 0,
+        "voice_corr": 0.998747,
+        "voice_over_fx_db": 25.68
+      },
+      {
+        "id": "line-6",
+        "start": 18.604417,
+        "end": 22.690208,
+        "frames": [
+          558,
+          681
+        ],
+        "master_lag_samples": 0,
+        "master_corr": 0.999999,
+        "voice_lag_samples": 0,
+        "voice_corr": 0.998582,
+        "voice_over_fx_db": 25.46
+      },
+      {
+        "id": "line-7",
+        "start": 23.454812,
+        "end": 27.513167,
+        "frames": [
+          704,
+          825
+        ],
+        "master_lag_samples": 0,
+        "master_corr": 0.999977,
+        "voice_lag_samples": 0,
+        "voice_corr": 0.986992,
+        "voice_over_fx_db": 15.17
+      }
+    ],
+    "effects_cues": 12,
+    "min_effects_corr": 0.99859,
+    "max_effects_lag_samples": 0,
+    "mix_sha256": "4065740f4415701ec054b4fb28c1732ba7731d99d68b25c7689220c5e5b410b6"
+  },
+  "pauses": {
+    "count": 11,
+    "master_count": 11,
+    "max_edge_error_samples": 0,
+    "runs_seconds": [
+      [
+        4.96717,
+        5.43452
+      ],
+      [
+        6.89856,
+        7.16833
+      ],
+      [
+        8.84908,
+        9.23002
+      ],
+      [
+        10.19029,
+        10.46204
+      ],
+      [
+        12.1945,
+        13.0236
+      ],
+      [
+        13.91517,
+        14.17467
+      ],
+      [
+        16.13694,
+        16.40548
+      ],
+      [
+        18.04679,
+        18.43456
+      ],
+      [
+        19.32862,
+        19.36667
+      ],
+      [
+        20.95842,
+        21.21704
+      ],
+      [
+        22.72623,
+        22.81248
+      ]
+    ],
+    "decoded_sha256": "d0fe82f6ca3fbb50b642c3e5e544a32ab0da080f52a77928696b85fa352c8850"
+  },
+  "light_rgb": {
+    "208": {
+      "site": [
+        250,
+        226,
+        145
+      ],
+      "noon": [
+        252,
+        240,
+        185
+      ],
+      "morning_entry": [
+        32,
+        81,
+        158
+      ],
+      "morning_exit": [
+        102,
+        242,
+        250
+      ]
+    },
+    "246": {
+      "site": [
+        250,
+        226,
+        145
+      ],
+      "noon": [
+        253,
+        239,
+        188
+      ],
+      "morning_entry": [
+        32,
+        80,
+        157
+      ],
+      "morning_exit": [
+        102,
+        241,
+        250
+      ]
+    },
+    "327": {
+      "site": [
+        247,
+        185,
+        124
+      ],
+      "noon": [
+        244,
+        248,
+        253
+      ],
+      "morning_entry": [
+        253,
+        248,
+        218
+      ],
+      "morning_exit": [
+        243,
+        120,
+        68
+      ]
+    },
+    "379": {
+      "site": [
+        241,
+        80,
+        75
+      ],
+      "noon": [
+        244,
+        249,
+        253
+      ],
+      "morning_entry": [
+        253,
+        248,
+        218
+      ],
+      "morning_exit": [
+        243,
+        122,
+        68
+      ]
+    },
+    "468": {
+      "site": [
+        241,
+        80,
+        75
+      ],
+      "noon": [
+        40,
+        76,
+        148
+      ],
+      "morning_entry": [
+        59,
+        89,
+        99
+      ],
+      "morning_exit": [
+        243,
+        122,
+        67
+      ]
+    },
+    "532": {
+      "site": [
+        241,
+        80,
+        75
+      ],
+      "noon": [
+        40,
+        76,
+        148
+      ],
+      "morning_entry": [
+        229,
+        250,
+        229
+      ],
+      "morning_exit": [
+        243,
+        124,
+        70
+      ]
+    },
+    "615": {
+      "site": [
+        241,
+        80,
+        75
+      ],
+      "noon": [
+        56,
+        78,
+        150
+      ],
+      "morning_entry": [
+        235,
+        251,
+        227
+      ],
+      "morning_exit": [
+        238,
+        58,
+        41
+      ]
+    },
+    "651": {
+      "site": [
+        241,
+        80,
+        76
+      ],
+      "noon": [
+        57,
+        78,
+        150
+      ],
+      "morning_entry": [
+        235,
+        251,
+        228
+      ],
+      "morning_exit": [
+        240,
+        61,
+        45
+      ]
+    }
+  }
+}
