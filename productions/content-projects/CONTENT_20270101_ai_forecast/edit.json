@@ -1,0 +1,400 @@
+{
+  "fps": 24,
+  "seconds": 52.791666666666664,
+  "frames": 1267,
+  "turns": [
+    {
+      "i": 0,
+      "take": "00",
+      "first": 0,
+      "stop": 52,
+      "voice": 0.27,
+      "end": 2.04575,
+      "duration": 2.1666666666666665,
+      "caps": [
+        {
+          "start": 0.0,
+          "end": 2.1667,
+          "text": "あけまして\nおめでとうございます！"
+        }
+      ],
+      "rank": 0,
+      "speaker": "female",
+      "type": "opening",
+      "reading": "あけましておめでとうございます！"
+    },
+    {
+      "i": 1,
+      "take": "01",
+      "first": 52,
+      "stop": 161,
+      "voice": 2.22167,
+      "end": 6.59192,
+      "duration": 4.541666666666667,
+      "caps": [
+        {
+          "start": 2.1667,
+          "end": 3.5817,
+          "text": "2027年"
+        },
+        {
+          "start": 3.5817,
+          "end": 6.7083,
+          "text": "僕らのAI進化予想\nベスト5！"
+        }
+      ],
+      "rank": 0,
+      "speaker": "male",
+      "type": "opening",
+      "reading": "二千二十七年、僕らのエーアイ進化予想、ベストファイブ！"
+    },
+    {
+      "i": 2,
+      "take": "02b",
+      "first": 161,
+      "stop": 205,
+      "voice": 7.08833,
+      "end": 8.36579,
+      "duration": 1.8333333333333333,
+      "caps": [
+        {
+          "start": 6.7083,
+          "end": 8.5417,
+          "text": "まずは、第5位！"
+        }
+      ],
+      "rank": 5,
+      "speaker": "female",
+      "type": "rank",
+      "reading": "まずは、第５位！"
+    },
+    {
+      "i": 3,
+      "take": "03",
+      "first": 205,
+      "stop": 344,
+      "voice": 8.59667,
+      "end": 14.20621,
+      "duration": 5.791666666666667,
+      "caps": [
+        {
+          "start": 8.5417,
+          "end": 9.6031,
+          "text": "同時通訳。"
+        },
+        {
+          "start": 9.6031,
+          "end": 11.372,
+          "text": "海外の友達にも、\n僕の声で、"
+        },
+        {
+          "start": 11.372,
+          "end": 14.3333,
+          "text": "笑い方までそのまま\n届くかも。"
+        }
+      ],
+      "rank": 5,
+      "speaker": "male",
+      "type": "example",
+      "reading": "同時通訳。海外の友達にも、僕の声で、笑い方までそのまま届くかも。"
+    },
+    {
+      "i": 4,
+      "take": "04",
+      "first": 344,
+      "stop": 380,
+      "voice": 14.71333,
+      "end": 15.57113,
+      "duration": 1.5,
+      "caps": [
+        {
+          "start": 14.3333,
+          "end": 15.8333,
+          "text": "第4位！"
+        }
+      ],
+      "rank": 4,
+      "speaker": "male",
+      "type": "rank",
+      "reading": "第よんい！"
+    },
+    {
+      "i": 5,
+      "take": "05",
+      "first": 380,
+      "stop": 509,
+      "voice": 15.88833,
+      "end": 21.05929,
+      "duration": 5.375,
+      "caps": [
+        {
+          "start": 15.8333,
+          "end": 17.461,
+          "text": "動画の部分編集。"
+        },
+        {
+          "start": 17.461,
+          "end": 20.3513,
+          "text": "私が振り向くところだけ、\n雪を降らせて、"
+        },
+        {
+          "start": 20.3513,
+          "end": 21.2083,
+          "text": "なんてね。"
+        }
+      ],
+      "rank": 4,
+      "speaker": "female",
+      "type": "example",
+      "reading": "動画の部分編集。私が振り向くところだけ、雪を降らせて、なんてね。"
+    },
+    {
+      "i": 6,
+      "take": "06",
+      "first": 509,
+      "stop": 549,
+      "voice": 21.58833,
+      "end": 22.67608,
+      "duration": 1.6666666666666667,
+      "caps": [
+        {
+          "start": 21.2083,
+          "end": 22.875,
+          "text": "第3位！"
+        }
+      ],
+      "rank": 3,
+      "speaker": "female",
+      "type": "rank",
+      "reading": "第さんい！"
+    },
+    {
+      "i": 7,
+      "take": "07b",
+      "first": 549,
+      "stop": 702,
+      "voice": 22.93,
+      "end": 29.12837,
+      "duration": 6.375,
+      "caps": [
+        {
+          "start": 22.875,
+          "end": 24.3187,
+          "text": "電波が届かなくても、"
+        },
+        {
+          "start": 24.3187,
+          "end": 25.8974,
+          "text": "スマホの中のAIが、"
+        },
+        {
+          "start": 25.8974,
+          "end": 28.0322,
+          "text": "初日の出を見て\n二人が笑った瞬間を、"
+        },
+        {
+          "start": 28.0322,
+          "end": 29.25,
+          "text": "探してくれる。"
+        }
+      ],
+      "rank": 3,
+      "speaker": "male",
+      "type": "example",
+      "reading": "電波が届かなくても、スマホの中のエーアイが、はつひのでを見て二人が笑った瞬間を、探してくれる。"
+    },
+    {
+      "i": 8,
+      "take": "08",
+      "first": 702,
+      "stop": 738,
+      "voice": 29.63,
+      "end": 30.42646,
+      "duration": 1.5,
+      "caps": [
+        {
+          "start": 29.25,
+          "end": 30.75,
+          "text": "第2位！"
+        }
+      ],
+      "rank": 2,
+      "speaker": "male",
+      "type": "rank",
+      "reading": "第にい！"
+    },
+    {
+      "i": 9,
+      "take": "09b",
+      "first": 738,
+      "stop": 876,
+      "voice": 30.805,
+      "end": 36.37596,
+      "duration": 5.75,
+      "caps": [
+        {
+          "start": 30.75,
+          "end": 31.8882,
+          "text": "家事ロボット。"
+        },
+        {
+          "start": 31.8882,
+          "end": 33.471,
+          "text": "洗濯物をたたんで、"
+        },
+        {
+          "start": 33.471,
+          "end": 36.5,
+          "text": "家族ごとに仕分ける\nところまで任せたいな。"
+        }
+      ],
+      "rank": 2,
+      "speaker": "female",
+      "type": "example",
+      "reading": "家事ロボット。洗濯物をたたんで、家族ごとに仕分けるところまで、任せたいな。"
+    },
+    {
+      "i": 10,
+      "take": "10",
+      "first": 876,
+      "stop": 935,
+      "voice": 36.88,
+      "end": 38.763,
+      "duration": 2.4583333333333335,
+      "caps": [
+        {
+          "start": 36.5,
+          "end": 38.9583,
+          "text": "そして、第1位！"
+        }
+      ],
+      "rank": 1,
+      "speaker": "female",
+      "type": "rank",
+      "reading": "そして、第いちい！"
+    },
+    {
+      "i": 11,
+      "take": "11b",
+      "first": 935,
+      "stop": 1096,
+      "voice": 39.01333,
+      "end": 45.52829,
+      "duration": 6.708333333333333,
+      "caps": [
+        {
+          "start": 38.9583,
+          "end": 40.6799,
+          "text": "旅のAIエージェント。"
+        },
+        {
+          "start": 40.6799,
+          "end": 42.405,
+          "text": "飛行機が欠航したら、"
+        },
+        {
+          "start": 42.405,
+          "end": 44.4662,
+          "text": "次の便と、\n泊まれるホテルを、"
+        },
+        {
+          "start": 44.4662,
+          "end": 45.6667,
+          "text": "先回りして提案。"
+        }
+      ],
+      "rank": 1,
+      "speaker": "male",
+      "type": "example",
+      "reading": "旅のエーアイエージェント。飛行機が欠航したら、次の便と、泊まれるホテルを、先回りして提案。"
+    },
+    {
+      "i": 12,
+      "take": "12b",
+      "first": 1096,
+      "stop": 1182,
+      "voice": 45.72167,
+      "end": 49.09537,
+      "duration": 3.5833333333333335,
+      "caps": [
+        {
+          "start": 45.6667,
+          "end": 47.0462,
+          "text": "私がOKすれば、"
+        },
+        {
+          "start": 47.0462,
+          "end": 49.25,
+          "text": "まとめて予約を\n変更できるんだね！"
+        }
+      ],
+      "rank": 1,
+      "speaker": "female",
+      "type": "example",
+      "reading": "私がオーケーすれば、まとめて予約を変更できるんだね！"
+    },
+    {
+      "i": 13,
+      "take": "13",
+      "first": 1182,
+      "stop": 1267,
+      "voice": 49.305,
+      "end": 52.0345,
+      "duration": 3.5416666666666665,
+      "caps": [
+        {
+          "start": 49.25,
+          "end": 50.7415,
+          "text": "みんなの1位はどれ？"
+        },
+        {
+          "start": 50.7415,
+          "end": 52.7917,
+          "text": "今年もよろしくね！"
+        }
+      ],
+      "rank": 0,
+      "speaker": "female",
+      "type": "outro",
+      "reading": "みんなの一位は、どれ？　今年もよろしくね！"
+    }
+  ],
+  "sfx_hits": [
+    [
+      6.7483,
+      6.9983
+    ],
+    [
+      14.3733,
+      14.6233
+    ],
+    [
+      21.2483,
+      21.4983
+    ],
+    [
+      29.29,
+      29.54
+    ],
+    [
+      36.54,
+      36.79
+    ]
+  ],
+  "profile": "explanation_v1",
+  "score": "music-56s-fa16746d5ddf.wav",
+  "jingle": "music-1.6s-4f976e5cfc5f.wav",
+  "folder": "mix01",
+  "meter": {
+    "input_i": "-15.58",
+    "input_tp": "-2.20",
+    "input_lra": "2.20",
+    "input_thresh": "-25.87",
+    "output_i": "-15.52",
+    "output_tp": "-2.20",
+    "output_lra": "2.00",
+    "output_thresh": "-25.81",
+    "normalization_type": "dynamic",
+    "target_offset": "0.02"
+  }
+}

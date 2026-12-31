@@ -1,0 +1,148 @@
+[
+  {
+    "speaker": "female",
+    "rank": 0,
+    "reading": "あけましておめでとうございます！",
+    "caption": [
+      "あけまして",
+      "おめでとうございます！"
+    ],
+    "type": "opening"
+  },
+  {
+    "speaker": "male",
+    "rank": 0,
+    "reading": "二千二十七年、僕らのエーアイ進化予想、ベストファイブ！",
+    "caption": [
+      "2027年",
+      "僕らのAI進化予想",
+      "ベスト5！"
+    ],
+    "type": "opening"
+  },
+  {
+    "speaker": "female",
+    "rank": 5,
+    "reading": "第ごい！",
+    "caption": [
+      "第5位"
+    ],
+    "type": "rank"
+  },
+  {
+    "speaker": "male",
+    "rank": 5,
+    "reading": "同時通訳。海外の友達にも、僕の声で、笑い方までそのまま届くかも。",
+    "caption": [
+      "同時通訳。",
+      "海外の友達にも、",
+      "僕の声で、笑い方まで",
+      "そのまま届くかも。"
+    ],
+    "type": "example"
+  },
+  {
+    "speaker": "male",
+    "rank": 4,
+    "reading": "第よんい！",
+    "caption": [
+      "第4位"
+    ],
+    "type": "rank"
+  },
+  {
+    "speaker": "female",
+    "rank": 4,
+    "reading": "動画の部分編集。私が振り向くところだけ、雪を降らせて、なんてね。",
+    "caption": [
+      "動画の部分編集。",
+      "私が振り向くところだけ、",
+      "雪を降らせて、なんてね。"
+    ],
+    "type": "example"
+  },
+  {
+    "speaker": "female",
+    "rank": 3,
+    "reading": "第さんい！",
+    "caption": [
+      "第3位"
+    ],
+    "type": "rank"
+  },
+  {
+    "speaker": "male",
+    "rank": 3,
+    "reading": "圏外でも、スマホの中のエーアイが、初日の出で二人が笑った瞬間を探してくれる。",
+    "caption": [
+      "圏外でも、",
+      "スマホの中のAIが、",
+      "初日の出で二人が",
+      "笑った瞬間を",
+      "探してくれる。"
+    ],
+    "type": "example"
+  },
+  {
+    "speaker": "male",
+    "rank": 2,
+    "reading": "第にい！",
+    "caption": [
+      "第2位"
+    ],
+    "type": "rank"
+  },
+  {
+    "speaker": "female",
+    "rank": 2,
+    "reading": "家事ロボット。洗濯物を畳んで、家族ごとに仕分けるところまで任せたいな。",
+    "caption": [
+      "家事ロボット。",
+      "洗濯物を畳んで、",
+      "家族ごとに仕分ける",
+      "ところまで任せたいな。"
+    ],
+    "type": "example"
+  },
+  {
+    "speaker": "female",
+    "rank": 1,
+    "reading": "そして、第いちい！",
+    "caption": [
+      "そして、第1位！"
+    ],
+    "type": "rank"
+  },
+  {
+    "speaker": "male",
+    "rank": 1,
+    "reading": "旅のエーアイエージェント。飛行機が欠航したら、代わりの便と宿を、先回りして提案。",
+    "caption": [
+      "旅のAIエージェント。",
+      "飛行機が欠航したら、",
+      "代わりの便と宿を、",
+      "先回りして提案。"
+    ],
+    "type": "example"
+  },
+  {
+    "speaker": "female",
+    "rank": 1,
+    "reading": "私がオーケーしたら、まとめて予約変更だね！",
+    "caption": [
+      "私がOKしたら、",
+      "まとめて予約変更だね！"
+    ],
+    "type": "example"
+  },
+  {
+    "speaker": "female",
+    "rank": 0,
+    "reading": "みんなの一位は、どれ？　今年もよろしくね！",
+    "caption": [
+      "みんなの1位はどれ？",
+      "今年もよろしくね！"
+    ],
+    "type": "outro"
+  }
+]

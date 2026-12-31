@@ -1,0 +1,174 @@
+{
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 1920,
+      "avg_frame_rate": "24/1",
+      "duration": "52.791667",
+      "nb_frames": "1267"
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "duration": "52.791000",
+      "nb_frames": "2476"
+    }
+  ],
+  "decoded": 1267,
+  "low_variance_frames": [],
+  "loudness": {
+    "input_i": "-15.62",
+    "input_tp": "-2.04",
+    "input_lra": "2.30",
+    "input_thresh": "-25.90",
+    "output_i": "-15.52",
+    "output_tp": "-2.20",
+    "output_lra": "1.90",
+    "output_thresh": "-25.82",
+    "normalization_type": "dynamic",
+    "target_offset": "0.02"
+  },
+  "segments": [
+    {
+      "index": 0,
+      "rms_dbfs": -15.835,
+      "changed": 50,
+      "frames": 52
+    },
+    {
+      "index": 1,
+      "rms_dbfs": -15.698,
+      "changed": 106,
+      "frames": 109
+    },
+    {
+      "index": 2,
+      "rms_dbfs": -15.273,
+      "changed": 43,
+      "frames": 44
+    },
+    {
+      "index": 3,
+      "rms_dbfs": -14.999,
+      "changed": 134,
+      "frames": 139
+    },
+    {
+      "index": 4,
+      "rms_dbfs": -15.403,
+      "changed": 35,
+      "frames": 36
+    },
+    {
+      "index": 5,
+      "rms_dbfs": -15.239,
+      "changed": 128,
+      "frames": 129
+    },
+    {
+      "index": 6,
+      "rms_dbfs": -15.961,
+      "changed": 39,
+      "frames": 40
+    },
+    {
+      "index": 7,
+      "rms_dbfs": -14.775,
+      "changed": 152,
+      "frames": 153
+    },
+    {
+      "index": 8,
+      "rms_dbfs": -15.616,
+      "changed": 35,
+      "frames": 36
+    },
+    {
+      "index": 9,
+      "rms_dbfs": -15.769,
+      "changed": 137,
+      "frames": 138
+    },
+    {
+      "index": 10,
+      "rms_dbfs": -15.199,
+      "changed": 58,
+      "frames": 59
+    },
+    {
+      "index": 11,
+      "rms_dbfs": -15.306,
+      "changed": 146,
+      "frames": 161
+    },
+    {
+      "index": 12,
+      "rms_dbfs": -15.45,
+      "changed": 60,
+      "frames": 86
+    },
+    {
+      "index": 13,
+      "rms_dbfs": -15.437,
+      "changed": 84,
+      "frames": 85
+    }
+  ],
+  "transition_samples": [
+    160,
+    162,
+    168,
+    204,
+    343,
+    345,
+    351,
+    379,
+    508,
+    510,
+    516,
+    548,
+    701,
+    703,
+    709,
+    737,
+    875,
+    877,
+    883,
+    934
+  ],
+  "review_seconds": [
+    0.6,
+    2.05,
+    5.1,
+    7.75,
+    12,
+    15.18,
+    16.55,
+    18.61,
+    22.1,
+    23.8,
+    26.2,
+    28.44,
+    30.19,
+    31.65,
+    33.54,
+    35.85,
+    37.8,
+    39.9,
+    41.9,
+    44.42,
+    46.37,
+    48.9,
+    50.5,
+    52.56
+  ],
+  "caption_states": 29,
+  "credits": "Original Sound score and double taiko, Gemini voices",
+  "submitted_to_youtube": false,
+  "user_approved": false
+}
