@@ -1,0 +1,409 @@
+{
+  "fps": 24,
+  "seconds": 55.708333333333336,
+  "frames": 1337,
+  "turns": [
+    {
+      "i": 0,
+      "edition": "v001",
+      "take": "00",
+      "first": 0,
+      "stop": 52,
+      "voice": 0.27,
+      "end": 2.04575,
+      "duration": 2.1666666666666665,
+      "caps": [
+        {
+          "start": 0.0,
+          "end": 2.1667,
+          "text": "あけまして\nおめでとうございます！"
+        }
+      ],
+      "rank": 0,
+      "speaker": "female",
+      "type": "opening",
+      "reading": "あけましておめでとうございます！"
+    },
+    {
+      "i": 1,
+      "edition": "v001",
+      "take": "01",
+      "first": 52,
+      "stop": 161,
+      "voice": 2.22167,
+      "end": 6.59192,
+      "duration": 4.541666666666667,
+      "caps": [
+        {
+          "start": 2.1667,
+          "end": 3.5817,
+          "text": "2027年"
+        },
+        {
+          "start": 3.5817,
+          "end": 6.7083,
+          "text": "僕らのAI進化予想\nベスト5！"
+        }
+      ],
+      "rank": 0,
+      "speaker": "male",
+      "type": "opening",
+      "reading": "二千二十七年、僕らのエーアイ進化予想、ベストファイブ！"
+    },
+    {
+      "i": 2,
+      "edition": "v001",
+      "take": "02b",
+      "first": 161,
+      "stop": 205,
+      "voice": 7.08833,
+      "end": 8.36579,
+      "duration": 1.8333333333333333,
+      "caps": [
+        {
+          "start": 6.7083,
+          "end": 8.5417,
+          "text": "まずは、第5位！"
+        }
+      ],
+      "rank": 5,
+      "speaker": "female",
+      "type": "rank",
+      "reading": "まずは、第５位！"
+    },
+    {
+      "i": 3,
+      "edition": "v002",
+      "take": "03",
+      "first": 205,
+      "stop": 341,
+      "voice": 8.59667,
+      "end": 14.05262,
+      "duration": 5.666666666666667,
+      "caps": [
+        {
+          "start": 8.5417,
+          "end": 10.9306,
+          "text": "僕の声で、\n世界同時配信！"
+        },
+        {
+          "start": 10.9306,
+          "end": 12.3886,
+          "text": "日本語で話しても、"
+        },
+        {
+          "start": 12.3886,
+          "end": 14.2083,
+          "text": "聞く人の母語で\n届くんだ。"
+        }
+      ],
+      "rank": 5,
+      "speaker": "male",
+      "type": "example",
+      "reading": "僕の声で、世界同時配信！日本語で話しても、聞く人の母語で届くんだ。"
+    },
+    {
+      "i": 4,
+      "edition": "v001",
+      "take": "04",
+      "first": 341,
+      "stop": 377,
+      "voice": 14.58833,
+      "end": 15.44613,
+      "duration": 1.5,
+      "caps": [
+        {
+          "start": 14.2083,
+          "end": 15.7083,
+          "text": "第4位！"
+        }
+      ],
+      "rank": 4,
+      "speaker": "male",
+      "type": "rank",
+      "reading": "第よんい！"
+    },
+    {
+      "i": 5,
+      "edition": "v002",
+      "take": "05b",
+      "first": 377,
+      "stop": 537,
+      "voice": 15.76333,
+      "end": 22.222,
+      "duration": 6.666666666666667,
+      "caps": [
+        {
+          "start": 15.7083,
+          "end": 17.3953,
+          "text": "映画の中に入れるよ！"
+        },
+        {
+          "start": 17.3953,
+          "end": 20.0092,
+          "text": "「あの富士山まで\n飛んで！」って言うと、"
+        },
+        {
+          "start": 20.0092,
+          "end": 22.375,
+          "text": "AIがその場で\n続きを作るの。"
+        }
+      ],
+      "rank": 4,
+      "speaker": "female",
+      "type": "example",
+      "reading": "映画の中に、はいれるよ！あの富士山まで飛んで、って言うと、エーアイがその場で続きを作るの。"
+    },
+    {
+      "i": 6,
+      "edition": "v001",
+      "take": "06",
+      "first": 537,
+      "stop": 577,
+      "voice": 22.755,
+      "end": 23.84275,
+      "duration": 1.6666666666666667,
+      "caps": [
+        {
+          "start": 22.375,
+          "end": 24.0417,
+          "text": "第3位！"
+        }
+      ],
+      "rank": 3,
+      "speaker": "female",
+      "type": "rank",
+      "reading": "第さんい！"
+    },
+    {
+      "i": 7,
+      "edition": "v002",
+      "take": "07",
+      "first": 577,
+      "stop": 748,
+      "voice": 24.09667,
+      "end": 31.03562,
+      "duration": 7.125,
+      "caps": [
+        {
+          "start": 24.0417,
+          "end": 25.8291,
+          "text": "眠らないAI研究所。"
+        },
+        {
+          "start": 25.8291,
+          "end": 27.443,
+          "text": "僕らが寝てる間に"
+        },
+        {
+          "start": 27.443,
+          "end": 29.2339,
+          "text": "ロボットが\n実験を重ねて、"
+        },
+        {
+          "start": 29.2339,
+          "end": 31.1667,
+          "text": "朝には新素材の候補が！"
+        }
+      ],
+      "rank": 3,
+      "speaker": "male",
+      "type": "example",
+      "reading": "眠らないエーアイ研究所。僕らが寝てる間にロボットが実験を重ねて、朝には新素材の候補が！"
+    },
+    {
+      "i": 8,
+      "edition": "v001",
+      "take": "08",
+      "first": 748,
+      "stop": 784,
+      "voice": 31.54667,
+      "end": 32.34313,
+      "duration": 1.5,
+      "caps": [
+        {
+          "start": 31.1667,
+          "end": 32.6667,
+          "text": "第2位！"
+        }
+      ],
+      "rank": 2,
+      "speaker": "male",
+      "type": "rank",
+      "reading": "第にい！"
+    },
+    {
+      "i": 9,
+      "edition": "v002",
+      "take": "09",
+      "first": 784,
+      "stop": 906,
+      "voice": 32.72167,
+      "end": 37.6325,
+      "duration": 5.083333333333333,
+      "caps": [
+        {
+          "start": 32.6667,
+          "end": 33.579,
+          "text": "1台のロボットが"
+        },
+        {
+          "start": 33.579,
+          "end": 35.4919,
+          "text": "おせちの盛り付けを\n覚えたら、"
+        },
+        {
+          "start": 35.4919,
+          "end": 37.75,
+          "text": "世界中のロボットが\n一斉にマスター！"
+        }
+      ],
+      "rank": 2,
+      "speaker": "female",
+      "type": "example",
+      "reading": "一台のロボットがおせちの盛り付けを覚えたら、世界中のロボットが一斉にマスター！"
+    },
+    {
+      "i": 10,
+      "edition": "v001",
+      "take": "10",
+      "first": 906,
+      "stop": 965,
+      "voice": 38.13,
+      "end": 40.013,
+      "duration": 2.4583333333333335,
+      "caps": [
+        {
+          "start": 37.75,
+          "end": 40.2083,
+          "text": "そして、第1位！"
+        }
+      ],
+      "rank": 1,
+      "speaker": "female",
+      "type": "rank",
+      "reading": "そして、第いちい！"
+    },
+    {
+      "i": 11,
+      "edition": "v002",
+      "take": "11",
+      "first": 965,
+      "stop": 1133,
+      "voice": 40.26333,
+      "end": 47.08642,
+      "duration": 7.0,
+      "caps": [
+        {
+          "start": 40.2083,
+          "end": 41.659,
+          "text": "シンギュラリティ！"
+        },
+        {
+          "start": 41.659,
+          "end": 44.0901,
+          "text": "AIが、自分を超える\nAIを設計。"
+        },
+        {
+          "start": 44.0901,
+          "end": 47.2083,
+          "text": "そのAIが、さらに賢い\nAIを生み出す。"
+        }
+      ],
+      "rank": 1,
+      "speaker": "male",
+      "type": "example",
+      "reading": "シンギュラリティ！エーアイが、自分を超えるエーアイを設計。そのエーアイが、さらに賢いエーアイを生み出す。"
+    },
+    {
+      "i": 12,
+      "edition": "v002",
+      "take": "12",
+      "first": 1133,
+      "stop": 1252,
+      "voice": 47.26333,
+      "end": 52.02042,
+      "duration": 4.958333333333333,
+      "caps": [
+        {
+          "start": 47.2083,
+          "end": 49.5698,
+          "text": "もし、この進化が\n加速し続けたら、"
+        },
+        {
+          "start": 49.5698,
+          "end": 52.1667,
+          "text": "その先は人間にも\n予測できないかも。"
+        }
+      ],
+      "rank": 1,
+      "speaker": "female",
+      "type": "example",
+      "reading": "もし、この進化が加速し続けたら、その先は人間にも予測できないかも。"
+    },
+    {
+      "i": 13,
+      "edition": "v001",
+      "take": "13",
+      "first": 1252,
+      "stop": 1337,
+      "voice": 52.22167,
+      "end": 54.95117,
+      "duration": 3.5416666666666665,
+      "caps": [
+        {
+          "start": 52.1667,
+          "end": 53.6582,
+          "text": "みんなの1位はどれ？"
+        },
+        {
+          "start": 53.6582,
+          "end": 55.7083,
+          "text": "今年もよろしくね！"
+        }
+      ],
+      "rank": 0,
+      "speaker": "female",
+      "type": "outro",
+      "reading": "みんなの一位は、どれ？　今年もよろしくね！"
+    }
+  ],
+  "sfx_hits": [
+    [
+      6.7483,
+      6.9983
+    ],
+    [
+      14.2483,
+      14.4983
+    ],
+    [
+      22.415,
+      22.665
+    ],
+    [
+      31.2067,
+      31.4567
+    ],
+    [
+      37.79,
+      38.04
+    ]
+  ],
+  "profile": "explanation_v1",
+  "score": "music-56s-fa16746d5ddf.wav",
+  "jingle": "music-1.6s-4f976e5cfc5f.wav",
+  "folder": "mix02",
+  "meter": {
+    "input_i": "-15.57",
+    "input_tp": "-2.20",
+    "input_lra": "2.10",
+    "input_thresh": "-25.81",
+    "output_i": "-15.41",
+    "output_tp": "-2.20",
+    "output_lra": "1.90",
+    "output_thresh": "-25.65",
+    "normalization_type": "dynamic",
+    "target_offset": "-0.09"
+  }
+}

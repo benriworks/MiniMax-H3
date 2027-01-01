@@ -1,0 +1,27 @@
+{
+  "path": "Exports/v002/review/AI-2027-Best5-v002-review.mp4",
+  "bytes": 28938911,
+  "sha256": "1d4f8aeacfb0963d49ca5c7fa13973dd14319567004737324043eb3f907df073",
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 1920,
+      "avg_frame_rate": "24/1",
+      "duration": "55.708333",
+      "nb_frames": "1337"
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "duration": "55.708000",
+      "nb_frames": "2613"
+    }
+  ],
+  "same_decoded_audio": true,
+  "master": "7e3403e607d1226fd587ea249dab9241e37897f81319a04c0a38c89ae836fbfa"
+}

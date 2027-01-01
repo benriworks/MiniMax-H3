@@ -1,0 +1,67 @@
+[
+  {
+    "name": "greet.png",
+    "source": "v001",
+    "sec": 0.121,
+    "crop": [
+      0,
+      514,
+      1440,
+      810
+    ],
+    "bytes": 1480549,
+    "sha256": "d336f01d2e62213b6ec4139bcdf530c259e1b17df4f5a08d67bb5148f5098968"
+  },
+  {
+    "name": "world.png",
+    "source": "v002",
+    "sec": 3.3,
+    "crop": [
+      0,
+      372,
+      1440,
+      810
+    ],
+    "bytes": 470131,
+    "sha256": "48b3a134ddcb0b7ee4daceda5f20b5d6d9746254dedd3824b00f559139465041"
+  },
+  {
+    "name": "lab.png",
+    "source": "v002",
+    "sec": 3.69,
+    "crop": [
+      0,
+      832,
+      1440,
+      810
+    ],
+    "bytes": 656082,
+    "sha256": "8c95f96605a5ac12f0a750d74cbd13bc94ab0ff82dedd73e274d775c3a625dd4"
+  },
+  {
+    "name": "robots.png",
+    "source": "v002",
+    "sec": 3.32,
+    "crop": [
+      0,
+      1188,
+      1440,
+      810
+    ],
+    "bytes": 1302525,
+    "sha256": "f8dfd222c64cec39e2aa82c0cc2efe5e1a5d4ef478ff76e9d086a81bdeaf6646"
+  },
+  {
+    "name": "singularity.png",
+    "source": "singularity.py",
+    "sec": 5.08,
+    "crop": [
+      0,
+      405,
+      1080,
+      729
+    ],
+    "bytes": 1137519,
+    "sha256": "af5fb51b20d5011c31f5e3123bbc70395f26135913e92f2642607b4a69c65d03"
+  }
+]
