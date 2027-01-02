@@ -4,6 +4,18 @@
 
 ## 現在地と次の作業
 
+2027-01-03　**carshare_short v005（59.967秒）をユーザーが採用。YouTube ショートとして非公開で保存済み。** 公開日時の指定はなく、一般公開・予約公開とも未実施。公開の依頼を受けたら、下記の記録から既存のショートを開く。再アップロード不要。
+
+ユーザーが改訂版を承認し、YouTubeへのアップロード、サムネイル・概要欄などの設定、フル動画への誘導を依頼。
+
+- 納品台帳の7点をサイズとSHA-256で照合し、原寸の carshare-v005.mp4（36,874,699 bytes）、thumbnail.jpg（1080×1920）、[日本語字幕22項目](rev04/posting/japanese.srt)を使用。[題名](rev04/posting/youtube-title.txt)は承認時のまま。
+- チャンネル内で既存の[三井のカーシェアーズ編（6分57秒）](https://youtu.be/Zv1XkGNsquc)を公開日（2024-08-17）、ファイル名、車種で照合。ショートの「関連動画」に選び、[投稿時の概要欄](rev04/posting/youtube-description-uploaded.txt)冒頭にも案内とURLを追加。撮影年を明記し、アプリのデザイン変更に関する注釈と公式ガイドを保持。フル版は変更なし。
+- 動画の言語は日本語、カテゴリはハウツーとスタイル、タグ9件、標準の YouTube ライセンス。子ども向け・有料プロモーションは該当なし、AI使用あり。日本語字幕の追加を「動画の要素」で確認。
+- 保存後にStudioで非公開、ファイル名、題名、概要欄の誘導・注釈、関連動画、アップロード済みサムネイルと縮小画像、SD・HD処理完了を確認。著作権とコミュニティ ガイドラインの初期チェックは問題検出なし。スマートフォンでの表示と再生は未確認。
+- 非公開の動画URLと操作記録は E:/CodexMedia/Projects/CarShareShort20270102/Renders/v005/youtube-private-01.json に保管。投稿時の概要欄を Exports/v005/youtube-description-uploaded.txt に別保存。ブログ公開・Content ID登録なし。共通規約と総覧を再確認し、今回の設定は案件固有のため共通化なし。制作コードの変更なし。
+
+## 2027-01-03　投稿前の試写記録
+
 2027-01-03　**縦ショート carshare_short v005、59.967秒、試写用**。v003を基に予約・解錠を追加。日本語はGemini Aoedeで録り直し、撮影静止画12カットとアプリの引用7カット、動きのある8カットで構成。撮影時のアプリは使わず現在の公式ガイドを引用した。ユーザーが確認したのは改訂の方向で、完成版の採用・公開は未確認。次は改訂版の試写返答を記録し、指摘箇所だけを別版に反映。YouTubeアップロード、一般公開、ブログ公開、Content ID登録なし。
 
 - E:/CodexMedia/Projects/CarShareShort20270102/Exports/v005 に carshare-v005.mp4（36,874,699 bytes）、carshare-review.mp4（14,921,749 bytes）、thumbnail.jpg、[投稿タイトル](rev04/posting/youtube-title.txt)、[概要欄](rev04/posting/youtube-description.txt)、[日本語字幕](rev04/posting/japanese.srt)の同名ファイル、記事草稿と画像3枚の article.zip。v003・v004と元データを保持。
