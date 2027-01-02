@@ -87,7 +87,7 @@ BGMの現行既定は[音量・頭尾・発話中減音の設定](BGM_DEFAULTS_J
 
 | 案件・素材 | 再開時の入口 |
 | --- | --- |
-| 次の動画の冒頭アイキャッチ用。①キー入力・②マウス操作の確定素材、単独カットと3秒の接続案 | [CHARACTERS_20270102_typing_mouse_opening](../../productions/CHARACTERS_20270102_typing_mouse_opening/RESUME_AND_KNOWHOW_JA.md) |
+| 次の動画の冒頭アイキャッチ v002。①キー入力・②マウス操作各5秒。接続案7秒に文字なし版と1秒後に見出しが出る見本あり | [CHARACTERS_20270102_typing_mouse_opening](../../productions/CHARACTERS_20270102_typing_mouse_opening/RESUME_AND_KNOWHOW_JA.md) |
 | dots男女：待ち合わせ・右から走り込みの冒頭 | [CHARACTERS_20261026_dots_duo_opening](../../productions/CHARACTERS_20261026_dots_duo_opening/RESUME_AND_KNOWHOW_JA.md) |
 | dots・Claude・Codexの説明人物モーション | [CHARACTERS_20261022_explainer_motion](../../productions/CHARACTERS_20261022_explainer_motion/RESUME_AND_KNOWHOW_JA.md) |
 | dots系列の元となるプログラマー男女 | [characters/programmer-duo](../../productions/characters/programmer-duo/RESUME_AND_KNOWHOW_JA.md) |
