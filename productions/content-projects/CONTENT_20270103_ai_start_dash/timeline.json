@@ -1,0 +1,277 @@
+[
+  {
+    "id": "00",
+    "speaker": "male",
+    "voice": "Charon",
+    "start": 6.99,
+    "stop": 10.0557,
+    "ratio": 1.0222491909385114,
+    "sha256": "0da66703fbb4b7497e1b13f9120008baea681f015383876c439e766f34bb25b7",
+    "pages": [
+      {
+        "start": 6.99,
+        "end": 8.86,
+        "text": "今年こそ\nゲームを作りたい。"
+      },
+      {
+        "start": 8.86,
+        "end": 10.09,
+        "text": "何から始める？"
+      }
+    ]
+  },
+  {
+    "id": "01",
+    "speaker": "female",
+    "voice": "Aoede",
+    "start": 10.12,
+    "stop": 10.895,
+    "ratio": 1,
+    "sha256": "5ac5a8fa693083cc0b2ecb0354eec57366f462eada5951082a3f7c0c1dec0340",
+    "pages": [
+      {
+        "start": 10.12,
+        "end": 11.0,
+        "text": "この5つ！"
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "speaker": "female",
+    "voice": "Aoede",
+    "start": 11.38,
+    "stop": 17.215,
+    "ratio": 1,
+    "sha256": "3530daa44c91b5f012f75468468017d10044d8cfb33a46adb9af443994786fbf",
+    "pages": [
+      {
+        "start": 11.38,
+        "end": 13.731,
+        "text": "Claude Proか\nChatGPT Pro。"
+      },
+      {
+        "start": 13.731,
+        "end": 15.48,
+        "text": "使いたい\nフロンティアモデルと"
+      },
+      {
+        "start": 15.48,
+        "end": 17.565,
+        "text": "利用上限を\n確認して選ぼう。"
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "speaker": "male",
+    "voice": "Charon",
+    "start": 19.11,
+    "stop": 21.5955,
+    "ratio": 1,
+    "sha256": "b479ebf31f63f391b092ae514472cf406d6ff201818db0f372f7047d9425ccbe",
+    "pages": [
+      {
+        "start": 19.11,
+        "end": 21.86,
+        "text": "ゲーム開発に、\n動画編集もしたいな。"
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "speaker": "female",
+    "voice": "Aoede",
+    "start": 21.89,
+    "stop": 25.8161,
+    "ratio": 1,
+    "sha256": "c8b6721e524cb6bb6411e0ede6b4e4fb92ae5ed72b67ddfb56b4172dabff6f55",
+    "pages": [
+      {
+        "start": 21.89,
+        "end": 24.128,
+        "text": "なら、起動したままに\nできるパソコンで、"
+      },
+      {
+        "start": 24.128,
+        "end": 26.166,
+        "text": "離席中に\n動画を書き出そう。"
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "speaker": "female",
+    "voice": "Aoede",
+    "start": 27.25,
+    "stop": 31.2746,
+    "ratio": 1,
+    "sha256": "e46062836cb92ba1a48fed57a438464b13257c33e601440091d4e8d24ba4faac",
+    "pages": [
+      {
+        "start": 27.25,
+        "end": 28.981,
+        "text": "ChatGPTのセミナーや、"
+      },
+      {
+        "start": 28.981,
+        "end": 31.48,
+        "text": "Claudeのアンバサダー\n主催イベントへ。"
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "speaker": "male",
+    "voice": "Charon",
+    "start": 31.51,
+    "stop": 34.433,
+    "ratio": 1,
+    "sha256": "d936560bad3e0ca247f6201eb5d8b711648eb7b21552fec1bb380a2e46b439e4",
+    "pages": [
+      {
+        "start": 31.51,
+        "end": 33.448,
+        "text": "最初にAIに\n何て頼んだか、"
+      },
+      {
+        "start": 33.448,
+        "end": 34.783,
+        "text": "聞いてみよう。"
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "speaker": "female",
+    "voice": "Aoede",
+    "start": 35.29,
+    "stop": 37.7726,
+    "ratio": 1,
+    "sha256": "77c20ed60f079a812dc3da35d33911a70e7b8c5961632efbfbc6ce5a4240736c",
+    "pages": [
+      {
+        "start": 35.29,
+        "end": 38.123,
+        "text": "まず、遊べる1画面だけ\n作ってみよう！"
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "speaker": "male",
+    "voice": "Charon",
+    "start": 38.47,
+    "stop": 41.8044,
+    "ratio": 1,
+    "sha256": "22a9569b8e050c79cf80ed37a38a7395d462c71078759615337af75a1852e18a",
+    "pages": [
+      {
+        "start": 38.47,
+        "end": 40.137,
+        "text": "スペースキーでジャンプ。"
+      },
+      {
+        "start": 40.137,
+        "end": 42.154,
+        "text": "穴を1つ越えたらゴール。"
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "speaker": "male",
+    "voice": "Charon",
+    "start": 44.15,
+    "stop": 44.9659,
+    "ratio": 1,
+    "sha256": "8dbd3e8258705429fb1c19f8df673a79c8afe7e70643897608b80be070dbdac7",
+    "pages": [
+      {
+        "start": 44.15,
+        "end": 45.316,
+        "text": "遊んでみて！"
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "speaker": "female",
+    "voice": "Aoede",
+    "start": 46.67,
+    "stop": 48.0397,
+    "ratio": 1,
+    "sha256": "d83df90908bc13e2e96ffbd8b43ec3ca342b3002c811b101032cb38f2959b407",
+    "pages": [
+      {
+        "start": 46.67,
+        "end": 48.39,
+        "text": "あっ、ここ難しい！"
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "speaker": "male",
+    "voice": "Charon",
+    "start": 48.47,
+    "stop": 50.3037,
+    "ratio": 1,
+    "sha256": "bdb8caad4aff6fe9b8ff0e21ec478240ad4e1d7b07b94cc8e1d7fde61d15d452",
+    "pages": [
+      {
+        "start": 48.47,
+        "end": 50.654,
+        "text": "じゃあ、穴の幅を\n半分にしよう。"
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "speaker": "female",
+    "voice": "Aoede",
+    "start": 53.55,
+    "stop": 54.1433,
+    "ratio": 1,
+    "sha256": "f2247a6c85b2229035c6f54de8ccd2dbb25d8fb0e853c10ed53b9670d67018a3",
+    "pages": [
+      {
+        "start": 53.55,
+        "end": 54.493,
+        "text": "いけた！"
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "speaker": "male",
+    "voice": "Charon",
+    "start": 54.86,
+    "stop": 56.6845,
+    "ratio": 1,
+    "sha256": "8c80a7d797e293a670207e1c6e70bf5e03e1071c9df52d97b03be6fa109310a6",
+    "pages": [
+      {
+        "start": 54.86,
+        "end": 56.86,
+        "text": "最初のプレイヤー、\n見つけた！"
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "speaker": "female",
+    "voice": "Aoede",
+    "start": 56.89,
+    "stop": 58.7098,
+    "ratio": 1,
+    "sha256": "4ca2a41d849c5c146c63f5a9b476b95edd6d8d61ccf2b20221c4151db9ca0595",
+    "pages": [
+      {
+        "start": 56.89,
+        "end": 58.99,
+        "text": "あなたは今日、\n何を作る？"
+      }
+    ]
+  }
+]

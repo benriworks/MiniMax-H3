@@ -1,0 +1,25 @@
+{
+  "bg": {
+    "seconds": 54.1,
+    "caption": {
+      "description": "Original lively instrumental backing track for a polished Japanese tech short about building a small game. Start on a punchy kick with a springy syncopated picked bass and clean muted funk guitar, confident light dance groove around 132 BPM. Tight soft claps, little playful bitcrushed synth plucks and warm electric piano chords. Bouncy and optimistic, flowing rather than a busy lead, clear room in the middle for spoken dialogue, avoid shrillness. Little chiptune accents after 30 seconds as a pixel runner appears. At 48 seconds lift to a joyful final turnaround, a bright decisive final chord at 52.8 with a short clean tail. Clean modern stereo studio master. Instrumental only, no voices or sound effects.",
+      "genres": [
+        "electro funk",
+        "pop"
+      ],
+      "instruments": [
+        "bass guitar",
+        "drums",
+        "electric piano",
+        "synthesizer",
+        "muted guitar"
+      ]
+    }
+  },
+  "fx": {
+    "seconds": 8,
+    "caption": {
+      "description": "A sound designer's reel of five clearly separated original video game interface sound effects, dry, clean and crisp, centered stereo. At 0.3 seconds one short, fast airy swoosh with a solid popup tap. Silence. At 1.7 seconds a small bubbly retro electronic jump with a fast upward pitch bend. Silence. At 3 seconds a comical descending digital slide into a muted failure thud. Silence. At 4.8 seconds a mechanical sliding block locks in place with a sharp tick. Silence. At 6.3 seconds a brief sparkling celebratory burst of arcade points and a bright final ping, decay to silence. Only isolated effects, no music, no speech, no ambience."
+    }
+  }
+}

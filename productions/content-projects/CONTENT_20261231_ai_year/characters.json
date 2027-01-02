@@ -1,0 +1,26 @@
+[
+  {
+    "id": "female-guide",
+    "path": "outputs/characters/CHARACTERS_20261117_winter_duo/v01/review-v02/clips/female-guide-v01.mp4",
+    "sha256": "2f8f0d1d2930e412411100b550e01a88c36fac4b31171649ffd529ebb44972f2",
+    "bytes": 504450
+  },
+  {
+    "id": "male-question",
+    "path": "outputs/characters/CHARACTERS_20261117_winter_duo/v01/review-v02/clips/male-question-v02.mp4",
+    "sha256": "b7b7c885b56d8355314d8a04a590f5a3074dcc25874dcb42c7f2b9e9ad4b7691",
+    "bytes": 702252
+  },
+  {
+    "id": "female-concern",
+    "path": "outputs/characters/CHARACTERS_20261117_winter_duo/v01/review-v02/clips/female-concern-v01.mp4",
+    "sha256": "982286cab12fa195a6ae3db26b710b0b64c1c594e7b59f3bbcd2e333d14f81e0",
+    "bytes": 432825
+  },
+  {
+    "id": "male-nod",
+    "path": "outputs/characters/CHARACTERS_20261117_winter_duo/v01/review-v02/clips/male-nod-v01.mp4",
+    "sha256": "0ea09f2bf7c663251e7a20acf47cebc0c7aa68d28f48500569a2a04d7b728ae6",
+    "bytes": 377453
+  }
+]

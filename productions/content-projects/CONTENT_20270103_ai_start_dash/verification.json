@@ -1,0 +1,233 @@
+{
+  "duration": 59,
+  "fps": 24,
+  "frames": 1416,
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "codec": "h264",
+  "audio": "aac",
+  "channels": 2,
+  "rate": "48000",
+  "lufs": -15.89,
+  "true_peak": -1.65,
+  "decode": "ok",
+  "warnings": [
+    "[Parsed_freezedetect_1] lavfi.freezedetect.freeze_start: 27.458333",
+    "[Parsed_freezedetect_1] lavfi.freezedetect.freeze_duration: 1.541667",
+    "[Parsed_freezedetect_1] lavfi.freezedetect.freeze_end: 29",
+    "[Parsed_freezedetect_1] lavfi.freezedetect.freeze_start: 29.291667",
+    "[Parsed_freezedetect_1] lavfi.freezedetect.freeze_duration: 2.208333",
+    "[Parsed_freezedetect_1] lavfi.freezedetect.freeze_end: 31.5"
+  ],
+  "cues": 22,
+  "approved_plan": true,
+  "edit": "cut01",
+  "audio_mix": "mix04",
+  "python": "3.12.2",
+  "pillow": "12.3.0",
+  "opencv": "4.11.0",
+  "numpy": "1.26.4",
+  "ffmpeg": "8.1.2-full_build-www.gyan.dev",
+  "actor_groups": {
+    "female-guide": {
+      "frames": 124,
+      "bytes": 58856521,
+      "sha256": "380028d09d0b3321b692dc105c5c765e79341e725a5ef35dd1a197a2f14415ec"
+    },
+    "female-concern": {
+      "frames": 124,
+      "bytes": 58371320,
+      "sha256": "e7875f7e32a05bcef1a8b91f65b42105b41a7729a22c283b3a2edfb18971400a"
+    },
+    "male-nod": {
+      "frames": 124,
+      "bytes": 55063186,
+      "sha256": "d3001660d5ed141b02f4757773ecbf6fa2f120311e28c9923de922e4e9fff748"
+    },
+    "male-question": {
+      "frames": 124,
+      "bytes": 68381149,
+      "sha256": "10db1a92941e5b3691ae2b3722c80dfcdf32ff58bd0ca56c1dbe2d99425860ce"
+    }
+  },
+  "files": {
+    "Renders/v001/cut01/AI-Start-Dash.mp4": {
+      "bytes": 56929948,
+      "sha256": "9df499b1a1a886d55cecd7a65e94cab5022fe8fb158bf22479f89a0a27d0e01f"
+    },
+    "Renders/v001/cut01/AI-Start-Dash-thumbnail.jpg": {
+      "bytes": 674197,
+      "sha256": "9e812b32956208df101445ef6468c5996f3a357ce77808c92145e7d14b73109e"
+    },
+    "Renders/v001/cut01/AI-Start-Dash.ja.srt": {
+      "bytes": 1640,
+      "sha256": "ef364db595516246ba7cca376921ab659ddd0958daed0de3b03f33497c74c0a6"
+    },
+    "Audio/v001/mix04/master.wav": {
+      "bytes": 11328078,
+      "sha256": "98b211f7b28b7f515911a48b223ce813c2a450bcfaa217fcd522058e7503e33b"
+    },
+    "Audio/v001/mix04/timeline.json": {
+      "bytes": 6360,
+      "sha256": "81e6c3e523582a976d3141ca2395f13da6a4f9c61075e19de76f938d138942e6"
+    },
+    "Audio/v001/mix04/events.json": {
+      "bytes": 2117,
+      "sha256": "6d3bf32a3fb01dc11f7df163abf954cd8a9de4133bc0409f173f1c33e6d115cb"
+    },
+    "Audio/v001/music-54.1s-dfe181a2b8de.wav": {
+      "bytes": 10387244,
+      "sha256": "2f9a1307b1a6664b9d1838def6161879f49650460a162ff0477d56f5dede9b83"
+    },
+    "Audio/v001/music-8s-9acc3adaa07d.wav": {
+      "bytes": 1536044,
+      "sha256": "a3f1d4cb5be84e291676d65bd14cddd7af9204d6f43dac847597125ae4a08ead"
+    },
+    "Audio/v001/voice/selected02/00.wav": {
+      "bytes": 155084,
+      "sha256": "0da66703fbb4b7497e1b13f9120008baea681f015383876c439e766f34bb25b7"
+    },
+    "Audio/v001/voice/selected02/01.wav": {
+      "bytes": 48044,
+      "sha256": "5ac5a8fa693083cc0b2ecb0354eec57366f462eada5951082a3f7c0c1dec0340"
+    },
+    "Audio/v001/voice/selected02/02.wav": {
+      "bytes": 296250,
+      "sha256": "3530daa44c91b5f012f75468468017d10044d8cfb33a46adb9af443994786fbf"
+    },
+    "Audio/v001/voice/selected02/03.wav": {
+      "bytes": 121530,
+      "sha256": "b479ebf31f63f391b092ae514472cf406d6ff201818db0f372f7047d9425ccbe"
+    },
+    "Audio/v001/voice/selected02/04.wav": {
+      "bytes": 196410,
+      "sha256": "c8b6721e524cb6bb6411e0ede6b4e4fb92ae5ed72b67ddfb56b4172dabff6f55"
+    },
+    "Audio/v001/voice/selected02/05.wav": {
+      "bytes": 202124,
+      "sha256": "e46062836cb92ba1a48fed57a438464b13257c33e601440091d4e8d24ba4faac"
+    },
+    "Audio/v001/voice/selected02/06.wav": {
+      "bytes": 146444,
+      "sha256": "d936560bad3e0ca247f6201eb5d8b711648eb7b21552fec1bb380a2e46b439e4"
+    },
+    "Audio/v001/voice/selected02/07.wav": {
+      "bytes": 123404,
+      "sha256": "77c20ed60f079a812dc3da35d33911a70e7b8c5961632efbfbc6ce5a4240736c"
+    },
+    "Audio/v001/voice/selected02/08.wav": {
+      "bytes": 165164,
+      "sha256": "22a9569b8e050c79cf80ed37a38a7395d462c71078759615337af75a1852e18a"
+    },
+    "Audio/v001/voice/selected02/09.wav": {
+      "bytes": 44204,
+      "sha256": "8dbd3e8258705429fb1c19f8df673a79c8afe7e70643897608b80be070dbdac7"
+    },
+    "Audio/v001/voice/selected02/10.wav": {
+      "bytes": 67770,
+      "sha256": "d83df90908bc13e2e96ffbd8b43ec3ca342b3002c811b101032cb38f2959b407"
+    },
+    "Audio/v001/voice/selected02/11.wav": {
+      "bytes": 108090,
+      "sha256": "bdb8caad4aff6fe9b8ff0e21ec478240ad4e1d7b07b94cc8e1d7fde61d15d452"
+    },
+    "Audio/v001/voice/selected02/12.wav": {
+      "bytes": 37004,
+      "sha256": "f2247a6c85b2229035c6f54de8ccd2dbb25d8fb0e853c10ed53b9670d67018a3"
+    },
+    "Audio/v001/voice/selected02/13.wav": {
+      "bytes": 93644,
+      "sha256": "8c80a7d797e293a670207e1c6e70bf5e03e1071c9df52d97b03be6fa109310a6"
+    },
+    "Audio/v001/voice/selected02/14.wav": {
+      "bytes": 92204,
+      "sha256": "4ca2a41d849c5c146c63f5a9b476b95edd6d8d61ccf2b20221c4151db9ca0595"
+    },
+    "Source/v001/refs/_private/academy.jpg": {
+      "bytes": 171443,
+      "sha256": "0132722bab603803a2f1cbc80aab34feb8549ebdc48e70d127c5ddd183e743ae"
+    },
+    "Source/v001/refs/_private/chatgpt-pro-details.jpg": {
+      "bytes": 141000,
+      "sha256": "f91c5a68c4820aa262c71ea25b14c07b60ef55d8c2fa7112f9867e442bc34a2f"
+    },
+    "Source/v001/refs/_private/chatgpt-pro.jpg": {
+      "bytes": 103866,
+      "sha256": "e333030b02bcce40f5116d16461b68346dcb9ae973e08ddcb4d1b9696a57d0ba"
+    },
+    "Source/v001/refs/_private/claude-community.jpg": {
+      "bytes": 75213,
+      "sha256": "e8d3e70dbdc426763dafa72456bd80252ebad2f6e9bdc937b6a5bc3d0f929ad5"
+    },
+    "Source/v001/refs/_private/claude-pro-details.jpg": {
+      "bytes": 133714,
+      "sha256": "2426ef07e49a1a899589b44d851c4b55fa224185b6ebf9890bc55dc06ec042ab"
+    },
+    "Source/v001/refs/_private/claude-pro.jpg": {
+      "bytes": 95115,
+      "sha256": "3e71d599a1243ff60b14c4cf9bc7b766b09a9dab4f2d9630d7cf3ac6ba9303b4"
+    },
+    "03-opener-clean-7s.mp4": {
+      "bytes": 8535433,
+      "sha256": "225e5fb4f55114f5fc277baacac8750918902e5ae08c88151743c27ecfe0f76b"
+    },
+    "NotoSansJP-Variable.ttf": {
+      "bytes": 9589900,
+      "sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f"
+    },
+    "art.py": {
+      "bytes": 15240,
+      "sha256": "87f9da9899529bc1dbbcfae5a26b3859381fa3377f7f442b2b761fff34ed3919"
+    },
+    "cover.py": {
+      "bytes": 1135,
+      "sha256": "5f7170701e75c6eaa9479059d4c1ec233643e1bffdc30ddf46f7add544e638e5"
+    },
+    "game.py": {
+      "bytes": 18732,
+      "sha256": "e9d65c0ee8135f43a5534d6c4a85cba1fd37ce9493f94cb48c5008650c52d45b"
+    },
+    "layout.py": {
+      "bytes": 1066,
+      "sha256": "745eaae6c71d052eb92d99a853738023cecde7fa9d19246df916a85b0d44d541"
+    },
+    "narrate.py": {
+      "bytes": 1447,
+      "sha256": "20369c25b135186f59dbf9dd327db5613169a5f78a01476f43b62f75a1d5f4ce"
+    },
+    "pickups.py": {
+      "bytes": 1147,
+      "sha256": "5fb7ff6884a03a13106a9a5b8cf306659fd0573bae3343d97ba8093679af4f64"
+    },
+    "render.py": {
+      "bytes": 2657,
+      "sha256": "6068981f9a36e26f134433dc3798187875dcb45575843f379679e5771be6a6c5"
+    },
+    "soundtrack.py": {
+      "bytes": 8015,
+      "sha256": "290b2f8b6b992cd0521ac659b5e73d703b6bb535e2d10c01686c7f6efb044ba0"
+    },
+    "verify.py": {
+      "bytes": 3277,
+      "sha256": "840eb51cd1cf02074259c7eabf250521577b900254b6304ca99e3d499aba6b59"
+    },
+    "voice_select.py": {
+      "bytes": 4800,
+      "sha256": "be55dd793039bc6a75b9e0dddeda86faedc326d531725c70f68c9be11d87d18b"
+    },
+    "lines.json": {
+      "bytes": 3554,
+      "sha256": "410d25fa783b16e7ecc3761af185730a05e9a77b0db0dedfba4a923a791b0595"
+    },
+    "retakes.json": {
+      "bytes": 757,
+      "sha256": "a77df07ee4691931d4278c1b13c352ad7f7de468f69cda1296cbc2bf73f1b58e"
+    }
+  },
+  "game_at_render": {
+    "bytes": 18733,
+    "sha256": "66afb35d9d33122b7a2ce69e94326594454f88a1db50e1ad2071a6d4554dc21d"
+  }
+}
