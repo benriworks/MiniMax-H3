@@ -1,0 +1,293 @@
+{
+  "rate": 48000,
+  "channels": 2,
+  "sample_frames": 2073600,
+  "seconds": 43.2,
+  "sources": {
+    "take1": "4076b5c4fab6d44072f82d6c4ca09c6f32826ec3d9b78a18ecb2a5b68011bbaa",
+    "take2": "afcd14c5ad7f443de715ce0a878a5c1089004d02f64f27e688e3ebd20efb381f",
+    "bed": "768817106d983bb02f1e736c7084be6ed8ea68fc2b5ac67456fc24da5ba43d59",
+    "box": "9d1f30be4cfaa060a0f6923e8b541f0a7de392ab37f8a4681ccf02d0ca7d9982",
+    "door": "8254f0d872e3a224d3e55b3e5007900075eb6a9df4f97daf8fe87256fdf1659d",
+    "sign": "eb179243158718cc5d1ad69c715482172910e0956894267ebc07e3627db10c6d",
+    "key": "8f31677670a19d7695d7c8df7d7a7b156cacad858bb56de76aa2f5439416d0ad"
+  },
+  "narrator": [
+    {
+      "source": "take2",
+      "trim": [
+        0.04,
+        2.675
+      ],
+      "start": 0.04,
+      "end": 2.675,
+      "gain_db": 7.517
+    },
+    {
+      "source": "take2",
+      "trim": [
+        2.715,
+        5.215
+      ],
+      "start": 2.715,
+      "end": 5.215,
+      "gain_db": 5.936
+    },
+    {
+      "source": "take2",
+      "trim": [
+        5.315,
+        9.365
+      ],
+      "start": 5.315,
+      "end": 9.365,
+      "gain_db": 5.782
+    },
+    {
+      "source": "take2",
+      "trim": [
+        10.95,
+        13.28
+      ],
+      "start": 9.59,
+      "end": 11.92,
+      "gain_db": 5.676
+    },
+    {
+      "source": "take2",
+      "trim": [
+        13.4,
+        17.08
+      ],
+      "start": 13.4,
+      "end": 17.08,
+      "gain_db": 5.921
+    },
+    {
+      "source": "take2",
+      "trim": [
+        17.11,
+        20.36
+      ],
+      "start": 17.11,
+      "end": 20.36,
+      "gain_db": 9.583
+    },
+    {
+      "source": "take1",
+      "trim": [
+        20.33,
+        21.57
+      ],
+      "start": 20.33,
+      "end": 21.57,
+      "gain_db": 1.514
+    },
+    {
+      "source": "take2",
+      "trim": [
+        21.875,
+        24.205
+      ],
+      "start": 21.875,
+      "end": 24.205,
+      "gain_db": 6.554
+    },
+    {
+      "source": "take1",
+      "trim": [
+        25.295,
+        26.505
+      ],
+      "start": 24.515,
+      "end": 25.725,
+      "gain_db": 5.863
+    },
+    {
+      "source": "take2",
+      "trim": [
+        26.16,
+        28.035
+      ],
+      "start": 26.16,
+      "end": 28.035,
+      "gain_db": 3.442
+    },
+    {
+      "source": "take2",
+      "trim": [
+        28.09,
+        31.42
+      ],
+      "start": 28.09,
+      "end": 31.42,
+      "gain_db": 5.859
+    },
+    {
+      "source": "take2",
+      "trim": [
+        31.51,
+        34.82
+      ],
+      "start": 31.51,
+      "end": 34.82,
+      "gain_db": 5.199
+    },
+    {
+      "source": "take2",
+      "trim": [
+        34.865,
+        38.535
+      ],
+      "start": 34.865,
+      "end": 38.535,
+      "gain_db": 4.07
+    },
+    {
+      "source": "take2",
+      "trim": [
+        38.595,
+        42.995
+      ],
+      "start": 38.595,
+      "end": 42.995,
+      "gain_db": 3.359
+    }
+  ],
+  "active_voice": [
+    [
+      0.12,
+      2.38
+    ],
+    [
+      2.915,
+      4.935
+    ],
+    [
+      5.595,
+      9.075
+    ],
+    [
+      9.73,
+      11.55
+    ],
+    [
+      13.62,
+      16.68
+    ],
+    [
+      17.31,
+      20.05
+    ],
+    [
+      20.47,
+      21.47
+    ],
+    [
+      21.995,
+      23.795
+    ],
+    [
+      24.595,
+      25.655
+    ],
+    [
+      26.32,
+      27.72
+    ],
+    [
+      28.27,
+      31.09
+    ],
+    [
+      31.77,
+      34.45
+    ],
+    [
+      35.105,
+      38.265
+    ],
+    [
+      38.755,
+      42.435
+    ]
+  ],
+  "camera": [
+    {
+      "source": "door",
+      "trim": [
+        1.32,
+        2.455
+      ],
+      "start": 11.82,
+      "end": 12.955,
+      "gain_db": 3.034
+    },
+    {
+      "source": "box",
+      "trim": [
+        1.55,
+        3.08
+      ],
+      "start": 14.45,
+      "end": 15.98,
+      "gain_db": -2.748
+    },
+    {
+      "source": "box",
+      "trim": [
+        4.0,
+        5.545
+      ],
+      "start": 18.87,
+      "end": 20.415,
+      "gain_db": -0.911
+    },
+    {
+      "source": "sign",
+      "trim": [
+        1.45,
+        1.9
+      ],
+      "start": 22.98,
+      "end": 23.43,
+      "gain_db": 9.066
+    },
+    {
+      "source": "key",
+      "trim": [
+        2.6,
+        4.84
+      ],
+      "start": 32.33,
+      "end": 34.57,
+      "gain_db": -2.165
+    }
+  ],
+  "bed_profile": {
+    "id": "explanation_v1",
+    "base_gain": 2.060361150199448,
+    "duck_gain": 0.2,
+    "edge_boost_db": 3.0,
+    "intro_seconds": 1.4,
+    "outro_seconds": 2.2,
+    "attack_seconds": 0.12,
+    "release_seconds": 0.25,
+    "fade_in_seconds": 0.08,
+    "fade_out_seconds": 0.25
+  },
+  "bed_input_gain": 0.79,
+  "global_gain_db": 6.93,
+  "pre": {
+    "i": -22.93,
+    "tp": -6.97,
+    "lra": 3.2
+  },
+  "final": {
+    "i": -16.01,
+    "tp": -2.11,
+    "lra": 3.1
+  },
+  "soft_knee_samples": 6203,
+  "mix_sha256": "4de043360f8b7a07d1a354f8bd42a330afd9b6ccf565b22dea05897598b81626"
+}

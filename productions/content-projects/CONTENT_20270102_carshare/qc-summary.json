@@ -1,0 +1,82 @@
+{
+  "id": "carshare_short",
+  "version": "v003",
+  "date": "2027-01-02",
+  "checked": [
+    {
+      "name": "carshare-v001.mp4",
+      "bytes": 85054643,
+      "sha256": "c123806932394d6749750d33476e3c0c29019ba64ccca4c59b2a749955b948c5",
+      "frames": 1296,
+      "duration": 43.2,
+      "contact_count": 155,
+      "black_frames": 0,
+      "still_half_seconds": [
+        642
+      ],
+      "lag_max_samples": 0,
+      "intervals": 22,
+      "lufs": -16.02,
+      "true_peak": -2.15,
+      "shorts_ok": true,
+      "warnings": 0,
+      "failed": 0
+    },
+    {
+      "name": "carshare-v002.mp4",
+      "bytes": 84709572,
+      "sha256": "479f8be1d99e78eb50860daa88f4882f20fa204e0d4afa82e0a8a60bea34c7c7",
+      "frames": 1296,
+      "duration": 43.2,
+      "contact_count": 155,
+      "black_frames": 0,
+      "still_half_seconds": [
+        642
+      ],
+      "lag_max_samples": 0,
+      "intervals": 22,
+      "lufs": -16.02,
+      "true_peak": -2.15,
+      "shorts_ok": true,
+      "warnings": 0,
+      "failed": 0
+    },
+    {
+      "name": "carshare-v003.mp4",
+      "bytes": 83754242,
+      "sha256": "932dcdf3daebb00ebe23bc1066442aae2b7d07f7c67dcc2d10b93e77887722df",
+      "frames": 1296,
+      "duration": 43.2,
+      "contact_count": 155,
+      "black_frames": 0,
+      "still_half_seconds": [],
+      "lag_max_samples": 0,
+      "intervals": 22,
+      "lufs": -16.02,
+      "true_peak": -2.15,
+      "shorts_ok": true,
+      "warnings": 0,
+      "failed": 0
+    },
+    {
+      "name": "carshare-review.mp4",
+      "bytes": 25537375,
+      "sha256": "281c4422dfc89dad5005a70a208239028f80f45dc933841d70fe6c50748d44d2",
+      "frames": 1296,
+      "duration": 43.2,
+      "contact_count": 155,
+      "black_frames": 0,
+      "still_half_seconds": [],
+      "lag_max_samples": 0,
+      "intervals": 22,
+      "lufs": -16.02,
+      "true_peak": -2.15,
+      "shorts_ok": true,
+      "warnings": 0,
+      "failed": 0
+    }
+  ],
+  "shots": 22,
+  "labels": 16,
+  "automatic_results_only": true
+}
