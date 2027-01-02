@@ -1,0 +1,212 @@
+{
+  "id": "carshare_short",
+  "date": "2027-01-03",
+  "version": "v005",
+  "shots": 27,
+  "still_photos": 12,
+  "app": 7,
+  "label_states": 23,
+  "label_boxes": 117,
+  "bounds": [
+    77,
+    196,
+    895,
+    1556
+  ],
+  "images": [
+    {
+      "file": "book_time.jpg",
+      "url": "https://www.carshares.jp/images/flow/reservation/app/img1_1_1.jpg",
+      "bytes": 151015,
+      "sha256": "25a37bf1bf7bbf1bfa1863b7ea070344397ab0afadfb67167c886dbafbcdb0f8"
+    },
+    {
+      "file": "book_location.jpg",
+      "url": "https://www.carshares.jp/images/flow/reservation/app/img1_2_3.jpg",
+      "bytes": 190661,
+      "sha256": "b2a37e027f6724cf43192607acaa27b0769d6bab1aa7b7aac937bdc44c3540b4"
+    },
+    {
+      "file": "book_car.jpg",
+      "url": "https://www.carshares.jp/images/flow/reservation/app/img2_1_2.jpg",
+      "bytes": 90726,
+      "sha256": "42ad228b06a5b45b569b2297ae5a7301b23b883d9c4df7976cfd754031719802"
+    },
+    {
+      "file": "book_confirm.jpg",
+      "url": "https://www.carshares.jp/images/flow/reservation/app/img3_2_1.jpg",
+      "bytes": 157031,
+      "sha256": "f01abfdcfdbd38af65d440af7dc20d6b915d25683b8332c92578d49be962be6b"
+    },
+    {
+      "file": "start_card.jpg",
+      "url": "https://www.carshares.jp/images/flow/usage/start/app/img1_1.jpg",
+      "bytes": 135678,
+      "sha256": "aefcac4bbdac1df908e852476d986a7b89f46a10e4317ffbc07acb9f22f8176a"
+    },
+    {
+      "file": "start_ready.jpg",
+      "url": "https://www.carshares.jp/images/flow/usage/start/app/img1_2.jpg",
+      "bytes": 160288,
+      "sha256": "9d6b81f4ae246e0876fcbde9adc5667152548698bc290efda9d9bf57477fde0f"
+    },
+    {
+      "file": "end_ready.jpg",
+      "url": "https://www.carshares.jp/images/flow/usage/start/app/img2_2.jpg",
+      "bytes": 208589,
+      "sha256": "6b018b71879de0bb8d8129f5ab9d1f732761a2feac667caea6252e85cb7478a5"
+    }
+  ],
+  "audio": [
+    {
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Aoede",
+      "seconds": 59.7,
+      "hz": 24000,
+      "channels": 1,
+      "sha256": "faf17822d0cc437341836a598cdb925057df6713ffe495c548234f4bf9db8685",
+      "usage": {
+        "total_tokens": 1719,
+        "total_input_tokens": 226,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 226
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 1493,
+        "output_tokens_by_modality": [
+          {
+            "modality": "audio",
+            "tokens": 1493
+          }
+        ],
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 0,
+        "initial_input_tokens": 226
+      },
+      "payload_hash": "9930b649a74e82388674c44d8ae662673e50429fc039d7f14105bae80521563e"
+    },
+    {
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Aoede",
+      "seconds": 61.14,
+      "hz": 24000,
+      "channels": 1,
+      "sha256": "74879dd2eaa546eacd00611262eb838482c133150a5f15df4df21c25af70e911",
+      "usage": {
+        "total_tokens": 1763,
+        "total_input_tokens": 234,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 234
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 1529,
+        "output_tokens_by_modality": [
+          {
+            "modality": "audio",
+            "tokens": 1529
+          }
+        ],
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 0,
+        "initial_input_tokens": 234
+      },
+      "payload_hash": "18357c07028ad3a4604071b6f90f940fa12e32464855603f9516115c8c590cb1"
+    },
+    {
+      "model": "gemini-3.1-flash-tts-preview",
+      "voice": "Aoede",
+      "seconds": 69.16,
+      "hz": 24000,
+      "channels": 1,
+      "sha256": "ad1741d64f8cfd710593db75b954435362e8d2c53e1d126c84b686ce8168158d",
+      "usage": {
+        "promptTokenCount": 364,
+        "candidatesTokenCount": 1729,
+        "totalTokenCount": 2093,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 364
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 1729
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "payload_hash": "760401c222fd83570757352d5af7d08ea91f34d0ae389fa1d86d9d02d221d1d1"
+    }
+  ],
+  "aac_sha256": "19501de200e04e36bb84b2c26d0e0a72a3d90b1b7456441ee2be288ed2d5d720",
+  "encoded": [
+    {
+      "file": "carshare-v004.mp4",
+      "sha256": "757fc9c136dcadc430d025fd35da49716700bb115c3e8aa8f7bca8b502103ee9",
+      "bytes": 36711118,
+      "frames": 1799,
+      "seconds": "59.966667",
+      "lufs": "-16.02",
+      "true_peak": "-2.00",
+      "black": [],
+      "center_blank": [
+        1263
+      ],
+      "unplanned_still": [
+        1263,
+        1264,
+        1265
+      ],
+      "lag_samples_max": 0,
+      "intervals": 30,
+      "contact_frames": 191,
+      "passed": true,
+      "warnings": 0,
+      "failed": 0
+    },
+    {
+      "file": "carshare-v005.mp4",
+      "sha256": "e02a2b87c40af5db508de0ae7f3db9b4c9a2c43d8cc0630d24da435957270e64",
+      "bytes": 36874699,
+      "frames": 1799,
+      "seconds": "59.966667",
+      "lufs": "-16.02",
+      "true_peak": "-2.00",
+      "black": [],
+      "center_blank": [],
+      "unplanned_still": [],
+      "lag_samples_max": 0,
+      "intervals": 30,
+      "contact_frames": 191,
+      "passed": true,
+      "warnings": 0,
+      "failed": 0
+    },
+    {
+      "file": "carshare-review.mp4",
+      "sha256": "d9ec738b6f551ddc3ada783deb780311ab857a6beea4483edc5adf06862fab2c",
+      "bytes": 14921749,
+      "frames": 1799,
+      "seconds": "59.966667",
+      "lufs": "-16.02",
+      "true_peak": "-2.00",
+      "black": [],
+      "center_blank": [],
+      "unplanned_still": [],
+      "lag_samples_max": 0,
+      "intervals": 30,
+      "contact_frames": 191,
+      "passed": true,
+      "warnings": 0,
+      "failed": 0
+    }
+  ]
+}

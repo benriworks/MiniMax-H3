@@ -1,0 +1,42 @@
+{
+  "voice": "Aoede",
+  "style": "You are a native Japanese woman in your early thirties, speaking friendly, everyday Tokyo Japanese. Explain a car share casually to one friend beside you, in one take. Relaxed warm mid-range voice, lightly smiling and interested, with natural Japanese pitch accent. Speak in flowing phrases at a comfortable conversational pace. Don't sound like an announcer or a punchy commercial. Keep the same voice throughout. Short real pauses between ideas, especially just before ほら. Avoid dramatic breathing, elongated words or trailing off. Say exactly the Japanese script below, voice only, no music, effects or introduction.",
+  "display": [
+    "カーシェアの鍵って、どこで受け取るか知ってますか？",
+    "実は、車の中にあるんです。",
+    "じゃあ、ドアはどうやって開けるのか。",
+    "ここで使うのが、スマホです。",
+    "まずはアプリで、日時と場所を指定して、乗りたい車を選びます。",
+    "内容を確認して、予約を確定。",
+    "車のところに着いたら、キズやタイヤをチェックします。",
+    "次に、アプリの「利用開始」をタップ。",
+    "画面の案内を確認して、もう一度押すと、",
+    "ほら、開きました。",
+    "鍵は、助手席の前の、ここ。",
+    "「貸出」に回して取り出します。",
+    "看板は先によけておいて、車を出したら、空いたスペースの真ん中に置きます。",
+    "戻ってきたら、車は元の場所に。看板は車の前です。",
+    "忘れ物がないか確認したら、鍵を戻して、「返却」に回します。",
+    "車を降りて、アプリで利用を終了します。",
+    "ドアがロックされたか、メールが届いたか、どちらも確認してくださいね。"
+  ],
+  "reading": [
+    "カーシェアのカギって、どこで受け取るか知ってますか？",
+    "実は、車の中にあるんです。",
+    "じゃあ、ドアはどうやって開けるのか。",
+    "ここで使うのが、スマホです。",
+    "まずはアプリで、日時と場所を指定して、乗りたい車を選びます。",
+    "内容を確認して、予約を確定。",
+    "車のところに着いたら、キズやタイヤをチェックします。",
+    "次に、アプリの「利用開始」をタップ。",
+    "画面の案内を確認して、もう一度押すと、",
+    "ほら、開きました。",
+    "カギは、助手席の前の、ここ。",
+    "「貸し出し」に回して取り出します。",
+    "看板は先によけておいて、車を出したら、空いたスペースの真ん中に置きます。",
+    "戻ってきたら、車は元の場所に。看板は車の前です。",
+    "忘れ物がないか確認したら、カギを戻して、「へんきゃく」に回します。",
+    "車を降りて、アプリで利用を終了します。",
+    "ドアがロックされたか、メールが届いたか、どちらも確認してくださいね。"
+  ]
+}
