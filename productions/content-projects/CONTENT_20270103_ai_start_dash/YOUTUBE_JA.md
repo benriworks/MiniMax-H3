@@ -1,6 +1,6 @@
 # 投稿タイトル
 
-【ChatGPT・Claude】AIでスタートダッシュ！最初の作品を作る5つのステップ
+【ChatGPT・Claude】2027年はAIでスタートダッシュ！最初の作品を作る5つのステップ
 
 ## 概要欄
 
@@ -36,4 +36,8 @@ Claude Code　https://code.claude.com/docs/ja/overview
 
 ## 投稿時のメモ
 
-Content ID登録なし。上の「概要欄」の本文のみをコピー。サムネイルは AI-Start-Dash-thumbnail.jpg、字幕は AI-Start-Dash.ja.srt。投稿は未実施。
+2027-01-03　v002をYouTubeショートに非公開で保存。予約なし。Content ID登録なし。投稿本文は上の「概要欄」のみ。動画の詳細を開き直してタイトル・本文の一致と AI-Start-Dash-thumbnail.jpg の表示を確認。日本語字幕 AI-Start-Dash.ja.srt はタイムコード付き22区間を確認し、Studioの字幕保存通知を確認。
+
+- 言語は日本語、カテゴリは教育。子ども向けではない。有料プロモーションなし、AI使用あり。
+- タグは ChatGPT、Claude、Codex、Claude Code、AI活用、ゲーム開発、動画編集、2027年、生成AI。
+- 標準画質・高画質ともに処理完了。初期チェックで著作権とコミュニティ ガイドラインの問題検出なし。スマホでの再生とフィード表示は未確認。

@@ -94,9 +94,9 @@ def head(glow):
 def runner(im,t,cx,cy,w):
     spr=game.sprite((t*2.5)%1)
     paste(im,resize(spr,w,RZ.NEAREST),cx,cy)
-def intro(im,t):
+def intro(im,t,lead='AIで'):
     if t<1:return im
-    a=tag('AIで',104); k=enter((t-.99)/.25)
+    a=tag(lead,104); k=enter((t-.99)/.25)
     paste(im,resize(a,a.width*(.82+.18*k)),525,181-28*(1-k),blend=clamp(k))
     if t>=1.5:
         v=head(t>=MUSIC_AT);k=enter((t-1.47)/.25)
